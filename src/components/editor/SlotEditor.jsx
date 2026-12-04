@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 KrAros
 
-import { useState } from 'react'
+import { useState, lazy, Suspense } from 'react'
 import { STAT_NAMES } from '../../utils/statCalc'
 import pokemonData from '../../data/pokemon.json'
 import movesData   from '../../data/moves.json'
@@ -28,7 +28,9 @@ import { useTranslation } from 'react-i18next'
 import AbilityFlags from './AbilityFlags.jsx'
 import { psMassimi, psCorrenti } from '../../lib/psSlot.js'
 import { teamToShowdown } from '../../utils/showdownIO.js'
-import { ImportModal, DuplicateModal } from './Modals.jsx'
+// Si aprono solo con un clic: fuori dal primo scaricamento (soglia del bundle).
+const ImportModal = lazy(() => import('./Modals.jsx').then(m => ({ default: m.ImportModal })))
+const DuplicateModal = lazy(() => import('./Modals.jsx').then(m => ({ default: m.DuplicateModal })))
 
 // ─── PokemonPanel ─────────────────────────────────────────────────────────────
 
@@ -261,10 +263,10 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
 
       {/* Pannelli inline: Importa / Duplica */}
       {showImport && (
-        <ImportModal team={team} index={index} onClose={() => setShowImport(false)} />
+        <Suspense fallback={null}><ImportModal team={team} index={index} onClose={() => setShowImport(false)} /></Suspense>
       )}
       {showDuplicate && data && (
-        <DuplicateModal team={team} sourceIndex={index} onClose={() => setShowDuplicate(false)} />
+        <Suspense fallback={null}><DuplicateModal team={team} sourceIndex={index} onClose={() => setShowDuplicate(false)} /></Suspense>
       )}
       {showCustomModal && data && pokemon?.key && (
         <CustomSetModal
