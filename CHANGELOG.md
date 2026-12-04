@@ -16,6 +16,11 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
 
+### Stagione M-9, la prima del regolamento M-D
+- L'app sa che dal 2 dicembre 2026 siamo in M-9 (apre alle 03:00 italiane, chiude
+  il 6 gennaio 2027 alle 02:59). Prima, passato il 2 dicembre, non riconosceva
+  nessuna stagione in corso
+
 ### Il pannello del Pokémon, rifatto
 - Abilità, natura, strumento, set, stato e mosse non sono più tendine del
   browser: sono pulsanti che aprono un elenco (su telefono si apre dal basso).

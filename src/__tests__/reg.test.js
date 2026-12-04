@@ -129,12 +129,13 @@ describe('registro delle reg — la stagione in corso', () => {
     // quella che comincia (finestra [dal, al)).
     expect(stagioneCorrente(new Date('2026-09-09T12:00:00')).id, 'il 9 settembre e\' di M-6, non di M-5').toBe('M-6')
     expect(stagioneCorrente(new Date('2026-09-08T12:00:00')).id, 'ultimo giorno di M-5').toBe('M-5')
-    // Il confine esclusivo sta ora alla fine del registro: M-8 finisce il 2
-    // dicembre e finche' nessuno aggiunge M-9 quel giorno non e' di nessuno.
-    // E' lo stesso controllo che prima stava sul 9 settembre, spostato dove
-    // il registro finisce davvero.
+    // Il confine esclusivo sta alla fine del registro: M-9 finisce il 6 gennaio
+    // 2027 e finche' nessuno aggiunge la stagione dopo, quel giorno non e' di
+    // nessuno. Il 2 dicembre, invece, e' di M-9 e non piu' di M-8.
     expect(stagioneCorrente(new Date('2026-12-01T12:00:00')).id, 'ultimo giorno di M-8').toBe('M-8')
-    expect(stagioneCorrente(new Date('2026-12-02T12:00:00')), 'M-8 finisce il 2 dicembre, escluso').toBeNull()
+    expect(stagioneCorrente(new Date('2026-12-02T12:00:00')).id, 'il 2 dicembre e\' di M-9, non di M-8').toBe('M-9')
+    expect(stagioneCorrente(new Date('2027-01-05T12:00:00')).id, 'ultimo giorno di M-9').toBe('M-9')
+    expect(stagioneCorrente(new Date('2027-01-06T12:00:00')), 'M-9 finisce il 6 gennaio, escluso').toBeNull()
     expect(stagioneCorrente(new Date('2020-01-01T12:00:00'))).toBeNull()
 
     // E nessuna riga del registro dichiara di essere corrente.
