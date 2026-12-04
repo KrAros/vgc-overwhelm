@@ -7,8 +7,7 @@ qui ogni voce è **un titolo e un rimando**, mai una copia del testo. Due copie
 della stessa lista invecchiano in modo diverso, e nessun test le rilegge.
 
 Una sessione = un compito = un branch. Si apre con `/apri-sessione`, si chiude
-con `/chiudi-sessione`. Il fulcro (`/fulcro`) è la chat opzionale che sceglie il
-prossimo lotto senza lavorare.
+con `/chiudi-sessione`.
 
 Ultimo aggiornamento: 19/11/2026, alla chiusura di KK (file creato lo stesso giorno, struttura nuova,
 contenuto ricavato da `CLAUDE.md` «Dove siamo» e dal piano; **ultima sessione chiusa: KK, 19/11/2026**).
