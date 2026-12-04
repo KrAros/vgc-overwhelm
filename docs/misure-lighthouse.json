@@ -1,7 +1,7 @@
 {
   "condizioni": {
     "misurato": "2026-12-04",
-    "commit": "794bfa0",
+    "commit": "8ad9a94",
     "lighthouse": "13.4.1",
     "chrome": "Google Chrome for Testing 153.0.8010.12",
     "nota": "Punteggi Lighthouse NON confrontabili fra versioni maggiori: le curve cambiano."
@@ -9,9 +9,9 @@
   "controllo": {
     "descrizione": "LCP mobile / LCP desktop sullo stesso bersaglio: se ~1 lo strumento non vede il throttling",
     "bersaglio": "deploy",
-    "lcp_mobile_ms": 1980,
-    "lcp_desktop_ms": 462,
-    "rapporto": 4.29,
+    "lcp_mobile_ms": 2038,
+    "lcp_desktop_ms": 483,
+    "rapporto": 4.22,
     "esito": "si muove"
   },
   "misure": [
@@ -23,7 +23,7 @@
       "categorie": {
         "performance": {
           "mediana": 98,
-          "min": 98,
+          "min": 97,
           "max": 98
         },
         "accessibility": {
@@ -49,19 +49,19 @@
       },
       "metriche": {
         "first-contentful-paint": {
-          "mediana": 1905,
-          "min": 1890.638,
-          "max": 1905
+          "mediana": 1963,
+          "min": 1944.572,
+          "max": 1980.611
         },
         "largest-contentful-paint": {
-          "mediana": 1980,
-          "min": 1965.638,
-          "max": 1980
+          "mediana": 2038,
+          "min": 2019.572,
+          "max": 2130.611
         },
         "total-blocking-time": {
-          "mediana": 0,
+          "mediana": 3.5,
           "min": 0,
-          "max": 33
+          "max": 34.5
         },
         "cumulative-layout-shift": {
           "mediana": 0,
@@ -69,237 +69,13 @@
           "max": 0
         },
         "speed-index": {
-          "mediana": 1905,
-          "min": 1890.638,
-          "max": 1905
+          "mediana": 1963,
+          "min": 1944.572,
+          "max": 2592.45
         }
       },
       "falliti": {
         "performance": [
-          {
-            "audit": "largest-contentful-paint",
-            "peso": 25,
-            "nodi": 0
-          },
-          {
-            "audit": "first-contentful-paint",
-            "peso": 10,
-            "nodi": 0
-          },
-          {
-            "audit": "cache-insight",
-            "peso": 0,
-            "nodi": 7
-          },
-          {
-            "audit": "interactive",
-            "peso": 0,
-            "nodi": 0
-          },
-          {
-            "audit": "network-dependency-tree-insight",
-            "peso": 0,
-            "nodi": 3
-          },
-          {
-            "audit": "render-blocking-insight",
-            "peso": 0,
-            "nodi": 1
-          },
-          {
-            "audit": "unused-javascript",
-            "peso": 0,
-            "nodi": 2
-          }
-        ],
-        "accessibility": [
-          {
-            "audit": "color-contrast",
-            "peso": 7,
-            "nodi": 1
-          },
-          {
-            "audit": "label-content-name-mismatch",
-            "peso": 0,
-            "nodi": 21
-          }
-        ]
-      },
-      "falliti_stabili": {
-        "performance": true,
-        "accessibility": true
-      },
-      "trasferito_kB": 286.1,
-      "richieste": 9
-    },
-    {
-      "bersaglio": "deploy",
-      "profilo": "desktop",
-      "url": "https://kraros.github.io/vgc-overwhelm/",
-      "ripetizioni": 5,
-      "categorie": {
-        "performance": {
-          "mediana": 100,
-          "min": 100,
-          "max": 100
-        },
-        "accessibility": {
-          "mediana": 96,
-          "min": 96,
-          "max": 96
-        },
-        "best-practices": {
-          "mediana": 100,
-          "min": 100,
-          "max": 100
-        },
-        "seo": {
-          "mediana": 100,
-          "min": 100,
-          "max": 100
-        },
-        "agentic-browsing": {
-          "mediana": 100,
-          "min": 100,
-          "max": 100
-        }
-      },
-      "metriche": {
-        "first-contentful-paint": {
-          "mediana": 442,
-          "min": 430,
-          "max": 461
-        },
-        "largest-contentful-paint": {
-          "mediana": 462,
-          "min": 430,
-          "max": 481
-        },
-        "total-blocking-time": {
-          "mediana": 0,
-          "min": 0,
-          "max": 0
-        },
-        "cumulative-layout-shift": {
-          "mediana": 0,
-          "min": 0,
-          "max": 0
-        },
-        "speed-index": {
-          "mediana": 612.695,
-          "min": 544.945,
-          "max": 633.014
-        }
-      },
-      "falliti": {
-        "performance": [
-          {
-            "audit": "cache-insight",
-            "peso": 0,
-            "nodi": 7
-          },
-          {
-            "audit": "network-dependency-tree-insight",
-            "peso": 0,
-            "nodi": 3
-          },
-          {
-            "audit": "render-blocking-insight",
-            "peso": 0,
-            "nodi": 1
-          },
-          {
-            "audit": "unused-javascript",
-            "peso": 0,
-            "nodi": 2
-          }
-        ],
-        "accessibility": [
-          {
-            "audit": "color-contrast",
-            "peso": 7,
-            "nodi": 1
-          },
-          {
-            "audit": "label-content-name-mismatch",
-            "peso": 0,
-            "nodi": 1
-          }
-        ]
-      },
-      "falliti_stabili": {
-        "performance": false,
-        "accessibility": true
-      },
-      "trasferito_kB": 286.1,
-      "richieste": 9
-    },
-    {
-      "bersaglio": "locale",
-      "profilo": "mobile",
-      "url": "http://localhost:4173/vgc-overwhelm/",
-      "ripetizioni": 5,
-      "categorie": {
-        "performance": {
-          "mediana": 93,
-          "min": 92,
-          "max": 93
-        },
-        "accessibility": {
-          "mediana": 96,
-          "min": 96,
-          "max": 96
-        },
-        "best-practices": {
-          "mediana": 100,
-          "min": 100,
-          "max": 100
-        },
-        "seo": {
-          "mediana": 100,
-          "min": 100,
-          "max": 100
-        },
-        "agentic-browsing": {
-          "mediana": 100,
-          "min": 100,
-          "max": 100
-        }
-      },
-      "metriche": {
-        "first-contentful-paint": {
-          "mediana": 2487.928,
-          "min": 2480.493,
-          "max": 2508.865
-        },
-        "largest-contentful-paint": {
-          "mediana": 2627.827,
-          "min": 2595.993,
-          "max": 2670.114
-        },
-        "total-blocking-time": {
-          "mediana": 75.935,
-          "min": 40.027,
-          "max": 126
-        },
-        "cumulative-layout-shift": {
-          "mediana": 0,
-          "min": 0,
-          "max": 0
-        },
-        "speed-index": {
-          "mediana": 2487.928,
-          "min": 2480.493,
-          "max": 2508.865
-        }
-      },
-      "falliti": {
-        "performance": [
-          {
-            "audit": "total-blocking-time",
-            "peso": 30,
-            "nodi": 0
-          },
           {
             "audit": "largest-contentful-paint",
             "peso": 25,
@@ -314,6 +90,11 @@
             "audit": "speed-index",
             "peso": 10,
             "nodi": 0
+          },
+          {
+            "audit": "cache-insight",
+            "peso": 0,
+            "nodi": 7
           },
           {
             "audit": "forced-reflow-insight",
@@ -363,7 +144,231 @@
         "performance": false,
         "accessibility": true
       },
-      "trasferito_kB": 287.7,
+      "trasferito_kB": 289.2,
+      "richieste": 9
+    },
+    {
+      "bersaglio": "deploy",
+      "profilo": "desktop",
+      "url": "https://kraros.github.io/vgc-overwhelm/",
+      "ripetizioni": 5,
+      "categorie": {
+        "performance": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100
+        },
+        "accessibility": {
+          "mediana": 96,
+          "min": 96,
+          "max": 96
+        },
+        "best-practices": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100
+        },
+        "seo": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100
+        },
+        "agentic-browsing": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100
+        }
+      },
+      "metriche": {
+        "first-contentful-paint": {
+          "mediana": 463,
+          "min": 433.911,
+          "max": 471
+        },
+        "largest-contentful-paint": {
+          "mediana": 483,
+          "min": 453.911,
+          "max": 491
+        },
+        "total-blocking-time": {
+          "mediana": 0,
+          "min": 0,
+          "max": 0
+        },
+        "cumulative-layout-shift": {
+          "mediana": 0,
+          "min": 0,
+          "max": 0
+        },
+        "speed-index": {
+          "mediana": 630.294,
+          "min": 584.575,
+          "max": 651.174
+        }
+      },
+      "falliti": {
+        "performance": [
+          {
+            "audit": "cache-insight",
+            "peso": 0,
+            "nodi": 7
+          },
+          {
+            "audit": "network-dependency-tree-insight",
+            "peso": 0,
+            "nodi": 3
+          },
+          {
+            "audit": "render-blocking-insight",
+            "peso": 0,
+            "nodi": 1
+          },
+          {
+            "audit": "unused-javascript",
+            "peso": 0,
+            "nodi": 2
+          }
+        ],
+        "accessibility": [
+          {
+            "audit": "color-contrast",
+            "peso": 7,
+            "nodi": 1
+          },
+          {
+            "audit": "label-content-name-mismatch",
+            "peso": 0,
+            "nodi": 1
+          }
+        ]
+      },
+      "falliti_stabili": {
+        "performance": false,
+        "accessibility": true
+      },
+      "trasferito_kB": 289.2,
+      "richieste": 9
+    },
+    {
+      "bersaglio": "locale",
+      "profilo": "mobile",
+      "url": "http://localhost:4173/vgc-overwhelm/",
+      "ripetizioni": 5,
+      "categorie": {
+        "performance": {
+          "mediana": 93,
+          "min": 92,
+          "max": 93
+        },
+        "accessibility": {
+          "mediana": 96,
+          "min": 96,
+          "max": 96
+        },
+        "best-practices": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100
+        },
+        "seo": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100
+        },
+        "agentic-browsing": {
+          "mediana": 100,
+          "min": 100,
+          "max": 100
+        }
+      },
+      "metriche": {
+        "first-contentful-paint": {
+          "mediana": 2502.16,
+          "min": 2492.64,
+          "max": 2511.553
+        },
+        "largest-contentful-paint": {
+          "mediana": 2749.792,
+          "min": 2670.394,
+          "max": 2764.664
+        },
+        "total-blocking-time": {
+          "mediana": 77.872,
+          "min": 27.841,
+          "max": 94.368
+        },
+        "cumulative-layout-shift": {
+          "mediana": 0,
+          "min": 0,
+          "max": 0
+        },
+        "speed-index": {
+          "mediana": 2502.16,
+          "min": 2492.64,
+          "max": 2511.553
+        }
+      },
+      "falliti": {
+        "performance": [
+          {
+            "audit": "largest-contentful-paint",
+            "peso": 25,
+            "nodi": 0
+          },
+          {
+            "audit": "first-contentful-paint",
+            "peso": 10,
+            "nodi": 0
+          },
+          {
+            "audit": "speed-index",
+            "peso": 10,
+            "nodi": 0
+          },
+          {
+            "audit": "interactive",
+            "peso": 0,
+            "nodi": 0
+          },
+          {
+            "audit": "max-potential-fid",
+            "peso": 0,
+            "nodi": 0
+          },
+          {
+            "audit": "network-dependency-tree-insight",
+            "peso": 0,
+            "nodi": 3
+          },
+          {
+            "audit": "render-blocking-insight",
+            "peso": 0,
+            "nodi": 1
+          },
+          {
+            "audit": "unused-javascript",
+            "peso": 0,
+            "nodi": 2
+          }
+        ],
+        "accessibility": [
+          {
+            "audit": "color-contrast",
+            "peso": 7,
+            "nodi": 1
+          },
+          {
+            "audit": "label-content-name-mismatch",
+            "peso": 0,
+            "nodi": 21
+          }
+        ]
+      },
+      "falliti_stabili": {
+        "performance": false,
+        "accessibility": true
+      },
+      "trasferito_kB": 290.2,
       "richieste": 9
     },
     {
@@ -400,14 +405,14 @@
       },
       "metriche": {
         "first-contentful-paint": {
-          "mediana": 512.792,
-          "min": 506.314,
-          "max": 523.408
+          "mediana": 529.226,
+          "min": 515.775,
+          "max": 533.841
         },
         "largest-contentful-paint": {
-          "mediana": 538.792,
-          "min": 526.314,
-          "max": 550.489
+          "mediana": 557.004,
+          "min": 546.063,
+          "max": 564.61
         },
         "total-blocking-time": {
           "mediana": 0,
@@ -420,18 +425,13 @@
           "max": 0
         },
         "speed-index": {
-          "mediana": 512.792,
-          "min": 506.314,
-          "max": 523.408
+          "mediana": 529.226,
+          "min": 515.775,
+          "max": 533.841
         }
       },
       "falliti": {
         "performance": [
-          {
-            "audit": "forced-reflow-insight",
-            "peso": 0,
-            "nodi": 2
-          },
           {
             "audit": "network-dependency-tree-insight",
             "peso": 0,
@@ -465,7 +465,7 @@
         "performance": false,
         "accessibility": true
       },
-      "trasferito_kB": 287.7,
+      "trasferito_kB": 290.2,
       "richieste": 9
     }
   ]

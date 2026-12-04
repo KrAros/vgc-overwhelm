@@ -20,10 +20,12 @@ import Popup from './Popup.jsx'
  * nome accessibile non lo leggerebbe nessuno. `destra`: controllo a destra del chip (la levetta dell'abilità), fuori dal bottone per lo stesso motivo. `piede`: testo in fondo al popup.
  * `compatto`: sotto 700 px mostra solo l'icona (il nome accessibile resta intero).
  * `anteprima(chiave)`: con questa, un clic su una voce la evidenzia e mostra l'anteprima col pulsante `scegliEtichetta`; si sceglie solo da lì.
+ * `svuota`: etichetta del pulsante in fondo al popup che chiama `onScegli(null)` (la mossa non ha la X sul chip).
+ * `valoreNodo`/`frecciaSempre`: vanno al Chip. Una voce può avere `etichetta` a nodo (natura colorata).
  * `apertoIniziale`: solo per i test SSR, che non possono cliccare: rendono il
  * popup già aperto per leggerne le voci.
  */
-export default function ScegliChip({ icona, nome, valore, opzioni = [], selezionato, onScegli, filtra, suggerimento, extra, apertoIniziale = false, compatto = false, avviso = null, destra = null, piede = null, anteprima = null, scegliEtichetta = '' }) {
+export default function ScegliChip({ icona, nome, valore, opzioni = [], selezionato, onScegli, filtra, suggerimento, extra, apertoIniziale = false, compatto = false, avviso = null, destra = null, piede = null, anteprima = null, scegliEtichetta = '', sopra = false, valoreNodo = null, frecciaSempre = false, svuota = '' }) {
   const [aperto, setAperto] = useState(apertoIniziale)
   const [query, setQuery] = useState('')
   const [evidenziata, setEvidenziata] = useState(null)
@@ -43,20 +45,20 @@ export default function ScegliChip({ icona, nome, valore, opzioni = [], selezion
 
   return (
     <div ref={rif} className="relative min-w-0">
-      <Chip icona={icona} nome={nome} valore={valore} aperto={aperto} extra={extra} compatto={compatto} iconaNascosta={!!avviso} onClick={() => setAperto(!aperto)} />
+      <Chip icona={icona} nome={nome} valore={valore} valoreNodo={valoreNodo} frecciaSempre={frecciaSempre} aperto={aperto} extra={extra} compatto={compatto} iconaNascosta={!!avviso} onClick={() => setAperto(!aperto)} />
       {avviso && <span className={`absolute top-1/2 left-3 -translate-y-1/2`}>{avviso}</span>}
       {destra && <span className="absolute top-0 right-0">{destra}</span>}
-      <Popup aperto={aperto} onChiudi={chiudi} nome={nome}>
+      <Popup aperto={aperto} onChiudi={chiudi} nome={nome} sopra={sopra}>
         {filtra && (
           <input
-            className="mb-2 w-full rounded bg-gray-800 px-2 py-1 text-xs text-white outline-none"
+            className="mx-1.5 mb-1.5 h-9 w-[calc(100%-12px)] rounded-md bg-gray-700 px-2.5 text-sm text-white outline-none focus-visible:outline-2 focus-visible:outline-teal-400"
             aria-label={suggerimento}
             placeholder={suggerimento}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
         )}
-        <div role="listbox" aria-label={nome}>
+        <div role="listbox" aria-label={nome} className="max-h-[min(46vh,340px)] overflow-auto">
           {voci.map((o) => o.intestazione ? (
             <div key={`g:${o.intestazione}`} role="presentation" className="px-2 pt-2 pb-1 text-[11px] font-semibold text-amber-300">{o.intestazione}</div>
           ) : (
@@ -67,25 +69,37 @@ export default function ScegliChip({ icona, nome, valore, opzioni = [], selezion
               aria-selected={o.chiave === (anteprima ? (evidenziata ?? selezionato) : selezionato)}
               data-valore={o.chiave}
               onClick={() => { if (anteprima) setEvidenziata(o.chiave); else { onScegli(o.chiave); chiudi() } }}
-              className={`block w-full rounded px-2 py-2 text-left text-xs capitalize hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-teal-400 ${o.chiave === selezionato ? 'text-teal-300' : 'text-gray-200'}`}
+              className="grid min-h-11 w-full grid-cols-[24px_1fr] items-center gap-2.5 rounded-lg border border-transparent p-2.5 text-left text-sm font-semibold text-gray-200 capitalize hover:bg-white/6 focus-visible:bg-white/6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal-400 aria-selected:border-teal-400/55 aria-selected:bg-teal-400/8 before:grid before:size-5 before:place-items-center before:rounded-full before:border-[1.5px] before:border-gray-600 before:text-xs before:font-bold before:text-transparent before:content-['✓'] aria-selected:before:border-teal-400 aria-selected:before:bg-teal-400 aria-selected:before:text-[#06231f]"
             >
               {o.etichetta}
             </button>
           ))}
         </div>
         {anteprima && evidenziata && (
-          <div className="mt-2 flex items-center gap-2 border-t border-gray-700 pt-2 text-xs">
-            <div className="min-w-0 flex-1">{anteprima(evidenziata)}</div>
+          <div className="mx-1.5 mt-1.5 flex flex-col gap-2 border-t border-gray-700 pt-2.5 text-sm">
+            <div className="min-w-0">{anteprima(evidenziata)}</div>
             <button
               type="button"
               onClick={() => { onScegli(evidenziata); chiudi() }}
-              className="h-9 shrink-0 rounded-full bg-teal-500 px-4 font-semibold text-gray-900 hover:bg-teal-400 focus-visible:outline-2 focus-visible:outline-white"
+              className="min-h-11 w-full rounded-full bg-teal-400 px-4 font-semibold text-[#06231f] hover:bg-teal-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               {scegliEtichetta}
             </button>
           </div>
         )}
         {piede && <div className="mt-2 border-t border-gray-700 pt-2">{piede}</div>}
+        {svuota && (
+          <div className="mt-2 border-t border-gray-700 pt-2">
+            <button
+              type="button"
+              aria-label={svuota}
+              onClick={() => { onScegli(null); chiudi() }}
+              className="min-h-11 w-full rounded-lg px-2.5 text-left text-sm text-gray-300 hover:bg-white/6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal-400"
+            >
+              {svuota}
+            </button>
+          </div>
+        )}
       </Popup>
     </div>
   )

@@ -9,6 +9,18 @@ import { NATURE_MODIFIERS } from '../../data/natures.js'
 
 // ─── StatRow ─────────────────────────────────────────────────────────────────
 
+/* Traccia scura con la parte a sinistra del pallino teal: --p (la percentuale
+   di SP) alimenta il gradiente in Chromium; Firefox ha `-moz-range-progress`. */
+const PISTA_CURSORE = [
+  '[&::-webkit-slider-runnable-track]:h-1 [&::-webkit-slider-runnable-track]:rounded-full',
+  '[&::-webkit-slider-runnable-track]:bg-[linear-gradient(to_right,#2dd4bf_var(--p),#374151_var(--p))]',
+  '[&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:-mt-1.5',
+  '[&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-teal-400',
+  '[&::-moz-range-track]:h-1 [&::-moz-range-track]:rounded-full [&::-moz-range-track]:bg-gray-700',
+  '[&::-moz-range-progress]:h-1 [&::-moz-range-progress]:rounded-full [&::-moz-range-progress]:bg-teal-400',
+  '[&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-teal-400',
+].join(' ')
+
 export default function StatRow({
   statIdx, base, sp, level, nature, boostVal, onSpChange, onBoostChange, slot,
   weather, terrain, tailwindActive = false, avversarioConIntimidate = false }) {
@@ -83,7 +95,8 @@ export default function StatRow({
         type="range" min="0" max={MAX_SP_PER_STAT} value={sp}
         aria-label={nome('sp_slider')}
         onChange={e => onSpChange(parseInt(e.target.value))}
-        className="flex-1 min-w-0 h-1 accent-teal-400"
+        style={{ '--p': `${(sp / MAX_SP_PER_STAT) * 100}%` }}
+        className={`flex-1 min-w-0 h-4 appearance-none bg-transparent cursor-pointer ${PISTA_CURSORE}`}
       />
       {(isBoost || isDrop) && (
         /* Su telefono solo la freccia: «+10%» e «-10%» sono gli unici due
@@ -98,9 +111,9 @@ export default function StatRow({
         type="number" min="0" max={MAX_SP_PER_STAT} value={sp}
         aria-label={nome('sp_value')}
         onChange={e => onSpChange(Math.min(MAX_SP_PER_STAT, Math.max(0, parseInt(e.target.value) || 0)))}
-        className="w-11 bg-gray-700 text-white text-xs rounded px-1 py-0.5 outline-none text-center [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+        className="w-11 h-[30px] bg-transparent hover:bg-gray-700 focus:bg-gray-700 text-white text-xs rounded-md px-1 outline-none focus-visible:ring-2 focus-visible:ring-teal-400 text-center [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
       />
-      <span className={`text-xs font-medium w-8 text-center ${statColor}`}>
+      <span className={`text-xs font-semibold w-8 text-center ${statColor}`}>
         {finalStat}
       </span>
       {/* Lo stadio (-6…+6) e il valore che ne risulta, sulla STESSA riga della
@@ -117,7 +130,7 @@ export default function StatRow({
             value={boostVal}
             aria-label={nome('stage')}
             onChange={e => onBoostChange(parseInt(e.target.value))}
-            className={`w-12 bg-transparent hover:bg-gray-700 text-xs rounded px-0.5 py-0.5 outline-none text-center ${boostColor}`}
+            className={`w-12 h-[30px] appearance-none bg-transparent hover:bg-gray-700 focus:bg-gray-700 text-xs rounded-md px-0.5 outline-none focus-visible:ring-2 focus-visible:ring-teal-400 text-center cursor-pointer ${boostColor}`}
           >
             {[-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6].map(v => (
               <option key={v} value={v}>{v > 0 ? `+${v}` : v === 0 ? '—' : v}</option>

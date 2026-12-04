@@ -147,7 +147,7 @@ export function PokemonSearch({ value, onChange }) {
 
 // ─── MoveSearch ───────────────────────────────────────────────────────────────
 
-export function MoveSearch({ value, onChange, placeholder, ability, slot = null, terreno = null, avversarioConIntimidate = false }) {
+export function MoveSearch({ value, onChange, placeholder, ability, slot = null, terreno = null, avversarioConIntimidate = false, apertoIniziale = false }) {
   const { t } = useTranslation()
   const weather = useCalcStore(s => s.weather)
 
@@ -218,23 +218,14 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
           filtra={filtra}
           suggerimento={t('aria.search_move')}
           anteprima={anteprima}
+          sopra
           scegliEtichetta={t('editor.choose')}
-          extra={value ? 'pr-9' : ''}
+          frecciaSempre
+          svuota={value ? t('aria.clear_move') : ''}
+          apertoIniziale={apertoIniziale}
           avviso={value && mossaNonCalcolata(value) ? <SegnalinoNonCalcolata tipo="move" margine={false} /> : null}
           piede={value && mossaNonCalcolata(value) ? <BadgeNonCalcolata tipo="move" intero /> : null}
         />
-        {/* Svuota con `null`, valore canonico di «nessuna mossa» (stato
-            iniziale e import Showdown). Fuori dal chip, come per lo strumento. */}
-        {value && (
-          <button
-            type="button"
-            aria-label={t('aria.clear_move')}
-            onClick={() => onChange(null)}
-            className="absolute right-1 top-1/2 -translate-y-1/2 w-6 h-6 flex items-center justify-center text-gray-400 hover:text-white text-xs font-bold focus:outline-none focus-visible:outline-2 focus-visible:outline-teal-400"
-          >
-            ✕
-          </button>
-        )}
       </div>
       {moveDetails && (
         <>

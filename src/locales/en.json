@@ -176,6 +176,7 @@
     "delete_pokemon": "Delete Pokémon",
     "duplicate_pokemon": "Duplicate Pokémon",
     "export_showdown": "Export to Showdown",
+    "actions": "Slot actions",
     "import_showdown": "Import from Showdown",
     "all_slots_full": "All slots are full. Choose where to overwrite:",
     "colpi": "Hits",

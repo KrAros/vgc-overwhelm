@@ -29,7 +29,7 @@
 import { describe, it, expect } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { PokemonSearch, MoveSearch, ItemSearch } from '../components/editor/SearchSelects.jsx'
-import '../i18n.js'
+import i18n from '../i18n.js'
 
 const rendi = (C, props) =>
   renderToStaticMarkup(<C value={null} onChange={() => {}} placeholder="—" {...props} />)
@@ -38,16 +38,20 @@ const rendi = (C, props) =>
  *  (`aria-haspopup`) è un bottone con nome, ma non è una X: non si conta. */
 const etichette = (html) =>
   [...html.matchAll(/<button(?![^>]*aria-haspopup)[^>]*aria-label="([^"]*)"/g)].map((m) => m[1])
+    // «Chiudi» del popup aperto non è una X: chiude, non svuota.
+    .filter((n) => n !== i18n.t('ui.close'))
 
 const CAMPI = [
   ['Pokémon',   PokemonSearch, 'garchomp'],
-  ['mossa',     MoveSearch,    'earthquake'],
+  // La mossa non ha più la X sul chip: «Svuota» sta in fondo al popup, quindi si legge
+  // a popup aperto (`apertoIniziale`) — sia pieno che vuoto, così «non compare» resta una prova.
+  ['mossa',     MoveSearch,    'earthquake', { apertoIniziale: true }],
   ['strumento', ItemSearch,    'leftovers'],
 ]
 
 describe('la X che svuota un campo', () => {
-  it.each(CAMPI)('%s: compare quando il campo è pieno', (_nome, C, valore) => {
-    expect(etichette(rendi(C, { value: valore })).length).toBeGreaterThan(0)
+  it.each(CAMPI)('%s: compare quando il campo è pieno', (_nome, C, valore, extra) => {
+    expect(etichette(rendi(C, { value: valore, ...extra })).length).toBeGreaterThan(0)
   })
 
   /**
@@ -55,12 +59,12 @@ describe('la X che svuota un campo', () => {
    * la X fosse sempre presente: «c'è quando serve» non vuol dire niente se non
    * si prova che manca quando non serve.
    */
-  it.each(CAMPI)('%s: non compare quando il campo è vuoto', (_nome, C) => {
-    expect(etichette(rendi(C, { value: null }))).toEqual([])
+  it.each(CAMPI)('%s: non compare quando il campo è vuoto', (_nome, C, _v, extra) => {
+    expect(etichette(rendi(C, { value: null, ...extra }))).toEqual([])
   })
 
-  it.each(CAMPI)('%s: la X dice di quale campo è', (_nome, C, valore) => {
-    const nomi = etichette(rendi(C, { value: valore }))
+  it.each(CAMPI)('%s: la X dice di quale campo è', (_nome, C, valore, extra) => {
+    const nomi = etichette(rendi(C, { value: valore, ...extra }))
     for (const n of nomi) {
       expect(n.trim()).not.toBe('')
       expect(n).not.toBe('✕')          // il glifo non è un nome
@@ -71,13 +75,13 @@ describe('la X che svuota un campo', () => {
   it('i tre campi non dicono la stessa cosa', () => {
     // Tre «Svuota» identici sarebbero un nome presente e inutile: chi naviga
     // per controlli sentirebbe la stessa frase e non saprebbe dove si trova.
-    const nomi = CAMPI.map(([, C, v]) => etichette(rendi(C, { value: v }))[0])
+    const nomi = CAMPI.map(([, C, v, x]) => etichette(rendi(C, { value: v, ...x }))[0])
     expect(new Set(nomi).size).toBe(3)
   })
 
   it('il markup renderizza davvero qualcosa', () => {
     // La sonda cieca della sessione L: tre stringhe vuote confrontate con tre
     // stringhe vuote passerebbero tutti i casi qui sopra.
-    for (const [, C, v] of CAMPI) expect(rendi(C, { value: v }).length).toBeGreaterThan(50)
+    for (const [, C, v, x] of CAMPI) expect(rendi(C, { value: v, ...x }).length).toBeGreaterThan(50)
   })
 })
