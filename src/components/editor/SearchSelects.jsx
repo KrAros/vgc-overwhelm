@@ -10,8 +10,13 @@ import itemsData   from '../../data/items.json'
 import { TYPE_NAMES, TYPE_COLORS } from '../../data/typeChart.js'
 import { ABILITA_ATE, tipoPallaClima } from '../../lib/rules.js'
 import { potenzaMostrata } from '../../lib/potenzaMostrata.js'
-import { mossaNonCalcolata } from '../../lib/gap.js'
-import { SegnalinoNonCalcolata } from './BadgeNonCalcolata.jsx'
+import { mossaNonCalcolata, abilitaNonCalcolata, strumentoNonCalcolato } from '../../lib/gap.js'
+import BadgeNonCalcolata, { SegnalinoNonCalcolata } from './BadgeNonCalcolata.jsx'
+import ScegliChip from './ScegliChip.jsx'
+import { LevettaAbilita } from './AbilityFlags.jsx'
+import { flagLevetta } from '../../lib/flagLevetta.js'
+import { normalizeAbilityKey } from '../../data/abilityEffects.js'
+import { IconaAbilita, IconaStrumento, IconaCategoria } from './iconeChip.jsx'
 import { useTranslation } from 'react-i18next'
 import i18n from '../../i18n.js'
 
@@ -96,8 +101,9 @@ export function PokemonSearch({ value, onChange }) {
 
   return (
     <div className="relative flex items-center">
+      <svg className="pointer-events-none absolute left-3 text-teal-400" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2" /></svg>
       <input
-        className="w-full bg-gray-700 text-xs text-white rounded pl-2 pr-7 py-1 outline-none capitalize border border-gray-600"
+        className="h-9 w-full rounded-full bg-gray-800 text-xs text-white pl-10 pr-9 outline-none capitalize hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-teal-400"
         aria-label={t("ui.search_pokemon")}
         placeholder={t("ui.search_pokemon")}
         value={focused ? query : (value || '')}
@@ -143,15 +149,7 @@ export function PokemonSearch({ value, onChange }) {
 
 export function MoveSearch({ value, onChange, placeholder, ability, slot = null, terreno = null, avversarioConIntimidate = false }) {
   const { t } = useTranslation()
-  const [query, setQuery] = useState('')
-  const [focused, setFocused] = useState(false)
-  const [open, setOpen]   = useState(false)
-
   const weather = useCalcStore(s => s.weather)
-
-  const filtered = query.length >= 2
-    ? ALL_MOVES.filter(m => corrisponde(m, query.toLowerCase(), 'moves')).slice(0, 20)
-    : []
 
   const moveDetails = movesData[value]
 
@@ -186,92 +184,70 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
     meteo: weather, terreno, avversarioConIntimidate,
   })
 
-  const categoryTitles = { 0: 'Fisico', 1: 'Speciale', 2: 'Stato' }
+  const etichetta = (m) => t(`moves.${m}`, { defaultValue: m.replace(/-/g, ' ') })
+  const nomeTipo = (tipo) => t(`types.${TYPE_NAMES[tipo]}`, { defaultValue: TYPE_NAMES[tipo] })
+  const filtra = (q) => q.length >= 2
+    ? ALL_MOVES.filter(m => corrisponde(m, q.toLowerCase(), 'moves')).slice(0, 20)
+        .map(m => ({ chiave: m, etichetta: etichetta(m) }))
+    : []
+
+  // Anteprima nel popup: solo ciò che moves.json sa (tipo, categoria, potenza,
+  // priorità, contatto). Precisione ed effetto non ci sono e non si inventano.
+  const anteprima = (m) => {
+    const d = movesData[m]
+    if (!d) return null
+    const pr = d.priority ? ` · ${t('editor.priority')} ${d.priority > 0 ? '+' : ''}${d.priority}` : ''
+    return (
+      <span>
+        <span className="font-semibold capitalize">{etichetta(m)}</span>
+        {' — '}{nomeTipo(d.type)} · {t(`editor.cat_${d.category}`)}
+        {d.power > 0 ? ` · ${d.power}` : ''}{pr}{d.contact ? ` · ${t('editor.contact')}` : ''}
+      </span>
+    )
+  }
 
   return (
-    <div className="bg-gray-700/40 p-1.5 rounded border border-gray-700/60 flex items-center justify-between gap-2 h-9">
-      <div className="flex-1 relative">
-        <input
-          className={`w-full bg-gray-700 text-xs rounded pl-2 py-1 outline-none capitalize ${
-            value ? 'pr-7' : 'pr-2'
-          } ${value && !focused ? 'text-white' : 'text-gray-300'}`}
-          aria-label={t('aria.search_move')}
-          placeholder={focused ? placeholder : (value ? t(`moves.${value}`, { defaultValue: value.replace(/-/g, ' ') }) : placeholder)}
-          value={focused ? query : (value ? t(`moves.${value}`, { defaultValue: value.replace(/-/g, ' ') }) : '')}
-          onChange={e => { setQuery(e.target.value); setOpen(true) }}
-          onFocus={() => { setFocused(true); setQuery(''); setOpen(true) }}
-          onBlur={() => { setTimeout(() => { setFocused(false); setOpen(false); setQuery('') }, 150) }}
+    <div className="flex items-center gap-1.5 h-9">
+      <div className="relative min-w-0 flex-1">
+        <ScegliChip
+          icona={<IconaCategoria categoria={moveDetails?.category ?? 2} />}
+          nome={t('editor.move_slot')}
+          valore={value ? etichetta(value) : placeholder}
+          selezionato={value}
+          onScegli={onChange}
+          filtra={filtra}
+          suggerimento={t('aria.search_move')}
+          anteprima={anteprima}
+          scegliEtichetta={t('editor.choose')}
+          extra={value ? 'pr-9' : ''}
+          avviso={value && mossaNonCalcolata(value) ? <SegnalinoNonCalcolata tipo="move" margine={false} /> : null}
+          piede={value && mossaNonCalcolata(value) ? <BadgeNonCalcolata tipo="move" intero /> : null}
         />
-        {/* ─── SVUOTA LA MOSSA ───────────────────────────────────────────
-            Stessa affordance delle altre due copie in questo file, stessa
-            geometria: 24×24, il minimo di WCAG 2.5.8.
-
-            `onMouseDown` e non `onClick`: l'input chiude la tendina con un
-            `onBlur` ritardato di 150 ms, e un `onClick` arriverebbe dopo. È
-            la ragione per cui le altre due fanno lo stesso.
-
-            Svuota con `null`, non con stringa vuota: `null` è il valore
-            canonico di «nessuna mossa» — lo scrivono lo stato iniziale e
-            l'import Showdown. Una stringa vuota sarebbe un secondo modo di
-            dire la stessa cosa, e il tipo di doppione che questo progetto
-            paga da sei sessioni. */}
+        {/* Svuota con `null`, valore canonico di «nessuna mossa» (stato
+            iniziale e import Showdown). Fuori dal chip, come per lo strumento. */}
         {value && (
           <button
             type="button"
             aria-label={t('aria.clear_move')}
-            onMouseDown={(e) => { e.preventDefault(); setQuery(''); onChange(null); setOpen(false) }}
-            className="absolute right-1 top-1/2 -translate-y-1/2 w-6 h-6 flex items-center justify-center text-gray-400 hover:text-white text-xs font-bold focus:outline-none"
+            onClick={() => onChange(null)}
+            className="absolute right-1 top-1/2 -translate-y-1/2 w-6 h-6 flex items-center justify-center text-gray-400 hover:text-white text-xs font-bold focus:outline-none focus-visible:outline-2 focus-visible:outline-teal-400"
           >
             ✕
           </button>
         )}
-        {open && filtered.length > 0 && (
-          <div className="absolute z-50 w-full bg-gray-800 border border-gray-600 rounded mt-1 max-h-40 overflow-y-auto shadow-xl">
-            {filtered.map(m => (
-              <div
-                key={m}
-                className="px-2 py-1 text-xs text-gray-300 hover:bg-gray-700 cursor-pointer capitalize"
-                onMouseDown={() => { onChange(m); setQuery(''); setOpen(false) }}
-              >
-                {t(`moves.${m}`, { defaultValue: m.replace(/-/g, ' ') })}
-              </div>
-            ))}
-          </div>
-        )}
       </div>
       {moveDetails && (
-        <div className="flex items-center gap-2 shrink-0 pl-1">
-          {/* ─── «NON CALCOLATA», SULLE MOSSE ────────────────────────────
-              Sta PRIMA della potenza perché è la potenza che mente: le
-              ventidue mosse nel divario mostrano `—` al posto di un numero,
-              esattamente come una mossa di stato, e il segnalino è la cosa
-              che distingue «non ne ha» da «non la sappiamo calcolare».
-
-              Il segnalino e non il riquadro, per la stessa ragione delle
-              abilità: la riga è alta 9 (`h-9`) e un riquadro la farebbe
-              crescere, facendo saltare le altre tre mosse ogni volta che se ne
-              cambia una. Qui il costo di quel compromesso è lo stesso già
-              dichiarato in `BadgeNonCalcolata.jsx` — chi tocca vede l'avviso
-              ambra e non la ragione, che resta nel `title` e nell'`aria-label`. */}
-          {mossaNonCalcolata(value) && <SegnalinoNonCalcolata tipo="move" />}
-          <span className="text-xs font-mono font-bold text-gray-300 text-right">
+        <>
+          <span className="sr-only">{t(`editor.cat_${moveDetails.category}`)}</span>
+          <span className="text-xs font-mono font-bold text-gray-300 text-right w-7 shrink-0">
             {displayBP && displayBP > 0 ? displayBP : '—'}
           </span>
-          <span className={`text-[9px] font-bold uppercase px-1 py-0.5 rounded-[3px] shadow-sm shrink-0 ${
+          <span className={`text-[10px] font-bold uppercase text-center py-0.5 rounded-[3px] shrink-0 w-[88px] truncate ${
             TYPE_COLORS[TYPE_NAMES[displayType]] || 'bg-gray-600 text-white'
           }`}>
-            {t(`types.${TYPE_NAMES[displayType]}`, { defaultValue: TYPE_NAMES[displayType] })}
+            {nomeTipo(displayType)}
           </span>
-          <span className="flex items-center justify-center shrink-0 w-4 h-4" title={categoryTitles[moveDetails.category] || 'Status'}>
-            {moveDetails.category === 1 ? (
-              <img src="https://i.pokebase.app/Xa6ark97i7hjvEdKKIJjx.png" alt="Speciale" className="h-4 w-auto object-contain inline-block" />
-            ) : moveDetails.category === 0 ? (
-              <img src="https://i.pokebase.app/u-Uv6ZGd0yirOf1cCnovO.png" alt="Fisico" className="h-4 w-auto object-contain inline-block" />
-            ) : (
-              <img src="https://i.pokebase.app/4auqtYtIdMdzjIaRYEGNJ.png" alt="Stato" className="h-4 w-auto object-contain inline-block" />
-            )}
-          </span>
-        </div>
+        </>
       )}
     </div>
   )
@@ -279,59 +255,40 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
 
 // ─── ItemSearch ───────────────────────────────────────────────────────────────
 
+const nomeStrumento = (t, i) => t(`items.${i}`, { defaultValue: i.replace(/-/g, ' ') })
+
 export function ItemSearch({ value, onChange }) {
   const { t } = useTranslation()
-  const [query, setQuery]   = useState('')
-  const [focused, setFocused] = useState(false)
-  const [open, setOpen]     = useState(false)
-
-  const filtered = query.length >= 2
-    ? ALL_ITEMS.filter(i => corrisponde(i, query.toLowerCase(), 'items')).slice(0, 20)
+  const nc = strumentoNonCalcolato(value)
+  // Come prima: dal secondo carattere, venti risultati al massimo.
+  const filtra = (q) => q.length >= 2
+    ? ALL_ITEMS.filter(i => corrisponde(i, q.toLowerCase(), 'items')).slice(0, 20)
+        .map(i => ({ chiave: i, etichetta: nomeStrumento(t, i) }))
     : []
-
-  const hasValue = focused ? query.length > 0 : !!value
-
-  const handleClear = (e) => {
-    e.preventDefault()
-    setQuery('')
-    onChange(null)
-    setOpen(false)
-  }
-
   return (
-    <div className="relative flex items-center">
-      <input
-        className="w-full bg-gray-700 text-xs text-white rounded pl-2 pr-7 py-1 outline-none capitalize border border-gray-600"
-        aria-label={t("ui.search_item")}
-        placeholder={t("ui.search_item")}
-        value={focused ? query : (value ? t(`items.${value}`, { defaultValue: value.replace(/-/g, ' ') }) : '')}
-        onChange={e => { setQuery(e.target.value); setOpen(true) }}
-        onFocus={() => { setFocused(true); setQuery(''); setOpen(true) }}
-        onBlur={() => setTimeout(() => { setFocused(false); setOpen(false); setQuery('') }, 150)}
+    <div className="relative">
+      <ScegliChip
+        icona={<IconaStrumento />}
+        nome={t('aria.item')}
+        valore={value ? nomeStrumento(t, value) : t('aria.item')}
+        selezionato={value}
+        onScegli={onChange}
+        filtra={filtra}
+        suggerimento={t('ui.search_item')}
+        extra={value ? 'pr-9' : ''}
+        avviso={nc ? <SegnalinoNonCalcolata tipo="item" margine={false} /> : null}
+        piede={nc ? <BadgeNonCalcolata tipo="item" intero /> : null}
       />
-      {hasValue && (
+      {value && (
         <button
           type="button"
           aria-label={t('aria.clear_item')}
-          onMouseDown={handleClear}
-          /* Stessa correzione della copia sopra: 24×24, minimo di WCAG 2.5.8. */
+          onClick={() => onChange(null)}
+          /* 24×24, minimo di WCAG 2.5.8. */
           className="absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 flex items-center justify-center text-gray-400 hover:text-white text-xs font-bold focus:outline-none"
         >
           ✕
         </button>
-      )}
-      {open && filtered.length > 0 && (
-        <div className="absolute z-50 w-full top-full bg-gray-800 border border-gray-600 rounded mt-1 max-h-40 overflow-y-auto">
-          {filtered.map(i => (
-            <div
-              key={i}
-              className="px-2 py-1 text-xs text-gray-300 hover:bg-gray-700 cursor-pointer capitalize"
-              onMouseDown={() => { onChange(i); setQuery(''); setOpen(false) }}
-            >
-              {t(`items.${i}`, { defaultValue: i.replace(/-/g, ' ') })}
-            </div>
-          ))}
-        </div>
       )}
     </div>
   )
@@ -339,21 +296,24 @@ export function ItemSearch({ value, onChange }) {
 
 // ─── AbilitySelect ────────────────────────────────────────────────────────────
 
-export function AbilitySelect({ value, abilities, onChange }) {
+export function AbilitySelect({ value, abilities, onChange, flags = {}, onFlagChange }) {
   const { t } = useTranslation()
   const options = abilities && abilities.length > 0 ? abilities : (value ? [value] : [])
+  const nc = abilitaNonCalcolata(value)
+  const flag = value && onFlagChange ? flagLevetta(normalizeAbilityKey(value)) : null
+  const etichetta = (a) => t(`abilities.${a.toLowerCase().replace(/ /g, '-')}`, { defaultValue: a.replace(/-/g, ' ') })
   return (
-    <select
-      className="w-full bg-gray-700 text-xs text-white rounded px-2 py-1 outline-none capitalize"
-      aria-label={t('aria.ability')}
-      value={value || ''}
-      onChange={e => onChange(e.target.value)}
-    >
-      {options.map(a => {
-        const key = a.toLowerCase().replace(/ /g, '-')
-        const displayName = t(`abilities.${key}`, { defaultValue: a.replace(/-/g, ' ') })
-        return <option key={a} value={a}>{displayName}</option>
-      })}
-    </select>
+    <ScegliChip
+      icona={<IconaAbilita />}
+      nome={t('aria.ability')}
+      valore={value ? etichetta(value) : ''}
+      opzioni={options.map(a => ({ chiave: a, etichetta: etichetta(a) }))}
+      selezionato={value}
+      onScegli={onChange}
+      extra={flag ? 'pr-12' : ''}
+      avviso={nc ? <SegnalinoNonCalcolata tipo="ability" margine={false} /> : null}
+      destra={flag ? <LevettaAbilita nome={etichetta(value)} acceso={!!flags[flag]} onToggle={() => onFlagChange(flag, !flags[flag])} /> : null}
+      piede={nc ? <BadgeNonCalcolata tipo="ability" intero /> : null}
+    />
   )
 }

@@ -1,9 +1,9 @@
 {
   "condizioni": {
-    "misurato": "2026-08-22",
-    "commit": "7ecc707",
+    "misurato": "2026-12-04",
+    "commit": "794bfa0",
     "larghezza": 360,
-    "chrome": "Google Chrome 151.0.7922.137",
+    "chrome": "Google Chrome for Testing 153.0.8010.12",
     "puppeteer": "25.8.0",
     "nota": "Registro, non rete: dipende da un browser vero. Si rilegge con l'occhio."
   },
@@ -22,6 +22,10 @@
         "quanti": 0,
         "nodi": []
       },
+      "sbordanti": {
+        "quanti": 0,
+        "nodi": []
+      },
       "scorrimento_pagina_px": 0,
       "tendine_strette": {
         "quanti": 0,
@@ -33,12 +37,17 @@
         "nodi": []
       },
       "piccoli_fuori_scope": {
-        "quanti": 40,
+        "quanti": 53,
         "nodi": [
           {
             "nodo": "a.sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left",
             "w": 1,
             "h": 1
+          },
+          {
+            "nodo": "select.w-18 min-[480px]:w-auto text-[11px] font-bold px-2 py-1 roun",
+            "w": 72,
+            "h": 26
           },
           {
             "nodo": "button.flex items-center gap-1 text-[11px] font-bold px-2 py-1 roun",
@@ -57,11 +66,6 @@
           },
           {
             "nodo": "button.text-xs px-3 py-2.5 transition-colors bg-yellow-500 text-gra",
-            "w": 83,
-            "h": 36
-          },
-          {
-            "nodo": "button.text-xs px-3 py-2.5 transition-colors text-gray-400",
             "w": 83,
             "h": 36
           }
@@ -84,7 +88,7 @@
         "Electric",
         "Psychic"
       ],
-      "nodi_totali": 476
+      "nodi_totali": 513
     },
     {
       "scenario": "squadra",
@@ -100,6 +104,10 @@
         "quanti": 0,
         "nodi": []
       },
+      "sbordanti": {
+        "quanti": 0,
+        "nodi": []
+      },
       "scorrimento_pagina_px": 0,
       "tendine_strette": {
         "quanti": 0,
@@ -107,16 +115,21 @@
       },
       "wcag_258": {
         "quanti": 0,
-        "sottodimensionati": 41,
+        "sottodimensionati": 43,
         "nodi": []
       },
       "piccoli_fuori_scope": {
-        "quanti": 154,
+        "quanti": 152,
         "nodi": [
           {
             "nodo": "a.sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left",
             "w": 1,
             "h": 1
+          },
+          {
+            "nodo": "select.w-18 min-[480px]:w-auto text-[11px] font-bold px-2 py-1 roun",
+            "w": 72,
+            "h": 26
           },
           {
             "nodo": "button.flex items-center gap-1 text-[11px] font-bold px-2 py-1 roun",
@@ -137,17 +150,12 @@
             "nodo": "button.text-xs px-3 py-2.5 transition-colors bg-yellow-500 text-gra",
             "w": 83,
             "h": 36
-          },
-          {
-            "nodo": "button.text-xs px-3 py-2.5 transition-colors text-gray-400",
-            "w": 83,
-            "h": 36
           }
         ]
       },
       "esclusioni": {
         "contenitori_scorrevoli": 1,
-        "nascosti_1px": 1,
+        "nascosti_1px": 9,
         "sbordano_ma_visibili": 0
       },
       "viewport": {
@@ -172,7 +180,7 @@
         "STEEL",
         "DARK"
       ],
-      "nodi_totali": 1334
+      "nodi_totali": 1487
     },
     {
       "scenario": "rapporto",
@@ -188,6 +196,10 @@
         "quanti": 0,
         "nodi": []
       },
+      "sbordanti": {
+        "quanti": 0,
+        "nodi": []
+      },
       "scorrimento_pagina_px": 0,
       "tendine_strette": {
         "quanti": 0,
@@ -195,16 +207,21 @@
       },
       "wcag_258": {
         "quanti": 0,
-        "sottodimensionati": 41,
+        "sottodimensionati": 43,
         "nodi": []
       },
       "piccoli_fuori_scope": {
-        "quanti": 156,
+        "quanti": 154,
         "nodi": [
           {
             "nodo": "a.sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left",
             "w": 1,
             "h": 1
+          },
+          {
+            "nodo": "select.w-18 min-[480px]:w-auto text-[11px] font-bold px-2 py-1 roun",
+            "w": 72,
+            "h": 26
           },
           {
             "nodo": "button.flex items-center gap-1 text-[11px] font-bold px-2 py-1 roun",
@@ -225,17 +242,12 @@
             "nodo": "button.text-gray-400 hover:text-white text-[11px] px-2.5 py-1 round",
             "w": 52,
             "h": 27
-          },
-          {
-            "nodo": "button.text-xs px-3 py-2.5 rounded border transition-colors border-",
-            "w": 41,
-            "h": 38
           }
         ]
       },
       "esclusioni": {
         "contenitori_scorrevoli": 1,
-        "nascosti_1px": 1,
+        "nascosti_1px": 9,
         "sbordano_ma_visibili": 0
       },
       "viewport": {
@@ -260,7 +272,7 @@
         "Bug",
         "DARK"
       ],
-      "nodi_totali": 1474
+      "nodi_totali": 1627
     },
     {
       "scenario": "vuoto",
@@ -276,6 +288,10 @@
         "quanti": 0,
         "nodi": []
       },
+      "sbordanti": {
+        "quanti": 0,
+        "nodi": []
+      },
       "scorrimento_pagina_px": 0,
       "tendine_strette": {
         "quanti": 0,
@@ -287,12 +303,17 @@
         "nodi": []
       },
       "piccoli_fuori_scope": {
-        "quanti": 40,
+        "quanti": 53,
         "nodi": [
           {
             "nodo": "a.sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left",
             "w": 1,
             "h": 1
+          },
+          {
+            "nodo": "select.w-18 min-[480px]:w-auto text-[11px] font-bold px-2 py-1 roun",
+            "w": 72,
+            "h": 26
           },
           {
             "nodo": "button.flex items-center gap-1 text-[11px] font-bold px-2 py-1 roun",
@@ -311,11 +332,6 @@
           },
           {
             "nodo": "button.text-xs px-3 py-2.5 transition-colors bg-yellow-500 text-gra",
-            "w": 74,
-            "h": 36
-          },
-          {
-            "nodo": "button.text-xs px-3 py-2.5 transition-colors text-gray-400",
             "w": 74,
             "h": 36
           }
@@ -335,7 +351,7 @@
       "coleottero_a_schermo": false,
       "striscia_last_respects": false,
       "tipi_a_schermo": [],
-      "nodi_totali": 476
+      "nodi_totali": 513
     },
     {
       "scenario": "squadra",
@@ -351,6 +367,10 @@
         "quanti": 0,
         "nodi": []
       },
+      "sbordanti": {
+        "quanti": 0,
+        "nodi": []
+      },
       "scorrimento_pagina_px": 0,
       "tendine_strette": {
         "quanti": 0,
@@ -358,16 +378,21 @@
       },
       "wcag_258": {
         "quanti": 0,
-        "sottodimensionati": 41,
+        "sottodimensionati": 43,
         "nodi": []
       },
       "piccoli_fuori_scope": {
-        "quanti": 147,
+        "quanti": 161,
         "nodi": [
           {
             "nodo": "a.sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left",
             "w": 1,
             "h": 1
+          },
+          {
+            "nodo": "select.w-18 min-[480px]:w-auto text-[11px] font-bold px-2 py-1 roun",
+            "w": 72,
+            "h": 26
           },
           {
             "nodo": "button.flex items-center gap-1 text-[11px] font-bold px-2 py-1 roun",
@@ -388,17 +413,12 @@
             "nodo": "button.text-xs px-3 py-2.5 transition-colors bg-yellow-500 text-gra",
             "w": 74,
             "h": 36
-          },
-          {
-            "nodo": "button.text-xs px-3 py-2.5 transition-colors text-gray-400",
-            "w": 74,
-            "h": 36
           }
         ]
       },
       "esclusioni": {
         "contenitori_scorrevoli": 1,
-        "nascosti_1px": 1,
+        "nascosti_1px": 9,
         "sbordano_ma_visibili": 0
       },
       "viewport": {
@@ -420,7 +440,7 @@
         "COLEOTTERO",
         "ELETTRO"
       ],
-      "nodi_totali": 1334
+      "nodi_totali": 1487
     },
     {
       "scenario": "rapporto",
@@ -436,6 +456,10 @@
         "quanti": 0,
         "nodi": []
       },
+      "sbordanti": {
+        "quanti": 0,
+        "nodi": []
+      },
       "scorrimento_pagina_px": 0,
       "tendine_strette": {
         "quanti": 0,
@@ -443,16 +467,21 @@
       },
       "wcag_258": {
         "quanti": 0,
-        "sottodimensionati": 41,
+        "sottodimensionati": 43,
         "nodi": []
       },
       "piccoli_fuori_scope": {
-        "quanti": 149,
+        "quanti": 163,
         "nodi": [
           {
             "nodo": "a.sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left",
             "w": 1,
             "h": 1
+          },
+          {
+            "nodo": "select.w-18 min-[480px]:w-auto text-[11px] font-bold px-2 py-1 roun",
+            "w": 72,
+            "h": 26
           },
           {
             "nodo": "button.flex items-center gap-1 text-[11px] font-bold px-2 py-1 roun",
@@ -473,17 +502,12 @@
             "nodo": "button.text-gray-400 hover:text-white text-[11px] px-2.5 py-1 round",
             "w": 55,
             "h": 27
-          },
-          {
-            "nodo": "button.text-xs px-3 py-2.5 rounded border transition-colors border-",
-            "w": 41,
-            "h": 38
           }
         ]
       },
       "esclusioni": {
         "contenitori_scorrevoli": 1,
-        "nascosti_1px": 1,
+        "nascosti_1px": 9,
         "sbordano_ma_visibili": 0
       },
       "viewport": {
@@ -505,7 +529,7 @@
         "COLEOTTERO",
         "ELETTRO"
       ],
-      "nodi_totali": 1474
+      "nodi_totali": 1627
     }
   ]
 }

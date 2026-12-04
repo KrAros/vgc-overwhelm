@@ -34,9 +34,10 @@ import '../i18n.js'
 const rendi = (C, props) =>
   renderToStaticMarkup(<C value={null} onChange={() => {}} placeholder="—" {...props} />)
 
-/** Le aria-label dei bottoni presenti nel markup. */
+/** Le aria-label dei bottoni X presenti nel markup. Il chip che apre un popup
+ *  (`aria-haspopup`) è un bottone con nome, ma non è una X: non si conta. */
 const etichette = (html) =>
-  [...html.matchAll(/<button[^>]*aria-label="([^"]*)"/g)].map((m) => m[1])
+  [...html.matchAll(/<button(?![^>]*aria-haspopup)[^>]*aria-label="([^"]*)"/g)].map((m) => m[1])
 
 const CAMPI = [
   ['Pokémon',   PokemonSearch, 'garchomp'],

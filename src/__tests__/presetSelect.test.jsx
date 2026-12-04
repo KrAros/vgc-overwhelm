@@ -39,10 +39,12 @@ const SLUG_CON_PIU_SET = Object.keys(PRESETS_BY_SLUG).find(s => PRESETS_BY_SLUG[
 const SOLO_ALTRA_REG = META_PRESETS.find(p => p.reg !== REG && !PRESETS_BY_SLUG[p.slug].some(q => q.reg === REG))
 
 const render = (props = {}) => renderToStaticMarkup(
-  <PresetSelect team="team1" index={0} currentSlug={null} currentSlot={null} {...props} />
+  <PresetSelect team="team1" index={0} currentSlug={null} currentSlot={null} apertoIniziale {...props} />
 )
-const opzioni = (html) => [...html.matchAll(/<option value="([^"]*)"[^>]*>([^<]*)<\/option>/g)]
-  .map(m => ({ valore: m[1], testo: m[2] }))
+// Le voci del popup, che qui si rende già aperto (`apertoIniziale`): SSR non clicca.
+const opzioni = (html) => [...html.matchAll(/<button[^>]*role="option"[^>]*data-valore="([^"]*)"[^>]*>([^<]*)<\/button>/g)]
+  .map(m => ({ valore: decodifica(m[1]), testo: decodifica(m[2]) }))
+const selezionate = (html) => [...html.matchAll(/<button[^>]*role="option"[^>]*aria-selected="true"[^>]*data-valore="([^"]*)"/g)].map(m => decodifica(m[1]))
 const decodifica = s => s.replaceAll('&#x27;', "'").replaceAll('&amp;', '&')
 
 describe('i dati di partenza servono davvero', () => {
@@ -91,19 +93,18 @@ describe('voce selezionata', () => {
 
   it('è «Set vuoto» se lo slot è vuoto', () => {
     const html = render({ currentSlug: SLUG_CON_PIU_SET, currentSlot: null })
-    expect(html).toMatch(/<option value="__blank__" selected="">/)
+    expect(selezionate(html)).toEqual(['__blank__'])
   })
 
   it('è il set meta che lo slot rispecchia', () => {
     const html = render({ currentSlug: SLUG_CON_PIU_SET, currentSlot: slotDi(preset) })
-    const scelta = [...html.matchAll(/<option value="([^"]*)" selected="">/g)].map(m => decodifica(m[1]))
-    expect(scelta).toEqual([`${preset.reg}|${preset.label}`])
+    expect(selezionate(html)).toEqual([`${preset.reg}|${preset.label}`])
   })
 
   it('torna a «Set vuoto» se lo slot non coincide con nessun set', () => {
     const slot = { ...slotDi(preset), item: 'oggetto-inesistente' }
     const html = render({ currentSlug: SLUG_CON_PIU_SET, currentSlot: slot })
-    expect(html).toMatch(/<option value="__blank__" selected="">/)
+    expect(selezionate(html)).toEqual(['__blank__'])
   })
 })
 
@@ -121,14 +122,14 @@ describe('set personalizzati', () => {
   it('compaiono in un gruppo «★ Custom» dopo i set meta', () => {
     conSalvati({ [slug]: [custom] })
     const html = render({ currentSlug: slug })
-    expect(html).toContain('<optgroup label="★ Custom">')
-    expect(html).toContain('value="custom:abc123"')
-    expect(html.indexOf('<optgroup')).toBeGreaterThan(html.lastIndexOf(`${REG}|`))
+    expect(html).toContain('>★ Custom</div>')
+    expect(html).toContain('data-valore="custom:abc123"')
+    expect(html.indexOf('★ Custom')).toBeGreaterThan(html.lastIndexOf(`${REG}|`))
   })
 
   it('quelli di un\'altra specie non compaiono', () => {
     conSalvati({ altra: [custom] })
-    expect(render({ currentSlug: slug })).not.toContain('optgroup')
+    expect(render({ currentSlug: slug })).not.toContain('★ Custom')
   })
 
   it('un salvataggio corrotto non rompe la tendina', () => {
@@ -141,6 +142,6 @@ describe('set personalizzati', () => {
     const slot = { key: slug, item: custom.item, ability: custom.ability,
       nature: custom.nature, sps: custom.sps, moves: custom.moves }
     const html = render({ currentSlug: slug, currentSlot: slot })
-    expect(html).toContain('value="custom:abc123" selected=""')
+    expect(selezionate(html)).toEqual(['custom:abc123'])
   })
 })
