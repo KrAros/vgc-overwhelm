@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 KrAros
 
-import { useState } from 'react'
+import { useState, lazy, Suspense } from 'react'
 import { STAT_NAMES } from '../../utils/statCalc'
 import pokemonData from '../../data/pokemon.json'
 import movesData   from '../../data/moves.json'
@@ -11,6 +11,7 @@ import { TYPE_NAMES, TYPE_COLORS } from '../../data/typeChart.js'
 import { spriteUrl, fallbackSpriteUrl } from '../../utils/sprite'
 import { normalizeAbilityKey } from '../../data/abilityEffects.js'
 import { MAX_SP_TOTAL, MAX_SP_PER_STAT } from '../../lib/rules.js'
+import { statoContatoreSP } from '../../lib/contatoreSP.js'
 
 
 
@@ -19,19 +20,41 @@ import PresetSelect, { CustomSetModal } from './PresetSelect.jsx'
 import StatRow from './StatRow.jsx'
 import StatusSelect from './StatusSelect.jsx'
 import BarraPS from './BarraPS.jsx'
+import { nomeCompleto } from '../../utils/nomiPokemon.js'
 import { PokemonSearch, MoveSearch, ItemSearch, AbilitySelect } from './SearchSelects.jsx'
+import ScegliChip from './ScegliChip.jsx'
+import { IconaNatura } from './iconeChip.jsx'
 import { useTranslation } from 'react-i18next'
 import AbilityFlags from './AbilityFlags.jsx'
-import BadgeNonCalcolata from './BadgeNonCalcolata.jsx'
-import { strumentoNonCalcolato } from '../../lib/gap.js'
 import { psMassimi, psCorrenti } from '../../lib/psSlot.js'
 import { teamToShowdown } from '../../utils/showdownIO.js'
-import { ImportModal, DuplicateModal } from './Modals.jsx'
+// Si aprono solo con un clic: fuori dal primo scaricamento (soglia del bundle).
+const ImportModal = lazy(() => import('./Modals.jsx').then(m => ({ default: m.ImportModal })))
+const DuplicateModal = lazy(() => import('./Modals.jsx').then(m => ({ default: m.DuplicateModal })))
 
 // ─── PokemonPanel ─────────────────────────────────────────────────────────────
 
 export default function PokemonPanel({ team, index, tailwindActive = false }) {
   const { t } = useTranslation()
+  const etichettaNatura = (n) => {
+    const STAT_LABELS = ['', 'Atk', 'Def', 'SpA', 'SpD', 'Spe']
+    const mod = NATURE_MODIFIERS[n]
+    const nome = t(`natures.${n}`, { defaultValue: n.charAt(0).toUpperCase() + n.slice(1) })
+    return mod && mod[0] !== 0 ? `${nome} (+${STAT_LABELS[mod[0]]}, -${STAT_LABELS[mod[1]]})` : nome
+  }
+  // Versione colorata (rosso sale, blu scende) per la parte visibile; il nome accessibile resta quello testuale.
+  const nodoNatura = (n) => {
+    const STAT_LABELS = ['', 'Atk', 'Def', 'SpA', 'SpD', 'Spe']
+    const mod = NATURE_MODIFIERS[n]
+    const nome = t(`natures.${n}`, { defaultValue: n.charAt(0).toUpperCase() + n.slice(1) })
+    return mod && mod[0] !== 0 ? (
+      <>
+        <span className="min-w-0 truncate">{nome}</span>
+        <span className="shrink-0 text-red-400">+{STAT_LABELS[mod[0]]}</span>
+        <span className="shrink-0 text-blue-400">−{STAT_LABELS[mod[1]]}</span>
+      </>
+    ) : nome
+  }
   const pokemon        = useCalcStore(s => s[team][index])
   const level          = useCalcStore(s => s.level)
   const setPokemon     = useCalcStore(s => s.setPokemon)
@@ -54,6 +77,7 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
   const [showDuplicate,  setShowDuplicate]  = useState(false)
   const [exportCopied,   setExportCopied]   = useState(false)
   const [showCustomModal, setShowCustomModal] = useState(false)
+  const [confermaElimina, setConfermaElimina] = useState(false)
   const [customRev,      setCustomRev]      = useState(0)
 
   const data         = pokemonData[pokemon?.key]
@@ -170,104 +194,79 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
 
   return (
     <div className="p-3">
-      {/* Barra bottoni — sempre visibile. Duplica/Esporta/Elimina disabilitati se slot vuoto */}
-      {/* `gap-2.5` invece di `gap-1.5`: da 6 a 10 px fra i bottoni.
-          Segnalato guardando l'app — «Duplica ed Esporta si toccano». Non è
-          un difetto misurabile: passano WCAG 2.5.8, perché la norma chiede
-          se si riesce a colpirli e non se sembrano stretti. Le due domande
-          sono diverse, e per la seconda l'unico strumento è l'occhio. */}
-      <div className="flex justify-end gap-2.5 mb-2.5 text-xs">
-
-            {/* Salva Custom Set — visibile solo se c'è un Pokémon nello slot */}
-            {data && (
-              <button
-                type="button"
-                onClick={() => setShowCustomModal(true)}
-                className="flex items-center justify-center gap-1 px-2.5 py-1 rounded border transition bg-amber-900/30 hover:bg-amber-900/60 text-amber-300 border-amber-700/40"
-                title={t('editor.manage_custom_sets')}
-              >
-                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
-                </svg>
-                <span>{t('editor.manage_custom_sets')}</span>
-              </button>
-            )}
-
+      {/* Barra azioni: solo icone da 44x44 (area di tocco), come nel mockup; il
+          nome sta in aria-label e nel bollo che compare al passaggio e al focus.
+          Duplica/Esporta/Elimina restano disabilitati se lo slot è vuoto. */}
+      <div role="toolbar" aria-label={t('editor.actions')} className="mb-2.5 flex items-center justify-end gap-1 text-xs">
+        {[
+          // Set personali: visibile solo se c'è un Pokémon nello slot
+          data && { k: 'set', nome: t('editor.manage_custom_sets'), onClick: () => setShowCustomModal(true), colore: 'text-amber-300', d: 'M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4' },
+          { k: 'dup', nome: t('editor.duplicate_pokemon'), onClick: handleDuplicate, vuoto: !data, colore: showDuplicate ? 'bg-teal-800 text-teal-200' : 'text-gray-400', d: 'M9 9h9a2 2 0 012 2v7a2 2 0 01-2 2h-7a2 2 0 01-2-2V9zM5 15V6a2 2 0 012-2h9' },
+          { k: 'exp', nome: exportCopied ? t('ui.copied') : t('editor.export_showdown'), onClick: handleExport, vuoto: !data, colore: exportCopied ? 'bg-green-800 text-green-200' : 'text-gray-400', d: exportCopied ? 'M5 13l4 4L19 7' : 'M12 3v12m0-12l-4 4m4-4l4 4M5 15v3a3 3 0 003 3h8a3 3 0 003-3v-3' },
+          { k: 'imp', nome: t('editor.import_showdown'), onClick: handleImport, colore: showImport ? 'bg-teal-800 text-teal-200' : 'text-gray-400', d: 'M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4' },
+        ].filter(Boolean).map(b => (
+          // Il tooltip sta FUORI dal bottone: dentro, il suo testo allargava lo
+          // scrollWidth del bottone e la misura di layout lo contava come sbordo.
+          <span key={b.k} className="group relative">
             <button
               type="button"
-              onClick={data ? handleDuplicate : undefined}
-              disabled={!data}
-              className={`flex items-center justify-center gap-1 w-20 py-1 rounded border transition ${
-                !data ? 'bg-gray-800/40 border-gray-700/20 text-gray-400 cursor-not-allowed'
-                : showDuplicate ? 'bg-teal-800 border-teal-600 text-teal-200'
-                : 'bg-gray-700/60 hover:bg-gray-700 text-gray-300 border-gray-600/40'
-              }`}
-              title={t("editor.duplicate_pokemon")}
+              aria-label={b.nome}
+              onClick={b.vuoto ? undefined : b.onClick}
+              disabled={b.vuoto}
+              className={`peer grid size-11 place-items-center rounded-lg transition hover:bg-gray-700 hover:text-gray-100 focus-visible:outline-2 focus-visible:outline-teal-400 disabled:cursor-not-allowed disabled:text-gray-600 disabled:hover:bg-transparent ${b.colore}`}
             >
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2" />
-              </svg>
-              <span>{t("editor.duplicate")}</span>
+              <svg className="size-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={b.d} /></svg>
             </button>
+            <span role="tooltip" className="pointer-events-none absolute bottom-[calc(100%+4px)] left-1/2 z-40 -translate-x-1/2 whitespace-nowrap rounded-md border border-gray-600 bg-gray-950 px-2 py-1 text-xs text-gray-100 hidden group-hover:block peer-focus-visible:block">{b.nome}</span>
+          </span>
+        ))}
+        <span className="mx-2 h-[22px] w-px bg-gray-700/70" aria-hidden="true" />
+        <button
+          type="button"
+          aria-label={t('editor.delete_pokemon')}
+          onClick={data ? () => setConfermaElimina(true) : undefined}
+          disabled={!data}
+          className="flex h-11 items-center gap-2 rounded-lg px-3 text-red-400 transition hover:bg-red-950/50 hover:text-red-300 focus-visible:outline-2 focus-visible:outline-teal-400 disabled:cursor-not-allowed disabled:text-gray-600 disabled:hover:bg-transparent"
+        >
+          <svg className="size-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-4v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+          <span>{t('ui.delete')}</span>
+        </button>
+      </div>
 
-            <button
-              type="button"
-              onClick={data ? handleExport : undefined}
-              disabled={!data}
-              className={`flex items-center justify-center gap-1 w-20 py-1 rounded border transition ${
-                !data ? 'bg-gray-800/40 border-gray-700/20 text-gray-400 cursor-not-allowed'
-                : exportCopied ? 'bg-green-800 border-green-600 text-green-200'
-                : 'bg-gray-700/60 hover:bg-gray-700 text-gray-300 border-gray-600/40'
-              }`}
-              title={t("editor.export_showdown")}
-            >
-              {!exportCopied && (
-                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-                </svg>
-              )}
-              <span>{exportCopied ? t('ui.copied') : t('ui.export')}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={handleImport}
-              className={`flex items-center justify-center gap-1 w-20 py-1 rounded border transition ${
-                showImport
-                  ? 'bg-teal-800 border-teal-600 text-teal-200'
-                  : 'bg-gray-700/60 hover:bg-gray-700 text-gray-300 border-gray-600/40'
-              }`}
-              title={t("editor.import_showdown")}
-            >
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-              </svg>
-              <span>{t("ui.import")}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={data ? () => { setPokemon(team, index, ''); setAbility(team, index, '') } : undefined}
-              disabled={!data}
-              className={`flex items-center justify-center gap-1 w-20 py-1 rounded border transition ${
-                !data ? 'bg-gray-800/40 border-gray-700/20 text-gray-400 cursor-not-allowed'
-                : 'bg-red-950/30 hover:bg-red-900/50 text-red-400 hover:text-red-300 border-red-900/30'
-              }`}
-              title={t("editor.delete_pokemon")}
-            >
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-4v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-              </svg>
-              <span>{t("ui.delete")}</span>
-            </button>
-          </div>
+      {/* Eliminare è distruttivo: la conferma nomina il Pokémon e il verbo, e il
+          focus parte su Annulla. Esc annulla. */}
+      {confermaElimina && data && (
+        <div
+          role="group"
+          aria-label={t('editor.delete_pokemon')}
+          onKeyDown={(e) => { if (e.key === 'Escape') setConfermaElimina(false) }}
+          className="mb-2.5 flex flex-wrap items-center justify-end gap-2 rounded-lg border border-red-900/40 bg-red-950/30 px-3 py-2 text-xs text-red-200"
+        >
+          <span className="mr-auto">{t('editor.delete_ask', { name: nomeCompleto(pokemon.key) })}</span>
+          <button
+            type="button"
+            autoFocus
+            onClick={() => setConfermaElimina(false)}
+            className="h-9 rounded-full bg-gray-700 px-4 text-gray-100 hover:bg-gray-600 focus-visible:outline-2 focus-visible:outline-teal-400"
+          >
+            {t('ui.cancel')}
+          </button>
+          <button
+            type="button"
+            onClick={() => { setConfermaElimina(false); setPokemon(team, index, ''); setAbility(team, index, '') }}
+            className="h-9 rounded-full bg-red-700 px-4 font-semibold text-white hover:bg-red-600 focus-visible:outline-2 focus-visible:outline-white"
+          >
+            {t('editor.delete_named', { name: nomeCompleto(pokemon.key) })}
+          </button>
+        </div>
+      )}
 
       {/* Pannelli inline: Importa / Duplica */}
       {showImport && (
-        <ImportModal team={team} index={index} onClose={() => setShowImport(false)} />
+        <Suspense fallback={null}><ImportModal team={team} index={index} onClose={() => setShowImport(false)} /></Suspense>
       )}
       {showDuplicate && data && (
-        <DuplicateModal team={team} sourceIndex={index} onClose={() => setShowDuplicate(false)} />
+        <Suspense fallback={null}><DuplicateModal team={team} sourceIndex={index} onClose={() => setShowDuplicate(false)} /></Suspense>
       )}
       {showCustomModal && data && pokemon?.key && (
         <CustomSetModal
@@ -280,17 +279,34 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
 
       <div className="flex gap-3 mb-3">
         {data && (
-          <img
-            src={spriteUrl(pokemon.key)}
-            alt={pokemon.key}
-            className="w-16 h-16 object-contain"
-            onError={e => {
-              const fb = fallbackSpriteUrl(pokemon.key)
-              if (fb && e.target.src !== fb) { e.target.src = fb } else { e.target.style.display = 'none' }
-            }}
-          />
+          <div className="flex shrink-0 flex-col items-center gap-2">
+            <img
+              src={spriteUrl(pokemon.key)}
+              alt={pokemon.key}
+              className="w-16 h-16 object-contain"
+              onError={e => {
+                const fb = fallbackSpriteUrl(pokemon.key)
+                if (fb && e.target.src !== fb) { e.target.src = fb } else { e.target.style.display = 'none' }
+              }}
+            />
+            {/* Badge tutti della stessa misura (88 px: «COLEOTTERO» è il nome
+                più lungo), sotto lo sprite e non accanto alla ricerca. */}
+            {data?.type?.map(typeId => {
+              const typeName = TYPE_NAMES[typeId]
+              return (
+                <span
+                  key={typeId}
+                  className={`inline-flex h-5 w-[88px] items-center justify-center rounded text-xs font-semibold uppercase shadow-sm ${
+                    TYPE_COLORS[typeName] || 'bg-gray-600 text-white'
+                  }`}
+                >
+                  {t(`types.${typeName}`, { defaultValue: typeName })}
+                </span>
+              )
+            })}
+          </div>
         )}
-        <div className="flex-1 flex flex-col gap-1.5">
+        <div className="flex-1 min-w-0 flex flex-col gap-1.5">
           {/* `flex-wrap` solo sotto `sm`: la tendina del set va a capo, i badge
               dei tipi restano accanto alla ricerca. `order-last` serve a questo
               — senza, sarebbero i badge a finire sulla terza riga.
@@ -298,37 +314,47 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
               A 360 px questa riga stringeva il set a 3-23 px di testo, cioè
               «Set v» delle foto. La ricerca prende un terzo e i badge dei tipi
               non si comprimono: quello che restava era tutto per la tendina. */}
-          <div className="flex flex-wrap sm:flex-nowrap gap-2 items-center">
+          <div className="flex flex-col gap-2 min-[700px]:max-[1023px]:flex-row min-[1280px]:flex-row">
             {/* Su telefono metà riga invece di un terzo: a 360 px un terzo vale
                 78 px e «flutter-mane» ne chiede 98 — è il «Charizard·» delle
                 foto. Lo spazio c'è perché in P-2/5 la tendina del set è andata
                 a capo, lasciando la prima riga alla ricerca e ai badge. */}
-            <div className={pokemon?.key ? "w-1/2 sm:w-1/3 shrink-0" : "flex-1"}>
+            <div className="min-w-0 min-[700px]:max-[1023px]:flex-[1.2] min-[1280px]:flex-[1.2]">
               <PokemonSearch value={pokemon?.key} onChange={handlePokemonChange} />
             </div>
             {pokemon?.key && (
               <>
-                <div className="w-full order-last sm:order-0 sm:w-auto sm:flex-1 min-w-0">
+                <div className="min-w-0 min-[700px]:max-[1023px]:flex-1 min-[1280px]:flex-1">
                   <PresetSelect team={team} index={index} currentSlug={pokemon?.key} currentSlot={pokemon} externalRev={customRev} />
-                </div>
-                <div className="flex gap-1 flex-wrap justify-end shrink-0">
-                  {data?.type?.map(typeId => {
-                    const typeName = TYPE_NAMES[typeId]
-                    return (
-                      <span
-                        key={typeId}
-                        className={`text-[10px] font-bold uppercase px-1.5 py-0.5 rounded shadow-sm ${
-                          TYPE_COLORS[typeName] || 'bg-gray-600 text-white'
-                        }`}
-                      >
-                        {t(`types.${typeName}`, { defaultValue: typeName })}
-                      </span>
-                    )
-                  })}
                 </div>
               </>
             )}
           </div>
+          {/* Come nel mockup approvato: nome+set, poi PS, poi abilita'/natura/strumento. */}
+          {data && (
+            /* Lo stato: riga sua, mezza larghezza. Il perche' di tutt'e due le
+               scelte sta in `StatusSelect.jsx`, con le misure. */
+            /* Niente `mt-2`: il contenitore e' gia' `flex flex-col gap-1.5`, e
+               una spaziatura in piu' rendeva questa riga piu' staccata di
+               tutte le altre. Lo spazio dalla riga di abilita'/natura/strumento
+               e' adesso lo stesso che c'e' fra quella e la ricerca sopra. */
+            <div className="flex items-center gap-2 w-full h-9">
+              {/* Prima i punti salute, poi lo stato: e' la scelta di Simone, e
+                  regge da se' — la barra e' il controllo che si guarda per
+                  primo quando si legge «quanto e' messo male», e lo stato e'
+                  una precisazione. */}
+              {/* `h-full` sulle due metà: senza, ognuna prende l'altezza del
+                  proprio contenuto e i due controlli finiscono di misura
+                  diversa. Con questo la riga la decide il più alto e l'altro
+                  ci si allunga. */}
+              <div className="min-w-0 flex-1 h-full">
+                <BarraPS ps={ps} psMax={psMax} onChange={v => setPS(team, index, v)} />
+              </div>
+              <div className="shrink-0">
+                <StatusSelect value={status} onChange={v => setStatus(team, index, v)} />
+              </div>
+            </div>
+          )}
           {data && (
             /* Su telefono i tre controlli si impilano invece di dividersi la
                riga in tre. A 360 px un terzo vale ~93 px, che meno il padding e
@@ -340,60 +366,23 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
                Una tendina troppo stretta NON si vede col criterio del testo
                tagliato: il browser clippa da sé l'opzione scelta e scrollWidth
                resta uguale a clientWidth. Serve la misura aggiunta in P-2/4. */
-            <div className="flex flex-col sm:flex-row gap-2 w-full">
-              <div className="w-full sm:w-1/3">
-                <AbilitySelect value={ability} abilities={data?.abilities} onChange={a => setAbility(team, index, a)} />
+            <div className="flex flex-col gap-2 w-full min-[700px]:max-[1023px]:flex-row min-[1280px]:flex-row">
+              <div className="min-w-0 min-[700px]:max-[1023px]:flex-auto min-[1280px]:flex-auto">
+                <AbilitySelect value={ability} abilities={data?.abilities} onChange={a => setAbility(team, index, a)} flags={abilityFlags} onFlagChange={(flag, val) => setAbilityFlag(team, index, flag, val)} />
               </div>
-              <div className="w-full sm:w-1/3">
-                <select
-                  className="w-full bg-gray-700 text-xs text-white rounded px-2 py-1 outline-none capitalize"
-                  aria-label={t('aria.nature')}
-                  value={nature || ''}
-                  onChange={e => setNature(team, index, e.target.value || null)}
-                >
-                  <option value="">{t('ui.nature_neutral')}</option>
-                  {NATURES.map(n => {
-                    const STAT_LABELS = ['','Atk','Def','SpA','SpD','Spe']
-                    const mod = NATURE_MODIFIERS[n]
-                    const displayName = t(`natures.${n}`, { defaultValue: n.charAt(0).toUpperCase()+n.slice(1) })
-                    const label = mod && mod[0] !== 0
-                      ? `${displayName} (+${STAT_LABELS[mod[0]]}, -${STAT_LABELS[mod[1]]})`
-                      : displayName
-                    return <option key={n} value={n}>{label}</option>
-                  })}
-                </select>
+              <div className="min-w-0 min-[700px]:max-[1023px]:flex-auto min-[1280px]:flex-auto min-[700px]:max-[1023px]:shrink-0 min-[1280px]:shrink-0">
+                <ScegliChip
+                  icona={<IconaNatura />}
+                  nome={t('aria.nature')}
+                  valore={nature ? etichettaNatura(nature) : t('ui.nature_neutral')}
+                  valoreNodo={nature ? nodoNatura(nature) : null}
+                  opzioni={[{ chiave: '', etichetta: t('ui.nature_neutral') }, ...NATURES.map(n => ({ chiave: n, etichetta: nodoNatura(n) }))]}
+                  selezionato={nature || ''}
+                  onScegli={n => setNature(team, index, n || null)}
+                />
               </div>
-              <div className="w-full sm:w-1/3">
+              <div className="min-w-0 min-[700px]:max-[1023px]:flex-auto min-[1280px]:flex-auto">
                 <ItemSearch value={item} onChange={m => setItem(team, index, m)} />
-                {/* Gli strumenti non hanno un pannello descrittivo come le
-                    abilità: il badge va attaccato direttamente alla tendina. */}
-                {strumentoNonCalcolato(item) && (
-                  <div className="mt-1"><BadgeNonCalcolata tipo="item" /></div>
-                )}
-              </div>
-            </div>
-          )}
-          {data && (
-            /* Lo stato: riga sua, mezza larghezza. Il perche' di tutt'e due le
-               scelte sta in `StatusSelect.jsx`, con le misure. */
-            /* Niente `mt-2`: il contenitore e' gia' `flex flex-col gap-1.5`, e
-               una spaziatura in piu' rendeva questa riga piu' staccata di
-               tutte le altre. Lo spazio dalla riga di abilita'/natura/strumento
-               e' adesso lo stesso che c'e' fra quella e la ricerca sopra. */
-            <div className="flex flex-col sm:flex-row gap-2 w-full">
-              {/* Prima i punti salute, poi lo stato: e' la scelta di Simone, e
-                  regge da se' — la barra e' il controllo che si guarda per
-                  primo quando si legge «quanto e' messo male», e lo stato e'
-                  una precisazione. */}
-              {/* `h-full` sulle due metà: senza, ognuna prende l'altezza del
-                  proprio contenuto e i due controlli finiscono di misura
-                  diversa. Con questo la riga la decide il più alto e l'altro
-                  ci si allunga. */}
-              <div className="w-full sm:w-1/2 h-full">
-                <BarraPS ps={ps} psMax={psMax} onChange={v => setPS(team, index, v)} />
-              </div>
-              <div className="w-full sm:w-1/2 h-full">
-                <StatusSelect value={status} onChange={v => setStatus(team, index, v)} />
               </div>
             </div>
           )}
@@ -416,22 +405,20 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
 
       {data && (
         <>
-          <div className="mb-2">
-            <div className="flex items-center text-xs text-gray-400 mb-1 gap-2">
+          <div className="border-t border-gray-700/50 pt-2">
+            <div className="flex items-center text-xs text-gray-400 mb-1 gap-1 sm:gap-2">
               <span className="w-8 text-center">{t("report.stat")}</span>
               <span className="w-7 text-center">{t("report.base")}</span>
               <div className="flex-1 flex justify-center items-center gap-1.5">
-                <span>SP</span>
-                <span className={`text-[10px] font-bold px-1 rounded ${
-                  remaining === 0
-                    ? 'bg-yellow-500/20 text-yellow-400 border border-yellow-500/30'
-                    : 'bg-gray-700 text-gray-400'
+                <span className="text-gray-400">SP</span>
+                {/* Gli SP USATI, non i rimasti: «57/66» si legge al naturale.
+                    Il colore dice lo stato (verde pieno, ambra sopra, grigio
+                    sotto); il triangolo compare quando non sono 66. */}
+                <span className={`font-semibold tabular-nums ${
+                  { pieno: 'text-green-400', sopra: 'text-amber-300', sotto: 'text-gray-400' }[statoContatoreSP(total)]
                 }`}>
-                  {/* Mostrava `remaining`: «(0/66)» voleva dire set COMPLETO,
-                      non set vuoto. È l'unico numero dell'app che andava letto
-                      al contrario, e nessuno legge «57/66» come «57 rimasti».
-                      Ora dice gli SP USATI, che è la lettura naturale. */}
-                  ({total}/{MAX_SP_TOTAL})
+                  {total !== MAX_SP_TOTAL && <span aria-hidden="true">⚠ </span>}
+                  {total}/{MAX_SP_TOTAL}
                 </span>
               </div>
               <span className="w-8 text-center">{t("report.tot")}</span>
@@ -476,7 +463,7 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
               Costa altezza: quattro righe invece di due. È lo stesso scambio
               accettato per StatRow e per le celle della matrice — non
               nascondere l'informazione si paga in verticale. */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mt-2">
+          <div className="grid grid-cols-1 min-[700px]:max-[1023px]:grid-cols-2 min-[1280px]:grid-cols-2 gap-1.5 mt-3 border-t border-gray-700/50 pt-3">
             {[0,1,2,3].map(mi => (
               <MoveSearch
                 key={mi}

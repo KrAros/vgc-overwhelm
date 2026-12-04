@@ -59,7 +59,7 @@ globalThis.window.location = { search: '', origin: 'http://test', pathname: '/' 
 
 /**
  * Renderizza la tendina con una reg già scelta, e restituisce le etichette
- * delle `<option>`.
+ * delle voci del popup.
  *
  * `currentSlug` e `currentSlot` sono props: il componente li riceve da
  * `SlotEditor`, quindi passarli è la chiamata vera, non una scorciatoia.
@@ -73,9 +73,9 @@ async function opzioniCon(reg) {
   const { renderToString } = await import('react-dom/server')
   const { default: PresetSelect } = await import('../components/editor/PresetSelect.jsx')
   const html = renderToString(
-    <PresetSelect team="team1" index={0} currentSlug={SLOT.key} currentSlot={SLOT} externalRev={0} />,
+    <PresetSelect team="team1" index={0} currentSlug={SLOT.key} currentSlot={SLOT} externalRev={0} apertoIniziale />,
   )
-  return [...html.matchAll(/<option[^>]*>([^<]*)<\/option>/g)].map(m => m[1].trim())
+  return [...html.matchAll(/<button[^>]*role="option"[^>]*>([^<]*)<\/button>/g)].map(m => m[1].trim())
 }
 
 describe('la reg filtra la tendina dei set', () => {

@@ -14,6 +14,8 @@ contenuto ricavato da `CLAUDE.md` «Dove siamo» e dal piano; **ultima sessione 
 
 ## Prossima sessione
 
+**Pannello slot, restano:** sotto-riga di Ultimo Rispetto/Pietrataglio sotto la mossa; precisione ed effetto delle mosse (serve una fonte, `moves.json` non li ha); un test SSR dei popup con clic; identificare il nodo di `color-contrast` nel registro Lighthouse.
+
 **I quattro flussi rimasti di L** (piano, sezione L e «KK»): lampo di inglese
 all'avvio, font Inter, telefono, passo «cancella il set». Sigla nuova (LL?):
 KK è già stata usata, e `.claude/mockup-KK/` esiste. Prima va contato quanti hanno già un test (provvisorio: uno

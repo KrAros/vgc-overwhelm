@@ -84,7 +84,7 @@ describe('ancore interne', () => {
 describe('controlli senza nome — pagina d’ingresso', () => {
   it('ci sono bottoni e tendine da controllare, altrimenti non si verifica niente', () => {
     expect(esito.totali.bottoni).toBeGreaterThan(10)
-    expect(esito.totali.tendine).toBeGreaterThan(0)
+    expect(esito.totali.scelta).toBeGreaterThan(0)
   })
 
   it('ogni <button> ha un nome', () => {

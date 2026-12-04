@@ -60,6 +60,8 @@
     "team_library_saved": "Salvato!",
     "team_library_load_t1": "Importa Team 1",
     "team_library_load_t2": "Importa Team 2",
+    "team_library_delete_named": "Elimina {{name}}",
+    "team_library_delete_confirm_named": "Conferma: elimina {{name}}",
     "team_library_delete": "Elimina",
     "team_library_delete_confirm": "Conferma?",
     "team_library_empty": "Nessun team salvato",
@@ -169,9 +171,12 @@
     "toxic": "Veleno grave"
   },
   "editor": {
+    "delete_ask": "Eliminare {{name}}?",
+    "delete_named": "Elimina {{name}}",
     "delete_pokemon": "Elimina Pokémon",
     "duplicate_pokemon": "Duplica Pokémon",
     "export_showdown": "Esporta su Showdown",
+    "actions": "Azioni dello slot",
     "import_showdown": "Importa da Showdown",
     "all_slots_full": "Tutti gli slot sono occupati. Scegli dove sovrascrivere:",
     "colpi": "Colpi",
@@ -183,6 +188,12 @@
     "error_details": "Dettagli errore",
     "save_custom_set": "Salva set personalizzato",
     "manage_custom_sets": "Set personali",
+    "choose": "Scegli",
+    "priority": "Priorità",
+    "contact": "Contatto",
+    "cat_0": "Fisico",
+    "cat_1": "Speciale",
+    "cat_2": "Stato",
     "move_slot": "Mossa"
   },
   "eot": {
@@ -219,6 +230,8 @@
     "stage": "{{stat}} — stadio della statistica",
     "nature": "Natura",
     "search_move": "Cerca mossa",
+    "item": "Strumento",
+    "preset": "Set",
     "ability": "Abilità",
     "clear_pokemon": "Svuota il Pokémon",
     "clear_item": "Svuota lo strumento",

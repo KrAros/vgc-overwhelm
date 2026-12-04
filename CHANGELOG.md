@@ -16,6 +16,29 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
 
+### Stagione M-9, la prima del regolamento M-D
+- L'app sa che dal 2 dicembre 2026 siamo in M-9 (apre alle 03:00 italiane, chiude
+  il 6 gennaio 2027 alle 02:59). Prima, passato il 2 dicembre, non riconosceva
+  nessuna stagione in corso
+
+### Il pannello del Pokémon, rifatto
+- Abilità, natura, strumento, set, stato e mosse non sono più tendine del
+  browser: sono pulsanti che aprono un elenco (su telefono si apre dal basso).
+  Si naviga anche da tastiera con frecce, Esc e Tab
+- Le mosse si scelgono cercando, guardando l'anteprima (tipo, categoria,
+  potenza, priorità, contatto) e premendo «Scegli»
+- L'interruttore delle abilità che si accendono a mano (Assorbifuoco, Intimidazione,
+  Più/Meno…) sta ora sul pulsante dell'abilità, a destra; sotto resta la frase
+  che dice cosa fa da acceso e da spento
+- Il triangolo «non calcolata» prende il posto dell'icona; la spiegazione sta
+  in fondo all'elenco
+- Il contatore degli SP nell'intestazione è verde a 66, ambra sopra e grigio
+  sotto, con un triangolo quando non sono 66. Lo stadio a 0 mostra «—»
+- Eliminare un Pokémon chiede conferma nominandolo («Elimina Incineroar»), e
+  nell'elenco dei set personali ogni «Elimina» dice di quale set parla
+- A schede strette (da 1024 a 1279 px e sotto i 700) le mosse stanno su una
+  colonna: prima il nome si riduceva a pochi pixel
+
 ### Il registro sa che siamo in M-8, e cinque Mega nuove
 - Prima l'app credeva che l'ultima stagione fosse M-5, finita il 9 settembre,
   e proponeva i set di quel periodo. Adesso conosce M-6, M-7 e M-8, tutte del

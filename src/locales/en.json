@@ -60,6 +60,8 @@
     "team_library_saved": "Saved!",
     "team_library_load_t1": "Import Team 1",
     "team_library_load_t2": "Import Team 2",
+    "team_library_delete_named": "Delete {{name}}",
+    "team_library_delete_confirm_named": "Confirm: delete {{name}}",
     "team_library_delete": "Delete",
     "team_library_delete_confirm": "Confirm?",
     "team_library_empty": "No saved teams yet",
@@ -169,9 +171,12 @@
     "toxic": "Toxic"
   },
   "editor": {
+    "delete_ask": "Delete {{name}}?",
+    "delete_named": "Delete {{name}}",
     "delete_pokemon": "Delete Pokémon",
     "duplicate_pokemon": "Duplicate Pokémon",
     "export_showdown": "Export to Showdown",
+    "actions": "Slot actions",
     "import_showdown": "Import from Showdown",
     "all_slots_full": "All slots are full. Choose where to overwrite:",
     "colpi": "Hits",
@@ -183,6 +188,12 @@
     "error_details": "Error details",
     "save_custom_set": "Save Custom Set",
     "manage_custom_sets": "Custom Sets",
+    "choose": "Choose",
+    "priority": "Priority",
+    "contact": "Contact",
+    "cat_0": "Physical",
+    "cat_1": "Special",
+    "cat_2": "Status",
     "move_slot": "Move"
   },
   "eot": {
@@ -219,6 +230,8 @@
     "stage": "{{stat}} — stat stage",
     "nature": "Nature",
     "search_move": "Search move",
+    "item": "Item",
+    "preset": "Set",
     "ability": "Ability",
     "clear_pokemon": "Clear Pokémon",
     "clear_item": "Clear item",

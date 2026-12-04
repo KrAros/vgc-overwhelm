@@ -40,6 +40,7 @@
 import { describe, it, expect, beforeAll } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import AbilityFlags from '../components/editor/AbilityFlags.jsx'
+import { AbilitySelect, ItemSearch } from '../components/editor/SearchSelects.jsx'
 import { caricaLingua } from '../i18n.js'
 import gapNoti from '../data/gapNoti.json' with { type: 'json' }
 import it_ from '../locales/it.json' with { type: 'json' }
@@ -252,50 +253,56 @@ describe('la proprietà stabilita dalla sessione Q', () => {
  * riquadro dentro la descrizione, i test dei colori restavano tutti verdi.
  * Trovato provando la perturbazione, non ragionandoci.
  */
-describe('l’avviso «non calcolata» resta inline', () => {
+describe('l’avviso «non calcolata» sta sul chip, in un posto solo', () => {
   /**
-   * ─── IL CASO DI PROVA SI SCEGLIE DA SÉ, E NON PER PIGRIZIA ───────────────
+   * ─── DOVE STA, E PERCHÉ NON PIÙ NELLA DESCRIZIONE ──────────────────────
    *
-   * Qui c'era scritto `'shell armor'`: aveva descrizione E badge, cioè era il
-   * caso in cui prima comparivano due riquadri uno sotto l'altro.
+   * Nella sessione EE il segnalino stava dentro il riquadro della descrizione
+   * (per non aggiungere altezza). Dal pannello a chip vive sul chip
+   * dell'abilità, come triangolo ambra, e la frase intera è in fondo al popup:
+   * la descrizione dice cosa fa l'abilità nel gioco, il chip dice che noi non
+   * la calcoliamo. Stesso criterio di EE — niente blocco che sposta il layout —
+   * ma un posto solo invece di tre forme.
    *
-   * Poi Guscioscudo è stata implementata, il badge se n'è andato, e questo
-   * blocco è diventato rosso — giustamente: il suo primo test esiste apposta
-   * per non lasciarlo passare su un'abilità senza avviso.
-   *
-   * Ma scrivere un altro nome a mano vuol dire ripetere la scena alla
-   * prossima abilità implementata, e il divario si accorcia di proposito ogni
-   * sessione. Il caso adesso si prende dal registro: la prima abilità che ha
-   * insieme il badge e una descrizione abbastanza lunga da mostrare la forma.
-   *
-   * La proprietà che il blocco difende non cambia — l'avviso è inline — e il
-   * controllo negativo resta: se un giorno NESSUNA abilità avesse tutt'e due
-   * le cose, il primo test lo direbbe invece di passare a vuoto.
+   * Il segnale è un FRATELLO del bottone, non un figlio: dentro un <button> i
+   * figli perdono il proprio ruolo e l'`aria-label` non lo leggerebbe nessuno.
    */
   const CON_ENTRAMBI = gapNoti.abilita.find(
     a => (it_.abilities_desc?.[a.replace(/ /g, '-')] ?? '').length > 40,
   )
+  const chip = (ability) => renderToStaticMarkup(<AbilitySelect value={ability} abilities={[ability]} onChange={() => {}} />)
 
   it('il caso di prova ha davvero sia descrizione sia avviso', () => {
-    // Senza questo controllo il blocco passerebbe su un'abilità che il badge
-    // non ce l'ha: cercherebbe un `<div role="note">` che non c'è mai stato.
-    expect(CON_ENTRAMBI, 'nessuna abilità nel divario ha una descrizione: caso di prova impossibile')
-      .toBeTruthy()
-    const html = rendi(CON_ENTRAMBI)
-    expect(html).toMatch(/role="note"/)
-    expect(html.replace(/<[^>]*>/g, '').trim().length, 'testo della descrizione').toBeGreaterThan(30)
+    expect(CON_ENTRAMBI, 'nessuna abilità nel divario ha una descrizione: caso di prova impossibile').toBeTruthy()
+    expect(chip(CON_ENTRAMBI)).toMatch(/role="note"/)
+    expect(rendi(CON_ENTRAMBI).replace(/<[^>]*>/g, '').trim().length, 'testo della descrizione').toBeGreaterThan(30)
   })
 
-  it('l’avviso è inline, non un blocco a sé', () => {
-    const html = rendi(CON_ENTRAMBI)
+  it('un posto solo: la descrizione non porta più l’avviso', () => {
+    expect(rendi(CON_ENTRAMBI)).not.toMatch(/role="note"/)
+  })
+
+  it('sul chip è un <span> accanto al bottone, mai un blocco', () => {
+    const html = chip(CON_ENTRAMBI)
     expect(html, 'un <div role="note"> è il riquadro a blocco').not.toMatch(/<div[^>]*role="note"/)
-    expect(html, 'atteso un <span role="note"> dentro la descrizione').toMatch(/<span[^>]*role="note"/)
+    expect(html).toMatch(/<span[^>]*role="note"/)
+    expect(html.replace(/<button[\s\S]*?<\/button>/, ''), 'l’avviso non sta dentro il bottone').toMatch(/role="note"/)
   })
 
-  it('l’avviso porta con sé la frase intera', () => {
-    // Il simbolo da solo non direbbe niente — è il difetto delle X trovato in
-    // X, dove un nome c'era e non diceva niente.
-    const aria = rendi(CON_ENTRAMBI).match(/<span[^>]*role="note"[^>]*aria-label="([^"]*)"/)
+  it('porta con sé la frase intera', () => {
+    const aria = chip(CON_ENTRAMBI).match(/<span[^>]*role="note"[^>]*aria-label="([^"]*)"/)
     expect(aria?.[1]?.length ?? 0).toBeGreaterThan(25)
+  })
+
+  /** Il controllo che si muove: senza, il blocco passerebbe anche con l'avviso
+   *  sempre acceso. */
+  it('un’abilità fuori dal divario non lo porta', () => {
+    expect(chip('intimidate')).not.toMatch(/role="note"/)
+  })
+
+  it('lo strumento nel divario lo porta, e uno calcolato no', () => {
+    const conAvviso = renderToStaticMarkup(<ItemSearch value={gapNoti.strumenti[0]} onChange={() => {}} />)
+    expect(conAvviso).toMatch(/<span[^>]*role="note"/)
+    expect(renderToStaticMarkup(<ItemSearch value="leftovers" onChange={() => {}} />)).not.toMatch(/role="note"/)
   })
 })

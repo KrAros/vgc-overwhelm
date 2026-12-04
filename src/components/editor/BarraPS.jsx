@@ -80,15 +80,15 @@ export default function BarraPS({ ps, psMax, onChange }) {
   const colore = colorePS(valore, psMax)
 
   return (
-    <div className="flex items-center gap-2 w-full h-full min-h-[1.5rem]">
+    <div className="flex items-center gap-1.5 w-full h-full min-h-[1.5rem]">
       <span className="text-xs text-gray-400 shrink-0 font-medium">{t('ui.siglaPuntiSalute')}</span>
       <input
         type="number" min="1" max={psMax} value={valore}
         aria-label={t('aria.ps_value')}
         onChange={e => onChange(Math.min(psMax, Math.max(1, parseInt(e.target.value) || 1)))}
-        className="w-11 h-full shrink-0 bg-gray-700 text-white text-xs rounded px-1 py-0.5 outline-none text-center [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+        className="w-12 h-full shrink-0 bg-transparent hover:bg-gray-700 focus-visible:bg-gray-700 text-white text-sm font-semibold rounded-md px-1 outline-none focus-visible:ring-2 focus-visible:ring-teal-400 text-right [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
       />
-      <span className="text-xs text-gray-400 shrink-0">/ {psMax}</span>
+      <span className="text-sm text-gray-400 shrink-0 -ml-1">/ {psMax}</span>
 
       {/* Il fondo e' `bg-gray-700`, lo stesso della casella e della tendina.
           Al primo giro era `bg-gray-900`: guardato nell'app, la parte VUOTA
@@ -96,7 +96,7 @@ export default function BarraPS({ ps, psMax, onChange }) {
           finire dove finiva il verde — cioe' non si vedeva piu' quanto
           mancasse al massimo, che e' meta' dell'informazione. */}
       <div className="relative flex-1 min-w-0 h-full">
-        <div className="absolute inset-0 rounded-full bg-gray-700 overflow-hidden">
+        <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-2 rounded-full bg-gray-700 overflow-hidden">
           <div
             className="h-full transition-[width] duration-100"
             style={{ width: `${pct}%`, backgroundColor: colore }}

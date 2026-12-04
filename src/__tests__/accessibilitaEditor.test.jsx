@@ -127,7 +127,9 @@ describe('editor pieno — controlli senza nome accessibile', () => {
   /** Che i controlli ci siano davvero: senza, tre elenchi vuoti confrontati
    *  con tre elenchi vuoti passerebbero dicendo niente. */
   it('i controlli da verificare esistono', () => {
-    expect(esito.totali.tendine).toBeGreaterThan(10)
-    expect(esito.totali.campi).toBeGreaterThan(30)
+    expect(esito.totali.scelta).toBeGreaterThan(10)
+    // 30 misurati: cursori e numeri SP. Le ricerche dei popup (strumento,
+    // mossa) ci sono solo a popup aperto, quindi non contano qui.
+    expect(esito.totali.campi).toBeGreaterThanOrEqual(30)
   })
 })
