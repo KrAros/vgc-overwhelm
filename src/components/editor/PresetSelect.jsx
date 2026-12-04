@@ -30,6 +30,8 @@ import { scegliCorrispondente } from '../../lib/scegliPreset.js'
 import { findMoveKey } from '../../utils/showdownIO.js'
 import useReg, { TUTTE } from '../../store/useReg.js'
 import pokemonData from '../../data/pokemon.json'
+import ScegliChip from './ScegliChip.jsx'
+import { IconaSet } from './iconeChip.jsx'
 
 // ── Costante localStorage ──────────────────────────────────────────────────
 const LS_CUSTOM_SETS = 'sixth_ember_custom_sets'
@@ -218,6 +220,7 @@ export function CustomSetModal({ slug, currentSlot, onClose, onChanged }) {
                       ★ {preset.label}
                     </span>
                     <button
+                      aria-label={t(deleteConfirm === preset.id ? 'ui.team_library_delete_confirm_named' : 'ui.team_library_delete_named', { name: preset.label })}
                       onClick={e => { e.stopPropagation(); handleDelete(preset.id) }}
                       className={`shrink-0 text-[10px] px-2 py-0.5 rounded border transition-colors ${
                         deleteConfirm === preset.id
@@ -244,7 +247,7 @@ export function CustomSetModal({ slug, currentSlot, onClose, onChanged }) {
 
 // ── PresetSelect ───────────────────────────────────────────────────────────
 
-export default function PresetSelect({ team, index, currentSlug, currentSlot, externalRev = 0 }) {
+export default function PresetSelect({ team, index, currentSlug, currentSlot, externalRev = 0, apertoIniziale = false }) {
   const { t } = useTranslation()
   const setPokemon = useCalcStore(s => s.setPokemon)
   const setNature  = useCalcStore(s => s.setNature)
@@ -340,8 +343,7 @@ export default function PresetSelect({ team, index, currentSlug, currentSlot, ex
     )
   }
 
-  function handleChange(e) {
-    const value = e.target.value
+  function handleChange(value) {
     setSelected(value)
 
     if (value === '__blank__') {
@@ -369,30 +371,29 @@ export default function PresetSelect({ team, index, currentSlug, currentSlot, ex
 
 
 
+  const etichettaMeta = (p) => regScelta === TUTTE ? `${p.label} · ${p.reg}` : p.label
+  const voci = [
+    { chiave: '__blank__', etichetta: t('ui.blank_set') },
+    ...metaPresets.map(p => ({ chiave: chiaveMeta(p), etichetta: etichettaMeta(p) })),
+    // La reg si mostra solo quando non si sta filtrando su una sola: altrimenti
+    // sarebbe la stessa sigla ripetuta su ogni riga.
+    ...(customPresets.length > 0
+      ? [{ intestazione: '★ Custom' }, ...customPresets.map(p => ({ chiave: `custom:${p.id}`, etichetta: `★ ${p.label}` }))]
+      : []),
+  ]
+  // Il testo del chip viene dal valore scelto, non dall'elenco: se la voce non
+  // c'è più (set cancellato) resta «Set vuoto», non la prima voce a caso.
+  const scelta = voci.find(v => v.chiave === selected) ?? voci[0]
+
   return (
-    <select
-      value={selected}
-      onChange={handleChange}
-      className="w-full bg-gray-700 text-xs text-gray-300 rounded px-2 py-1 outline-none border border-gray-600 cursor-pointer"
-      title={t('ui.load_meta_preset')}
-    >
-      <option value="__blank__">{t('ui.blank_set')}</option>
-
-      {metaPresets.length > 0 && metaPresets.map(p => (
-        <option key={chiaveMeta(p)} value={chiaveMeta(p)}>
-          {/* La reg si mostra solo quando non si sta filtrando su una sola:
-              altrimenti sarebbe la stessa sigla ripetuta su ogni riga. */}
-          {regScelta === TUTTE ? `${p.label} · ${p.reg}` : p.label}
-        </option>
-      ))}
-
-      {customPresets.length > 0 && (
-        <optgroup label="★ Custom">
-          {customPresets.map(p => (
-            <option key={p.id} value={`custom:${p.id}`}>★ {p.label}</option>
-          ))}
-        </optgroup>
-      )}
-    </select>
+    <ScegliChip
+      icona={<IconaSet />}
+      nome={t('aria.preset')}
+      valore={scelta.etichetta}
+      opzioni={voci}
+      selezionato={selected}
+      onScegli={handleChange}
+      apertoIniziale={apertoIniziale}
+    />
   )
 }

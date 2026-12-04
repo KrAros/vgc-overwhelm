@@ -72,6 +72,7 @@ const IDENTICHE_AMMESSE = [
   'ui.critShort',           // «Crit» si usa identico nel gergo italiano
   'ui.team1',               // scelta di registro: «team» non si traduce nel VGC
   'ui.team2',
+  'aria.preset',            // «Set» è gergo VGC identico in italiano (come «team»)
 ]
 
 describe('traduzioni — l\'interfaccia italiana è in italiano', () => {

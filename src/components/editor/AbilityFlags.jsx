@@ -11,9 +11,28 @@ import {
 import { TYPES } from '../../data/typeChart.js'
 import movesData from '../../data/moves.json'
 import { SPEED_WEATHER_ABILITIES, speedWeatherAttiva } from '../../utils/speedOrder.js'
-import { abilitaNonCalcolata } from '../../lib/gap.js'
-import BadgeNonCalcolata, { SegnalinoNonCalcolata } from './BadgeNonCalcolata.jsx'
 import { useTranslation } from 'react-i18next'
+
+/**
+ * La levetta sul chip dell'abilità (a destra). 44×36 di area, 30×18 di disegno.
+ * Il nome è quello dell'abilità; lo stato lo dice `aria-checked`.
+ */
+export function LevettaAbilita({ nome, acceso, onToggle }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={acceso}
+      aria-label={nome}
+      onClick={onToggle}
+      className="flex h-9 w-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-teal-400"
+    >
+      <span className={`relative h-[18px] w-[30px] rounded-full transition-colors ${acceso ? 'bg-green-500' : 'bg-gray-500'}`}>
+        <span className={`absolute top-[3px] h-3 w-3 rounded-full bg-white transition-all ${acceso ? 'left-[15px]' : 'left-[3px]'}`} />
+      </span>
+    </button>
+  )
+}
 
 // ─── La tavolozza ─────────────────────────────────────────────────────────────
 
@@ -119,7 +138,6 @@ const RIQUADRO = 'mt-1 px-1 py-1 rounded text-xs border flex items-center min-h-
 
 /** La levetta: verde accesa, grigia spenta. */
 const PERNO_ACCESO = 'bg-green-500'
-const PERNO_SPENTO = 'bg-gray-600'
 
 // ─── AbilityFlags ─────────────────────────────────────────────────────────────
 
@@ -149,17 +167,6 @@ export default function AbilityFlags({ ability, flags, opponentHasIntimidateActi
   if (key === 'flash-fire') {
     return (
       <div className={`${RIQUADRO} gap-2 ${flags.flashFireActive ? ACCESO : SPENTO}`}>
-        <button
-          type="button"
-          onClick={() => onFlagChange('flashFireActive', !flags.flashFireActive)}
-          className={`w-8 h-4 rounded-full transition-colors relative shrink-0 ${
-            flags.flashFireActive ? PERNO_ACCESO : PERNO_SPENTO
-          }`}
-        >
-          <span className={`absolute top-0.5 w-3 h-3 bg-white rounded-full transition-all ${
-            flags.flashFireActive ? 'left-4' : 'left-0.5'
-          }`} />
-        </button>
         <span className={flags.flashFireActive ? TESTO_ACCESO : TESTO_SPENTO}>
           {flags.flashFireActive
             ? t(`abilities_desc_on.${key}`)
@@ -228,17 +235,6 @@ export default function AbilityFlags({ ability, flags, opponentHasIntimidateActi
     // di Prepotenza qui sotto.
     return (
       <div className={`${RIQUADRO} gap-2 ${flags.eelevateKOActive ? ACCESO : SPENTO}`}>
-        <button
-          type="button"
-          onClick={() => onFlagChange('eelevateKOActive', !flags.eelevateKOActive)}
-          className={`w-8 h-4 rounded-full transition-colors relative shrink-0 ${
-            flags.eelevateKOActive ? PERNO_ACCESO : PERNO_SPENTO
-          }`}
-        >
-          <span className={`absolute top-0.5 w-3 h-3 bg-white rounded-full transition-all ${
-            flags.eelevateKOActive ? 'left-4' : 'left-0.5'
-          }`} />
-        </button>
         <span className={flags.eelevateKOActive ? TESTO_ACCESO : TESTO_SPENTO}>
           {flags.eelevateKOActive
             ? t(`abilities_desc_on.${key}`)
@@ -254,17 +250,6 @@ export default function AbilityFlags({ ability, flags, opponentHasIntimidateActi
   if (ABILITY_EFFECTS[key]?.boostAssorbimento) {
     return (
       <div className={`${RIQUADRO} gap-2 ${flags.assorbimentoAttivo ? ACCESO : SPENTO}`}>
-        <button
-          type="button"
-          onClick={() => onFlagChange('assorbimentoAttivo', !flags.assorbimentoAttivo)}
-          className={`w-8 h-4 rounded-full transition-colors relative shrink-0 ${
-            flags.assorbimentoAttivo ? PERNO_ACCESO : PERNO_SPENTO
-          }`}
-        >
-          <span className={`absolute top-0.5 w-3 h-3 bg-white rounded-full transition-all ${
-            flags.assorbimentoAttivo ? 'left-4' : 'left-0.5'
-          }`} />
-        </button>
         <span className={flags.assorbimentoAttivo ? TESTO_ACCESO : TESTO_SPENTO}>
           {flags.assorbimentoAttivo
             ? t(`abilities_desc_on.${key}`)
@@ -321,17 +306,6 @@ export default function AbilityFlags({ ability, flags, opponentHasIntimidateActi
       || ABILITY_EFFECTS[key]?.battleBond) {
     return (
       <div className={`${RIQUADRO} gap-2 ${flags.interruttore ? ACCESO : SPENTO}`}>
-        <button
-          type="button"
-          onClick={() => onFlagChange('interruttore', !flags.interruttore)}
-          className={`w-8 h-4 rounded-full transition-colors relative shrink-0 ${
-            flags.interruttore ? PERNO_ACCESO : PERNO_SPENTO
-          }`}
-        >
-          <span className={`absolute top-0.5 w-3 h-3 bg-white rounded-full transition-all ${
-            flags.interruttore ? 'left-4' : 'left-0.5'
-          }`} />
-        </button>
         <span className={flags.interruttore ? TESTO_ACCESO : TESTO_SPENTO}>
           {flags.interruttore
             ? t(`abilities_desc_on.${key}`)
@@ -389,17 +363,6 @@ export default function AbilityFlags({ ability, flags, opponentHasIntimidateActi
   if (key === 'intimidate') {
     return (
       <div className={`${RIQUADRO} gap-2 ${flags.intimidateActive ? ACCESO : SPENTO}`}>
-        <button
-          type="button"
-          onClick={() => onFlagChange('intimidateActive', !flags.intimidateActive)}
-          className={`w-8 h-4 rounded-full transition-colors relative shrink-0 ${
-            flags.intimidateActive ? PERNO_ACCESO : PERNO_SPENTO
-          }`}
-        >
-          <span className={`absolute top-0.5 w-3 h-3 bg-white rounded-full transition-all ${
-            flags.intimidateActive ? 'left-4' : 'left-0.5'
-          }`} />
-        </button>
         <span className={flags.intimidateActive ? TESTO_ACCESO : TESTO_SPENTO}>
           {flags.intimidateActive
             ? t(`abilities_desc_on.${key}`)
@@ -477,7 +440,6 @@ export default function AbilityFlags({ ability, flags, opponentHasIntimidateActi
             {attiva ? '✅ ' : '💡 '}
             {t(`abilities_desc.${key}`)}
           </span>
-          {abilitaNonCalcolata(ability) && <SegnalinoNonCalcolata tipo="ability" />}
         </div>
       </>
     )
@@ -544,17 +506,9 @@ export default function AbilityFlags({ ability, flags, opponentHasIntimidateActi
             la calcoliamo. */}
         <div className={`${RIQUADRO} ${SPENTO}`}>
           <span className="min-w-0 flex-1">💡 {t(`abilities_desc.${key}`)}</span>
-          {abilitaNonCalcolata(ability) && <SegnalinoNonCalcolata tipo="ability" />}
         </div>
       </>
     )
-  }
-
-  // Nessuna descrizione per questa abilità: fino a F-2 qui l'interfaccia non diceva
-  // niente. Per 228 abilità su 310 il silenzio era l'unica risposta — né una
-  // descrizione, né un avviso. Adesso, se il riferimento la calcola, lo diciamo.
-  if (abilitaNonCalcolata(ability)) {
-    return <div className="mt-1"><BadgeNonCalcolata tipo="ability" /></div>
   }
 
   return null

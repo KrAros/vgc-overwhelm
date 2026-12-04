@@ -11,6 +11,7 @@ import { TYPE_NAMES, TYPE_COLORS } from '../../data/typeChart.js'
 import { spriteUrl, fallbackSpriteUrl } from '../../utils/sprite'
 import { normalizeAbilityKey } from '../../data/abilityEffects.js'
 import { MAX_SP_TOTAL, MAX_SP_PER_STAT } from '../../lib/rules.js'
+import { statoContatoreSP } from '../../lib/contatoreSP.js'
 
 
 
@@ -19,11 +20,12 @@ import PresetSelect, { CustomSetModal } from './PresetSelect.jsx'
 import StatRow from './StatRow.jsx'
 import StatusSelect from './StatusSelect.jsx'
 import BarraPS from './BarraPS.jsx'
+import { nomeCompleto } from '../../utils/nomiPokemon.js'
 import { PokemonSearch, MoveSearch, ItemSearch, AbilitySelect } from './SearchSelects.jsx'
+import ScegliChip from './ScegliChip.jsx'
+import { IconaNatura } from './iconeChip.jsx'
 import { useTranslation } from 'react-i18next'
 import AbilityFlags from './AbilityFlags.jsx'
-import BadgeNonCalcolata from './BadgeNonCalcolata.jsx'
-import { strumentoNonCalcolato } from '../../lib/gap.js'
 import { psMassimi, psCorrenti } from '../../lib/psSlot.js'
 import { teamToShowdown } from '../../utils/showdownIO.js'
 import { ImportModal, DuplicateModal } from './Modals.jsx'
@@ -32,6 +34,12 @@ import { ImportModal, DuplicateModal } from './Modals.jsx'
 
 export default function PokemonPanel({ team, index, tailwindActive = false }) {
   const { t } = useTranslation()
+  const etichettaNatura = (n) => {
+    const STAT_LABELS = ['', 'Atk', 'Def', 'SpA', 'SpD', 'Spe']
+    const mod = NATURE_MODIFIERS[n]
+    const nome = t(`natures.${n}`, { defaultValue: n.charAt(0).toUpperCase() + n.slice(1) })
+    return mod && mod[0] !== 0 ? `${nome} (+${STAT_LABELS[mod[0]]}, -${STAT_LABELS[mod[1]]})` : nome
+  }
   const pokemon        = useCalcStore(s => s[team][index])
   const level          = useCalcStore(s => s.level)
   const setPokemon     = useCalcStore(s => s.setPokemon)
@@ -54,6 +62,7 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
   const [showDuplicate,  setShowDuplicate]  = useState(false)
   const [exportCopied,   setExportCopied]   = useState(false)
   const [showCustomModal, setShowCustomModal] = useState(false)
+  const [confermaElimina, setConfermaElimina] = useState(false)
   const [customRev,      setCustomRev]      = useState(0)
 
   const data         = pokemonData[pokemon?.key]
@@ -247,7 +256,7 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
 
             <button
               type="button"
-              onClick={data ? () => { setPokemon(team, index, ''); setAbility(team, index, '') } : undefined}
+              onClick={data ? () => setConfermaElimina(true) : undefined}
               disabled={!data}
               className={`flex items-center justify-center gap-1 w-20 py-1 rounded border transition ${
                 !data ? 'bg-gray-800/40 border-gray-700/20 text-gray-400 cursor-not-allowed'
@@ -261,6 +270,34 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
               <span>{t("ui.delete")}</span>
             </button>
           </div>
+
+      {/* Eliminare è distruttivo: la conferma nomina il Pokémon e il verbo, e il
+          focus parte su Annulla. Esc annulla. */}
+      {confermaElimina && data && (
+        <div
+          role="group"
+          aria-label={t('editor.delete_pokemon')}
+          onKeyDown={(e) => { if (e.key === 'Escape') setConfermaElimina(false) }}
+          className="mb-2.5 flex flex-wrap items-center justify-end gap-2 rounded-lg border border-red-900/40 bg-red-950/30 px-3 py-2 text-xs text-red-200"
+        >
+          <span className="mr-auto">{t('editor.delete_ask', { name: nomeCompleto(pokemon.key) })}</span>
+          <button
+            type="button"
+            autoFocus
+            onClick={() => setConfermaElimina(false)}
+            className="h-9 rounded-full bg-gray-700 px-4 text-gray-100 hover:bg-gray-600 focus-visible:outline-2 focus-visible:outline-teal-400"
+          >
+            {t('ui.cancel')}
+          </button>
+          <button
+            type="button"
+            onClick={() => { setConfermaElimina(false); setPokemon(team, index, ''); setAbility(team, index, '') }}
+            className="h-9 rounded-full bg-red-700 px-4 font-semibold text-white hover:bg-red-600 focus-visible:outline-2 focus-visible:outline-white"
+          >
+            {t('editor.delete_named', { name: nomeCompleto(pokemon.key) })}
+          </button>
+        </div>
+      )}
 
       {/* Pannelli inline: Importa / Duplica */}
       {showImport && (
@@ -280,17 +317,34 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
 
       <div className="flex gap-3 mb-3">
         {data && (
-          <img
-            src={spriteUrl(pokemon.key)}
-            alt={pokemon.key}
-            className="w-16 h-16 object-contain"
-            onError={e => {
-              const fb = fallbackSpriteUrl(pokemon.key)
-              if (fb && e.target.src !== fb) { e.target.src = fb } else { e.target.style.display = 'none' }
-            }}
-          />
+          <div className="flex shrink-0 flex-col items-center gap-2">
+            <img
+              src={spriteUrl(pokemon.key)}
+              alt={pokemon.key}
+              className="w-16 h-16 object-contain"
+              onError={e => {
+                const fb = fallbackSpriteUrl(pokemon.key)
+                if (fb && e.target.src !== fb) { e.target.src = fb } else { e.target.style.display = 'none' }
+              }}
+            />
+            {/* Badge tutti della stessa misura (88 px: «COLEOTTERO» è il nome
+                più lungo), sotto lo sprite e non accanto alla ricerca. */}
+            {data?.type?.map(typeId => {
+              const typeName = TYPE_NAMES[typeId]
+              return (
+                <span
+                  key={typeId}
+                  className={`inline-flex h-5 w-[88px] items-center justify-center rounded text-xs font-semibold uppercase shadow-sm ${
+                    TYPE_COLORS[typeName] || 'bg-gray-600 text-white'
+                  }`}
+                >
+                  {t(`types.${typeName}`, { defaultValue: typeName })}
+                </span>
+              )
+            })}
+          </div>
         )}
-        <div className="flex-1 flex flex-col gap-1.5">
+        <div className="flex-1 min-w-0 flex flex-col gap-1.5">
           {/* `flex-wrap` solo sotto `sm`: la tendina del set va a capo, i badge
               dei tipi restano accanto alla ricerca. `order-last` serve a questo
               — senza, sarebbero i badge a finire sulla terza riga.
@@ -298,33 +352,18 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
               A 360 px questa riga stringeva il set a 3-23 px di testo, cioè
               «Set v» delle foto. La ricerca prende un terzo e i badge dei tipi
               non si comprimono: quello che restava era tutto per la tendina. */}
-          <div className="flex flex-wrap sm:flex-nowrap gap-2 items-center">
+          <div className="flex flex-col gap-2 min-[700px]:max-[1023px]:flex-row min-[1280px]:flex-row">
             {/* Su telefono metà riga invece di un terzo: a 360 px un terzo vale
                 78 px e «flutter-mane» ne chiede 98 — è il «Charizard·» delle
                 foto. Lo spazio c'è perché in P-2/5 la tendina del set è andata
                 a capo, lasciando la prima riga alla ricerca e ai badge. */}
-            <div className={pokemon?.key ? "w-1/2 sm:w-1/3 shrink-0" : "flex-1"}>
+            <div className="min-w-0 min-[700px]:max-[1023px]:flex-[1.2] min-[1280px]:flex-[1.2]">
               <PokemonSearch value={pokemon?.key} onChange={handlePokemonChange} />
             </div>
             {pokemon?.key && (
               <>
-                <div className="w-full order-last sm:order-0 sm:w-auto sm:flex-1 min-w-0">
+                <div className="min-w-0 min-[700px]:max-[1023px]:flex-1 min-[1280px]:flex-1">
                   <PresetSelect team={team} index={index} currentSlug={pokemon?.key} currentSlot={pokemon} externalRev={customRev} />
-                </div>
-                <div className="flex gap-1 flex-wrap justify-end shrink-0">
-                  {data?.type?.map(typeId => {
-                    const typeName = TYPE_NAMES[typeId]
-                    return (
-                      <span
-                        key={typeId}
-                        className={`text-[10px] font-bold uppercase px-1.5 py-0.5 rounded shadow-sm ${
-                          TYPE_COLORS[typeName] || 'bg-gray-600 text-white'
-                        }`}
-                      >
-                        {t(`types.${typeName}`, { defaultValue: typeName })}
-                      </span>
-                    )
-                  })}
                 </div>
               </>
             )}
@@ -340,36 +379,22 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
                Una tendina troppo stretta NON si vede col criterio del testo
                tagliato: il browser clippa da sé l'opzione scelta e scrollWidth
                resta uguale a clientWidth. Serve la misura aggiunta in P-2/4. */
-            <div className="flex flex-col sm:flex-row gap-2 w-full">
-              <div className="w-full sm:w-1/3">
-                <AbilitySelect value={ability} abilities={data?.abilities} onChange={a => setAbility(team, index, a)} />
+            <div className="flex flex-col gap-2 w-full min-[700px]:max-[1023px]:flex-row min-[1280px]:flex-row">
+              <div className="min-w-0 min-[700px]:max-[1023px]:flex-auto min-[1280px]:flex-auto">
+                <AbilitySelect value={ability} abilities={data?.abilities} onChange={a => setAbility(team, index, a)} flags={abilityFlags} onFlagChange={(flag, val) => setAbilityFlag(team, index, flag, val)} />
               </div>
-              <div className="w-full sm:w-1/3">
-                <select
-                  className="w-full bg-gray-700 text-xs text-white rounded px-2 py-1 outline-none capitalize"
-                  aria-label={t('aria.nature')}
-                  value={nature || ''}
-                  onChange={e => setNature(team, index, e.target.value || null)}
-                >
-                  <option value="">{t('ui.nature_neutral')}</option>
-                  {NATURES.map(n => {
-                    const STAT_LABELS = ['','Atk','Def','SpA','SpD','Spe']
-                    const mod = NATURE_MODIFIERS[n]
-                    const displayName = t(`natures.${n}`, { defaultValue: n.charAt(0).toUpperCase()+n.slice(1) })
-                    const label = mod && mod[0] !== 0
-                      ? `${displayName} (+${STAT_LABELS[mod[0]]}, -${STAT_LABELS[mod[1]]})`
-                      : displayName
-                    return <option key={n} value={n}>{label}</option>
-                  })}
-                </select>
+              <div className="min-w-0 min-[700px]:max-[1023px]:flex-auto min-[1280px]:flex-auto min-[700px]:max-[1023px]:shrink-0 min-[1280px]:shrink-0">
+                <ScegliChip
+                  icona={<IconaNatura />}
+                  nome={t('aria.nature')}
+                  valore={nature ? etichettaNatura(nature) : t('ui.nature_neutral')}
+                  opzioni={[{ chiave: '', etichetta: t('ui.nature_neutral') }, ...NATURES.map(n => ({ chiave: n, etichetta: etichettaNatura(n) }))]}
+                  selezionato={nature || ''}
+                  onScegli={n => setNature(team, index, n || null)}
+                />
               </div>
-              <div className="w-full sm:w-1/3">
+              <div className="min-w-0 min-[700px]:max-[1023px]:flex-auto min-[1280px]:flex-auto">
                 <ItemSearch value={item} onChange={m => setItem(team, index, m)} />
-                {/* Gli strumenti non hanno un pannello descrittivo come le
-                    abilità: il badge va attaccato direttamente alla tendina. */}
-                {strumentoNonCalcolato(item) && (
-                  <div className="mt-1"><BadgeNonCalcolata tipo="item" /></div>
-                )}
               </div>
             </div>
           )}
@@ -380,7 +405,7 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
                una spaziatura in piu' rendeva questa riga piu' staccata di
                tutte le altre. Lo spazio dalla riga di abilita'/natura/strumento
                e' adesso lo stesso che c'e' fra quella e la ricerca sopra. */
-            <div className="flex flex-col sm:flex-row gap-2 w-full">
+            <div className="flex items-center gap-2 w-full h-9">
               {/* Prima i punti salute, poi lo stato: e' la scelta di Simone, e
                   regge da se' — la barra e' il controllo che si guarda per
                   primo quando si legge «quanto e' messo male», e lo stato e'
@@ -389,10 +414,10 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
                   proprio contenuto e i due controlli finiscono di misura
                   diversa. Con questo la riga la decide il più alto e l'altro
                   ci si allunga. */}
-              <div className="w-full sm:w-1/2 h-full">
+              <div className="min-w-0 flex-1 h-full">
                 <BarraPS ps={ps} psMax={psMax} onChange={v => setPS(team, index, v)} />
               </div>
-              <div className="w-full sm:w-1/2 h-full">
+              <div className="shrink-0">
                 <StatusSelect value={status} onChange={v => setStatus(team, index, v)} />
               </div>
             </div>
@@ -421,17 +446,15 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
               <span className="w-8 text-center">{t("report.stat")}</span>
               <span className="w-7 text-center">{t("report.base")}</span>
               <div className="flex-1 flex justify-center items-center gap-1.5">
-                <span>SP</span>
-                <span className={`text-[10px] font-bold px-1 rounded ${
-                  remaining === 0
-                    ? 'bg-yellow-500/20 text-yellow-400 border border-yellow-500/30'
-                    : 'bg-gray-700 text-gray-400'
+                <span className="text-gray-400">SP</span>
+                {/* Gli SP USATI, non i rimasti: «57/66» si legge al naturale.
+                    Il colore dice lo stato (verde pieno, ambra sopra, grigio
+                    sotto); il triangolo compare quando non sono 66. */}
+                <span className={`font-semibold tabular-nums ${
+                  { pieno: 'text-green-400', sopra: 'text-amber-300', sotto: 'text-gray-400' }[statoContatoreSP(total)]
                 }`}>
-                  {/* Mostrava `remaining`: «(0/66)» voleva dire set COMPLETO,
-                      non set vuoto. È l'unico numero dell'app che andava letto
-                      al contrario, e nessuno legge «57/66» come «57 rimasti».
-                      Ora dice gli SP USATI, che è la lettura naturale. */}
-                  ({total}/{MAX_SP_TOTAL})
+                  {total !== MAX_SP_TOTAL && <span aria-hidden="true">⚠ </span>}
+                  {total}/{MAX_SP_TOTAL}
                 </span>
               </div>
               <span className="w-8 text-center">{t("report.tot")}</span>
@@ -476,7 +499,7 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
               Costa altezza: quattro righe invece di due. È lo stesso scambio
               accettato per StatRow e per le celle della matrice — non
               nascondere l'informazione si paga in verticale. */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mt-2">
+          <div className="grid grid-cols-1 min-[700px]:max-[1023px]:grid-cols-2 min-[1280px]:grid-cols-2 gap-1.5 mt-2">
             {[0,1,2,3].map(mi => (
               <MoveSearch
                 key={mi}

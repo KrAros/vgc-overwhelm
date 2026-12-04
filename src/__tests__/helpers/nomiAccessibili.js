@@ -79,6 +79,12 @@ export function nomiAccessibili(html) {
     totali: {
       bottoni: (html.match(/<button\b/g) || []).length,
       tendine: (html.match(/<select\b/g) || []).length,
+      // Il pulsante che apre un popup fa il lavoro di una tendina: il guardiano
+      // «ci sono controlli da verificare» deve contare entrambi, o diventa rosso
+      // quando le tendine migrano ai popup. Senza popup vale come `tendine`.
+      popup: (html.match(/<button\b[^>]*\baria-haspopup=/g) || []).length,
+      scelta: (html.match(/<select\b/g) || []).length +
+        (html.match(/<button\b[^>]*\baria-haspopup=/g) || []).length,
       campi: (html.match(/<input\b/g) || []).length,
     },
   }

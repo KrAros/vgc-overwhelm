@@ -68,7 +68,7 @@ function frase(t, tipo) {
  * vede un avviso ambra e non la ragione. Il prezzo di non far saltare il
  * layout ogni volta che si cambia abilità.
  */
-export function SegnalinoNonCalcolata({ tipo = 'ability' }) {
+export function SegnalinoNonCalcolata({ tipo = 'ability', margine = true }) {
   const { t } = useTranslation()
   const testo = frase(t, tipo)
   return (
@@ -83,14 +83,14 @@ export function SegnalinoNonCalcolata({ tipo = 'ability' }) {
          `text-base` e non `text-xs`: il glifo ⚠ disegna molto più piccolo del
          suo corpo, quindi alla stessa misura del testo sembrerebbe minuscolo.
          Qui conta la parità OTTICA, non quella nominale. */
-      className="shrink-0 ml-2 h-4 flex items-center text-amber-300 text-base leading-none cursor-help"
+      className={`shrink-0 ${margine ? 'ml-2' : ''} h-4 flex items-center text-amber-300 text-base leading-none cursor-help`}
     >
       ⚠
     </span>
   )
 }
 
-export default function BadgeNonCalcolata({ tipo = 'ability' }) {
+export default function BadgeNonCalcolata({ tipo = 'ability', intero = false }) {
   const { t } = useTranslation()
 
   /**
@@ -98,6 +98,8 @@ export default function BadgeNonCalcolata({ tipo = 'ability' }) {
    * una descrizione**: lì non c'è niente a cui attaccare il segnalino. Ora sta
    * su UNA riga invece di due — `truncate` più il titolo intero — così anche
    * qui lo sbalzo si dimezza.
+   *
+   * `intero`: nel piede di un popup la frase va a capo invece di tagliarsi.
    */
   const testo = frase(t, tipo)
   return (
@@ -113,7 +115,7 @@ export default function BadgeNonCalcolata({ tipo = 'ability' }) {
           tutta, dove non ce n'è resta nel `title`. Un riquadro che dice solo
           «Non calcolata» perderebbe la ragione proprio dove è l'unico segnale
           presente — gli strumenti non hanno un pannello descrittivo. */}
-      <span className="min-w-0 truncate">
+      <span className={intero ? 'min-w-0' : 'min-w-0 truncate'}>
         <span className="font-medium">{t('gap.badge')}</span>
         {' — '}
         {t(CHIAVE_SPIEGAZIONE[tipo] ?? CHIAVE_SPIEGAZIONE.ability)}

@@ -1,17 +1,17 @@
 {
   "condizioni": {
-    "misurato": "2026-08-22",
-    "commit": "e9360f6",
+    "misurato": "2026-12-04",
+    "commit": "794bfa0",
     "lighthouse": "13.4.1",
-    "chrome": "Google Chrome 151.0.7922.137",
+    "chrome": "Google Chrome for Testing 153.0.8010.12",
     "nota": "Punteggi Lighthouse NON confrontabili fra versioni maggiori: le curve cambiano."
   },
   "controllo": {
     "descrizione": "LCP mobile / LCP desktop sullo stesso bersaglio: se ~1 lo strumento non vede il throttling",
     "bersaglio": "deploy",
-    "lcp_mobile_ms": 2227.291,
-    "lcp_desktop_ms": 490,
-    "rapporto": 4.55,
+    "lcp_mobile_ms": 1980,
+    "lcp_desktop_ms": 462,
+    "rapporto": 4.29,
     "esito": "si muove"
   },
   "misure": [
@@ -22,14 +22,14 @@
       "ripetizioni": 5,
       "categorie": {
         "performance": {
-          "mediana": 96,
-          "min": 93,
-          "max": 97
+          "mediana": 98,
+          "min": 98,
+          "max": 98
         },
         "accessibility": {
-          "mediana": 100,
-          "min": 100,
-          "max": 100
+          "mediana": 96,
+          "min": 96,
+          "max": 96
         },
         "best-practices": {
           "mediana": 100,
@@ -49,29 +49,29 @@
       },
       "metriche": {
         "first-contentful-paint": {
-          "mediana": 2152.291,
-          "min": 2010.146,
-          "max": 2388.695
+          "mediana": 1905,
+          "min": 1890.638,
+          "max": 1905
         },
         "largest-contentful-paint": {
-          "mediana": 2227.291,
-          "min": 2085.146,
-          "max": 2388.695
+          "mediana": 1980,
+          "min": 1965.638,
+          "max": 1980
         },
         "total-blocking-time": {
           "mediana": 0,
           "min": 0,
-          "max": 0
+          "max": 33
         },
         "cumulative-layout-shift": {
-          "mediana": 0.012,
+          "mediana": 0,
           "min": 0,
-          "max": 0.012
+          "max": 0
         },
         "speed-index": {
-          "mediana": 2152.291,
-          "min": 2010.146,
-          "max": 4303.453
+          "mediana": 1905,
+          "min": 1890.638,
+          "max": 1905
         }
       },
       "falliti": {
@@ -87,14 +87,9 @@
             "nodi": 0
           },
           {
-            "audit": "speed-index",
-            "peso": 10,
-            "nodi": 0
-          },
-          {
             "audit": "cache-insight",
             "peso": 0,
-            "nodi": 6
+            "nodi": 7
           },
           {
             "audit": "interactive",
@@ -116,13 +111,26 @@
             "peso": 0,
             "nodi": 2
           }
+        ],
+        "accessibility": [
+          {
+            "audit": "color-contrast",
+            "peso": 7,
+            "nodi": 1
+          },
+          {
+            "audit": "label-content-name-mismatch",
+            "peso": 0,
+            "nodi": 21
+          }
         ]
       },
       "falliti_stabili": {
-        "performance": true
+        "performance": true,
+        "accessibility": true
       },
-      "trasferito_kB": 268.8,
-      "richieste": 8
+      "trasferito_kB": 286.1,
+      "richieste": 9
     },
     {
       "bersaglio": "deploy",
@@ -136,9 +144,9 @@
           "max": 100
         },
         "accessibility": {
-          "mediana": 100,
-          "min": 100,
-          "max": 100
+          "mediana": 96,
+          "min": 96,
+          "max": 96
         },
         "best-practices": {
           "mediana": 100,
@@ -158,29 +166,29 @@
       },
       "metriche": {
         "first-contentful-paint": {
-          "mediana": 470,
-          "min": 441.175,
-          "max": 599.192
+          "mediana": 442,
+          "min": 430,
+          "max": 461
         },
         "largest-contentful-paint": {
-          "mediana": 490,
-          "min": 461.175,
-          "max": 619.192
+          "mediana": 462,
+          "min": 430,
+          "max": 481
         },
         "total-blocking-time": {
           "mediana": 0,
           "min": 0,
-          "max": 10
+          "max": 0
         },
         "cumulative-layout-shift": {
-          "mediana": 0.011,
-          "min": 0.011,
-          "max": 0.011
+          "mediana": 0,
+          "min": 0,
+          "max": 0
         },
         "speed-index": {
-          "mediana": 470,
-          "min": 455.882,
-          "max": 673.652
+          "mediana": 612.695,
+          "min": 544.945,
+          "max": 633.014
         }
       },
       "falliti": {
@@ -188,7 +196,7 @@
           {
             "audit": "cache-insight",
             "peso": 0,
-            "nodi": 6
+            "nodi": 7
           },
           {
             "audit": "network-dependency-tree-insight",
@@ -205,13 +213,26 @@
             "peso": 0,
             "nodi": 2
           }
+        ],
+        "accessibility": [
+          {
+            "audit": "color-contrast",
+            "peso": 7,
+            "nodi": 1
+          },
+          {
+            "audit": "label-content-name-mismatch",
+            "peso": 0,
+            "nodi": 1
+          }
         ]
       },
       "falliti_stabili": {
-        "performance": false
+        "performance": false,
+        "accessibility": true
       },
-      "trasferito_kB": 268.8,
-      "richieste": 8
+      "trasferito_kB": 286.1,
+      "richieste": 9
     },
     {
       "bersaglio": "locale",
@@ -220,14 +241,14 @@
       "ripetizioni": 5,
       "categorie": {
         "performance": {
-          "mediana": 94,
-          "min": 94,
-          "max": 94
+          "mediana": 93,
+          "min": 92,
+          "max": 93
         },
         "accessibility": {
-          "mediana": 100,
-          "min": 100,
-          "max": 100
+          "mediana": 96,
+          "min": 96,
+          "max": 96
         },
         "best-practices": {
           "mediana": 100,
@@ -247,33 +268,38 @@
       },
       "metriche": {
         "first-contentful-paint": {
-          "mediana": 2460.95,
-          "min": 2455.113,
-          "max": 2472.498
+          "mediana": 2487.928,
+          "min": 2480.493,
+          "max": 2508.865
         },
         "largest-contentful-paint": {
-          "mediana": 2460.95,
-          "min": 2455.113,
-          "max": 2472.498
+          "mediana": 2627.827,
+          "min": 2595.993,
+          "max": 2670.114
         },
         "total-blocking-time": {
-          "mediana": 10.5,
-          "min": 1,
-          "max": 79
+          "mediana": 75.935,
+          "min": 40.027,
+          "max": 126
         },
         "cumulative-layout-shift": {
-          "mediana": 0.012,
-          "min": 0.012,
-          "max": 0.012
+          "mediana": 0,
+          "min": 0,
+          "max": 0
         },
         "speed-index": {
-          "mediana": 2460.95,
-          "min": 2455.113,
-          "max": 2472.498
+          "mediana": 2487.928,
+          "min": 2480.493,
+          "max": 2508.865
         }
       },
       "falliti": {
         "performance": [
+          {
+            "audit": "total-blocking-time",
+            "peso": 30,
+            "nodi": 0
+          },
           {
             "audit": "largest-contentful-paint",
             "peso": 25,
@@ -288,6 +314,11 @@
             "audit": "speed-index",
             "peso": 10,
             "nodi": 0
+          },
+          {
+            "audit": "forced-reflow-insight",
+            "peso": 0,
+            "nodi": 2
           },
           {
             "audit": "interactive",
@@ -314,13 +345,26 @@
             "peso": 0,
             "nodi": 2
           }
+        ],
+        "accessibility": [
+          {
+            "audit": "color-contrast",
+            "peso": 7,
+            "nodi": 1
+          },
+          {
+            "audit": "label-content-name-mismatch",
+            "peso": 0,
+            "nodi": 21
+          }
         ]
       },
       "falliti_stabili": {
-        "performance": false
+        "performance": false,
+        "accessibility": true
       },
-      "trasferito_kB": 267.5,
-      "richieste": 8
+      "trasferito_kB": 287.7,
+      "richieste": 9
     },
     {
       "bersaglio": "locale",
@@ -334,9 +378,9 @@
           "max": 100
         },
         "accessibility": {
-          "mediana": 100,
-          "min": 100,
-          "max": 100
+          "mediana": 96,
+          "min": 96,
+          "max": 96
         },
         "best-practices": {
           "mediana": 100,
@@ -356,14 +400,14 @@
       },
       "metriche": {
         "first-contentful-paint": {
-          "mediana": 507.629,
-          "min": 501.708,
-          "max": 513.539
+          "mediana": 512.792,
+          "min": 506.314,
+          "max": 523.408
         },
         "largest-contentful-paint": {
-          "mediana": 547.629,
-          "min": 541.708,
-          "max": 553.539
+          "mediana": 538.792,
+          "min": 526.314,
+          "max": 550.489
         },
         "total-blocking-time": {
           "mediana": 0,
@@ -371,18 +415,23 @@
           "max": 0
         },
         "cumulative-layout-shift": {
-          "mediana": 0.011,
-          "min": 0.011,
-          "max": 0.011
+          "mediana": 0,
+          "min": 0,
+          "max": 0
         },
         "speed-index": {
-          "mediana": 507.629,
-          "min": 501.708,
-          "max": 513.539
+          "mediana": 512.792,
+          "min": 506.314,
+          "max": 523.408
         }
       },
       "falliti": {
         "performance": [
+          {
+            "audit": "forced-reflow-insight",
+            "peso": 0,
+            "nodi": 2
+          },
           {
             "audit": "network-dependency-tree-insight",
             "peso": 0,
@@ -398,13 +447,26 @@
             "peso": 0,
             "nodi": 2
           }
+        ],
+        "accessibility": [
+          {
+            "audit": "color-contrast",
+            "peso": 7,
+            "nodi": 1
+          },
+          {
+            "audit": "label-content-name-mismatch",
+            "peso": 0,
+            "nodi": 1
+          }
         ]
       },
       "falliti_stabili": {
-        "performance": true
+        "performance": false,
+        "accessibility": true
       },
-      "trasferito_kB": 267.5,
-      "richieste": 8
+      "trasferito_kB": 287.7,
+      "richieste": 9
     }
   ]
 }

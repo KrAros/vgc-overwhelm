@@ -80,7 +80,7 @@ export default function BarraPS({ ps, psMax, onChange }) {
   const colore = colorePS(valore, psMax)
 
   return (
-    <div className="flex items-center gap-2 w-full h-full min-h-[1.5rem]">
+    <div className="flex items-center gap-1.5 w-full h-full min-h-[1.5rem]">
       <span className="text-xs text-gray-400 shrink-0 font-medium">{t('ui.siglaPuntiSalute')}</span>
       <input
         type="number" min="1" max={psMax} value={valore}
