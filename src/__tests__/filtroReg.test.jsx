@@ -75,7 +75,9 @@ async function opzioniCon(reg) {
   const html = renderToString(
     <PresetSelect team="team1" index={0} currentSlug={SLOT.key} currentSlot={SLOT} externalRev={0} apertoIniziale />,
   )
-  return [...html.matchAll(/<button[^>]*role="option"[^>]*>([^<]*)<\/button>/g)].map(m => m[1].trim())
+  // La voce ora ha dei span dentro (etichetta «Selezionata» aria-hidden, descrizione): si legge il solo nome.
+  const testoVoce = h => h.replace(/<span aria-hidden="true"[^>]*>[^<]*<\/span>/g, '').replace(/<[^>]*>/g, '').trim()
+  return [...html.matchAll(/<button[^>]*role="option"[^>]*>([\s\S]*?)<\/button>/g)].map(m => testoVoce(m[1]))
 }
 
 describe('la reg filtra la tendina dei set', () => {

@@ -171,6 +171,7 @@
     "toxic": "Veleno grave"
   },
   "editor": {
+    "selected": "Selezionata",
     "delete_ask": "Eliminare {{name}}?",
     "delete_named": "Elimina {{name}}",
     "delete_pokemon": "Elimina Pokémon",

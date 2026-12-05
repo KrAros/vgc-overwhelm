@@ -16,7 +16,7 @@ import { statoContatoreSP } from '../../lib/contatoreSP.js'
 
 
 
-import PresetSelect, { CustomSetModal } from './PresetSelect.jsx'
+import PresetSelect from './PresetSelect.jsx'
 import StatRow from './StatRow.jsx'
 import StatusSelect from './StatusSelect.jsx'
 import BarraPS from './BarraPS.jsx'
@@ -30,30 +30,27 @@ import { psMassimi, psCorrenti } from '../../lib/psSlot.js'
 import { teamToShowdown } from '../../utils/showdownIO.js'
 // Si aprono solo con un clic: fuori dal primo scaricamento (soglia del bundle).
 const ImportModal = lazy(() => import('./Modals.jsx').then(m => ({ default: m.ImportModal })))
+const CustomSetModal = lazy(() => import('./CustomSetModal.jsx').then(m => ({ default: m.CustomSetModal })))
 const DuplicateModal = lazy(() => import('./Modals.jsx').then(m => ({ default: m.DuplicateModal })))
 
 // ─── PokemonPanel ─────────────────────────────────────────────────────────────
 
 export default function PokemonPanel({ team, index, tailwindActive = false }) {
   const { t } = useTranslation()
-  const etichettaNatura = (n) => {
-    const STAT_LABELS = ['', 'Atk', 'Def', 'SpA', 'SpD', 'Spe']
-    const mod = NATURE_MODIFIERS[n]
-    const nome = t(`natures.${n}`, { defaultValue: n.charAt(0).toUpperCase() + n.slice(1) })
-    return mod && mod[0] !== 0 ? `${nome} (+${STAT_LABELS[mod[0]]}, -${STAT_LABELS[mod[1]]})` : nome
-  }
+  const STAT_LABELS = ['', 'Atk', 'Def', 'SpA', 'SpD', 'Spe']
+  const nomeNatura = (n) => t(`natures.${n}`, { defaultValue: n.charAt(0).toUpperCase() + n.slice(1) })
+  const modNatura = (n) => { const m = NATURE_MODIFIERS[n]; return m && m[0] !== 0 ? m : null }
+  const etichettaNatura = (n) => { const m = modNatura(n); return m ? `${nomeNatura(n)} (+${STAT_LABELS[m[0]]}, -${STAT_LABELS[m[1]]})` : nomeNatura(n) }
   // Versione colorata (rosso sale, blu scende) per la parte visibile; il nome accessibile resta quello testuale.
   const nodoNatura = (n) => {
-    const STAT_LABELS = ['', 'Atk', 'Def', 'SpA', 'SpD', 'Spe']
-    const mod = NATURE_MODIFIERS[n]
-    const nome = t(`natures.${n}`, { defaultValue: n.charAt(0).toUpperCase() + n.slice(1) })
-    return mod && mod[0] !== 0 ? (
+    const m = modNatura(n)
+    return m ? (
       <>
-        <span className="min-w-0 truncate">{nome}</span>
-        <span className="shrink-0 text-red-400">+{STAT_LABELS[mod[0]]}</span>
-        <span className="shrink-0 text-blue-400">−{STAT_LABELS[mod[1]]}</span>
+        <span className="min-w-0 truncate">{nomeNatura(n)}</span>
+        <span className="shrink-0 text-red-400">+{STAT_LABELS[m[0]]}</span>
+        <span className="shrink-0 text-blue-400">−{STAT_LABELS[m[1]]}</span>
       </>
-    ) : nome
+    ) : nomeNatura(n)
   }
   const pokemon        = useCalcStore(s => s[team][index])
   const level          = useCalcStore(s => s.level)
@@ -269,12 +266,14 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
         <Suspense fallback={null}><DuplicateModal team={team} sourceIndex={index} onClose={() => setShowDuplicate(false)} /></Suspense>
       )}
       {showCustomModal && data && pokemon?.key && (
-        <CustomSetModal
-          slug={pokemon.key}
-          currentSlot={pokemon}
-          onClose={() => setShowCustomModal(false)}
-          onChanged={() => setCustomRev(r => r + 1)}
-        />
+        <Suspense fallback={null}>
+          <CustomSetModal
+            slug={pokemon.key}
+            currentSlot={pokemon}
+            onClose={() => setShowCustomModal(false)}
+            onChanged={() => setCustomRev(r => r + 1)}
+          />
+        </Suspense>
       )}
 
       <div className="flex gap-3 mb-3">

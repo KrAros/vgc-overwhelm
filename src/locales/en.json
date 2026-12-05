@@ -171,6 +171,7 @@
     "toxic": "Toxic"
   },
   "editor": {
+    "selected": "Selected",
     "delete_ask": "Delete {{name}}?",
     "delete_named": "Delete {{name}}",
     "delete_pokemon": "Delete Pokémon",

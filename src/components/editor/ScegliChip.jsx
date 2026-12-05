@@ -2,6 +2,7 @@
 // Copyright (C) 2026 KrAros
 
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import Chip from './Chip.jsx'
 import Popup from './Popup.jsx'
 
@@ -26,6 +27,7 @@ import Popup from './Popup.jsx'
  * popup già aperto per leggerne le voci.
  */
 export default function ScegliChip({ icona, nome, valore, opzioni = [], selezionato, onScegli, filtra, suggerimento, extra, apertoIniziale = false, compatto = false, avviso = null, destra = null, piede = null, anteprima = null, scegliEtichetta = '', sopra = false, valoreNodo = null, frecciaSempre = false, svuota = '' }) {
+  const { t } = useTranslation()
   const [aperto, setAperto] = useState(apertoIniziale)
   const [query, setQuery] = useState('')
   const [evidenziata, setEvidenziata] = useState(null)
@@ -41,6 +43,7 @@ export default function ScegliChip({ icona, nome, valore, opzioni = [], selezion
   }, [aperto])
 
   const chiudi = () => { setAperto(false); setQuery(''); setEvidenziata(null) }
+  const sel = (o) => o.chiave === (anteprima ? (evidenziata ?? selezionato) : selezionato)
   const voci = filtra ? filtra(query) : opzioni
 
   return (
@@ -66,12 +69,19 @@ export default function ScegliChip({ icona, nome, valore, opzioni = [], selezion
               key={o.chiave}
               type="button"
               role="option"
-              aria-selected={o.chiave === (anteprima ? (evidenziata ?? selezionato) : selezionato)}
+              aria-selected={sel(o)}
               data-valore={o.chiave}
               onClick={() => { if (anteprima) setEvidenziata(o.chiave); else { onScegli(o.chiave); chiudi() } }}
               className="grid min-h-11 w-full grid-cols-[24px_1fr] items-center gap-2.5 rounded-lg border border-transparent p-2.5 text-left text-sm font-semibold text-gray-200 capitalize hover:bg-white/6 focus-visible:bg-white/6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal-400 aria-selected:border-teal-400/55 aria-selected:bg-teal-400/8 before:grid before:size-5 before:place-items-center before:rounded-full before:border-[1.5px] before:border-gray-600 before:text-xs before:font-bold before:text-transparent before:content-['✓'] aria-selected:before:border-teal-400 aria-selected:before:bg-teal-400 aria-selected:before:text-[#06231f]"
             >
-              {o.etichetta}
+              <span className="min-w-0">
+                <span className="flex items-center gap-1.5">
+                  {o.etichetta}
+                  {/* Il nome accessibile resta quello della voce: aria-selected dice già «selezionata». */}
+                  {sel(o) && <span aria-hidden="true" className="ml-auto shrink-0 rounded-full bg-teal-400/15 px-2 py-0.5 text-xs font-semibold text-teal-300 normal-case">{t('editor.selected')}</span>}
+                </span>
+                {o.descrizione && <span className="mt-0.5 line-clamp-2 block text-[13px] font-normal text-gray-400 normal-case">{o.descrizione}</span>}
+              </span>
             </button>
           ))}
         </div>

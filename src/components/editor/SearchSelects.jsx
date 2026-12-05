@@ -288,17 +288,20 @@ export function ItemSearch({ value, onChange }) {
 // ─── AbilitySelect ────────────────────────────────────────────────────────────
 
 export function AbilitySelect({ value, abilities, onChange, flags = {}, onFlagChange }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const options = abilities && abilities.length > 0 ? abilities : (value ? [value] : [])
   const nc = abilitaNonCalcolata(value)
   const flag = value && onFlagChange ? flagLevetta(normalizeAbilityKey(value)) : null
-  const etichetta = (a) => t(`abilities.${a.toLowerCase().replace(/ /g, '-')}`, { defaultValue: a.replace(/-/g, ' ') })
+  const chiave = (a) => a.toLowerCase().replace(/ /g, '-')
+  const etichetta = (a) => t(`abilities.${chiave(a)}`, { defaultValue: a.replace(/-/g, ' ') })
+  // Descrizione solo dove la traduzione esiste: mai un testo di ripiego.
+  const descrizione = (a) => i18n.exists(`abilities_desc.${chiave(a)}`) ? t(`abilities_desc.${chiave(a)}`) : undefined
   return (
     <ScegliChip
       icona={<IconaAbilita />}
       nome={t('aria.ability')}
       valore={value ? etichetta(value) : ''}
-      opzioni={options.map(a => ({ chiave: a, etichetta: etichetta(a) }))}
+      opzioni={options.map(a => ({ chiave: a, etichetta: etichetta(a), descrizione: descrizione(a) }))}
       selezionato={value}
       onScegli={onChange}
       extra={flag ? 'pr-12' : ''}
