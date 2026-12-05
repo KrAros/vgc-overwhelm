@@ -268,29 +268,6 @@ describe('Tera Shell vuole la vita piena', () => {
       .toBe(0.5)
   })
 
-  it('e l\'interfaccia la levetta la mostra davvero', () => {
-    // ─── IL CANCELLO SENZA LA MANIGLIA ─────────────────────────────────
-    //
-    // Il cancello nel motore e la levetta nell'interfaccia sono due metà
-    // della stessa cosa, e stanno in due file. Togliendo `tera-shell` dalla
-    // condizione di `AbilityFlags.jsx` il calcolo resterebbe giusto e
-    // nessuno potrebbe più metterlo a false: una condizione vera che
-    // l'utente non può toccare — cioè il difetto di partenza, al contrario.
-    //
-    // Provato togliendola: tutta la suite dell'editor restava verde. Questo
-    // caso è la ragione per cui adesso non resta.
-    //
-    // Guarda il sorgente perché ciò che sorveglia È una proprietà del
-    // sorgente, come `riquadroAbilita.test.js`.
-    const sorgente = fs.readFileSync(
-      path.join(RADICE, 'src/components/editor/AbilityFlags.jsx'), 'utf8')
-    const riga = sorgente.split('\n').find(r => r.includes("key === 'multiscale'"))
-    expect(riga, 'il ramo della vita piena non c\'è più').toBeTruthy()
-    for (const chiave of ['multiscale', 'shadow-shield', 'tera-shell']) {
-      expect(riga, `${chiave} non passa dalla levetta della vita piena`).toContain(chiave)
-    }
-  })
-
   it('la levetta è la stessa di Multiscale, e non è un riuso pigro', () => {
     // Porta il nome della prima abilità che l'ha avuta, ma la domanda che pone
     // è «questo Pokémon è a vita piena?» — la stessa per tutt'e tre. L'harness

@@ -33,9 +33,14 @@ describe('levetta sul chip', () => {
     expect(chip('levitate')).not.toMatch(/role="switch"/)
   })
 
-  it('il riquadro non ha più bottoni', () => {
+  it('sotto il chip resta solo il contatore di Supreme Overlord: sei pulsanti', () => {
     const html = renderToStaticMarkup(
-      <AbilityFlags ability="flash-fire" flags={{}} onFlagChange={() => {}} moves={[]} />)
-    expect(html).not.toMatch(/<button/)
+      <AbilityFlags ability="supreme-overlord" flags={{ supremeOverlordKOs: 3 }} onFlagChange={() => {}} />)
+    expect(html.match(/<button/g)).toHaveLength(6)
+  })
+
+  it.each(['flash-fire', 'drought', 'intimidate'])('%s: niente riquadro', (a) => {
+    expect(renderToStaticMarkup(
+      <AbilityFlags ability={a} flags={{}} onFlagChange={() => {}} />)).toBe('')
   })
 })

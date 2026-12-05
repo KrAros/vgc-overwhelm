@@ -388,15 +388,8 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
           {data && ability && (
             <AbilityFlags
               ability={ability}
-              moves={pokemon?.moves}
-              /* Multiscale e le cinque a vita bassa non hanno piu' una levetta
-                 propria: il loro riquadro legge questo numero. */
-              ps={ps}
-              psMax={psMax}
               flags={abilityFlags}
-              opponentHasIntimidateActive={opponentHasIntimidateActive}
               onFlagChange={(flag, val) => setAbilityFlag(team, index, flag, val)}
-              weather={weather}
             />
           )}
         </div>
