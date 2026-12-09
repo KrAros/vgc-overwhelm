@@ -20,7 +20,7 @@ import Popup from './Popup.jsx'
  * dello strumento: dentro un <button> i figli perdono il proprio ruolo e il
  * nome accessibile non lo leggerebbe nessuno. `destra`: controllo a destra del chip (la levetta dell'abilità), fuori dal bottone per lo stesso motivo. `piede`: testo in fondo al popup.
  * `compatto`: sotto 700 px mostra solo l'icona (il nome accessibile resta intero).
- * `anteprima(chiave)`: con questa, un clic su una voce la evidenzia e mostra l'anteprima col pulsante `scegliEtichetta`; si sceglie solo da lì.
+ * `anteprima(chiave)`: con questa, un clic su una voce la evidenzia (resta solo lei nell'elenco; un altro clic su di lei o una nuova ricerca riapre l'elenco) e mostra l'anteprima col pulsante `scegliEtichetta`; si sceglie solo da lì.
  * `svuota`: etichetta del pulsante in fondo al popup che chiama `onScegli(null)` (la mossa non ha la X sul chip).
  * `valoreNodo`/`frecciaSempre`: vanno al Chip. Una voce può avere `etichetta` a nodo (natura colorata).
  * `titolo`: intestazione del popup se diversa dal nome accessibile (lo stato: «Stato»). `tagMasc`: il tag della voce scelta al maschile.
@@ -47,7 +47,9 @@ export default function ScegliChip({ icona, nome, valore, opzioni = [], selezion
 
   const chiudi = () => { setAperto(false); setQuery(''); setEvidenziata(null) }
   const sel = (o) => o.chiave === (anteprima ? (evidenziata ?? selezionato) : selezionato)
-  const voci = filtra ? filtra(query) : opzioni
+  const tutte = filtra ? filtra(query) : opzioni
+  // Con l'anteprima, scelta una voce resta solo quella (un nuovo clic o una nuova ricerca riapre l'elenco).
+  const voci = anteprima && evidenziata ? tutte.filter((o) => o.chiave === evidenziata) : tutte
 
   return (
     <div ref={rif} className="relative min-w-0">
@@ -63,7 +65,7 @@ export default function ScegliChip({ icona, nome, valore, opzioni = [], selezion
             aria-label={suggerimento}
             placeholder={suggerimento}
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => { setQuery(e.target.value); setEvidenziata(null) }}
           />
           </label>
         )}
@@ -77,15 +79,17 @@ export default function ScegliChip({ icona, nome, valore, opzioni = [], selezion
               role="option"
               aria-selected={sel(o)}
               data-valore={o.chiave}
-              onClick={() => { if (anteprima) setEvidenziata(o.chiave); else { onScegli(o.chiave); chiudi() } }}
-              className="grid min-h-11 w-full grid-cols-[24px_1fr] items-start gap-2.5 rounded-lg border border-transparent p-2.5 text-left text-sm leading-[1.4] text-gray-200 hover:bg-white/6 focus-visible:bg-white/6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal-400 aria-selected:border-teal-400/55 aria-selected:bg-teal-400/8 before:mt-px before:grid before:size-5 before:place-items-center before:rounded-full before:border-[1.5px] before:border-gray-600 before:text-xs before:font-bold before:text-transparent before:content-['✓'] aria-selected:before:border-teal-400 aria-selected:before:bg-teal-400 aria-selected:before:text-[#06231f]"
+              onClick={() => { if (anteprima) setEvidenziata(evidenziata === o.chiave ? null : o.chiave); else { onScegli(o.chiave); chiudi() } }}
+              className="mx-1.5 grid min-h-11 w-[calc(100%-12px)] grid-cols-[24px_1fr] items-start gap-2.5 rounded-lg border border-transparent p-2.5 text-left text-sm leading-[1.4] text-gray-200 hover:bg-white/6 focus-visible:bg-white/6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal-400 aria-selected:border-teal-400/55 aria-selected:bg-teal-400/8 before:grid before:size-5 before:place-items-center before:rounded-full before:border-[1.5px] before:border-gray-600 before:text-xs before:font-bold before:text-transparent before:content-['✓'] aria-selected:before:border-teal-400 aria-selected:before:bg-teal-400 aria-selected:before:text-[#06231f]"
             >
               <span className="min-w-0">
-                {o.icona && <span className="[&>svg]:mr-1.5 [&>svg]:inline [&>svg]:align-[-3px]">{o.icona}</span>}
-                <span className="font-semibold capitalize">{o.etichetta}</span>
-                {o.effetto && <> <span className="ml-2 text-[13px] font-normal normal-case">{o.effetto}</span></>}
-                {/* Il nome accessibile resta quello della voce: aria-selected dice già «selezionata». */}
-                {sel(o) && <span aria-hidden="true" className="ml-2 inline-block rounded-full border border-[#2dd4bf66] px-2 align-[1px] text-xs leading-[1.4] font-semibold text-teal-400 normal-case">{t(tagMasc ? 'editor.selected_m' : 'editor.selected')}</span>}
+                <span className="flex min-h-5 flex-wrap items-center gap-x-2">
+                  {o.icona && <span className="[&>svg]:block">{o.icona}</span>}
+                  <span className="font-semibold capitalize">{o.etichetta}</span>
+                  {o.effetto && <span className="text-[13px] font-normal normal-case">{o.effetto}</span>}
+                  {/* Il nome accessibile resta quello della voce: aria-selected dice già «selezionata». */}
+                  {sel(o) && <span aria-hidden="true" className="inline-block rounded-full border border-[#2dd4bf66] px-2 text-xs leading-[1.4] font-semibold text-teal-400 normal-case">{t(tagMasc ? 'editor.selected_m' : 'editor.selected')}</span>}
+                </span>
                 {o.descrizione && <span className="mt-0.5 block text-[13px] font-normal text-gray-400 normal-case">{o.descrizione}</span>}
               </span>
             </button>
