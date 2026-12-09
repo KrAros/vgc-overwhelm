@@ -57,6 +57,8 @@ export default function StatusSelect({ value, onChange }) {
       valore={t(`statuses.${stato}`)}
       titolo={t('editor.status_title')}
       tagMasc
+      popupDestra
+      elencoLibero
       opzioni={STATI.map(s => ({ chiave: s, etichetta: t(`statuses.${s}`), descrizione: t(`statuses_desc.${s}`), icona: <IconaStatoVoce stato={s} /> }))}
       selezionato={stato}
       onScegli={s => onChange(s === 'healthy' ? null : s)}

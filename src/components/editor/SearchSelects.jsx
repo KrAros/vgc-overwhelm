@@ -207,7 +207,7 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
   }
 
   return (
-    <div className="flex items-center gap-1.5 h-9">
+    <div className="flex items-center gap-2 h-9">
       <div className="relative min-w-0 flex-1">
         <ScegliChip
           icona={<IconaCategoria categoria={moveDetails?.category ?? 2} />}
@@ -230,10 +230,10 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
       {moveDetails && (
         <>
           <span className="sr-only">{t(`editor.cat_${moveDetails.category}`)}</span>
-          <span className="text-xs font-mono font-bold text-gray-300 text-right w-7 shrink-0">
+          <span className="text-sm font-semibold tabular-nums text-gray-200 text-right w-[34px] shrink-0">
             {displayBP && displayBP > 0 ? displayBP : '—'}
           </span>
-          <span className={`text-[10px] font-bold uppercase text-center py-0.5 rounded-[3px] shrink-0 w-[88px] truncate ${
+          <span className={`inline-flex h-5 items-center justify-center text-xs font-semibold uppercase rounded shrink-0 w-[88px] truncate ${
             TYPE_COLORS[TYPE_NAMES[displayType]] || 'bg-gray-600 text-white'
           }`}>
             {nomeTipo(displayType)}
@@ -255,7 +255,7 @@ export function ItemSearch({ value, onChange }) {
   const filtra = (q) => q.length >= 2
     ? ALL_ITEMS.filter(i => corrisponde(i, q.toLowerCase(), 'items')).slice(0, 20)
         .map(i => ({ chiave: i, etichetta: nomeStrumento(t, i) }))
-    : []
+    : value ? [{ chiave: value, etichetta: nomeStrumento(t, value) }] : [] // a campo vuoto resta visibile lo strumento scelto, come nel mockup
   return (
     <div className="relative">
       <ScegliChip
@@ -287,7 +287,7 @@ export function ItemSearch({ value, onChange }) {
 
 // ─── AbilitySelect ────────────────────────────────────────────────────────────
 
-export function AbilitySelect({ value, abilities, onChange, flags = {}, onFlagChange }) {
+export function AbilitySelect({ specie, value, abilities, onChange, flags = {}, onFlagChange }) {
   const { t, i18n } = useTranslation()
   const options = abilities && abilities.length > 0 ? abilities : (value ? [value] : [])
   const nc = abilitaNonCalcolata(value)
@@ -300,6 +300,7 @@ export function AbilitySelect({ value, abilities, onChange, flags = {}, onFlagCh
     <ScegliChip
       icona={<IconaAbilita />}
       nome={t('aria.ability')}
+      titolo={specie ? t('editor.ability_of', { name: specie }) : null}
       valore={value ? etichetta(value) : ''}
       opzioni={options.map(a => ({ chiave: a, etichetta: etichetta(a), descrizione: descrizione(a) }))}
       selezionato={value}

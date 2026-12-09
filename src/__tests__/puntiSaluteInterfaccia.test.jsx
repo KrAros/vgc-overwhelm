@@ -464,7 +464,7 @@ describe('la potenza scritta accanto alla mossa', () => {
   // arriva sullo schermo, e lo zero diventa un trattino.
   const rendi = (move, slot) => renderToStaticMarkup(
     <MoveSearch value={move} onChange={() => {}} placeholder="" slot={slot} />)
-  const potenza = (html) => html.match(/font-mono[^>]*>([^<]+)</)?.[1]
+  const potenza = (html) => html.match(/tabular-nums[^>]*>([^<]+)</)?.[1]
 
   it.each([
     ['eruption',  slot({ key: 'torkoal', ps: 87 })],

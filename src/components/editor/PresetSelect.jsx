@@ -177,6 +177,7 @@ export default function PresetSelect({ team, index, currentSlug, currentSlot, ex
     <ScegliChip
       icona={<IconaSet />}
       nome={t('aria.preset')}
+      larghezza={320}
       valore={scelta.etichetta}
       opzioni={voci}
       selezionato={selected}
