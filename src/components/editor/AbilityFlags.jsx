@@ -43,7 +43,7 @@ export default function AbilityFlags({ ability, flags, onFlagChange }) {
             key={n}
             type="button"
             onClick={() => onFlagChange('supremeOverlordKOs', n)}
-            className={`w-5 h-5 rounded text-[10px] font-bold transition-colors ${
+            className={`w-5 h-5 rounded text-xs font-bold transition-colors ${
               kos === n ? 'bg-green-500 text-white' : 'bg-gray-700 text-gray-400 hover:bg-gray-600'
             }`}
           >

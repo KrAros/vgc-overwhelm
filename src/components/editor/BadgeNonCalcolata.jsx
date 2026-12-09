@@ -104,7 +104,7 @@ export default function BadgeNonCalcolata({ tipo = 'ability', intero = false }) 
   const testo = frase(t, tipo)
   return (
     <div
-      className="flex items-center gap-1.5 text-[11px] leading-snug text-amber-200
+      className="flex items-center gap-1.5 text-xs leading-snug text-amber-200
                  bg-amber-500/10 border border-amber-500/25 rounded px-2 py-1"
       role="note"
       title={testo}

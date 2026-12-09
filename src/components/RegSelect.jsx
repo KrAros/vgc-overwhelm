@@ -64,7 +64,7 @@ export default function RegSelect() {
          Il testo che avanza si vede aprendo la tendina, che sul telefono e'
          il selettore di sistema a tutto schermo — quindi non si perde niente,
          si sposta soltanto dove c'e' spazio. */
-      className="w-18 min-[480px]:w-auto text-[11px] font-bold px-2 py-1 rounded border border-gray-700 hover:border-gray-500 bg-gray-900 text-gray-300 hover:text-white transition-colors cursor-pointer"
+      className="w-18 min-[480px]:w-auto text-xs font-bold px-2 py-1 rounded border border-gray-700 hover:border-gray-500 bg-gray-900 text-gray-300 hover:text-white transition-colors cursor-pointer"
     >
       <option value={TUTTE}>{t('ui.reg_all')}</option>
       {/* ─── DALLA PIU' RECENTE ALLA PIU' VECCHIA ───────────────────────────

@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import useCalcStore, { encodeTeamsToURL } from '../store/useCalcStore'
 import useFieldState from '../hooks/useFieldState'
+import FinestraModale from './FinestraModale'
 import { parseShowdownPaste, teamToShowdown, findMoveKey } from '../utils/showdownIO'
 import { spriteUrl, fallbackSpriteUrl } from '../utils/sprite'
 import pokemonData from '../data/pokemon.json'
@@ -191,12 +192,7 @@ function TeamLibraryModal({ onClose, team1, team2, setTeam }) {
   }
 
   return (
-    // Overlay
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
-      onClick={e => { if (e.target === e.currentTarget) onClose() }}
-    >
-      <div className="relative bg-gray-900 border border-gray-700 rounded-2xl shadow-2xl w-full max-w-lg mx-3 max-h-[85vh] flex flex-col">
+    <FinestraModale nome={t('ui.team_library')} onChiudi={onClose}>
 
         {/* Header modal */}
         <div className="flex items-center justify-between px-4 pt-4 pb-3 border-b border-gray-700/60 shrink-0">
@@ -205,7 +201,7 @@ function TeamLibraryModal({ onClose, team1, team2, setTeam }) {
             {t('ui.team_library')}
           </span>
           {feedback && <span className="text-xs text-green-400">{feedback}</span>}
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-200 text-lg leading-none">✕</button>
+          <button type="button" aria-label={t('ui.close')} onClick={onClose} className="-my-2 -mr-2 grid size-11 place-items-center rounded-lg text-gray-400 hover:text-gray-200 text-lg leading-none">✕</button>
         </div>
 
         <div className="overflow-y-auto flex-1 p-4 space-y-4">
@@ -213,9 +209,11 @@ function TeamLibraryModal({ onClose, team1, team2, setTeam }) {
           {/* ── SEZIONE SALVA ─────────────────────────────────────── */}
           <div className="space-y-2">
             {/* Salva Team 1 */}
+            <label htmlFor="nome-team1" className="block text-xs text-gray-400">{t('ui.team_library_label_t1')}</label>
             <div className="flex gap-2 items-start">
               <input
-                className="flex-1 bg-gray-800 text-gray-200 text-xs rounded px-2 py-1.5 border border-gray-600 outline-none focus:border-teal-500 placeholder-gray-500"
+                id="nome-team1" data-autofocus
+                className="flex-1 bg-gray-800 text-gray-200 text-xs rounded px-2 py-1.5 border border-gray-600 focus:border-teal-500 placeholder-gray-500"
                 placeholder={t('ui.team_library_name')}
                 maxLength={40}
                 value={nameT1}
@@ -231,9 +229,11 @@ function TeamLibraryModal({ onClose, team1, team2, setTeam }) {
             {errorT1 && <p className="text-xs text-red-400">{errorT1}</p>}
 
             {/* Salva Team 2 */}
+            <label htmlFor="nome-team2" className="block text-xs text-gray-400">{t('ui.team_library_label_t2')}</label>
             <div className="flex gap-2 items-start">
               <input
-                className="flex-1 bg-gray-800 text-gray-200 text-xs rounded px-2 py-1.5 border border-gray-600 outline-none focus:border-teal-500 placeholder-gray-500"
+                id="nome-team2"
+                className="flex-1 bg-gray-800 text-gray-200 text-xs rounded px-2 py-1.5 border border-gray-600 focus:border-teal-500 placeholder-gray-500"
                 placeholder={t('ui.team_library_name')}
                 maxLength={40}
                 value={nameT2}
@@ -265,24 +265,24 @@ function TeamLibraryModal({ onClose, team1, team2, setTeam }) {
                   <div className="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
                     <div>
                       <span className="text-xs font-medium text-gray-200">{entry.name}</span>
-                      <span className="text-[10px] text-gray-400 ml-2">{formatDate(entry.savedAt)}</span>
+                      <span className="text-xs text-gray-400 ml-2">{formatDate(entry.savedAt)}</span>
                     </div>
                     <div className="flex items-center gap-1 shrink-0">
                       <button
                         onClick={e => { e.stopPropagation(); loadTeam(entry, 'team1') }}
-                        className="text-[10px] px-2 py-1 rounded bg-gray-700 hover:bg-teal-900/60 border border-gray-600 text-teal-300 whitespace-nowrap"
+                        className="text-xs px-2 py-1 rounded bg-gray-700 hover:bg-teal-900/60 border border-gray-600 text-teal-300 whitespace-nowrap"
                       >
                         {t('ui.team_library_load_t1')}
                       </button>
                       <button
                         onClick={e => { e.stopPropagation(); loadTeam(entry, 'team2') }}
-                        className="text-[10px] px-2 py-1 rounded bg-gray-700 hover:bg-teal-900/60 border border-gray-600 text-teal-300 whitespace-nowrap"
+                        className="text-xs px-2 py-1 rounded bg-gray-700 hover:bg-teal-900/60 border border-gray-600 text-teal-300 whitespace-nowrap"
                       >
                         {t('ui.team_library_load_t2')}
                       </button>
                       <button
                         onClick={e => { e.stopPropagation(); deleteTeam(entry.id) }}
-                        className={`text-[10px] px-2 py-1 rounded border transition-colors ${
+                        className={`text-xs px-2 py-1 rounded border transition-colors ${
                           deleteConfirm === entry.id
                             ? 'bg-red-700 border-red-500 text-white'
                             : 'bg-gray-700 hover:bg-red-900/50 border-gray-600 text-red-400'
@@ -305,8 +305,7 @@ function TeamLibraryModal({ onClose, team1, team2, setTeam }) {
             </div>
           )}
         </div>
-      </div>
-    </div>
+    </FinestraModale>
   )
 }
 
@@ -333,6 +332,7 @@ export default function ControlBar() {
   const toggleModifier   = useCalcStore(s => s.toggleModifier)
   const toggleShowKoOnly = useCalcStore(s => s.toggleShowKoOnly)
   const setTeam          = useCalcStore(s => s.setTeam)
+  const richiestaImport  = useCalcStore(s => s.richiestaImport)
 
   // mode: null | 'import1' | 'import2' — controlla quale pannello import è aperto
   const [mode, setMode]             = useState(null)
@@ -340,6 +340,7 @@ export default function ControlBar() {
   const [warnings, setWarnings]     = useState([])
   const [feedback, setFeedback]     = useState('')
   const [showLibrary, setShowLibrary] = useState(false)
+  const [daSvuotare, setDaSvuotare] = useState(null)
 
   // Tab dentro il pannello import: 'showdown' | 'names'
   const [importTab, setImportTab]   = useState('showdown')
@@ -438,6 +439,14 @@ export default function ControlBar() {
     )
   }
 
+  // Svuotare è distruttivo e non si annulla: se la squadra ha Pokémon si chiede
+  // conferma nominando squadra e quanti se ne perdono; vuota, si svuota e basta.
+  function richiediSvuota(targetTeam) {
+    const n = (targetTeam === 'team1' ? team1 : team2).filter(s => s?.key).length
+    if (n === 0) handleReset(targetTeam)
+    else setDaSvuotare(targetTeam)
+  }
+
   function handleReset(targetTeam) {
     setTeam(targetTeam, Array(6).fill(null))
     flash(t('ui.team_cleared', { n: targetTeam === 'team1' ? 1 : 2 }))
@@ -449,6 +458,17 @@ export default function ControlBar() {
     const encoded = encodeTeamsToURL(team1, team2, campo)
     const url = window.location.origin + window.location.pathname + `?share=${encoded}`
     navigator.clipboard.writeText(url).then(() => flash(t('ui.link_copied')))
+  }
+
+  // La matrice vuota chiede di aprire Importa: si apre (senza richiudere) cambiando
+  // lo stato durante il render, come React consiglia quando dipende da un valore dello store.
+  const [tsImport, setTsImport] = useState(null)
+  if (richiestaImport && richiestaImport.ts !== tsImport) {
+    setTsImport(richiestaImport.ts)
+    setMode(richiestaImport.mode)
+    setWarnings([])
+    setNamesResults([])
+    setImportTab('showdown')
   }
 
   function openImport(newMode) {
@@ -592,7 +612,7 @@ export default function ControlBar() {
                     di essi, e quando la fila andava a capo finiva staccata dal
                     gruppo che nomina. Centrata dice «questo riquadro è di
                     Team n» invece di «il primo bottone si chiama Team n». */}
-                <div className="text-[10px] text-gray-400 uppercase tracking-[0.15em] font-semibold text-center">{nome}</div>
+                <div className="text-xs text-gray-400 uppercase tracking-[0.15em] font-semibold text-center">{nome}</div>
                 <div className="flex items-center justify-center gap-1 flex-wrap">
                   {MODS_DESKTOP.map(m => (
                     <ModBtn key={m.mod} label={m.label}
@@ -616,7 +636,7 @@ export default function ControlBar() {
                     <IconExport /><span>{t('ui.export')}</span>
                   </button>
                   <button type="button" aria-label={`${t('ui.clear')} — ${nome}`}
-                    onClick={() => handleReset(squadra)} className={btnReset}>
+                    onClick={() => richiediSvuota(squadra)} className={btnReset}>
                     <IconReset /><span>{t('ui.clear')}</span>
                   </button>
                 </div>
@@ -644,7 +664,7 @@ export default function ControlBar() {
         <div className="sm:hidden space-y-2.5">
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <span className="text-[10px] text-gray-400 uppercase tracking-[0.15em] font-semibold">Team 1</span>
+              <span className="text-xs text-gray-400 uppercase tracking-[0.15em] font-semibold">Team 1</span>
               {/* aria-label sui bottoni icona di questo ramo `sm:hidden`.
                   Il gemello desktop (righe ~518-549) rende le stesse azioni
                   con <IconImport /><span>{t('ui.import')}</span>: lì il testo
@@ -654,15 +674,15 @@ export default function ControlBar() {
               <div className="flex gap-1">
                 <button type="button" aria-label={t('ui.import')}
                   onClick={() => openImport('import1')}
-                  className={`${mode === 'import1' ? 'text-teal-300 border-teal-600 bg-teal-900/40' : 'text-gray-400 border-gray-600 bg-gray-700/40'} text-[10px] px-3 py-2.5 rounded border`}>
+                  className={`${mode === 'import1' ? 'text-teal-300 border-teal-600 bg-teal-900/40' : 'text-gray-400 border-gray-600 bg-gray-700/40'} text-xs px-3 py-2.5 rounded border`}>
                   <IconImport />
                 </button>
                 <button type="button" aria-label={t('ui.export')} onClick={() => handleExport('team1')}
-                  className="text-[10px] px-3 py-2.5 rounded border text-gray-400 border-gray-600 bg-gray-700/40">
+                  className="text-xs px-3 py-2.5 rounded border text-gray-400 border-gray-600 bg-gray-700/40">
                   <IconExport />
                 </button>
-                <button type="button" aria-label={t('ui.clear')} onClick={() => handleReset('team1')}
-                  className="text-[10px] px-3 py-2.5 rounded border text-red-400 border-red-900/40 bg-red-950/20">
+                <button type="button" aria-label={t('ui.clear')} onClick={() => richiediSvuota('team1')}
+                  className="text-xs px-3 py-2.5 rounded border text-red-400 border-red-900/40 bg-red-950/20">
                   <IconReset />
                 </button>
               </div>
@@ -680,19 +700,19 @@ export default function ControlBar() {
 
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <span className="text-[10px] text-gray-400 uppercase tracking-[0.15em] font-semibold">Team 2</span>
+              <span className="text-xs text-gray-400 uppercase tracking-[0.15em] font-semibold">Team 2</span>
               <div className="flex gap-1">
                 <button type="button" aria-label={t('ui.import')}
                   onClick={() => openImport('import2')}
-                  className={`${mode === 'import2' ? 'text-teal-300 border-teal-600 bg-teal-900/40' : 'text-gray-400 border-gray-600 bg-gray-700/40'} text-[10px] px-3 py-2.5 rounded border`}>
+                  className={`${mode === 'import2' ? 'text-teal-300 border-teal-600 bg-teal-900/40' : 'text-gray-400 border-gray-600 bg-gray-700/40'} text-xs px-3 py-2.5 rounded border`}>
                   <IconImport />
                 </button>
                 <button type="button" aria-label={t('ui.export')} onClick={() => handleExport('team2')}
-                  className="text-[10px] px-3 py-2.5 rounded border text-gray-400 border-gray-600 bg-gray-700/40">
+                  className="text-xs px-3 py-2.5 rounded border text-gray-400 border-gray-600 bg-gray-700/40">
                   <IconExport />
                 </button>
-                <button type="button" aria-label={t('ui.clear')} onClick={() => handleReset('team2')}
-                  className="text-[10px] px-3 py-2.5 rounded border text-red-400 border-red-900/40 bg-red-950/20">
+                <button type="button" aria-label={t('ui.clear')} onClick={() => richiediSvuota('team2')}
+                  className="text-xs px-3 py-2.5 rounded border text-red-400 border-red-900/40 bg-red-950/20">
                   <IconReset />
                 </button>
               </div>
@@ -730,7 +750,7 @@ export default function ControlBar() {
       {(mode === 'import1' || mode === 'import2') && (
         <div className="mt-2 p-3 bg-gray-900 rounded-xl border border-gray-700/40">
           <div className="flex justify-between items-center mb-2">
-            <span className="text-[10px] text-gray-400 uppercase tracking-[0.15em] font-semibold">
+            <span className="text-xs text-gray-400 uppercase tracking-[0.15em] font-semibold">
               {t('ui.import_panel_title', { n: mode === 'import1' ? 1 : 2 })}
             </span>
             <button onClick={() => setMode(null)} className="text-xs text-gray-400 hover:text-gray-300">✕</button>
@@ -756,9 +776,11 @@ export default function ControlBar() {
           {/* ── Tab: Showdown paste ── */}
           {importTab === 'showdown' && (
             <>
+              <label htmlFor="incolla-showdown" className="mb-1 block text-xs text-gray-400">{t('ui.import_label_paste')}</label>
               <textarea
+                id="incolla-showdown"
                 autoFocus
-                className="w-full h-52 bg-gray-800 text-gray-200 text-xs font-mono p-2 rounded border border-gray-700 resize-y outline-none focus:border-teal-500"
+                className="w-full h-52 bg-gray-800 text-gray-200 text-xs font-mono p-2 rounded border border-gray-700 resize-y focus:border-teal-500"
                 placeholder={t('ui.import_paste')}
                 value={pasteText}
                 onChange={e => setPasteText(e.target.value)}
@@ -786,9 +808,11 @@ export default function ControlBar() {
           {/* ── Tab: Solo nomi ── */}
           {importTab === 'names' && (
             <>
+              <label htmlFor="incolla-nomi" className="mb-1 block text-xs text-gray-400">{t('ui.import_label_names')}</label>
               <textarea
+                id="incolla-nomi"
                 autoFocus
-                className="w-full h-36 bg-gray-800 text-gray-200 text-xs font-mono p-2 rounded border border-gray-700 resize-y outline-none focus:border-teal-500"
+                className="w-full h-36 bg-gray-800 text-gray-200 text-xs font-mono p-2 rounded border border-gray-700 resize-y focus:border-teal-500"
                 placeholder={t('ui.import_names_placeholder')}
                 value={namesText}
                 onChange={e => { setNamesText(e.target.value); setNamesResults([]) }}
@@ -820,7 +844,7 @@ export default function ControlBar() {
                       r.status === 'stat'     ? `${r.label} — ${t('ui.import_names_result_stat')}` :
                                                 t('ui.import_names_result_notfound')
                     return (
-                      <div key={i} className="text-[11px] font-mono text-gray-300">
+                      <div key={i} className="text-xs font-mono text-gray-300">
                         {icon} <span className="text-gray-400">{r.name}</span>{' '}
                         <span className={
                           r.status === 'preset' ? 'text-green-400' :
@@ -835,6 +859,29 @@ export default function ControlBar() {
           )}
         </div>
       )}
+
+      {daSvuotare && (() => {
+        const num = daSvuotare === 'team1' ? 1 : 2
+        const quanti = (daSvuotare === 'team1' ? team1 : team2).filter(s => s?.key).length
+        return (
+          <FinestraModale nome={t('ui.clear_confirm_title', { n: num })} onChiudi={() => setDaSvuotare(null)} larghezza="max-w-sm">
+            <div className="p-4">
+              <h2 className="mb-1.5 text-sm font-semibold text-gray-100">{t('ui.clear_confirm_title', { n: num })}</h2>
+              <p className="mb-4 text-xs leading-relaxed text-gray-400">{t('ui.clear_confirm_body', { count: quanti })}</p>
+              <div className="flex justify-end gap-2">
+                <button type="button" data-autofocus onClick={() => setDaSvuotare(null)}
+                  className="h-11 rounded-lg border border-gray-600 bg-gray-700 px-4 text-xs text-gray-100 hover:bg-gray-600">
+                  {t('ui.cancel')}
+                </button>
+                <button type="button" onClick={() => { handleReset(daSvuotare); setDaSvuotare(null) }}
+                  className="h-11 rounded-lg bg-red-700 px-4 text-xs font-semibold text-white hover:bg-red-600">
+                  {t('ui.clear_confirm_action', { n: num })}
+                </button>
+              </div>
+            </div>
+          </FinestraModale>
+        )
+      })()}
 
       {/* ── Modal Team Library ── */}
       {showLibrary && (

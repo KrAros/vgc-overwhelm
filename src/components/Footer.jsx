@@ -45,7 +45,7 @@ export default function Footer() {
   const { t } = useTranslation()
   return (
     <footer className="bg-gray-800 border-t border-gray-700 py-3 px-4 mt-6">
-      <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-6">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-3 md:gap-6">
 
         {/* ── SINISTRA: fiamma + nome + tagline ── */}
         <div className="flex items-center gap-2 shrink-0">
@@ -55,7 +55,7 @@ export default function Footer() {
               <span className="text-gray-400 font-normal">The Sixth </span>
               <span className="text-gray-300 font-medium">Ember</span>
             </div>
-            <div className="text-[10px] text-gray-400">
+            <div className="text-xs text-gray-400">
               Pokémon Champions Damage Calculator
               {/* La versione viene da `package.json` tramite `__APP_VERSION__`,
                   non è scritta qui: due numeri da allineare a mano sarebbero
@@ -63,42 +63,42 @@ export default function Footer() {
                   legge — per la semantica delle versioni qualunque 0.x è già
                   pre-1.0. Diventerà 1.0.0 il giorno del lancio. */}
               <span className="ml-1.5 text-gray-500">v{__APP_VERSION__}</span>
-              <span className="ml-1 text-amber-300/80 uppercase tracking-wider text-[9px]">beta</span>
+              <span className="ml-1 text-amber-300/80 uppercase tracking-wider text-xs">beta</span>
             </div>
           </div>
         </div>
 
         {/* ── CENTRO: social placeholder ── */}
         <div className="flex items-center gap-3 text-gray-400">
-          <span className="text-[10px] uppercase tracking-wider">{t("report.social_coming_soon")}</span>
+          <span className="text-xs uppercase tracking-wider">{t("report.social_coming_soon")}</span>
           {/* `opacity-40` abbassava il contrasto a 2,06 senza che nessuna classe di
               colore lo dicesse: l'opacità è invisibile a chi legge il codice e
               non a chi guarda lo schermo. Il «non ancora disponibile» lo dicono
               già l'etichetta accanto e il cursore, che non costano contrasto. */}
           <span className="flex items-center gap-1.5 cursor-not-allowed">
             <IconDiscord />
-            <span className="text-[10px]">{t("report.share_discord")}</span>
+            <span className="text-xs">{t("report.share_discord")}</span>
           </span>
           <span className="flex items-center gap-1.5 cursor-not-allowed">
             <IconX />
-            <span className="text-[10px]">{t("report.share_twitter")}</span>
+            <span className="text-xs">{t("report.share_twitter")}</span>
           </span>
         </div>
 
         {/* ── DESTRA: disclaimer + GitHub ── */}
-        <div className="text-right space-y-1">
+        <div className="min-w-0 text-right space-y-1">
           {/* Era scritto in inglese dentro il JSX: l'ultima stringa
               d'interfaccia che non passava da i18next, e un utente italiano la
               leggeva così. `traduzioni.test.js` non poteva vederla — sorveglia
               i file di traduzione, non il testo nei componenti. */}
-          <p className="text-[9px] text-gray-400 leading-snug max-w-xs sm:max-w-none">
+          <p className="text-xs text-gray-400 leading-snug max-w-xs sm:max-w-none">
             {t('ui.disclaimer')}
           </p>
           <a
             href="https://github.com/KrAros/vgc-overwhelm"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-[10px] text-gray-400 hover:text-gray-300 transition-colors"
+            className="inline-flex items-center gap-1 text-xs text-gray-400 hover:text-gray-300 transition-colors"
           >
             <IconGitHub />
             GitHub

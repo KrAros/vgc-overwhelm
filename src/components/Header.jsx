@@ -66,7 +66,7 @@ function LangToggle() {
       <button
         type="button"
         onClick={() => setOpen(v => !v)}
-        className="flex items-center gap-1 text-[11px] font-bold px-2 py-1 rounded border border-gray-700 hover:border-gray-500 text-gray-300 hover:text-white transition-colors"
+        className="flex items-center gap-1 text-xs font-bold px-2 py-1 rounded border border-gray-700 hover:border-gray-500 text-gray-300 hover:text-white transition-colors"
         aria-label={`${t('aria.switch_language')} (${current.code.toUpperCase()})`}
       >
         <span>{current.flag}</span>
@@ -80,7 +80,7 @@ function LangToggle() {
               key={l.code}
               type="button"
               onClick={() => select(l.code)}
-              className={`flex items-center gap-2 w-full px-3 py-1.5 text-[11px] hover:bg-gray-700 transition-colors ${l.code === lang ? 'text-white font-bold' : 'text-gray-400'}`}
+              className={`flex items-center gap-2 w-full px-3 py-1.5 text-xs hover:bg-gray-700 transition-colors ${l.code === lang ? 'text-white font-bold' : 'text-gray-400'}`}
             >
               <span>{l.flag}</span>
               <span>{l.label}</span>

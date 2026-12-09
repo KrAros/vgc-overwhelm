@@ -98,7 +98,7 @@ export default function TopBar() {
 
         {/* Options */}
         <div className="flex items-center gap-2">
-          <span className="text-[10px] text-gray-400 uppercase tracking-[0.15em] font-semibold">{t("ui.options")}</span>
+          <span className="text-xs text-gray-400 uppercase tracking-[0.15em] font-semibold">{t("ui.options")}</span>
           <button
             onClick={toggleTrickRoom}
             aria-pressed={trickRoom}
@@ -155,7 +155,7 @@ export default function TopBar() {
 
         {/* Field */}
         <div className="flex items-center gap-2">
-          <span className="text-[10px] text-gray-400 uppercase tracking-[0.15em] font-semibold">{t("ui.field")}</span>
+          <span className="text-xs text-gray-400 uppercase tracking-[0.15em] font-semibold">{t("ui.field")}</span>
           <div className="flex gap-1">
             <button
               onClick={() => setTerrain(null)}
@@ -179,7 +179,7 @@ export default function TopBar() {
 
         {/* Weather */}
         <div className="flex items-center gap-2">
-          <span className="text-[10px] text-gray-400 uppercase tracking-[0.15em] font-semibold">{t("ui.weather")}</span>
+          <span className="text-xs text-gray-400 uppercase tracking-[0.15em] font-semibold">{t("ui.weather")}</span>
           <div className="flex gap-1">
             <button
               onClick={() => setWeather(null)}
@@ -246,7 +246,7 @@ export default function TopBar() {
             la rotella di sistema — ma la copia mobile era l'unica senza nome,
             e valeva 10 punti su 100 di Accessibilità. */}
         <div className="flex items-center gap-2">
-          <span id="tb-mob-campo" className="text-[10px] text-gray-400 uppercase tracking-wider shrink-0">{t("ui.field")}</span>
+          <span id="tb-mob-campo" className="text-xs text-gray-400 uppercase tracking-wider shrink-0">{t("ui.field")}</span>
           <select
             aria-labelledby="tb-mob-campo"
             value={terrain ?? ''}
@@ -259,7 +259,7 @@ export default function TopBar() {
             ))}
           </select>
 
-          <span id="tb-mob-meteo" className="text-[10px] text-gray-400 uppercase tracking-wider shrink-0">{t("ui.weather")}</span>
+          <span id="tb-mob-meteo" className="text-xs text-gray-400 uppercase tracking-wider shrink-0">{t("ui.weather")}</span>
           <select
             aria-labelledby="tb-mob-meteo"
             value={weather ?? ''}
