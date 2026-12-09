@@ -403,8 +403,8 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
                   proporzione agli SP spesi), con il triangolo; verde a 66. */}
               <span className="flex flex-1 min-w-0 flex-col items-center gap-0.5">
                 <span className={`font-semibold tabular-nums whitespace-nowrap ${total === MAX_SP_TOTAL ? 'text-green-400' : 'text-amber-300'}`}>
-                  {total !== MAX_SP_TOTAL && <span aria-hidden="true">⚠ </span>}
-                  SP {total}/{MAX_SP_TOTAL}
+                  {total !== MAX_SP_TOTAL && <span aria-hidden="true" className="max-sm:hidden">⚠ </span>}
+                  <span className="max-sm:hidden">SP </span>{total}/{MAX_SP_TOTAL}
                 </span>
                 <span className="h-1 w-full max-w-[120px]" style={{ background: `linear-gradient(to right,${total === MAX_SP_TOTAL ? '#4ade80' : '#fcd34d'} ${total / MAX_SP_TOTAL * 100}%,#374151 0)` }} />
               </span>

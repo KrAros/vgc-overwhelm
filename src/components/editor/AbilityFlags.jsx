@@ -5,7 +5,7 @@ import { normalizeAbilityKey } from '../../data/abilityEffects.js'
 import { useTranslation } from 'react-i18next'
 
 /**
- * La levetta sul chip dell'abilità (a destra). 44×36 di area, 30×18 di disegno.
+ * La levetta sul chip dell'abilità (a destra). 48×36 di area, 36×20 di disegno.
  * Il nome è quello dell'abilità; lo stato lo dice `aria-checked`.
  */
 export function LevettaAbilita({ nome, acceso, onToggle }) {
@@ -16,10 +16,10 @@ export function LevettaAbilita({ nome, acceso, onToggle }) {
       aria-checked={acceso}
       aria-label={nome}
       onClick={onToggle}
-      className="flex h-9 w-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-teal-400"
+      className="flex h-9 w-12 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-teal-400"
     >
-      <span className={`relative h-[18px] w-[30px] rounded-full transition-colors ${acceso ? 'bg-green-500' : 'bg-gray-500'}`}>
-        <span className={`absolute top-[3px] h-3 w-3 rounded-full bg-white transition-all ${acceso ? 'left-[15px]' : 'left-[3px]'}`} />
+      <span className={`relative h-5 w-9 rounded-full transition-colors ${acceso ? 'bg-green-500' : 'bg-gray-600'}`}>
+        <span className={`absolute top-0.5 size-4 rounded-full bg-white transition-all ${acceso ? 'left-[18px]' : 'left-0.5'}`} />
       </span>
     </button>
   )
