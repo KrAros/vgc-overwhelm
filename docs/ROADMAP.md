@@ -9,16 +9,16 @@ della stessa lista invecchiano in modo diverso, e nessun test le rilegge.
 Una sessione = un compito = un branch. Si apre con `/apri-sessione`, si chiude
 con `/chiudi-sessione`.
 
-Ultimo aggiornamento: 19/11/2026, alla chiusura di KK (file creato lo stesso giorno, struttura nuova,
-contenuto ricavato da `CLAUDE.md` «Dove siamo» e dal piano; **ultima sessione chiusa: KK, 19/11/2026**).
+Ultimo aggiornamento: 09/12/2026, alla chiusura di LL (file creato lo stesso giorno, struttura nuova,
+contenuto ricavato da `CLAUDE.md` «Dove siamo» e dal piano; **ultima sessione chiusa: LL, 09/12/2026**).
 
 ## Prossima sessione
 
 **Pannello slot, restano:** sotto-riga di Ultimo Rispetto/Pietrataglio sotto la mossa; precisione ed effetto delle mosse (serve una fonte, `moves.json` non li ha); un test SSR dei popup con clic; identificare il nodo di `color-contrast` nel registro Lighthouse.
 
 **I quattro flussi rimasti di L** (piano, sezione L e «KK»): lampo di inglese
-all'avvio, font Inter, telefono, passo «cancella il set». Sigla nuova (LL?):
-KK è già stata usata, e `.claude/mockup-KK/` esiste. Prima va contato quanti hanno già un test (provvisorio: uno
+all'avvio, font Inter, telefono, passo «cancella il set». Sigla nuova (MM?):
+KK e LL sono già state usate, e `.claude/mockup-KK/` esiste. Prima va contato quanti hanno già un test (provvisorio: uno
 parziale, tre nessuno) e sommata a mano la lista (17 voci contro 18).
 
 **Prima, se Simone li ha pronti:** strumenti e moveset di M-C (Megapietre, semi
@@ -34,6 +34,7 @@ scrive come domanda (cosa cambia se scegli in un modo o nell'altro).
 
 ## Candidate (dal piano, sezione «Aperto — tutto post-lancio»)
 Un rimando per voce; il dettaglio sta nel piano.
+- Resti dell'audit vectorlab (LL): `layout:gen` da rigenerare dopo il testo a 12 px; `TopBar`/`DebugPanel` senza anello di focus; aree 44 px sovrapposte sul tocco, mai provate su un telefono; italiano, «Solo nomi» e set personalizzati da ispezionare
 - `forme:gen` non idempotente (KK): `slowbro-mega` f01→f02, otto fonti cambiate, due note cancellate; la deriva non è indagata
 - Aura Guard senza badge (KK): il riferimento non la conosce; decidere se mostrare un avviso
 - Statistiche delle cinque Mega di M-C da ricontrollare contro il gioco (KK): fonte unica, pokemondb
@@ -59,4 +60,4 @@ Simone dice di farla subito, prima il piano.
 ## Fatte
 La cronaca vera è `docs/piano-risanamento.md` (archivio, una sezione `### <sigla>`
 per sessione). Qui non si duplica: serve solo l'ultima, per orientarsi.
-- Ultima chiusa: **KK**, 19/11/2026 — il registro arriva a M-C e cinque Mega entrano in anagrafica.
+- Ultima chiusa: **LL**, 09/12/2026 — audit vectorlab: finestre accessibili, conferma «Svuota», testo a 12 px (piano, sezione LL).
