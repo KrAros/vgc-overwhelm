@@ -148,6 +148,9 @@ export function PokemonSearch({ value, onChange }) {
 
 // ─── MoveSearch ───────────────────────────────────────────────────────────────
 
+// Fisico arancio, speciale viola, stato grigio (come nel mockup del popup mosse).
+const COLORE_CATEGORIA = ['border-orange-400/50 bg-orange-400/15 text-orange-300', 'border-violet-400/50 bg-violet-400/15 text-violet-300', 'border-gray-400/50 bg-gray-400/15 text-gray-300']
+
 export function MoveSearch({ value, onChange, placeholder, ability, slot = null, terreno = null, avversarioConIntimidate = false, apertoIniziale = false }) {
   const { t } = useTranslation()
   const weather = useCalcStore(s => s.weather)
@@ -198,18 +201,19 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
     const d = movesData[m]
     if (!d) return null
     const celle = [
-      [t('editor.category'), t(`editor.cat_${d.category}`)],
       [t('editor.power'), d.power > 0 ? d.power : '—'],
       [t('editor.priority'), d.priority ? `${d.priority > 0 ? '+' : ''}${d.priority}` : '0'],
-      [t('editor.contact'), t(d.contact ? 'editor.yes' : 'editor.no')],
     ]
     return (
       <div className="rounded-[10px] border border-[#2b3858] bg-[#111a2e] p-3">
         <div className="mb-2 flex items-center gap-2">
           <BadgeTipo nome={nomeTipo(d.type)} colore={TYPE_COLORS[TYPE_NAMES[d.type]] || 'bg-gray-600 text-white'} />
-          <b className="min-w-0 text-[15px] font-semibold capitalize">{etichetta(m)}</b>
+          <b className="min-w-0 flex-1 truncate text-[15px] font-semibold capitalize">{etichetta(m)}</b>
+          <span className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 text-xs font-semibold [&>svg]:size-3.5 ${COLORE_CATEGORIA[d.category] ?? COLORE_CATEGORIA[2]}`}>
+            <IconaCategoria categoria={d.category} />{t(`editor.cat_${d.category}`)}
+          </span>
         </div>
-        <div className="grid grid-cols-4 gap-2 text-center">
+        <div className="grid grid-cols-2 gap-2 text-center">
           {celle.map(([k, v]) => (
             <div key={k} className="min-w-0 rounded-lg bg-[#0f1729] px-1 py-1.5">
               <small className="block truncate text-[11px] text-gray-400">{k}</small>
@@ -217,6 +221,7 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
             </div>
           ))}
         </div>
+        {d.contact && <span className="mt-2 inline-flex rounded-full border border-teal-400/40 px-2 text-xs font-semibold text-teal-400">{t('editor.contact')}</span>}
       </div>
     )
   }
