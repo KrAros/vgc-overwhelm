@@ -21,6 +21,7 @@ import StatRow from './StatRow.jsx'
 import StatusSelect from './StatusSelect.jsx'
 import BarraPS from './BarraPS.jsx'
 import { nomeCompleto } from '../../utils/nomiPokemon.js'
+import BadgeTipo from './BadgeTipo.jsx'
 import { PokemonSearch, MoveSearch, ItemSearch, AbilitySelect } from './SearchSelects.jsx'
 import ScegliChip from './ScegliChip.jsx'
 import { IconaNatura } from './iconeChip.jsx'
@@ -297,14 +298,7 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
             {data?.type?.map(typeId => {
               const typeName = TYPE_NAMES[typeId]
               return (
-                <span
-                  key={typeId}
-                  className={`inline-flex h-5 w-[88px] items-center justify-center rounded ${t(`types.${typeName}`, { defaultValue: typeName }).length > 9 ? 'text-[9px]' : 'text-xs'} font-semibold uppercase shadow-sm ${
-                    TYPE_COLORS[typeName] || 'bg-gray-600 text-white'
-                  }`}
-                >
-                  {t(`types.${typeName}`, { defaultValue: typeName })}
-                </span>
+                <BadgeTipo key={typeId} nome={t(`types.${typeName}`, { defaultValue: typeName })} colore={TYPE_COLORS[typeName] || 'bg-gray-600 text-white'} extra="shadow-sm" />
               )
             })}
           </div>

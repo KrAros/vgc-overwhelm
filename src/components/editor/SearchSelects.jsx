@@ -12,6 +12,7 @@ import { ABILITA_ATE, tipoPallaClima } from '../../lib/rules.js'
 import { potenzaMostrata } from '../../lib/potenzaMostrata.js'
 import { mossaNonCalcolata, abilitaNonCalcolata, strumentoNonCalcolato } from '../../lib/gap.js'
 import BadgeNonCalcolata, { SegnalinoNonCalcolata } from './BadgeNonCalcolata.jsx'
+import BadgeTipo from './BadgeTipo.jsx'
 import ScegliChip from './ScegliChip.jsx'
 import { LevettaAbilita } from './AbilityFlags.jsx'
 import { flagLevetta } from '../../lib/flagLevetta.js'
@@ -233,11 +234,7 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
           <span className="text-sm font-semibold tabular-nums text-gray-200 text-right w-[34px] shrink-0">
             {displayBP && displayBP > 0 ? displayBP : '—'}
           </span>
-          <span className={`inline-flex h-5 items-center justify-center ${nomeTipo(displayType).length > 9 ? 'text-[9px]' : 'text-xs'} font-semibold uppercase rounded shrink-0 w-[88px] ${
-            TYPE_COLORS[TYPE_NAMES[displayType]] || 'bg-gray-600 text-white'
-          }`}>
-            {nomeTipo(displayType)}
-          </span>
+          <BadgeTipo nome={nomeTipo(displayType)} colore={TYPE_COLORS[TYPE_NAMES[displayType]] || 'bg-gray-600 text-white'} />
         </>
       )}
     </div>
