@@ -197,6 +197,7 @@
     "flag_potenzaCrescente": "Potenza crescente",
     "flag_useDefAsStat": "Usa Difesa",
     "flag_effect": "Effetto",
+    "stage_auto": "Stadio automatico da abilità:",
     "cat_0": "Fisico",
     "cat_1": "Speciale",
     "cat_2": "Stato",

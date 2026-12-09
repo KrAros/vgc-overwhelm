@@ -4,7 +4,7 @@
 import { useTranslation } from 'react-i18next'
 import { calcStat } from '../../lib/stats.js'
 import { STAT_NAMES, MAX_SP_PER_STAT } from '../../lib/rules.js'
-import { statMostrata } from '../../lib/statMostrata.js'
+import { statMostrata, stadiEffettivi, CAMPO_STADIO } from '../../lib/statMostrata.js'
 import { NATURE_MODIFIERS } from '../../data/natures.js'
 
 // ─── StatRow ─────────────────────────────────────────────────────────────────
@@ -66,12 +66,16 @@ export default function StatRow({
   const boostedStat = modificata ? effettiva : null
   const alzata = modificata && effettiva > finalStat
 
+  // Parte automatica dello stadio (abilità, es. Intimidate avversario) e stadio totale.
+  const auto = statIdx ? Object.values(stadiEffettivi(slot, { meteo: weather, terreno: terrain, avversarioConIntimidate }))[statIdx - 1] - (slot?.[CAMPO_STADIO[statIdx]] || 0) : 0
+  const stadio = (boostVal || 0) + auto
+
   const mod = NATURE_MODIFIERS[nature] ?? []
   const isBoost = mod[0] === statIdx && statIdx !== 0
   const isDrop  = mod[1] === statIdx && mod[0] !== 0
 
   const statColor  = isBoost ? 'text-red-400' : isDrop ? 'text-blue-400' : ''
-  const boostColor = boostVal > 0 ? 'text-green-400' : boostVal < 0 ? 'text-red-400' : 'text-gray-400'
+  const boostColor = stadio > 0 ? 'text-green-400' : stadio < 0 ? 'text-red-400' : 'text-gray-400'
   
   return (
     /* Flex come nel mockup approvato: nome, barra (flessibile), etichetta
@@ -108,11 +112,12 @@ export default function StatRow({
           <select
             value={boostVal}
             aria-label={nome('stage')}
+            title={auto ? `${t('editor.stage_auto')} ${auto > 0 ? '+' : ''}${auto}` : undefined}
             onChange={e => onBoostChange(parseInt(e.target.value))}
             className={`${COL_BOOST} h-[30px] appearance-none bg-transparent hover:bg-gray-700 focus:bg-gray-700 rounded-md outline-none focus-visible:ring-2 ring-teal-400 text-center ${boostColor}`}
           >
             {Array.from({ length: 13 }, (_, i) => i - 6).map(v => (
-              <option key={v} value={v}>{v > 0 ? `+${v}` : v || '—'}</option>
+              <option key={v} value={v}>{(w => w > 0 ? `+${w}` : w || '—')(v === boostVal ? stadio : v)}</option>
             ))}
           </select>
           <span className={`${COL_MOD} text-center ${boostedStat ? (alzata ? 'text-green-400' : 'text-red-400') : 'text-gray-400'}`}>

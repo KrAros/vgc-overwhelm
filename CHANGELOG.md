@@ -22,7 +22,13 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
   KO secco, Potenza crescente e Usa Difesa; più mosse possono avere più badge
 - Danza per 12 mosse, Suono per tutte e 33 (le 15 di stato non lo avevano)
 - Precisione come terzo riquadro, per ora per le 30 mosse sonore
-- La soglia del bundle sale da 210 a 211 kB, con la motivazione in `scripts/misura-bundle.mjs`
+- La soglia del bundle sale da 210 a 212 kB, con la motivazione in `scripts/misura-bundle.mjs`
+
+### Stadi automatici nella tabella statistiche
+- Se l'avversario ha Intimidate acceso, la riga della statistica mostra lo stadio
+  totale in verde (o rosso) nella colonna Boost e il valore con lo stadio in Mod:
+  Defiant e Competitive (+2), Rattled (+1 Velocità), Guard Dog, Clear Body,
+  Mirror Armor e Clear Amulet come nel calcolo del danno
 
 ### Stagione M-9, la prima del regolamento M-D
 - L'app sa che dal 2 dicembre 2026 siamo in M-9 (apre alle 03:00 italiane, chiude

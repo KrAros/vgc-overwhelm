@@ -92,7 +92,7 @@ const CHIAVE_DA_INDICE = Object.freeze({
 })
 
 /** Il campo dello store che tiene lo stadio, per statistica. */
-const CAMPO_STADIO = Object.freeze({
+export const CAMPO_STADIO = Object.freeze({
   [STAT_ATT]: 'atkBoost',
   [STAT_DEF]: 'defBoost',
   [STAT_SPA]: 'spAtkBoost',
@@ -154,6 +154,18 @@ function stadioEffettivo(slot, statIdx, statPiuAlta, avversarioConIntimidate) {
   // dichiara che l'assorbimento c'e' gia' stato. Well-Baked Body ne dà due.
   if (eff?.boostAssorbimento?.stat === chiave && slot?.abilityFlags?.assorbimentoAttivo) {
     stadio += eff.boostAssorbimento.gradi
+  }
+
+  // Intimidate avversario: il calo di Attacco e le risposte (Defiant +2, Competitive
+  // +2 all'Att. Speciale), nello stesso ordine di `checkIntimidate` in preparazione.js.
+  if (avversarioConIntimidate) {
+    const amuleto = ITEM_EFFECTS[String(slot?.item || '').toLowerCase()]?.bloccaCaliAvversari === true
+    if (eff?.intimidateInverte) {
+      if (chiave === 'at') stadio += 1
+    } else if (!eff?.intimidateAnnulla && !eff?.intimidateRimbalza && !amuleto) {
+      if (chiave === 'at') stadio += (eff?.defiant ? 2 : 0) - (eff?.simple ? 2 : 1)
+      if (chiave === 'sa' && eff?.competitive) stadio += 2
+    }
   }
 
   // ─── RATTLED: +1 ALLA VELOCITA' QUANDO SUBISCE INTIMIDATE ────────────────

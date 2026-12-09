@@ -64,11 +64,12 @@ const DIST = path.join(RADICE, 'dist')
  * Alzata a 211 su decisione di Simone: i flag delle mosse (Danza, Suono di
  * stato, precisione, e le liste che arrivano: Polvere, Esplosivo, Mentale,
  * Cura) e le loro etichette crescono con ogni lista e non sono comprimibili
- * oltre. Il margine di 0,6 kB serve a quelle liste; se si sfora ancora, prima
- * di alzarla di nuovo si sposta il catalogo flag in un chunk caricato su
- * richiesta.
+ * oltre. Poi a 212, sempre su sua decisione: gli stadi automatici
+ * (Intimidate → Defiant, Competitive, Rattled) nella tabella delle statistiche
+ * costano circa 0,2 kB. Se si sfora ancora, prima di alzarla di nuovo si
+ * sposta il catalogo flag in un chunk caricato su richiesta.
  */
-export const SOGLIA_KB = 211
+export const SOGLIA_KB = 212
 
 /**
  * I file JS che `index.html` fa scaricare subito: il modulo d'ingresso e i
