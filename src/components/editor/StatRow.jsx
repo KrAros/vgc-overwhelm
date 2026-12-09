@@ -9,18 +9,6 @@ import { NATURE_MODIFIERS } from '../../data/natures.js'
 
 // ─── StatRow ─────────────────────────────────────────────────────────────────
 
-/* Traccia scura con la parte a sinistra del pallino teal: --p (la percentuale
-   di SP) alimenta il gradiente in Chromium; Firefox ha `-moz-range-progress`. */
-const PISTA_CURSORE = [
-  '[&::-webkit-slider-runnable-track]:h-1 [&::-webkit-slider-runnable-track]:rounded-full',
-  '[&::-webkit-slider-runnable-track]:bg-[linear-gradient(to_right,#2dd4bf_var(--p),#374151_var(--p))]',
-  '[&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:-mt-1.5',
-  '[&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-teal-400',
-  '[&::-moz-range-track]:h-1 [&::-moz-range-track]:rounded-full [&::-moz-range-track]:bg-gray-700',
-  '[&::-moz-range-progress]:h-1 [&::-moz-range-progress]:rounded-full [&::-moz-range-progress]:bg-teal-400',
-  '[&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-teal-400',
-].join(' ')
-
 export default function StatRow({
   statIdx, base, sp, level, nature, boostVal, onSpChange, onBoostChange, slot,
   weather, terrain, tailwindActive = false, avversarioConIntimidate = false }) {
@@ -86,8 +74,7 @@ export default function StatRow({
           type="range" min="0" max={MAX_SP_PER_STAT} value={sp}
           aria-label={nome('sp_slider')}
           onChange={e => onSpChange(parseInt(e.target.value))}
-          style={{ '--p': `${(sp / MAX_SP_PER_STAT) * 100}%` }}
-          className={`w-full min-w-0 m-0.5 h-4 appearance-none bg-transparent cursor-pointer ${PISTA_CURSORE}`}
+          className={`w-full min-w-0 m-0.5 h-4 cursor-pointer accent-teal-400`}
         />
         {(isBoost || isDrop) && (
           <span className={`font-semibold ${isBoost ? 'text-red-400' : 'text-blue-400'}`}>
