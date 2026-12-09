@@ -53,8 +53,6 @@ export const SEZIONI_CATALOGO = [
   'abilities',
   'items',
   'abilities_desc',
-  'abilities_desc_on',
-  'abilities_desc_off',
 ]
 
 /** La metà che resta statica: il guscio dell'interfaccia. */

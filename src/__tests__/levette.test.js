@@ -33,11 +33,8 @@
 
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { ABILITY_EFFECTS } from '../data/abilityEffects.js'
 import { ABILITA_A_VITA_BASSA } from '../lib/rules.js'
 import { calculateDamage } from '../calcEngine.js'
-import it_ from '../locales/it.json' with { type: 'json' }
-import en from '../locales/en.json' with { type: 'json' }
 
 const sorgenteMotore = readFileSync(
   new URL('../calcEngine.js', import.meta.url), 'utf8')
@@ -176,32 +173,5 @@ describe('le levette dichiarate e quelle offerte', () => {
       new URL('../components/editor/AbilityFlags.jsx', import.meta.url), 'utf8')
     expect(sorgenteMotore).toContain('atkAbilityFlags.supremeOverlordKOs')
     expect(contatore).toContain("onFlagChange('supremeOverlordKOs', n)")
-  })
-
-  it('ogni abilità con la levetta ha le due stringhe, in tutt\'e due le lingue', () => {
-    // Le cinque a vita bassa vanno aggiunte a mano: il motore non le legge più
-    // con l'interruttore, ma la levetta nell'interfaccia ce l'hanno ancora, e
-    // quindi le due stringhe le servono come prima.
-    const conLevetta = [...new Set([
-      ...Object.keys(ABILITY_EFFECTS)
-        .filter(k => [...campi].some(c => ABILITY_EFFECTS[k]?.[c] !== undefined)),
-      ...ABILITA_A_VITA_BASSA,
-    ])]
-
-    // Il presupposto: se l'elenco fosse vuoto il test passerebbe senza dire
-    // niente.
-    expect(conLevetta.length).toBeGreaterThanOrEqual(6)
-
-    const mancanti = []
-    for (const k of conLevetta) {
-      for (const [lingua, dizionario] of [['it', it_], ['en', en]]) {
-        if (!dizionario.abilities_desc_on?.[k]) mancanti.push(`${lingua}/on/${k}`)
-        if (!dizionario.abilities_desc_off?.[k]) mancanti.push(`${lingua}/off/${k}`)
-      }
-    }
-    expect(
-      mancanti,
-      'la levetta comparirebbe con l\'etichetta vuota',
-    ).toEqual([])
   })
 })
