@@ -299,7 +299,7 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
               return (
                 <span
                   key={typeId}
-                  className={`inline-flex h-5 w-[88px] items-center justify-center rounded ${t(`types.${typeName}`, { defaultValue: typeName }).length > 9 ? 'text-[11px]' : 'text-xs'} font-semibold uppercase shadow-sm ${
+                  className={`inline-flex h-5 w-[88px] items-center justify-center rounded ${t(`types.${typeName}`, { defaultValue: typeName }).length > 9 ? 'text-[10px]' : 'text-xs'} font-semibold uppercase shadow-sm ${
                     TYPE_COLORS[typeName] || 'bg-gray-600 text-white'
                   }`}
                 >
