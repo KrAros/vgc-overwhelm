@@ -233,7 +233,7 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
           <span className="text-sm font-semibold tabular-nums text-gray-200 text-right w-[34px] shrink-0">
             {displayBP && displayBP > 0 ? displayBP : '—'}
           </span>
-          <span className={`inline-flex h-5 items-center justify-center ${nomeTipo(displayType).length > 9 ? 'text-[10px]' : 'text-xs'} font-semibold uppercase rounded shrink-0 w-[88px] ${
+          <span className={`inline-flex h-5 items-center justify-center ${nomeTipo(displayType).length > 9 ? 'text-[9px]' : 'text-xs'} font-semibold uppercase rounded shrink-0 w-[88px] ${
             TYPE_COLORS[TYPE_NAMES[displayType]] || 'bg-gray-600 text-white'
           }`}>
             {nomeTipo(displayType)}
@@ -249,13 +249,15 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
 const nomeStrumento = (t, i) => t(`items.${i}`, { defaultValue: i.replace(/-/g, ' ') })
 
 export function ItemSearch({ value, onChange }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const nc = strumentoNonCalcolato(value)
+  // Descrizione solo dove la traduzione esiste: mai un testo di ripiego.
+  const descrizione = (i) => i18n.exists(`items_desc.${i}`) ? t(`items_desc.${i}`) : undefined
   // Come prima: dal secondo carattere, venti risultati al massimo.
   const filtra = (q) => q.length >= 2
     ? ALL_ITEMS.filter(i => corrisponde(i, q.toLowerCase(), 'items')).slice(0, 20)
-        .map(i => ({ chiave: i, etichetta: nomeStrumento(t, i) }))
-    : value ? [{ chiave: value, etichetta: nomeStrumento(t, value) }] : [] // a campo vuoto resta visibile lo strumento scelto, come nel mockup
+        .map(i => ({ chiave: i, etichetta: nomeStrumento(t, i), descrizione: descrizione(i) }))
+    : value ? [{ chiave: value, etichetta: nomeStrumento(t, value), descrizione: descrizione(value) }] : [] // a campo vuoto resta visibile lo strumento scelto, come nel mockup
   return (
     <div className="relative">
       <ScegliChip
