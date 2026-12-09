@@ -62,7 +62,7 @@ export default function ScegliChip({ icona, nome, valore, opzioni = [], selezion
           <label className="mb-1.5 flex h-10 items-center gap-2 rounded-lg bg-gray-700 px-2.5 text-gray-400 focus-within:outline-2 focus-within:outline-teal-400">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6" /><path d="M20 20l-4-4" /></svg>
           <input
-            className="min-w-0 flex-1 bg-transparent text-gray-200 outline-none placeholder:text-gray-400"
+            className="min-w-0 flex-1 bg-transparent text-gray-200 outline-none! placeholder:text-gray-400"
             aria-label={suggerimento}
             placeholder={suggerimento}
             value={query}

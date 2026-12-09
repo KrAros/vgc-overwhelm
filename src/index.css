@@ -36,7 +36,6 @@ body {
 :focus-visible {
   outline: 2px solid rgba(45, 212, 191, 0.6);
   outline-offset: 1px;
-  border-radius: 4px;
 }
 
 /* ── Scrollbar custom scure ─────────────────────────────────────────────────── */
