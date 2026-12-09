@@ -50,9 +50,9 @@ const nostro = (defAbility, move) => calculateDamage({
 })
 
 describe('le mosse sonore vengono dal riferimento', () => {
-  it('sono diciotto, e il flag sta nei dati', () => {
+  it('sono trentatré (18 dal vendor + 15 di stato aggiunte), e il flag sta nei dati', () => {
     const sonore = Object.entries(movesData).filter(([, v]) => v.sound).map(([k]) => k)
-    expect(sonore.length).toBe(18)
+    expect(sonore.length).toBe(33)
     expect(sonore).toContain('clanging scales')
     expect(sonore).toContain('hyper voice')
     const motore = fs.readFileSync(path.join(RADICE, 'src', 'calcEngine.js'), 'utf8')

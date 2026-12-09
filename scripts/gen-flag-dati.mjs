@@ -633,6 +633,23 @@ for (const [slug, voce] of Object.entries(mosse)) {
   }
 }
 
+// ─── 4-ter. Flag aggiunti a mano ─────────────────────────────────────────
+// `dance` e le mosse sonore di stato (che NCP non classifica, perché non fanno
+// danno) vengono dalla lista di Simone. Entrano dopo il ciclo sopra, che
+// altrimenti li cancellerebbe alla prima rigenerazione.
+const FLAG_AGGIUNTI = {
+  dance: ["swords dance", "petal dance", "feather dance", "teeter dance", "dragon dance", "lunar dance", "quiver dance", "fiery dance", "revelation dance", "clangorous soul", "victory dance", "aqua step"],
+  sound: ["clangorous soul", "confide", "eerie spell", "grass whistle", "growl", "heal bell", "howl", "metal sound", "noble roar", "parting shot", "perish song", "roar", "screech", "sing", "supersonic"],
+}
+for (const [flag, elenco] of Object.entries(FLAG_AGGIUNTI)) {
+  for (const slug of elenco) if (mosse[slug]) mosse[slug][flag] = true
+}
+
+// Precisione (101 = non sbaglia mai) per le mosse sonore: la lista di Simone
+// (serebii) è l'unica fonte; le altre mosse non ce l'hanno ancora.
+const PRECISIONE = {"boomburst": 100, "bug buzz": 100, "chatter": 100, "clanging scales": 100, "clangorous soul": 100, "confide": 101, "disarming voice": 101, "echoed voice": 100, "eerie spell": 100, "grass whistle": 55, "growl": 100, "heal bell": 101, "howl": 101, "hyper voice": 100, "metal sound": 85, "noble roar": 100, "overdrive": 100, "parting shot": 100, "perish song": 101, "relic song": 100, "roar": 101, "round": 100, "screech": 85, "sing": 55, "snarl": 95, "snore": 100, "sparkling aria": 100, "supersonic": 55, "torch song": 100, "uproar": 100}
+for (const [slug, accuracy] of Object.entries(PRECISIONE)) if (mosse[slug]) mosse[slug].accuracy = accuracy
+
 // ─── 4-bis. Colpi multipli ──────────────────────────────────────────────────
 //
 // `hitRange` del vendor, normalizzato a una coppia `[min, max]`.

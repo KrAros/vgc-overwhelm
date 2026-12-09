@@ -208,7 +208,7 @@ describe('flag delle mosse importati dal vendor', () => {
   // vendor li sposta, questi test lo dicono invece di lasciarlo passare.
   it.each([
     ['punch', 22],
-    ['sound', 18],
+    ['sound', 33], // 18 dal vendor + 15 mosse di stato aggiunte a mano (FLAG_AGGIUNTI nel generatore)
     ['bite', 9],
     ['slicing', 30],
     ['bullet', 26],

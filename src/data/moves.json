@@ -138,7 +138,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"dance": true
 	},
 	"cut": {
 		"num": "15",
@@ -455,7 +456,9 @@
 		"category": 2,
 		"power": 0,
 		"priority": 0,
-		"spread": true
+		"spread": true,
+		"sound": true,
+		"accuracy": 100
 	},
 	"roar": {
 		"num": "46",
@@ -463,7 +466,9 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": -6
+		"priority": -6,
+		"sound": true,
+		"accuracy": 101
 	},
 	"sing": {
 		"num": "47",
@@ -471,7 +476,9 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"sound": true,
+		"accuracy": 55
 	},
 	"supersonic": {
 		"num": "48",
@@ -479,7 +486,9 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"sound": true,
+		"accuracy": 55
 	},
 	"sonic boom": {
 		"num": "49",
@@ -765,7 +774,8 @@
 		"category": 1,
 		"power": 120,
 		"priority": 0,
-		"contact": true
+		"contact": true,
+		"dance": true
 	},
 	"string shot": {
 		"num": "81",
@@ -960,7 +970,9 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"sound": true,
+		"accuracy": 85
 	},
 	"double team": {
 		"num": "104",
@@ -1587,7 +1599,8 @@
 		"power": 50,
 		"priority": 0,
 		"sound": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 100
 	},
 	"curse": {
 		"num": "174",
@@ -1779,7 +1792,9 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"sound": true,
+		"accuracy": 101
 	},
 	"icy wind": {
 		"num": "196",
@@ -1955,7 +1970,9 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"sound": true,
+		"accuracy": 101
 	},
 	"return": {
 		"num": "216",
@@ -2292,7 +2309,8 @@
 		"category": 1,
 		"power": 90,
 		"priority": 0,
-		"sound": true
+		"sound": true,
+		"accuracy": 100
 	},
 	"stockpile": {
 		"num": "254",
@@ -2667,7 +2685,8 @@
 		"type": 9,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"dance": true
 	},
 	"teeter dance": {
 		"num": "298",
@@ -2676,7 +2695,8 @@
 		"category": 2,
 		"power": 0,
 		"priority": 0,
-		"spread": true
+		"spread": true,
+		"dance": true
 	},
 	"blaze kick": {
 		"num": "299",
@@ -2732,7 +2752,8 @@
 		"power": 90,
 		"priority": 0,
 		"spread": true,
-		"sound": true
+		"sound": true,
+		"accuracy": 100
 	},
 	"poison fang": {
 		"num": "305",
@@ -2868,7 +2889,9 @@
 		"type": 16,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"sound": true,
+		"accuracy": 85
 	},
 	"grass whistle": {
 		"num": "320",
@@ -2876,7 +2899,9 @@
 		"type": 4,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"sound": true,
+		"accuracy": 55
 	},
 	"tickle": {
 		"num": "321",
@@ -3025,7 +3050,9 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"sound": true,
+		"accuracy": 101
 	},
 	"dragon claw": {
 		"num": "337",
@@ -3149,7 +3176,8 @@
 		"type": 14,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"dance": true
 	},
 	"rock blast": {
 		"num": "350",
@@ -3649,7 +3677,8 @@
 		"power": 90,
 		"priority": 0,
 		"sound": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 100
 	},
 	"dragon pulse": {
 		"num": "406",
@@ -4058,7 +4087,8 @@
 		"power": 65,
 		"priority": 0,
 		"sound": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 100
 	},
 	"judgment": {
 		"num": "449",
@@ -4182,7 +4212,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"dance": true
 	},
 	"crush grip": {
 		"num": "462",
@@ -4366,7 +4397,8 @@
 		"type": 11,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"dance": true
 	},
 	"heavy slam": {
 		"num": "484",
@@ -4481,7 +4513,8 @@
 		"category": 1,
 		"power": 60,
 		"priority": 0,
-		"sound": true
+		"sound": true,
+		"accuracy": 100
 	},
 	"echoed voice": {
 		"num": "497",
@@ -4490,7 +4523,8 @@
 		"category": 1,
 		"power": 40,
 		"priority": 0,
-		"sound": true
+		"sound": true,
+		"accuracy": 100
 	},
 	"chip away": {
 		"num": "498",
@@ -4954,7 +4988,8 @@
 		"priority": 0,
 		"spread": true,
 		"sound": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 100
 	},
 	"secret sword": {
 		"num": "548",
@@ -5000,7 +5035,8 @@
 		"category": 1,
 		"power": 80,
 		"priority": 0,
-		"secondario": true
+		"secondario": true,
+		"dance": true
 	},
 	"freeze shock": {
 		"num": "553",
@@ -5029,7 +5065,8 @@
 		"priority": 0,
 		"spread": true,
 		"sound": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 95
 	},
 	"icicle crash": {
 		"num": "556",
@@ -5138,7 +5175,9 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"sound": true,
+		"accuracy": 100
 	},
 	"ion deluge": {
 		"num": "569",
@@ -5192,7 +5231,8 @@
 		"power": 40,
 		"priority": 0,
 		"spread": true,
-		"sound": true
+		"sound": true,
+		"accuracy": 101
 	},
 	"parting shot": {
 		"num": "575",
@@ -5200,7 +5240,9 @@
 		"type": 15,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"sound": true,
+		"accuracy": 100
 	},
 	"topsy-turvy": {
 		"num": "576",
@@ -5295,7 +5337,8 @@
 		"power": 140,
 		"priority": 0,
 		"spread": true,
-		"sound": true
+		"sound": true,
+		"accuracy": 100
 	},
 	"fairy lock": {
 		"num": "587",
@@ -5327,7 +5370,9 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"sound": true,
+		"accuracy": 101
 	},
 	"water shuriken": {
 		"num": "594",
@@ -5598,7 +5643,8 @@
 		"power": 110,
 		"priority": 0,
 		"spread": true,
-		"sound": true
+		"sound": true,
+		"accuracy": 100
 	},
 	"core enforcer": {
 		"num": "",
@@ -5816,7 +5862,8 @@
 		"type": 0,
 		"category": 1,
 		"power": 90,
-		"priority": 0
+		"priority": 0,
+		"dance": true
 	},
 	"shadow bone": {
 		"num": "",
@@ -5871,7 +5918,8 @@
 		"priority": 0,
 		"spread": true,
 		"sound": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 100
 	},
 	"spectral thief": {
 		"num": "",
@@ -6048,7 +6096,8 @@
 		"power": 80,
 		"priority": 0,
 		"contact": true,
-		"secondario": true
+		"secondario": true,
+		"dance": true
 	},
 	"armor cannon": {
 		"num": "890",
@@ -6251,7 +6300,10 @@
 		"type": 14,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"dance": true,
+		"sound": true,
+		"accuracy": 100
 	},
 	"coaching": {
 		"num": "811",
@@ -6390,7 +6442,9 @@
 		"category": 1,
 		"power": 80,
 		"priority": 0,
-		"secondario": true
+		"secondario": true,
+		"sound": true,
+		"accuracy": 100
 	},
 	"electro drift": {
 		"num": "879",
@@ -6792,7 +6846,8 @@
 		"power": 80,
 		"priority": 0,
 		"spread": true,
-		"sound": true
+		"sound": true,
+		"accuracy": 100
 	},
 	"poltergeist": {
 		"num": "809",
@@ -7255,7 +7310,8 @@
 		"power": 80,
 		"priority": 0,
 		"sound": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 100
 	},
 	"trailblaze": {
 		"num": "885",
@@ -7332,7 +7388,8 @@
 		"type": 6,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"dance": true
 	},
 	"wave crash": {
 		"num": "834",

@@ -58,8 +58,17 @@ import zlib from 'node:zlib'
 const RADICE = path.resolve(import.meta.dirname, '..')
 const DIST = path.join(RADICE, 'dist')
 
-/** La soglia, in kB da 1000 byte. Criterio della sessione E, presidiato da L. */
-export const SOGLIA_KB = 210
+/**
+ * La soglia, in kB da 1000 byte. Criterio della sessione E (210), presidiato da L.
+ *
+ * Alzata a 211 su decisione di Simone: i flag delle mosse (Danza, Suono di
+ * stato, precisione, e le liste che arrivano: Polvere, Esplosivo, Mentale,
+ * Cura) e le loro etichette crescono con ogni lista e non sono comprimibili
+ * oltre. Il margine di 0,6 kB serve a quelle liste; se si sfora ancora, prima
+ * di alzarla di nuovo si sposta il catalogo flag in un chunk caricato su
+ * richiesta.
+ */
+export const SOGLIA_KB = 211
 
 /**
  * I file JS che `index.html` fa scaricare subito: il modulo d'ingresso e i

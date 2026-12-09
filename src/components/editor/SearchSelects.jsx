@@ -149,6 +149,8 @@ export function PokemonSearch({ value, onChange }) {
 // ─── MoveSearch ───────────────────────────────────────────────────────────────
 
 // Fisico arancio, speciale viola, stato grigio (come nel mockup del popup mosse).
+// Flag mostrati come badge nella scheda (prioritaria ed effetto secondario no: la priorità ha il suo riquadro).
+const FLAG_MOSSA = ['contact', 'dance', 'sound', 'bullet', 'pulse', 'punch', 'slicing', 'vento', 'bite', 'spread', 'colpi', 'rinculo', 'koSecco', 'potenzaCrescente', 'useDefAsStat']
 const COLORE_CATEGORIA = ['border-orange-400/50 bg-orange-400/15 text-orange-300', 'border-violet-400/50 bg-violet-400/15 text-violet-300', 'border-gray-400/50 bg-gray-400/15 text-gray-300']
 
 export function MoveSearch({ value, onChange, placeholder, ability, slot = null, terreno = null, avversarioConIntimidate = false, apertoIniziale = false }) {
@@ -202,6 +204,7 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
     if (!d) return null
     const celle = [
       [t('editor.power'), d.power > 0 ? d.power : '—'],
+      ...(d.accuracy ? [[t('editor.accuracy'), d.accuracy > 100 ? '—' : `${d.accuracy}%`]] : []),
       [t('editor.priority'), d.priority ? `${d.priority > 0 ? '+' : ''}${d.priority}` : '0'],
     ]
     return (
@@ -213,7 +216,7 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
             <IconaCategoria categoria={d.category} />{t(`editor.cat_${d.category}`)}
           </span>
         </div>
-        <div className="grid grid-cols-2 gap-2 text-center">
+        <div className={`grid gap-2 text-center ${celle.length > 2 ? 'grid-cols-3' : 'grid-cols-2'}`}>
           {celle.map(([k, v]) => (
             <div key={k} className="min-w-0 rounded-lg bg-[#0f1729] px-1 py-2">
               <small className="block truncate text-[13px] text-gray-400">{k}</small>
@@ -221,7 +224,11 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
             </div>
           ))}
         </div>
-        {d.contact && <span className="mt-2.5 inline-flex rounded-full border border-teal-400/40 px-2 text-xs font-semibold text-teal-400">{t('editor.contact')}</span>}
+        <div className="mt-2.5 flex flex-wrap gap-1.5">
+          {FLAG_MOSSA.filter(k => d[k] || (k === 'rinculo' && d.recoil)).map(k => (
+            <span key={k} className="inline-flex rounded-full border border-teal-400/40 px-2 text-xs font-semibold text-teal-400">{t(`editor.flag_${k}`)}</span>
+          ))}
+        </div>
       </div>
     )
   }
