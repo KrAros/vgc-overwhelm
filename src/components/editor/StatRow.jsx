@@ -12,9 +12,9 @@ import { NATURE_MODIFIERS } from '../../data/natures.js'
 /* Colore per statistica (PS, Atk, Def, SpA, SpD, Spe): nome e riempimento. */
 const COLORI_STAT = ['#34d399', '#fb923c', '#facc15', '#60a5fa', '#a78bfa', '#f472b6']
 /* Larghezze delle colonne di destra, condivise con la testata in `SlotEditor`. */
-export const COL_TOT = 'w-9 sm:w-[42px]'
-export const COL_BOOST = 'w-10 sm:w-11'
-export const COL_MOD = 'w-[30px] sm:w-9'
+export const COL_TOT = 'min-w-[36px] sm:min-w-[42px]'
+export const COL_BOOST = 'min-w-[40px] sm:min-w-[44px]'
+export const COL_MOD = 'min-w-[30px] sm:min-w-[36px]'
 
 /* Il range nativo resta (tastiera, nome accessibile) ma è trasparente e copre
    tutta la barra: resta solo il pallino bianco da 16 px, la pista la disegna
@@ -22,7 +22,7 @@ export const COL_MOD = 'w-[30px] sm:w-9'
 const RANGE_SULLA_BARRA = [
   'absolute inset-0 size-full m-0 appearance-none bg-transparent outline-none',
   '[&::-webkit-slider-runnable-track]:h-[22px]',
-  ...['-webkit-slider-thumb', '-moz-range-thumb'].map(x => `[&::${x}]:size-4 [&::${x}]:rounded-full [&::${x}]:bg-white [&::${x}]:border-0 [&::${x}]:shadow-[0_0_0_2px_#0b1220]`),
+  ...['-webkit-slider-thumb', '-moz-range-thumb'].map(x => `[&::${x}]:size-[16px] [&::${x}]:rounded-full [&::${x}]:bg-white [&::${x}]:border-0 [&::${x}]:shadow-[0_0_0_2px_#0b1220]`),
   '[&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:mt-[3px]',
 ].join(' ')
 
@@ -80,7 +80,7 @@ export default function StatRow({
        natura, pastiglia SP, totale, poi Boost e Mod. Su telefono colonne e
        passo scendono (la barra prende il resto, `min-w-0`). */
     <div className="flex items-center gap-1 sm:gap-2.5 min-h-[38px] text-sm [&>*]:shrink-0 text-gray-200">
-      <span className="w-[30px] sm:w-[34px] font-semibold" style={{ color: COLORI_STAT[statIdx] }}>{STAT_NAMES[statIdx]}</span>
+      <span className="min-w-[30px] sm:min-w-[34px] font-semibold" style={{ color: COLORI_STAT[statIdx] }}>{STAT_NAMES[statIdx]}</span>
       <div className="relative flex-1 min-w-0 h-[22px] rounded-md bg-[#374151] overflow-hidden has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-teal-300">
         <div className="h-full rounded-md opacity-90" style={{ width: `${Math.max(2, (sp / MAX_SP_PER_STAT) * 100)}%`, backgroundColor: COLORI_STAT[statIdx] }} />
         <span className="pointer-events-none absolute left-2 top-0.5 z-10 px-1.5 rounded bg-[#0b1220]/80 text-xs leading-[18px] font-semibold text-gray-100 whitespace-nowrap lowercase">
@@ -93,10 +93,10 @@ export default function StatRow({
           className={RANGE_SULLA_BARRA}
         />
       </div>
-      <span className={`w-4 min-[400px]:w-[58px] text-right text-xs font-semibold whitespace-nowrap ${isBoost ? 'text-red-400' : 'text-blue-400'}`}>
+      <span className={`w-[16px] min-[400px]:w-[58px] text-right text-xs font-semibold whitespace-nowrap ${isBoost ? 'text-red-400' : 'text-blue-400'}`}>
         {(isBoost || isDrop) && <>{isBoost ? '▲' : '▼'}<span className="hidden min-[400px]:inline">{isBoost ? ' +10%' : ' −10%'}</span></>}
       </span>
-      <label className={`relative flex items-center justify-center w-14 h-[30px] rounded-full cursor-text has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-white ${sp > 0 ? 'bg-[#2dd4bf] text-[#06231f]' : 'bg-[#374151] text-gray-300'}`}>
+      <label className={`relative flex items-center justify-center w-[56px] h-[30px] rounded-full cursor-text has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-white ${sp > 0 ? 'bg-[#2dd4bf] text-[#06231f]' : 'bg-[#374151] text-gray-300'}`}>
         <input
           type="number" min="0" max={MAX_SP_PER_STAT} value={sp}
           aria-label={nome('sp_value')}
