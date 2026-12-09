@@ -209,7 +209,7 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
         <div className="mb-2 flex items-center gap-2">
           <BadgeTipo nome={nomeTipo(d.type)} colore={TYPE_COLORS[TYPE_NAMES[d.type]] || 'bg-gray-600 text-white'} />
           <b className="min-w-0 flex-1 truncate text-lg font-semibold capitalize">{etichetta(m)}</b>
-          <span className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-0.5 text-sm font-semibold [&>svg]:size-4 ${COLORE_CATEGORIA[d.category] ?? COLORE_CATEGORIA[2]}`}>
+          <span className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 text-xs font-semibold [&>svg]:size-3.5 ${COLORE_CATEGORIA[d.category] ?? COLORE_CATEGORIA[2]}`}>
             <IconaCategoria categoria={d.category} />{t(`editor.cat_${d.category}`)}
           </span>
         </div>
@@ -221,7 +221,7 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
             </div>
           ))}
         </div>
-        {d.contact && <span className="mt-2.5 inline-flex rounded-full border border-teal-400/40 px-2.5 py-0.5 text-sm font-semibold text-teal-400">{t('editor.contact')}</span>}
+        {d.contact && <span className="mt-2.5 inline-flex rounded-full border border-teal-400/40 px-2 text-xs font-semibold text-teal-400">{t('editor.contact')}</span>}
       </div>
     )
   }

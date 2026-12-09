@@ -57,8 +57,9 @@ export default function ScegliChip({ icona, nome, valore, opzioni = [], selezion
       {avviso && <span className={`absolute top-1/2 left-3 -translate-y-1/2`}>{avviso}</span>}
       {destra && <span className="absolute top-0 right-0">{destra}</span>}
       <Popup aperto={aperto} onChiudi={chiudi} nome={nome} titolo={titolo} sopra={sopra} destra={popupDestra} larghezza={larghezza}>
+      <div className="px-1.5">
         {filtra && (
-          <label className="mx-1.5 mb-1.5 flex h-10 items-center gap-2 rounded-lg bg-gray-700 px-2.5 text-gray-400 focus-within:outline-2 focus-within:outline-teal-400">
+          <label className="mb-1.5 flex h-10 items-center gap-2 rounded-lg bg-gray-700 px-2.5 text-gray-400 focus-within:outline-2 focus-within:outline-teal-400">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6" /><path d="M20 20l-4-4" /></svg>
           <input
             className="min-w-0 flex-1 bg-transparent text-gray-200 outline-none placeholder:text-gray-400"
@@ -71,7 +72,7 @@ export default function ScegliChip({ icona, nome, valore, opzioni = [], selezion
         )}
         <div role="listbox" aria-label={nome} className={elencoLibero ? '' : 'max-h-[min(46vh,340px)] overflow-y-auto overflow-x-hidden'}>
           {voci.map((o) => o.intestazione ? (
-            <div key={`g:${o.intestazione}`} role="presentation" className="px-2 pt-2 pb-1 text-[11px] font-semibold text-amber-300">{o.intestazione}</div>
+            <div key={`g:${o.intestazione}`} role="presentation" className="px-2 pt-2 pb-1 text-xs font-semibold text-amber-300">{o.intestazione}</div>
           ) : (
             <button
               key={o.chiave}
@@ -80,7 +81,7 @@ export default function ScegliChip({ icona, nome, valore, opzioni = [], selezion
               aria-selected={sel(o)}
               data-valore={o.chiave}
               onClick={() => { if (anteprima) setEvidenziata(evidenziata === o.chiave ? null : o.chiave); else { onScegli(o.chiave); chiudi() } }}
-              className="mx-1.5 grid min-h-11 w-[calc(100%-12px)] grid-cols-[24px_1fr] items-start gap-2.5 rounded-lg border border-transparent px-2.5 py-[9px] text-left text-sm leading-[1.4] text-gray-200 hover:bg-white/6 focus-visible:bg-white/6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal-400 aria-selected:border-teal-400/55 aria-selected:bg-teal-400/8 before:mt-0.5 before:grid before:size-5 before:place-items-center before:rounded-full before:border-[1.5px] before:border-gray-600 before:text-xs before:font-bold before:text-transparent before:content-['✓'] aria-selected:before:border-teal-400 aria-selected:before:bg-teal-400 aria-selected:before:text-[#06231f]"
+              className="grid min-h-11 w-full grid-cols-[24px_1fr] items-start gap-2.5 rounded-lg border border-transparent px-2.5 py-[9px] text-left text-sm leading-[1.4] text-gray-200 hover:bg-white/6 focus-visible:bg-white/6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal-400 aria-selected:border-teal-400/55 aria-selected:bg-teal-400/8 before:mt-0.5 before:grid before:size-5 before:place-items-center before:rounded-full before:border-[1.5px] before:border-gray-600 before:text-xs before:font-semibold before:text-transparent before:content-['✓'] aria-selected:before:border-teal-400 aria-selected:before:bg-teal-400 aria-selected:before:text-[#06231f]"
             >
               <span className="min-w-0">
                 <span className="flex min-h-6 flex-wrap items-center gap-x-2">
@@ -95,10 +96,10 @@ export default function ScegliChip({ icona, nome, valore, opzioni = [], selezion
             </button>
           ))}
         </div>
-        {anteprima && evidenziata && <div className="mx-1.5 mt-1.5 text-sm"><div className="min-w-0">{anteprima(evidenziata)}</div></div>}
+        {anteprima && evidenziata && <div className="mt-1.5 text-sm"><div className="min-w-0">{anteprima(evidenziata)}</div></div>}
         {piede && <div className="mt-2 border-t border-gray-700 pt-2">{piede}</div>}
         {(svuota || (anteprima && evidenziata)) && (
-          <div className="mx-1.5 mt-2.5 mb-1 flex gap-2">
+          <div className="mt-2.5 mb-1 flex gap-2">
             {svuota && (
               <button
                 type="button"
@@ -120,6 +121,7 @@ export default function ScegliChip({ icona, nome, valore, opzioni = [], selezion
             )}
           </div>
         )}
+      </div>
       </Popup>
     </div>
   )
