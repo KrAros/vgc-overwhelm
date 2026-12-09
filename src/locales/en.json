@@ -171,6 +171,8 @@
   },
   "editor": {
     "selected": "Selected",
+    "selected_m": "Selected",
+    "status_title": "Status",
     "delete_ask": "Delete {{name}}?",
     "delete_named": "Delete {{name}}",
     "delete_pokemon": "Delete Pokémon",
@@ -1946,5 +1948,13 @@
     "poisoned": "Poisoned",
     "badly-poisoned": "Badly poisoned",
     "asleep": "Asleep"
+  },
+  "statuses_desc": {
+    "healthy": "No status condition.",
+    "burned": "Loses 1/16 of max HP at end of turn. Physical attack halved.",
+    "paralyzed": "Speed halved. 25% chance of being unable to move.",
+    "poisoned": "Loses 1/8 of max HP at end of turn.",
+    "badly-poisoned": "Loses increasing HP at end of turn: 1/16, 2/16, 3/16…",
+    "asleep": "Cannot act for a few turns."
   }
 }

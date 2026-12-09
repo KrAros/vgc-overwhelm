@@ -23,10 +23,11 @@ import Popup from './Popup.jsx'
  * `anteprima(chiave)`: con questa, un clic su una voce la evidenzia e mostra l'anteprima col pulsante `scegliEtichetta`; si sceglie solo da lì.
  * `svuota`: etichetta del pulsante in fondo al popup che chiama `onScegli(null)` (la mossa non ha la X sul chip).
  * `valoreNodo`/`frecciaSempre`: vanno al Chip. Una voce può avere `etichetta` a nodo (natura colorata).
+ * `titolo`: intestazione del popup se diversa dal nome accessibile (lo stato: «Stato»). `tagMasc`: il tag della voce scelta al maschile.
  * `apertoIniziale`: solo per i test SSR, che non possono cliccare: rendono il
  * popup già aperto per leggerne le voci.
  */
-export default function ScegliChip({ icona, nome, valore, opzioni = [], selezionato, onScegli, filtra, suggerimento, extra, apertoIniziale = false, compatto = false, avviso = null, destra = null, piede = null, anteprima = null, scegliEtichetta = '', sopra = false, valoreNodo = null, frecciaSempre = false, svuota = '' }) {
+export default function ScegliChip({ icona, nome, valore, opzioni = [], selezionato, onScegli, filtra, suggerimento, extra, apertoIniziale = false, compatto = false, avviso = null, destra = null, piede = null, anteprima = null, scegliEtichetta = '', sopra = false, valoreNodo = null, frecciaSempre = false, svuota = '', titolo = null, tagMasc = false }) {
   const { t } = useTranslation()
   const [aperto, setAperto] = useState(apertoIniziale)
   const [query, setQuery] = useState('')
@@ -51,7 +52,7 @@ export default function ScegliChip({ icona, nome, valore, opzioni = [], selezion
       <Chip icona={icona} nome={nome} valore={valore} valoreNodo={valoreNodo} frecciaSempre={frecciaSempre} aperto={aperto} extra={extra} compatto={compatto} iconaNascosta={!!avviso} onClick={() => setAperto(!aperto)} />
       {avviso && <span className={`absolute top-1/2 left-3 -translate-y-1/2`}>{avviso}</span>}
       {destra && <span className="absolute top-0 right-0">{destra}</span>}
-      <Popup aperto={aperto} onChiudi={chiudi} nome={nome} sopra={sopra}>
+      <Popup aperto={aperto} onChiudi={chiudi} nome={nome} titolo={titolo} sopra={sopra}>
         {filtra && (
           <input
             className="mx-1.5 mb-1.5 h-9 w-[calc(100%-12px)] rounded-md bg-gray-700 px-2.5 text-sm text-white outline-none focus-visible:outline-2 focus-visible:outline-teal-400"
@@ -72,13 +73,14 @@ export default function ScegliChip({ icona, nome, valore, opzioni = [], selezion
               aria-selected={sel(o)}
               data-valore={o.chiave}
               onClick={() => { if (anteprima) setEvidenziata(o.chiave); else { onScegli(o.chiave); chiudi() } }}
-              className="grid min-h-11 w-full grid-cols-[24px_1fr] items-center gap-2.5 rounded-lg border border-transparent p-2.5 text-left text-sm font-semibold text-gray-200 capitalize hover:bg-white/6 focus-visible:bg-white/6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal-400 aria-selected:border-teal-400/55 aria-selected:bg-teal-400/8 before:grid before:size-5 before:place-items-center before:rounded-full before:border-[1.5px] before:border-gray-600 before:text-xs before:font-bold before:text-transparent before:content-['✓'] aria-selected:before:border-teal-400 aria-selected:before:bg-teal-400 aria-selected:before:text-[#06231f]"
+              className="grid min-h-11 w-full grid-cols-[24px_1fr] items-center gap-2.5 rounded-lg border border-transparent p-2.5 text-left text-sm text-gray-200 capitalize hover:bg-white/6 focus-visible:bg-white/6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal-400 aria-selected:border-teal-400/55 aria-selected:bg-teal-400/8 before:grid before:size-5 before:place-items-center before:rounded-full before:border-[1.5px] before:border-gray-600 before:text-xs before:font-bold before:text-transparent before:content-['✓'] aria-selected:before:border-teal-400 aria-selected:before:bg-teal-400 aria-selected:before:text-[#06231f]"
             >
               <span className="min-w-0">
-                <span className="flex items-center gap-1.5">
-                  {o.etichetta}
+                <span className="flex flex-wrap items-center gap-x-1.5">
+                  {o.icona}
+                  <span className="font-semibold">{o.etichetta}</span>
                   {/* Il nome accessibile resta quello della voce: aria-selected dice già «selezionata». */}
-                  {sel(o) && <span aria-hidden="true" className="ml-auto shrink-0 rounded-full bg-teal-400/15 px-2 py-0.5 text-xs font-semibold text-teal-300 normal-case">{t('editor.selected')}</span>}
+                  {sel(o) && <span aria-hidden="true" className="ml-1 shrink-0 rounded-full border border-teal-400/40 px-2 text-xs font-semibold text-teal-400 normal-case">{t(tagMasc ? 'editor.selected_m' : 'editor.selected')}</span>}
                 </span>
                 {o.descrizione && <span className="mt-0.5 line-clamp-2 block text-[13px] font-normal text-gray-400 normal-case">{o.descrizione}</span>}
               </span>

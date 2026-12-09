@@ -43,7 +43,7 @@
 import { useTranslation } from 'react-i18next'
 import { STATI } from '../../lib/rules.js'
 import ScegliChip from './ScegliChip.jsx'
-import { IconaStato } from './iconeChip.jsx'
+import { IconaStato, IconaStatoVoce } from './iconeChip.jsx'
 
 /** Chip accanto alla barra dei PS: sotto 700 px solo l'icona, il nome dello
  *  stato resta nel nome accessibile e nel popup. */
@@ -55,7 +55,9 @@ export default function StatusSelect({ value, onChange }) {
       icona={<IconaStato />}
       nome={t('aria.status')}
       valore={t(`statuses.${stato}`)}
-      opzioni={STATI.map(s => ({ chiave: s, etichetta: t(`statuses.${s}`) }))}
+      titolo={t('editor.status_title')}
+      tagMasc
+      opzioni={STATI.map(s => ({ chiave: s, etichetta: t(`statuses.${s}`), descrizione: t(`statuses_desc.${s}`), icona: <IconaStatoVoce stato={s} /> }))}
       selezionato={stato}
       onScegli={s => onChange(s === 'healthy' ? null : s)}
       compatto

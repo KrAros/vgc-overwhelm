@@ -171,6 +171,8 @@
   },
   "editor": {
     "selected": "Selezionata",
+    "selected_m": "Selezionato",
+    "status_title": "Stato",
     "delete_ask": "Eliminare {{name}}?",
     "delete_named": "Elimina {{name}}",
     "delete_pokemon": "Elimina Pokémon",
@@ -1946,5 +1948,13 @@
     "poisoned": "Avvelenato",
     "badly-poisoned": "Gravemente avvelenato",
     "asleep": "Addormentato"
+  },
+  "statuses_desc": {
+    "healthy": "Nessuna alterazione di stato.",
+    "burned": "Perde 1/16 dei PS a fine turno. Attacco fisico dimezzato.",
+    "paralyzed": "Velocità dimezzata. 25% di non muoversi.",
+    "poisoned": "Perde 1/8 dei PS a fine turno.",
+    "badly-poisoned": "Perde PS crescenti a fine turno: 1/16, 2/16, 3/16…",
+    "asleep": "Non può agire per alcuni turni."
   }
 }
