@@ -80,11 +80,12 @@ describe('il flag `secondario` dice quello che dice il vendor', () => {
     expect(movesData['close combat'].secondario).toBeUndefined()
   })
 
-  it('sono 193, e il numero è misurato non creduto', () => {
+  it('sono 192, e il numero è misurato non creduto', () => {
+    // 193 dal vendor, meno Freeze-Dry: in Champions non ha più la chance di congelare (Showdown, modulo champions).
     // Se il conto cambia, o il vendor è cambiato o qualcuno ha toccato il
     // generatore: in tutt'e due i casi va guardato, non aggiornato di riflesso.
     const quante = Object.values(movesData).filter(m => m.secondario).length
-    expect(quante).toBe(193)
+    expect(quante).toBe(192)
   })
 })
 

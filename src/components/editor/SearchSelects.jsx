@@ -12,7 +12,7 @@ import { ABILITA_ATE, tipoPallaClima } from '../../lib/rules.js'
 import { potenzaMostrata } from '../../lib/potenzaMostrata.js'
 import { mossaNonCalcolata, abilitaNonCalcolata, strumentoNonCalcolato } from '../../lib/gap.js'
 import BadgeNonCalcolata, { SegnalinoNonCalcolata } from './BadgeNonCalcolata.jsx'
-import BadgeTipo from './BadgeTipo.jsx'
+import BadgeTipo, { TestoAdattato } from './BadgeTipo.jsx'
 import ScegliChip from './ScegliChip.jsx'
 import { LevettaAbilita } from './AbilityFlags.jsx'
 import { flagLevetta } from '../../lib/flagLevetta.js'
@@ -212,7 +212,7 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
       <div className="rounded-[10px] border border-[#2b3858] bg-[#111a2e] p-3">
         <div className="mb-2 flex items-center gap-2">
           <BadgeTipo nome={nomeTipo(d.type)} colore={TYPE_COLORS[TYPE_NAMES[d.type]] || 'bg-gray-600 text-white'} />
-          <b className="min-w-0 flex-1 truncate text-lg font-semibold capitalize">{etichetta(m)}</b>
+          <TestoAdattato testo={etichetta(m)} />
           <span className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 text-xs font-semibold [&>svg]:size-3.5 ${COLORE_CATEGORIA[d.category] ?? COLORE_CATEGORIA[2]}`}>
             <IconaCategoria categoria={d.category} />{t(`editor.cat_${d.category}`)}
           </span>

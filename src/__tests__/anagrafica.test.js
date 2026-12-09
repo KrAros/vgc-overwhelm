@@ -207,10 +207,10 @@ describe('flag delle mosse importati dal vendor', () => {
   // riporta girando sul vendor al commit 7919130. Se un aggiornamento del
   // vendor li sposta, questi test lo dicono invece di lasciarlo passare.
   it.each([
-    ['punch', 22],
+    ['punch', 23], // 22 dal vendor + Double Shock (flag del modulo Champions di Showdown)
     ['sound', 33], // 18 dal vendor + 15 mosse di stato aggiunte a mano (FLAG_AGGIUNTI nel generatore)
     ['bite', 9],
-    ['slicing', 30],
+    ['slicing', 31], // 30 dal vendor + Secret Sword (Showdown)
     ['bullet', 26],
   ])('%s è impostato su %i mosse', (flag, atteso) => {
     expect(conta(flag)).toBe(atteso)

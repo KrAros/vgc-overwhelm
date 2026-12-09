@@ -1,13 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 KrAros
 /**
- * scripts/gen-effetti-mosse.mjs <moves.json di Pokémon Showdown>
+ * scripts/gen-effetti-mosse.mjs <moves.json di Showdown> <data/mods/champions/moves.ts>
  *
  * Scrive la sezione `moves_fx` di it.json e en.json: per ogni mossa con
  * `secondario` in src/data/moves.json, una frase con l'effetto e la sua
  * probabilità. Fonte: i campi `secondary`/`secondaries` di Showdown
  * (https://play.pokemonshowdown.com/data/moves.json). Le mosse con regole
  * proprie (catena di effetti, condizioni) sono nella tabella SPECIALI.
+ * Il modulo `champions` di Showdown sovrascrive i dati normali (potenza,
+ * precisione, flag, tipo, effetti): Simone ha verificato che sono giusti e
+ * che fanno fede. Va rieseguito DOPO gen-flag-dati.mjs, che non li conosce.
  * Scrive anche `accuracy` in src/data/moves.json per ogni mossa (101 = non sbaglia
  * mai, come `accuracy: true` di Showdown). La sezione è del catalogo (scripts/sezioni-locale.mjs): arriva con la lingua,
  * non pesa sul bundle iniziale. Rieseguibile: riscrive la sezione da capo.
@@ -20,6 +23,27 @@ const ALIAS = { vicegrip: 'visegrip', florealhealing: 'floralhealing', strenghts
 const ps = Object.values(JSON.parse(fs.readFileSync(process.argv[2], 'utf8')))
 const idx = new Map(ps.map(m => [norm(m.name), m]))
 const mosse = JSON.parse(fs.readFileSync('src/data/moves.json', 'utf8'))
+
+// Le sole sovrascritture del modulo Champions che riguardano i nostri campi.
+const TIPI = ['Normal', 'Fire', 'Water', 'Electric', 'Grass', 'Ice', 'Fighting', 'Poison', 'Ground', 'Flying', 'Psychic', 'Bug', 'Rock', 'Ghost', 'Dragon', 'Dark', 'Steel', 'Fairy']
+const FLAG_SD = { contact: 'contact', punch: 'punch', slicing: 'slicing', sound: 'sound', bullet: 'bullet', pulse: 'pulse', bite: 'bite', vento: 'wind', dance: 'dance' }
+const champ = new Map()
+if (process.argv[3]) {
+  const ts = fs.readFileSync(process.argv[3], 'utf8')
+  for (const [, nome, t] of ts.matchAll(/\n\t([a-z0-9]+): \{([\s\S]*?)\n\t\},/g)) {
+    const o = {}
+    let m
+    if ((m = t.match(/basePower: (\d+)/))) o.power = +m[1]
+    if ((m = t.match(/accuracy: (true|\d+)/))) o.accuracy = m[1] === 'true' ? 101 : +m[1]
+    if ((m = t.match(/flags: \{([^}]*)\}/))) o.flags = new Set([...m[1].matchAll(/(\w+): 1/g)].map(x => x[1]))
+    if ((m = t.match(/\n\t\ttype: "(\w+)"/))) o.type = TIPI.indexOf(m[1])
+    if (/\n\t\tsecondary: undefined/.test(t)) o.secondary = 'none'
+    else if ((m = t.match(/secondary: \{\s*chance: (\d+),\s*(?:(volatileStatus|status): '(\w+)'|boosts: \{\s*(\w+): (-?\d+))/))) {
+      o.secondary = { chance: +m[1], ...(m[2] ? { [m[2]]: m[3] } : { boosts: { [m[4]]: +m[5] } }) }
+    }
+    champ.set(nome, o)
+  }
+}
 
 const L = {
   it: {
@@ -48,7 +72,7 @@ const SPECIALI = {
   'electro shot': { it: "Aumenta di 1 l'Att. Speciale di chi la usa al turno di carica; con la pioggia colpisce subito", en: "Raises the user's Sp. Atk by 1 on the charge turn; hits immediately in rain" },
   'order up': { it: 'Se Tatsugiri è nella bocca di Dondozo, aumenta di 1 Attacco, Difesa o Velocità in base alla forma', en: 'If Tatsugiri is in Dondozo\'s mouth, raises Attack, Defense or Speed by 1 depending on its form' },
   'tri attack': { it: '20% di bruciare, paralizzare o congelare il bersaglio', en: '20% chance to burn, paralyze or freeze the target' },
-  'dire claw': { it: '50% di avvelenare, paralizzare o addormentare il bersaglio', en: '50% chance to poison, paralyze or put the target to sleep' },
+  'dire claw': { it: '30% di avvelenare, paralizzare o addormentare il bersaglio', en: '30% chance to poison, paralyze or put the target to sleep' },
   'thunder fang': { it: '10% di paralizzare e 10% di far tentennare il bersaglio', en: '10% chance to paralyze and 10% to make the target flinch' },
   'ice fang': { it: '10% di congelare e 10% di far tentennare il bersaglio', en: '10% chance to freeze and 10% to make the target flinch' },
   'fire fang': { it: '10% di bruciare e 10% di far tentennare il bersaglio', en: '10% chance to burn and 10% to make the target flinch' },
@@ -61,7 +85,7 @@ const SPECIALI = {
   'eerie spell': { it: "Toglie 3 PP all'ultima mossa usata dal bersaglio", en: "Removes 3 PP from the target's last move" },
   'sparkling aria': { it: 'Cura la bruciatura del bersaglio', en: "Cures the target's burn" },
   'psychic noise': { it: 'Il bersaglio non può recuperare PS per 2 turni', en: 'The target cannot heal for 2 turns' },
-  'salt cure': { it: 'Il bersaglio perde PS ogni turno (1/4 se Acqua o Acciaio, altrimenti 1/8)', en: 'The target loses HP every turn (1/4 if Water or Steel, otherwise 1/8)' },
+  'salt cure': { it: 'Il bersaglio perde PS ogni turno (1/8 se Acqua o Acciaio, altrimenti 1/16)', en: 'The target loses HP every turn (1/8 if Water or Steel, otherwise 1/16)' },
   'syrup bomb': { it: 'Riduce la Velocità del bersaglio di 1 per 3 turni', en: "Lowers the target's Speed by 1 for 3 turns" },
 }
 
@@ -83,9 +107,24 @@ const frase = (lang, p) => {
 }
 
 let conPrecisione = 0
+const sovrascritte = { power: 0, accuracy: 0, flags: 0, type: 0, secondary: 0 }
 for (const v of Object.values(mosse)) {
-  const a = idx.get(ALIAS[norm(v.name)] ?? norm(v.name))?.accuracy
+  const chiave = ALIAS[norm(v.name)] ?? norm(v.name)
+  const o = champ.get(chiave) ?? {}
+  if (o.power !== undefined && o.power !== v.power) { v.power = o.power; sovrascritte.power++ }
+  if (o.type !== undefined && o.type !== v.type) { v.type = o.type; sovrascritte.type++ }
+  // Flag: quelli di Champions se li sovrascrive, altrimenti quelli di Showdown.
+  const flagSD = o.flags ?? new Set(Object.keys(idx.get(chiave)?.flags ?? {}))
+  for (const [nostro, loro] of Object.entries(FLAG_SD)) {
+    if (!!v[nostro] === flagSD.has(loro)) continue
+    if (flagSD.has(loro)) v[nostro] = true
+    else delete v[nostro]
+    sovrascritte.flags++
+  }
+  if (o.secondary === 'none' && v.secondario) { delete v.secondario; sovrascritte.secondary++ }
+  const a = o.accuracy ?? idx.get(chiave)?.accuracy
   if (a === undefined) continue
+  if (o.accuracy !== undefined) sovrascritte.accuracy++
   // Assente = 100%: è il valore di 417 mosse su 810, e non scriverlo costa meno di mezzo kB di bundle.
   if (a === 100) { delete v.accuracy; conPrecisione++; continue }
   v.accuracy = a === true ? 101 : a
@@ -97,7 +136,10 @@ const sezione = { it: {}, en: {} }
 const senza = []
 for (const [slug, v] of Object.entries(mosse)) {
   if (!v.secondario) continue
-  const p = idx.get(norm(v.name))
+  const chiave = ALIAS[norm(v.name)] ?? norm(v.name)
+  const o = champ.get(chiave)
+  const base = idx.get(chiave)
+  const p = o?.secondary && o.secondary !== 'none' ? { ...base, secondary: o.secondary, secondaries: undefined } : base
   for (const lang of ['it', 'en']) {
     const testo = SPECIALI[slug]?.[lang] ?? (p && frase(lang, p))
     if (testo) sezione[lang][slug] = testo[0].toUpperCase() + testo.slice(1)
@@ -110,4 +152,4 @@ for (const lang of ['it', 'en']) {
   loc.moves_fx = sezione[lang]
   fs.writeFileSync(file, JSON.stringify(loc, null, 2) + '\n')
 }
-console.log(`${conPrecisione} mosse con precisione; ${Object.keys(sezione.it).length} frasi; senza testo: ${senza.join(', ') || 'nessuna'}`)
+console.log(`Champions sovrascrive: ${JSON.stringify(sovrascritte)}; ${conPrecisione} mosse con precisione; ${Object.keys(sezione.it).length} frasi; senza testo: ${senza.join(', ') || 'nessuna'}`)
