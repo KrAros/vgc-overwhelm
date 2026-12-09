@@ -29,6 +29,9 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
   totale in verde (o rosso) nella colonna Boost e il valore con lo stadio in Mod:
   Defiant e Competitive (+2), Rattled (+1 Velocità), Guard Dog, Clear Body,
   Mirror Armor e Clear Amulet come nel calcolo del danno
+- L'effetto vale solo per il Pokémon avversario attualmente in campo nell'editor:
+  scegliendo un altro slot sparisce
+- Accanto all'abilità reattiva (Agonismo ecc.) compare il badge «Attiva»
 
 ### Stagione M-9, la prima del regolamento M-D
 - L'app sa che dal 2 dicembre 2026 siamo in M-9 (apre alle 03:00 italiane, chiude
