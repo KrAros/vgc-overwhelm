@@ -19,7 +19,7 @@ export const COL_MOD = 'min-w-[30px] sm:min-w-[36px]'
 /* Il range nativo resta (tastiera, nome accessibile) ma è trasparente e copre
    tutta la barra: resta solo il pallino bianco da 16 px, la pista la disegna
    il div sotto. */
-const RANGE_SULLA_BARRA = 'cursore-sp absolute inset-x-0 top-[3px] w-full h-4 appearance-none bg-transparent outline-none'
+const RANGE_SULLA_BARRA = 'cursore-sp absolute inset-x-0 top-[3px] w-full h-4 cursor-ew-resize appearance-none bg-transparent outline-none'
 
 export default function StatRow({
   statIdx, base, sp, level, nature, boostVal, onSpChange, onBoostChange, slot,
