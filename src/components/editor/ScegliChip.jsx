@@ -53,7 +53,7 @@ export default function ScegliChip({ icona, nome, valore, opzioni = [], selezion
 
   return (
     <div ref={rif} className="relative min-w-0">
-      <Chip icona={icona} nome={nome} valore={valore} valoreNodo={valoreNodo} frecciaSempre={frecciaSempre} aperto={aperto} extra={extra} compatto={compatto} iconaNascosta={!!avviso} onClick={() => setAperto(!aperto)} />
+      <Chip icona={icona} nome={nome} valore={valore} valoreNodo={valoreNodo} frecciaSempre={frecciaSempre} aperto={aperto} extra={extra} compatto={compatto} iconaNascosta={!!avviso} onClick={() => { if (!aperto && anteprima) setEvidenziata(selezionato || null); setAperto(!aperto) }} />
       {avviso && <span className={`absolute top-1/2 left-3 -translate-y-1/2`}>{avviso}</span>}
       {destra && <span className="absolute top-0 right-0">{destra}</span>}
       <Popup aperto={aperto} onChiudi={chiudi} nome={nome} titolo={titolo} sopra={sopra} destra={popupDestra} larghezza={larghezza}>

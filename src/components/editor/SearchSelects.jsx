@@ -250,7 +250,7 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
       {moveDetails && (
         <>
           <span className="sr-only">{t(`editor.cat_${moveDetails.category}`)}</span>
-          <span className="text-sm font-semibold tabular-nums text-gray-200 text-right w-[34px] shrink-0">
+          <span className="text-sm font-semibold tabular-nums text-gray-200 text-center w-[34px] shrink-0">
             {displayBP && displayBP > 0 ? displayBP : '—'}
           </span>
           <BadgeTipo nome={nomeTipo(displayType)} colore={TYPE_COLORS[TYPE_NAMES[displayType]] || 'bg-gray-600 text-white'} />

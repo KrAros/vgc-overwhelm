@@ -398,18 +398,18 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
             <div className="flex items-center gap-1 sm:gap-2.5 min-h-6 text-xs [&>*]:shrink-0 text-gray-400">
               <span className={COL_NOME}>{t("report.stat")}</span>
               <span className={`${COL_BASE} text-right`}>{t("report.base")}</span>
-              <span className="flex-1 min-w-0" />
-              <span className={COL_NAT} />
               {/* Gli SP USATI, non i rimasti: «57/66» si legge al naturale.
                   Giallo quando non sono 66 (anche la micro-barra sotto, in
                   proporzione agli SP spesi), con il triangolo; verde a 66. */}
-              <span className={`${COL_SP} flex flex-col items-center gap-0.5`}>
+              <span className="flex flex-1 min-w-0 flex-col items-center gap-0.5">
                 <span className={`font-semibold tabular-nums whitespace-nowrap ${total === MAX_SP_TOTAL ? 'text-green-400' : 'text-amber-300'}`}>
                   {total !== MAX_SP_TOTAL && <span aria-hidden="true">⚠ </span>}
                   SP {total}/{MAX_SP_TOTAL}
                 </span>
-                <span className="h-1 w-full" style={{ background: `linear-gradient(to right,${total === MAX_SP_TOTAL ? '#4ade80' : '#fcd34d'} ${total / MAX_SP_TOTAL * 100}%,#374151 0)` }} />
+                <span className="h-1 w-full max-w-[120px]" style={{ background: `linear-gradient(to right,${total === MAX_SP_TOTAL ? '#4ade80' : '#fcd34d'} ${total / MAX_SP_TOTAL * 100}%,#374151 0)` }} />
               </span>
+              <span className={COL_NAT} />
+              <span className={COL_SP} />
               <span className={`${COL_TOT} text-right`}>{t("report.tot")}</span>
               <span className={`${COL_BOOST} text-center`}>{t("report.boost")}</span>
               <span className={`${COL_MOD} text-center`}>{t("report.mod")}</span>
