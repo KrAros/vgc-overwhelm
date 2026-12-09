@@ -192,18 +192,32 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
         .map(m => ({ chiave: m, etichetta: etichetta(m) }))
     : []
 
-  // Anteprima nel popup: solo ciò che moves.json sa (tipo, categoria, potenza,
-  // priorità, contatto). Precisione ed effetto non ci sono e non si inventano.
+  // Anteprima nel popup: scheda con ciò che moves.json sa (tipo, categoria,
+  // potenza, priorità, contatto). Precisione ed effetto non ci sono e non si inventano.
   const anteprima = (m) => {
     const d = movesData[m]
     if (!d) return null
-    const pr = d.priority ? ` · ${t('editor.priority')} ${d.priority > 0 ? '+' : ''}${d.priority}` : ''
+    const celle = [
+      [t('editor.category'), t(`editor.cat_${d.category}`)],
+      [t('editor.power'), d.power > 0 ? d.power : '—'],
+      [t('editor.priority'), d.priority ? `${d.priority > 0 ? '+' : ''}${d.priority}` : '0'],
+      [t('editor.contact'), t(d.contact ? 'editor.yes' : 'editor.no')],
+    ]
     return (
-      <span>
-        <span className="font-semibold capitalize">{etichetta(m)}</span>
-        {' — '}{nomeTipo(d.type)} · {t(`editor.cat_${d.category}`)}
-        {d.power > 0 ? ` · ${d.power}` : ''}{pr}{d.contact ? ` · ${t('editor.contact')}` : ''}
-      </span>
+      <div className="rounded-[10px] border border-[#2b3858] bg-[#111a2e] p-3">
+        <div className="mb-2 flex items-center gap-2">
+          <BadgeTipo nome={nomeTipo(d.type)} colore={TYPE_COLORS[TYPE_NAMES[d.type]] || 'bg-gray-600 text-white'} />
+          <b className="min-w-0 text-[15px] font-semibold capitalize">{etichetta(m)}</b>
+        </div>
+        <div className="grid grid-cols-4 gap-2 text-center">
+          {celle.map(([k, v]) => (
+            <div key={k} className="min-w-0 rounded-lg bg-[#0f1729] px-1 py-1.5">
+              <small className="block truncate text-[11px] text-gray-400">{k}</small>
+              <strong className="text-[15px] font-semibold">{v}</strong>
+            </div>
+          ))}
+        </div>
+      </div>
     )
   }
 

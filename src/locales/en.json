@@ -198,6 +198,10 @@
     "cat_0": "Physical",
     "cat_1": "Special",
     "cat_2": "Status",
+    "category": "Category",
+    "power": "Power",
+    "yes": "Yes",
+    "no": "No",
     "move_slot": "Move"
   },
   "eot": {

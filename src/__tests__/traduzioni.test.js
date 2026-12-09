@@ -73,6 +73,7 @@ const IDENTICHE_AMMESSE = [
   'ui.team1',               // scelta di registro: «team» non si traduce nel VGC
   'ui.team2',
   'aria.preset',            // «Set» è gergo VGC identico in italiano (come «team»)
+  'editor.no',              // «No» si scrive uguale in italiano
 ]
 
 describe('traduzioni — l\'interfaccia italiana è in italiano', () => {
