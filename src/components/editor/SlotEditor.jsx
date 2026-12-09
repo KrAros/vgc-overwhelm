@@ -409,9 +409,7 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
                   {total !== MAX_SP_TOTAL && <span aria-hidden="true">⚠ </span>}
                   SP {total}/{MAX_SP_TOTAL}
                 </span>
-                <span className="h-1 w-full max-w-[120px] rounded-sm bg-[#374151] overflow-hidden">
-                  <span className="block h-full bg-[#4ade80]" style={{ width: `${Math.min(100, (total / MAX_SP_TOTAL) * 100)}%` }} />
-                </span>
+                <span className="h-1 w-full max-w-[120px]" style={{ background: `linear-gradient(to right,#4ade80 ${total / MAX_SP_TOTAL * 100}%,#374151 0)` }} />
               </span>
               <span className={`${COL_TOT} text-right`}>{t("report.tot")}</span>
               <span className={`${COL_BOOST} text-center`}>{t("report.boost")}</span>
