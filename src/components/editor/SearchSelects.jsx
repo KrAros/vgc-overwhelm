@@ -154,7 +154,7 @@ const FLAG_MOSSA = ['contact', 'dance', 'sound', 'bullet', 'pulse', 'punch', 'sl
 const COLORE_CATEGORIA = ['border-orange-400/50 bg-orange-400/15 text-orange-300', 'border-violet-400/50 bg-violet-400/15 text-violet-300', 'border-gray-400/50 bg-gray-400/15 text-gray-300']
 
 export function MoveSearch({ value, onChange, placeholder, ability, slot = null, terreno = null, avversarioConIntimidate = false, apertoIniziale = false }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const weather = useCalcStore(s => s.weather)
 
   const moveDetails = movesData[value]
@@ -202,6 +202,7 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
   const anteprima = (m) => {
     const d = movesData[m]
     if (!d) return null
+    const fx = i18n.exists(`moves_fx.${m}`) ? t(`moves_fx.${m}`) : null
     const celle = [
       [t('editor.power'), d.power > 0 ? d.power : '—'],
       ...(d.accuracy ? [[t('editor.accuracy'), d.accuracy > 100 ? '—' : `${d.accuracy}%`]] : []),
@@ -228,7 +229,9 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
           {FLAG_MOSSA.filter(k => d[k] || (k === 'rinculo' && d.recoil)).map(k => (
             <span key={k} className="inline-flex rounded-full border border-teal-400/40 px-2 text-xs font-semibold text-teal-400">{t(`editor.flag_${k}`)}</span>
           ))}
+          {fx && <span className="inline-flex rounded-full border border-amber-300/50 px-2 text-xs font-semibold text-amber-300">{t('editor.flag_effect')}</span>}
         </div>
+        {fx && <p className="mt-2 rounded-lg bg-[#0f1729] px-2.5 py-2 text-[13px] leading-[1.45] text-slate-300">{fx}</p>}
       </div>
     )
   }

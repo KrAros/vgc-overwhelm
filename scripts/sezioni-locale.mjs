@@ -54,6 +54,7 @@ export const SEZIONI_CATALOGO = [
   'items',
   'abilities_desc',
   'items_desc',
+  'moves_fx',
 ]
 
 /** La metà che resta statica: il guscio dell'interfaccia. */
