@@ -17,7 +17,7 @@ const FOCALIZZABILI = 'button:not([disabled]):not([role="option"]), input:not([d
  * shortcut: nessun clic-fuori per chiudere (lo copre Esc e un pulsante
  * «Chiudi» nel contenuto), da aggiungere se il mockup lo richiede.
  */
-export default function Popup({ aperto, onChiudi, nome, titolo = null, children, sopra = false, destra = false, larghezza = 400 }) {
+export default function Popup({ aperto, onChiudi, nome, titolo = null, children, sopra = false, destra = false, larghezza = 440 }) {
   const rif = useRef(null)
   const { t } = useTranslation()
   const [pos, setPos] = useState({})
@@ -41,7 +41,7 @@ export default function Popup({ aperto, onChiudi, nome, titolo = null, children,
     if (!aperto) return
     const prima = document.activeElement
     const dentro = () => [...rif.current.querySelectorAll(FOCALIZZABILI)]
-    const iniziale = rif.current.querySelector('[role="option"][aria-selected="true"]') ??
+    const iniziale = rif.current.querySelector('input:not([disabled])') ?? rif.current.querySelector('[role="option"][aria-selected="true"]') ??
       dentro()[0] ?? rif.current.querySelector('[role="option"]') ?? rif.current
     iniziale.focus()
     return () => prima?.focus?.()
@@ -73,7 +73,7 @@ export default function Popup({ aperto, onChiudi, nome, titolo = null, children,
         tabIndex={-1}
         style={pos}
         onKeyDown={sulTasto}
-        className={`fixed inset-x-0 bottom-0 z-50 text-sm leading-[1.4] text-gray-200 max-h-[70vh] overflow-y-auto rounded-t-2xl border border-[#2b3858] bg-[#0f1729] px-2 pt-2 pb-4 min-[700px]:absolute min-[700px]:inset-x-auto ${sopra ? 'min-[700px]:top-auto min-[700px]:bottom-[var(--pb)]' : 'min-[700px]:bottom-auto min-[700px]:top-[var(--pt)]'} min-[700px]:left-[var(--pl)] min-[700px]:w-[var(--pw)] min-[700px]:rounded-xl min-[700px]:p-1.5 min-[700px]:shadow-[0_12px_32px_#000a]`}
+        className={`fixed inset-x-0 bottom-0 z-50 text-sm leading-[1.4] text-gray-200 max-h-[70vh] overflow-y-auto overflow-x-hidden rounded-t-2xl border border-[#2b3858] bg-[#0f1729] px-2 pt-2 pb-4 min-[700px]:absolute min-[700px]:inset-x-auto ${sopra ? 'min-[700px]:top-auto min-[700px]:bottom-[var(--pb)]' : 'min-[700px]:bottom-auto min-[700px]:top-[var(--pt)]'} min-[700px]:left-[var(--pl)] min-[700px]:w-[var(--pw)] min-[700px]:rounded-xl min-[700px]:p-1.5 min-[700px]:shadow-[0_12px_32px_#000a]`}
       >
         <h2 className="mx-2.5 my-1.5 max-[699px]:mx-1.5 max-[699px]:my-1 flex items-center justify-between text-xs leading-[1.4] font-semibold tracking-wider text-gray-400 uppercase">
           <span>{titolo ?? nome}</span>

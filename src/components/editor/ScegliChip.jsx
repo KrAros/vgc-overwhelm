@@ -29,7 +29,7 @@ import Popup from './Popup.jsx'
  * `apertoIniziale`: solo per i test SSR, che non possono cliccare: rendono il
  * popup già aperto per leggerne le voci.
  */
-export default function ScegliChip({ icona, nome, valore, opzioni = [], selezionato, onScegli, filtra, suggerimento, extra, apertoIniziale = false, compatto = false, avviso = null, destra = null, piede = null, anteprima = null, scegliEtichetta = '', sopra = false, valoreNodo = null, frecciaSempre = false, svuota = '', titolo = null, tagMasc = false, popupDestra = false, larghezza = 400, elencoLibero = false }) {
+export default function ScegliChip({ icona, nome, valore, opzioni = [], selezionato, onScegli, filtra, suggerimento, extra, apertoIniziale = false, compatto = false, avviso = null, destra = null, piede = null, anteprima = null, scegliEtichetta = '', sopra = false, valoreNodo = null, frecciaSempre = false, svuota = '', titolo = null, tagMasc = false, popupDestra = false, larghezza = 440, elencoLibero = false }) {
   const { t } = useTranslation()
   const [aperto, setAperto] = useState(apertoIniziale)
   const [query, setQuery] = useState('')
@@ -69,7 +69,7 @@ export default function ScegliChip({ icona, nome, valore, opzioni = [], selezion
           />
           </label>
         )}
-        <div role="listbox" aria-label={nome} className={elencoLibero ? '' : 'max-h-[min(46vh,340px)] overflow-auto'}>
+        <div role="listbox" aria-label={nome} className={elencoLibero ? '' : 'max-h-[min(46vh,340px)] overflow-y-auto overflow-x-hidden'}>
           {voci.map((o) => o.intestazione ? (
             <div key={`g:${o.intestazione}`} role="presentation" className="px-2 pt-2 pb-1 text-[11px] font-semibold text-amber-300">{o.intestazione}</div>
           ) : (
@@ -80,10 +80,10 @@ export default function ScegliChip({ icona, nome, valore, opzioni = [], selezion
               aria-selected={sel(o)}
               data-valore={o.chiave}
               onClick={() => { if (anteprima) setEvidenziata(evidenziata === o.chiave ? null : o.chiave); else { onScegli(o.chiave); chiudi() } }}
-              className="mx-1.5 grid min-h-11 w-[calc(100%-12px)] grid-cols-[24px_1fr] items-start gap-2.5 rounded-lg border border-transparent p-2.5 text-left text-sm leading-[1.4] text-gray-200 hover:bg-white/6 focus-visible:bg-white/6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal-400 aria-selected:border-teal-400/55 aria-selected:bg-teal-400/8 before:grid before:size-5 before:place-items-center before:rounded-full before:border-[1.5px] before:border-gray-600 before:text-xs before:font-bold before:text-transparent before:content-['✓'] aria-selected:before:border-teal-400 aria-selected:before:bg-teal-400 aria-selected:before:text-[#06231f]"
+              className="mx-1.5 grid min-h-11 w-[calc(100%-12px)] grid-cols-[24px_1fr] items-start gap-2.5 rounded-lg border border-transparent px-2.5 py-[9px] text-left text-sm leading-[1.4] text-gray-200 hover:bg-white/6 focus-visible:bg-white/6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal-400 aria-selected:border-teal-400/55 aria-selected:bg-teal-400/8 before:mt-0.5 before:grid before:size-5 before:place-items-center before:rounded-full before:border-[1.5px] before:border-gray-600 before:text-xs before:font-bold before:text-transparent before:content-['✓'] aria-selected:before:border-teal-400 aria-selected:before:bg-teal-400 aria-selected:before:text-[#06231f]"
             >
               <span className="min-w-0">
-                <span className="flex min-h-5 flex-wrap items-center gap-x-2">
+                <span className="flex min-h-6 flex-wrap items-center gap-x-2">
                   {o.icona && <span className="[&>svg]:block">{o.icona}</span>}
                   <span className="font-semibold capitalize">{o.etichetta}</span>
                   {o.effetto && <span className="text-[13px] font-normal normal-case">{o.effetto}</span>}
@@ -95,29 +95,29 @@ export default function ScegliChip({ icona, nome, valore, opzioni = [], selezion
             </button>
           ))}
         </div>
-        {anteprima && evidenziata && (
-          <div className="mx-1.5 mt-1.5 flex flex-col gap-2.5 text-sm">
-            <div className="min-w-0">{anteprima(evidenziata)}</div>
-            <button
-              type="button"
-              onClick={() => { onScegli(evidenziata); chiudi() }}
-              className="min-h-11 w-full rounded-full bg-teal-400 px-4 font-semibold text-[#06231f] hover:bg-teal-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              {scegliEtichetta}
-            </button>
-          </div>
-        )}
+        {anteprima && evidenziata && <div className="mx-1.5 mt-1.5 text-sm"><div className="min-w-0">{anteprima(evidenziata)}</div></div>}
         {piede && <div className="mt-2 border-t border-gray-700 pt-2">{piede}</div>}
-        {svuota && (
-          <div className="mt-2 border-t border-gray-700 pt-2">
-            <button
-              type="button"
-              aria-label={svuota}
-              onClick={() => { onScegli(null); chiudi() }}
-              className="min-h-11 w-full rounded-lg px-2.5 text-left text-sm text-gray-300 hover:bg-white/6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal-400"
-            >
-              {svuota}
-            </button>
+        {(svuota || (anteprima && evidenziata)) && (
+          <div className="mx-1.5 mt-2.5 mb-1 flex gap-2">
+            {svuota && (
+              <button
+                type="button"
+                aria-label={svuota}
+                onClick={() => { onScegli(null); chiudi() }}
+                className="min-h-10 rounded-full border border-red-400/40 px-4 text-sm font-semibold text-red-400 hover:bg-red-950/50 focus-visible:outline-2 focus-visible:outline-red-300"
+              >
+                {svuota}
+              </button>
+            )}
+            {anteprima && evidenziata && (
+              <button
+                type="button"
+                onClick={() => { onScegli(evidenziata); chiudi() }}
+                className="min-h-10 flex-1 rounded-full bg-teal-400 px-4 text-sm font-semibold text-[#06231f] hover:bg-teal-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                {scegliEtichetta}
+              </button>
+            )}
           </div>
         )}
       </Popup>

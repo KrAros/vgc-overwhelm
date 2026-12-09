@@ -208,20 +208,20 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
       <div className="rounded-[10px] border border-[#2b3858] bg-[#111a2e] p-3">
         <div className="mb-2 flex items-center gap-2">
           <BadgeTipo nome={nomeTipo(d.type)} colore={TYPE_COLORS[TYPE_NAMES[d.type]] || 'bg-gray-600 text-white'} />
-          <b className="min-w-0 flex-1 truncate text-[15px] font-semibold capitalize">{etichetta(m)}</b>
-          <span className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 text-xs font-semibold [&>svg]:size-3.5 ${COLORE_CATEGORIA[d.category] ?? COLORE_CATEGORIA[2]}`}>
+          <b className="min-w-0 flex-1 truncate text-lg font-semibold capitalize">{etichetta(m)}</b>
+          <span className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-0.5 text-sm font-semibold [&>svg]:size-4 ${COLORE_CATEGORIA[d.category] ?? COLORE_CATEGORIA[2]}`}>
             <IconaCategoria categoria={d.category} />{t(`editor.cat_${d.category}`)}
           </span>
         </div>
         <div className="grid grid-cols-2 gap-2 text-center">
           {celle.map(([k, v]) => (
-            <div key={k} className="min-w-0 rounded-lg bg-[#0f1729] px-1 py-1.5">
-              <small className="block truncate text-[11px] text-gray-400">{k}</small>
-              <strong className="text-[15px] font-semibold">{v}</strong>
+            <div key={k} className="min-w-0 rounded-lg bg-[#0f1729] px-1 py-2">
+              <small className="block truncate text-[13px] text-gray-400">{k}</small>
+              <strong className="text-xl font-semibold">{v}</strong>
             </div>
           ))}
         </div>
-        {d.contact && <span className="mt-2 inline-flex rounded-full border border-teal-400/40 px-2 text-xs font-semibold text-teal-400">{t('editor.contact')}</span>}
+        {d.contact && <span className="mt-2.5 inline-flex rounded-full border border-teal-400/40 px-2.5 py-0.5 text-sm font-semibold text-teal-400">{t('editor.contact')}</span>}
       </div>
     )
   }
