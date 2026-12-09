@@ -19,7 +19,7 @@ export function LevettaAbilita({ nome, acceso, onToggle }) {
       className="flex h-9 w-12 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-teal-400"
     >
       <span className={`relative h-5 w-9 rounded-full transition-colors ${acceso ? 'bg-green-500' : 'bg-gray-600'}`}>
-        <span className={`absolute top-0.5 size-4 rounded-full bg-white transition-all ${acceso ? 'left-[18px]' : 'left-0.5'}`} />
+        <span className={`absolute left-0.5 top-0.5 size-4 rounded-full bg-white transition-transform ${acceso ? 'translate-x-4' : ''}`} />
       </span>
     </button>
   )
