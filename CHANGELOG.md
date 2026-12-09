@@ -16,6 +16,11 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
 
+### Matrice senza scorrimento e selezione nell'indirizzo
+- Su telefono (360 px) la matrice mostra tutte e sei le colonne senza scorrere di lato; sotto 840 px il nome della mossa sparisce dalla cella (resta nel `title` e nel dettaglio) e i nomi dei Pokémon si troncano con «…»
+- Scegliere una cella scrive `#c=riga.colonna.verso` nell'indirizzo (e `&c2=` per la seconda): copiando il link si riapre la stessa cella, senza cambiare il meteo
+- Dopo la prima selezione compaiono il «+» sulle metà sommabili (da 721 px) o il bordo tratteggiato (fino a 720 px), il suggerimento per sommare i danni e i badge 1 e 2
+
 ### Flag delle mosse nel popup
 - La scheda della mossa mostra badge per Contatto, Danza, Suono, Proiettile,
   Pulsar, Pugno, Tagliente, Vento, Denti, Multibersaglio, Multicolpo, Rinculo,

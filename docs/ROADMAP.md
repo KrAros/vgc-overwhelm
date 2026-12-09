@@ -14,10 +14,12 @@ contenuto ricavato da `CLAUDE.md` «Dove siamo» e dal piano; **ultima sessione 
 
 ## Prossima sessione
 
+**Rework matrice e dettaglio, S2 (dettaglio) e S3 (modificatori, azioni, condizioni su telefono):** piano in `docs/superpowers/plans/2026-12-09-rework-matrice-dettaglio.md`, mockup locale `mockup/A-v2.html`. S1 è fatta (sigla MM); S2 deve leggere `v=1` dall'indirizzo prima che `scriviIndirizzo` lo cancelli.
+
 **Pannello slot, restano:** sotto-riga di Ultimo Rispetto/Pietrataglio sotto la mossa; precisione ed effetto delle mosse (serve una fonte, `moves.json` non li ha); un test SSR dei popup con clic; identificare il nodo di `color-contrast` nel registro Lighthouse.
 
 **I quattro flussi rimasti di L** (piano, sezione L e «KK»): lampo di inglese
-all'avvio, font Inter, telefono, passo «cancella il set». Sigla nuova (MM?):
+all'avvio, font Inter, telefono, passo «cancella il set». Sigla nuova (NN?):
 KK e LL sono già state usate, e `.claude/mockup-KK/` esiste. Prima va contato quanti hanno già un test (provvisorio: uno
 parziale, tre nessuno) e sommata a mano la lista (17 voci contro 18).
 
@@ -31,6 +33,7 @@ scrive come domanda (cosa cambia se scegli in un modo o nell'altro).
 - **Icone Nintendo**: unico elemento che può fermare il lancio; da risolvere prima di registrare `sixthember.gg` (`SCORCIO = false` in `gen-og-image.mjs` produce l'anteprima senza). Dettaglio: CLAUDE.md «Dove siamo».
 - **Metrica gzip** da fissare per il criterio di E (Vite o `gzip -c`: differiscono di ~5 kB).
 - **GitHub**: descrizione, homepage e topics del repository.
+- **Rework S1**: accettare 21 come nuova base di «testo tagliato» a 360 px (nomi troncati apposta) o far ignorare al banco i troncamenti con `title`? Le righe a 360 px restano alte 82–114 px (mockup 61): va bene, o serve un mockup più compatto? Tipo, bordo e HKO nella cella non c'erano mai: li vuoi?
 
 ## Candidate (dal piano, sezione «Aperto — tutto post-lancio»)
 Un rimando per voce; il dettaglio sta nel piano.
@@ -60,4 +63,4 @@ Simone dice di farla subito, prima il piano.
 ## Fatte
 La cronaca vera è `docs/piano-risanamento.md` (archivio, una sezione `### <sigla>`
 per sessione). Qui non si duplica: serve solo l'ultima, per orientarsi.
-- Ultima chiusa: **LL**, 09/12/2026 — audit vectorlab: finestre accessibili, conferma «Svuota», testo a 12 px (piano, sezione LL).
+- Ultima chiusa: **S1 del rework** (sigla MM), 09/12/2026 — matrice senza scorrimento e selezione nell'indirizzo (piano, sezione MM).
