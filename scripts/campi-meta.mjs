@@ -42,5 +42,8 @@ export const SOLO_META = new Set([
 
 /** Vero se la voce dichiara almeno un campo che tocca il calcolo. */
 export function haEffetto(voce) {
-  return Object.keys(voce).some(k => !SOLO_META.has(k))
+  // `casellaDiCampo`: il motore la calcola dall'interruttore nella barra, non
+  // dallo slot. Era letta anche dal riquadro sotto le chips (tolto): ora la
+  // legge solo il registro del divario, ed è bene che lo dica per nome.
+  return voce.casellaDiCampo !== undefined || Object.keys(voce).some(k => !SOLO_META.has(k))
 }

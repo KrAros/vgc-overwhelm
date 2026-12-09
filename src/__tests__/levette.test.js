@@ -9,24 +9,22 @@
  * ─── IL DIFETTO CHE QUESTO TEST NON HA VISTO, PERCHÉ NON ESISTEVA ──────────
  *
  * Stakeout e Slow Start sono state scritte nel motore, con i loro casi contro
- * l'oracolo, e mergiate. Ma `AbilityFlags.jsx` mostrava la levetta solo per
+ * l'oracolo, e mergiate. Ma l'interfaccia mostrava la levetta solo per
  * `plusMinus`, `caricata` e `protean`: le due nuove non comparivano, e le
  * stringhe non esistevano.
  *
  * Risultato: il calcolo le applicava e l'utente non poteva accenderle. Non era
  * un numero sbagliato — era un numero irraggiungibile.
  *
- * Nessun presidio l'ha visto. `riquadroAbilita.test.js` sorveglia le ALTEZZE
- * dei riquadri, `gap.test.js` sorveglia che il badge «non calcolata» non
+ * Nessun presidio l'ha visto. `gap.test.js` sorveglia che il badge «non calcolata» non
  * compaia su ciò che calcoliamo. Che una levetta necessaria ESISTA non lo
  * guardava nessuno.
  *
  * ─── PERCHÉ GUARDA IL SORGENTE ─────────────────────────────────────────────
  *
- * Perché ciò che si sorveglia è una proprietà del sorgente: la condizione del
- * ramo in `AbilityFlags.jsx` deve nominare tutti i campi che il motore legge
- * insieme a `interruttore`. È lo stesso schema di `riquadroAbilita.test.js` e
- * di `ordineCorretto.test.js`.
+ * Perché ciò che si sorveglia è una proprietà del sorgente: `src/lib/flagLevetta.js`
+ * deve nominare tutti i campi che il motore legge
+ * insieme a `interruttore`. È lo stesso schema di `ordineCorretto.test.js`.
  *
  * Montare il componente sarebbe più diretto, ma richiederebbe un ambiente DOM
  * che questo progetto non usa nei test del motore; e la domanda vera — «il
@@ -35,16 +33,13 @@
 
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { ABILITY_EFFECTS } from '../data/abilityEffects.js'
 import { ABILITA_A_VITA_BASSA } from '../lib/rules.js'
 import { calculateDamage } from '../calcEngine.js'
-import it_ from '../locales/it.json' with { type: 'json' }
-import en from '../locales/en.json' with { type: 'json' }
 
 const sorgenteMotore = readFileSync(
   new URL('../calcEngine.js', import.meta.url), 'utf8')
-const sorgenteRiquadro = readFileSync(
-  new URL('../components/editor/AbilityFlags.jsx', import.meta.url), 'utf8')
+const sorgenteLevetta = readFileSync(
+  new URL('../lib/flagLevetta.js', import.meta.url), 'utf8')
 
 /**
  * I campi di ABILITY_EFFECTS che il motore legge INSIEME a
@@ -162,41 +157,21 @@ describe('le levette dichiarate e quelle offerte', () => {
       .toBeLessThan(danno('defeatist', false))
   })
 
-  it('il riquadro conosce ogni campo che il motore accende con l\'interruttore', () => {
-    // Il difetto, in una riga: un campo che il motore legge e il riquadro no
+  it('la levetta conosce ogni campo che il motore accende con l\'interruttore', () => {
+    // Il difetto, in una riga: un campo che il motore legge e `flagLevetta` no
     // è un effetto che l'utente non può accendere.
-    const ignorati = [...campi].filter(c => !sorgenteRiquadro.includes(`?.${c}`))
+    const ignorati = [...campi].filter(c => !sorgenteLevetta.includes(`?.${c}`))
     expect(
       ignorati,
-      'il motore accende questi con l\'interruttore, ma AbilityFlags.jsx non li '
+      'il motore accende questi con l\'interruttore, ma flagLevetta.js non li '
       + 'nomina: la levetta non compare e l\'effetto resta irraggiungibile',
     ).toEqual([])
   })
 
-  it('ogni abilità con la levetta ha le due stringhe, in tutt\'e due le lingue', () => {
-    // Le cinque a vita bassa vanno aggiunte a mano: il motore non le legge più
-    // con l'interruttore, ma la levetta nell'interfaccia ce l'hanno ancora, e
-    // quindi le due stringhe le servono come prima.
-    const conLevetta = [...new Set([
-      ...Object.keys(ABILITY_EFFECTS)
-        .filter(k => [...campi].some(c => ABILITY_EFFECTS[k]?.[c] !== undefined)),
-      ...ABILITA_A_VITA_BASSA,
-    ])]
-
-    // Il presupposto: se l'elenco fosse vuoto il test passerebbe senza dire
-    // niente.
-    expect(conLevetta.length).toBeGreaterThanOrEqual(6)
-
-    const mancanti = []
-    for (const k of conLevetta) {
-      for (const [lingua, dizionario] of [['it', it_], ['en', en]]) {
-        if (!dizionario.abilities_desc_on?.[k]) mancanti.push(`${lingua}/on/${k}`)
-        if (!dizionario.abilities_desc_off?.[k]) mancanti.push(`${lingua}/off/${k}`)
-      }
-    }
-    expect(
-      mancanti,
-      'la levetta comparirebbe con l\'etichetta vuota',
-    ).toEqual([])
+  it('il contatore di Supreme Overlord, input del motore, è ancora raggiungibile', () => {
+    const contatore = readFileSync(
+      new URL('../components/editor/AbilityFlags.jsx', import.meta.url), 'utf8')
+    expect(sorgenteMotore).toContain('atkAbilityFlags.supremeOverlordKOs')
+    expect(contatore).toContain("onFlagChange('supremeOverlordKOs', n)")
   })
 })

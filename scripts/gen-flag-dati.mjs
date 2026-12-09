@@ -633,6 +633,18 @@ for (const [slug, voce] of Object.entries(mosse)) {
   }
 }
 
+// ─── 4-ter. Flag aggiunti a mano ─────────────────────────────────────────
+// `dance` e le mosse sonore di stato (che NCP non classifica, perché non fanno
+// danno) vengono dalla lista di Simone. Entrano dopo il ciclo sopra, che
+// altrimenti li cancellerebbe alla prima rigenerazione.
+const FLAG_AGGIUNTI = {
+  dance: ["swords dance", "petal dance", "feather dance", "teeter dance", "dragon dance", "lunar dance", "quiver dance", "fiery dance", "revelation dance", "clangorous soul", "victory dance", "aqua step"],
+  sound: ["clangorous soul", "confide", "eerie spell", "grass whistle", "growl", "heal bell", "howl", "metal sound", "noble roar", "parting shot", "perish song", "roar", "screech", "sing", "supersonic"],
+}
+for (const [flag, elenco] of Object.entries(FLAG_AGGIUNTI)) {
+  for (const slug of elenco) if (mosse[slug]) mosse[slug][flag] = true
+}
+
 // ─── 4-bis. Colpi multipli ──────────────────────────────────────────────────
 //
 // `hitRange` del vendor, normalizzato a una coppia `[min, max]`.

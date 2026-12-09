@@ -28,7 +28,8 @@
 		"colpi": [
 			2,
 			5
-		]
+		],
+		"accuracy": 85
 	},
 	"comet punch": {
 		"num": "4",
@@ -42,7 +43,8 @@
 		"colpi": [
 			2,
 			5
-		]
+		],
+		"accuracy": 85
 	},
 	"mega punch": {
 		"num": "5",
@@ -52,7 +54,8 @@
 		"power": 80,
 		"priority": 0,
 		"contact": true,
-		"punch": true
+		"punch": true,
+		"accuracy": 85
 	},
 	"pay day": {
 		"num": "6",
@@ -121,7 +124,8 @@
 		"power": 0,
 		"priority": 0,
 		"contact": true,
-		"koSecco": true
+		"koSecco": true,
+		"accuracy": 30
 	},
 	"razor wind": {
 		"num": "13",
@@ -138,7 +142,9 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"dance": true,
+		"accuracy": 101
 	},
 	"cut": {
 		"num": "15",
@@ -148,7 +154,8 @@
 		"power": 50,
 		"priority": 0,
 		"contact": true,
-		"slicing": true
+		"slicing": true,
+		"accuracy": 95
 	},
 	"gust": {
 		"num": "16",
@@ -174,7 +181,9 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": -6
+		"priority": -6,
+		"accuracy": 101,
+		"vento": true
 	},
 	"fly": {
 		"num": "19",
@@ -183,7 +192,8 @@
 		"category": 0,
 		"power": 90,
 		"priority": 0,
-		"contact": true
+		"contact": true,
+		"accuracy": 95
 	},
 	"bind": {
 		"num": "20",
@@ -192,7 +202,8 @@
 		"category": 0,
 		"power": 15,
 		"priority": 0,
-		"contact": true
+		"contact": true,
+		"accuracy": 85
 	},
 	"slam": {
 		"num": "21",
@@ -201,7 +212,8 @@
 		"category": 0,
 		"power": 80,
 		"priority": 0,
-		"contact": true
+		"contact": true,
+		"accuracy": 75
 	},
 	"vine whip": {
 		"num": "22",
@@ -242,7 +254,8 @@
 		"category": 0,
 		"power": 120,
 		"priority": 0,
-		"contact": true
+		"contact": true,
+		"accuracy": 75
 	},
 	"jump kick": {
 		"num": "26",
@@ -252,7 +265,8 @@
 		"power": 100,
 		"priority": 0,
 		"contact": true,
-		"rinculo": true
+		"rinculo": true,
+		"accuracy": 95
 	},
 	"rolling kick": {
 		"num": "27",
@@ -262,7 +276,8 @@
 		"power": 60,
 		"priority": 0,
 		"contact": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 85
 	},
 	"sand attack": {
 		"num": "28",
@@ -302,7 +317,8 @@
 		"colpi": [
 			2,
 			5
-		]
+		],
+		"accuracy": 85
 	},
 	"horn drill": {
 		"num": "32",
@@ -312,7 +328,8 @@
 		"power": 0,
 		"priority": 0,
 		"contact": true,
-		"koSecco": true
+		"koSecco": true,
+		"accuracy": 30
 	},
 	"tackle": {
 		"num": "33",
@@ -340,7 +357,8 @@
 		"category": 0,
 		"power": 15,
 		"priority": 0,
-		"contact": true
+		"contact": true,
+		"accuracy": 90
 	},
 	"take down": {
 		"num": "36",
@@ -357,7 +375,8 @@
 				4
 			]
 		},
-		"rinculo": true
+		"rinculo": true,
+		"accuracy": 85
 	},
 	"thrash": {
 		"num": "37",
@@ -426,7 +445,8 @@
 		"colpi": [
 			2,
 			5
-		]
+		],
+		"accuracy": 95
 	},
 	"leer": {
 		"num": "43",
@@ -455,7 +475,8 @@
 		"category": 2,
 		"power": 0,
 		"priority": 0,
-		"spread": true
+		"spread": true,
+		"sound": true
 	},
 	"roar": {
 		"num": "46",
@@ -463,7 +484,9 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": -6
+		"priority": -6,
+		"sound": true,
+		"accuracy": 101
 	},
 	"sing": {
 		"num": "47",
@@ -471,7 +494,9 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"sound": true,
+		"accuracy": 55
 	},
 	"supersonic": {
 		"num": "48",
@@ -479,7 +504,9 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"sound": true,
+		"accuracy": 55
 	},
 	"sonic boom": {
 		"num": "49",
@@ -487,7 +514,8 @@
 		"type": 0,
 		"category": 1,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 90
 	},
 	"disable": {
 		"num": "50",
@@ -531,7 +559,8 @@
 		"type": 5,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"water gun": {
 		"num": "55",
@@ -547,7 +576,8 @@
 		"type": 2,
 		"category": 1,
 		"power": 110,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 80
 	},
 	"surf": {
 		"num": "57",
@@ -576,7 +606,8 @@
 		"priority": 0,
 		"spread": true,
 		"vento": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 70
 	},
 	"psybeam": {
 		"num": "60",
@@ -611,7 +642,8 @@
 		"type": 0,
 		"category": 1,
 		"power": 150,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 90
 	},
 	"peck": {
 		"num": "64",
@@ -646,7 +678,8 @@
 				4
 			]
 		},
-		"rinculo": true
+		"rinculo": true,
+		"accuracy": 80
 	},
 	"low kick": {
 		"num": "67",
@@ -706,15 +739,17 @@
 		"type": 4,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 90
 	},
 	"growth": {
 		"num": "74",
 		"name": "Growth",
-		"type": 0,
+		"type": 4,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"razor leaf": {
 		"num": "75",
@@ -724,7 +759,8 @@
 		"power": 55,
 		"priority": 0,
 		"spread": true,
-		"slicing": true
+		"slicing": true,
+		"accuracy": 95
 	},
 	"solar beam": {
 		"num": "76",
@@ -740,7 +776,8 @@
 		"type": 7,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 75
 	},
 	"stun spore": {
 		"num": "78",
@@ -748,7 +785,8 @@
 		"type": 4,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 75
 	},
 	"sleep powder": {
 		"num": "79",
@@ -756,7 +794,8 @@
 		"type": 4,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 75
 	},
 	"petal dance": {
 		"num": "80",
@@ -765,7 +804,8 @@
 		"category": 1,
 		"power": 120,
 		"priority": 0,
-		"contact": true
+		"contact": true,
+		"dance": true
 	},
 	"string shot": {
 		"num": "81",
@@ -774,7 +814,8 @@
 		"category": 2,
 		"power": 0,
 		"priority": 0,
-		"spread": true
+		"spread": true,
+		"accuracy": 95
 	},
 	"dragon rage": {
 		"num": "82",
@@ -790,7 +831,8 @@
 		"type": 1,
 		"category": 1,
 		"power": 35,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 85
 	},
 	"thunder shock": {
 		"num": "84",
@@ -816,7 +858,8 @@
 		"type": 3,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 90
 	},
 	"thunder": {
 		"num": "87",
@@ -825,7 +868,8 @@
 		"category": 1,
 		"power": 110,
 		"priority": 0,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 70
 	},
 	"rock throw": {
 		"num": "88",
@@ -833,7 +877,8 @@
 		"type": 12,
 		"category": 0,
 		"power": 50,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 90
 	},
 	"earthquake": {
 		"num": "89",
@@ -851,7 +896,8 @@
 		"category": 0,
 		"power": 0,
 		"priority": 0,
-		"koSecco": true
+		"koSecco": true,
+		"accuracy": 30
 	},
 	"dig": {
 		"num": "91",
@@ -868,7 +914,8 @@
 		"type": 7,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 90
 	},
 	"confusion": {
 		"num": "93",
@@ -893,7 +940,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 60
 	},
 	"meditate": {
 		"num": "96",
@@ -901,7 +949,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"agility": {
 		"num": "97",
@@ -909,7 +958,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"quick attack": {
 		"num": "98",
@@ -936,7 +986,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": -6
+		"priority": -6,
+		"accuracy": 101
 	},
 	"night shade": {
 		"num": "101",
@@ -952,7 +1003,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"screech": {
 		"num": "103",
@@ -960,7 +1012,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"sound": true
 	},
 	"double team": {
 		"num": "104",
@@ -968,7 +1021,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"recover": {
 		"num": "105",
@@ -976,7 +1030,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"harden": {
 		"num": "106",
@@ -984,7 +1039,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"minimize": {
 		"num": "107",
@@ -992,7 +1048,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"smokescreen": {
 		"num": "108",
@@ -1016,7 +1073,8 @@
 		"type": 2,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"defense curl": {
 		"num": "111",
@@ -1024,7 +1082,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"barrier": {
 		"num": "112",
@@ -1032,7 +1091,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"light screen": {
 		"num": "113",
@@ -1040,7 +1100,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"haze": {
 		"num": "114",
@@ -1048,7 +1109,8 @@
 		"type": 5,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"reflect": {
 		"num": "115",
@@ -1056,7 +1118,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"focus energy": {
 		"num": "116",
@@ -1064,7 +1127,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"bide": {
 		"num": "117",
@@ -1073,7 +1137,8 @@
 		"category": 0,
 		"power": 0,
 		"priority": 1,
-		"contact": true
+		"contact": true,
+		"accuracy": 101
 	},
 	"metronome": {
 		"num": "118",
@@ -1081,7 +1146,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"mirror move": {
 		"num": "119",
@@ -1089,7 +1155,8 @@
 		"type": 9,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"self-destruct": {
 		"num": "120",
@@ -1107,7 +1174,8 @@
 		"category": 0,
 		"power": 100,
 		"priority": 0,
-		"bullet": true
+		"bullet": true,
+		"accuracy": 75
 	},
 	"lick": {
 		"num": "122",
@@ -1126,7 +1194,8 @@
 		"category": 1,
 		"power": 30,
 		"priority": 0,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 70
 	},
 	"sludge": {
 		"num": "124",
@@ -1144,7 +1213,8 @@
 		"category": 0,
 		"power": 65,
 		"priority": 0,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 85
 	},
 	"fire blast": {
 		"num": "126",
@@ -1153,7 +1223,8 @@
 		"category": 1,
 		"power": 110,
 		"priority": 0,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 85
 	},
 	"waterfall": {
 		"num": "127",
@@ -1172,7 +1243,8 @@
 		"category": 0,
 		"power": 35,
 		"priority": 0,
-		"contact": true
+		"contact": true,
+		"accuracy": 85
 	},
 	"swift": {
 		"num": "129",
@@ -1181,7 +1253,8 @@
 		"category": 1,
 		"power": 60,
 		"priority": 0,
-		"spread": true
+		"spread": true,
+		"accuracy": 101
 	},
 	"skull bash": {
 		"num": "130",
@@ -1220,7 +1293,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"kinesis": {
 		"num": "134",
@@ -1228,7 +1302,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 80
 	},
 	"soft-boiled": {
 		"num": "135",
@@ -1236,7 +1311,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"high jump kick": {
 		"num": "136",
@@ -1246,7 +1322,8 @@
 		"power": 130,
 		"priority": 0,
 		"contact": true,
-		"rinculo": true
+		"rinculo": true,
+		"accuracy": 90
 	},
 	"glare": {
 		"num": "137",
@@ -1271,7 +1348,8 @@
 		"category": 2,
 		"power": 0,
 		"priority": 0,
-		"spread": true
+		"spread": true,
+		"accuracy": 90
 	},
 	"barrage": {
 		"num": "140",
@@ -1284,7 +1362,8 @@
 		"colpi": [
 			2,
 			5
-		]
+		],
+		"accuracy": 85
 	},
 	"leech life": {
 		"num": "141",
@@ -1301,7 +1380,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 75
 	},
 	"sky attack": {
 		"num": "143",
@@ -1310,7 +1390,8 @@
 		"category": 0,
 		"power": 140,
 		"priority": 0,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 90
 	},
 	"transform": {
 		"num": "144",
@@ -1318,7 +1399,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"bubble": {
 		"num": "145",
@@ -1371,7 +1453,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"acid armor": {
 		"num": "151",
@@ -1379,7 +1462,8 @@
 		"type": 7,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"crabhammer": {
 		"num": "152",
@@ -1388,7 +1472,8 @@
 		"category": 0,
 		"power": 100,
 		"priority": 0,
-		"contact": true
+		"contact": true,
+		"accuracy": 95
 	},
 	"explosion": {
 		"num": "153",
@@ -1410,7 +1495,8 @@
 		"colpi": [
 			2,
 			5
-		]
+		],
+		"accuracy": 80
 	},
 	"bonemerang": {
 		"num": "155",
@@ -1422,7 +1508,8 @@
 		"colpi": [
 			2,
 			2
-		]
+		],
+		"accuracy": 90
 	},
 	"rest": {
 		"num": "156",
@@ -1430,7 +1517,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"rock slide": {
 		"num": "157",
@@ -1440,7 +1528,8 @@
 		"power": 75,
 		"priority": 0,
 		"spread": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 95
 	},
 	"hyper fang": {
 		"num": "158",
@@ -1451,7 +1540,8 @@
 		"priority": 0,
 		"contact": true,
 		"bite": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 90
 	},
 	"sharpen": {
 		"num": "159",
@@ -1459,7 +1549,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"conversion": {
 		"num": "160",
@@ -1467,7 +1558,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"tri attack": {
 		"num": "161",
@@ -1485,14 +1577,15 @@
 		"category": 0,
 		"power": 0,
 		"priority": 0,
-		"contact": true
+		"contact": true,
+		"accuracy": 90
 	},
 	"slash": {
 		"num": "163",
 		"name": "Slash",
 		"type": 0,
 		"category": 0,
-		"power": 70,
+		"power": 80,
 		"priority": 0,
 		"contact": true,
 		"slicing": true
@@ -1503,7 +1596,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"struggle": {
 		"num": "165",
@@ -1512,7 +1606,8 @@
 		"category": 0,
 		"power": 50,
 		"priority": 0,
-		"contact": true
+		"contact": true,
+		"accuracy": 101
 	},
 	"sketch": {
 		"num": "166",
@@ -1520,7 +1615,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"triple kick": {
 		"num": "167",
@@ -1534,7 +1630,8 @@
 			1,
 			3
 		],
-		"potenzaCrescente": true
+		"potenzaCrescente": true,
+		"accuracy": 90
 	},
 	"thief": {
 		"num": "168",
@@ -1551,7 +1648,8 @@
 		"type": 11,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"mind reader": {
 		"num": "170",
@@ -1559,7 +1657,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"nightmare": {
 		"num": "171",
@@ -1595,7 +1694,8 @@
 		"type": 13,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"flail": {
 		"num": "175",
@@ -1612,7 +1712,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"aeroblast": {
 		"num": "177",
@@ -1621,7 +1722,8 @@
 		"category": 1,
 		"power": 100,
 		"priority": 0,
-		"vento": true
+		"vento": true,
+		"accuracy": 95
 	},
 	"cotton spore": {
 		"num": "178",
@@ -1664,7 +1766,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 4
+		"priority": 4,
+		"accuracy": 101
 	},
 	"mach punch": {
 		"num": "183",
@@ -1692,7 +1795,8 @@
 		"category": 0,
 		"power": 60,
 		"priority": 0,
-		"contact": true
+		"contact": true,
+		"accuracy": 101
 	},
 	"sweet kiss": {
 		"num": "186",
@@ -1700,7 +1804,8 @@
 		"type": 17,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 75
 	},
 	"belly drum": {
 		"num": "187",
@@ -1708,7 +1813,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"sludge bomb": {
 		"num": "188",
@@ -1737,7 +1843,8 @@
 		"power": 65,
 		"priority": 0,
 		"bullet": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 85
 	},
 	"spikes": {
 		"num": "191",
@@ -1745,7 +1852,8 @@
 		"type": 8,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"zap cannon": {
 		"num": "192",
@@ -1755,7 +1863,8 @@
 		"power": 120,
 		"priority": 0,
 		"bullet": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 50
 	},
 	"foresight": {
 		"num": "193",
@@ -1763,7 +1872,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"destiny bond": {
 		"num": "194",
@@ -1771,7 +1881,8 @@
 		"type": 13,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"perish song": {
 		"num": "195",
@@ -1779,7 +1890,9 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"sound": true,
+		"accuracy": 101
 	},
 	"icy wind": {
 		"num": "196",
@@ -1790,7 +1903,8 @@
 		"priority": 0,
 		"spread": true,
 		"vento": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 95
 	},
 	"detect": {
 		"num": "197",
@@ -1798,19 +1912,21 @@
 		"type": 6,
 		"category": 2,
 		"power": 0,
-		"priority": 4
+		"priority": 4,
+		"accuracy": 101
 	},
 	"bone rush": {
 		"num": "198",
 		"name": "Bone Rush",
 		"type": 8,
 		"category": 0,
-		"power": 25,
+		"power": 30,
 		"priority": 0,
 		"colpi": [
 			2,
 			5
-		]
+		],
+		"accuracy": 90
 	},
 	"lock-on": {
 		"num": "199",
@@ -1818,7 +1934,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"outrage": {
 		"num": "200",
@@ -1835,7 +1952,9 @@
 		"type": 12,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101,
+		"vento": true
 	},
 	"giga drain": {
 		"num": "202",
@@ -1851,7 +1970,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 4
+		"priority": 4,
+		"accuracy": 101
 	},
 	"charm": {
 		"num": "204",
@@ -1868,7 +1988,8 @@
 		"category": 0,
 		"power": 30,
 		"priority": 0,
-		"contact": true
+		"contact": true,
+		"accuracy": 90
 	},
 	"false swipe": {
 		"num": "206",
@@ -1885,7 +2006,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 85
 	},
 	"milk drink": {
 		"num": "208",
@@ -1893,7 +2015,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"spark": {
 		"num": "209",
@@ -1913,7 +2036,8 @@
 		"power": 40,
 		"priority": 0,
 		"contact": true,
-		"slicing": true
+		"slicing": true,
+		"accuracy": 95
 	},
 	"steel wing": {
 		"num": "211",
@@ -1931,7 +2055,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"attract": {
 		"num": "213",
@@ -1947,7 +2072,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"heal bell": {
 		"num": "215",
@@ -1955,7 +2081,9 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"sound": true,
+		"accuracy": 101
 	},
 	"return": {
 		"num": "216",
@@ -1972,7 +2100,8 @@
 		"type": 0,
 		"category": 0,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 90
 	},
 	"frustration": {
 		"num": "218",
@@ -1989,7 +2118,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"pain split": {
 		"num": "220",
@@ -1997,7 +2127,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"sacred fire": {
 		"num": "221",
@@ -2006,7 +2137,8 @@
 		"category": 0,
 		"power": 100,
 		"priority": 0,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 95
 	},
 	"magnitude": {
 		"num": "222",
@@ -2026,7 +2158,8 @@
 		"priority": 0,
 		"contact": true,
 		"punch": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 50
 	},
 	"megahorn": {
 		"num": "224",
@@ -2035,7 +2168,8 @@
 		"category": 0,
 		"power": 120,
 		"priority": 0,
-		"contact": true
+		"contact": true,
+		"accuracy": 85
 	},
 	"dragon breath": {
 		"num": "225",
@@ -2052,7 +2186,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"encore": {
 		"num": "227",
@@ -2098,7 +2233,8 @@
 		"power": 100,
 		"priority": 0,
 		"contact": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 75
 	},
 	"metal claw": {
 		"num": "232",
@@ -2109,7 +2245,8 @@
 		"priority": 0,
 		"contact": true,
 		"slicing": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 95
 	},
 	"vital throw": {
 		"num": "233",
@@ -2118,7 +2255,8 @@
 		"category": 0,
 		"power": 70,
 		"priority": -1,
-		"contact": true
+		"contact": true,
+		"accuracy": 101
 	},
 	"morning sun": {
 		"num": "234",
@@ -2126,7 +2264,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"synthesis": {
 		"num": "235",
@@ -2134,7 +2273,8 @@
 		"type": 4,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"moonlight": {
 		"num": "236",
@@ -2142,7 +2282,8 @@
 		"type": 17,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"cross chop": {
 		"num": "238",
@@ -2151,7 +2292,8 @@
 		"category": 0,
 		"power": 100,
 		"priority": 0,
-		"contact": true
+		"contact": true,
+		"accuracy": 80
 	},
 	"twister": {
 		"num": "239",
@@ -2170,7 +2312,8 @@
 		"type": 2,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"sunny day": {
 		"num": "241",
@@ -2178,7 +2321,8 @@
 		"type": 1,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"crunch": {
 		"num": "242",
@@ -2205,7 +2349,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"extreme speed": {
 		"num": "245",
@@ -2260,7 +2405,8 @@
 		"type": 2,
 		"category": 1,
 		"power": 35,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 85
 	},
 	"beat up": {
 		"num": "251",
@@ -2300,7 +2446,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"spit up": {
 		"num": "255",
@@ -2316,7 +2463,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"heat wave": {
 		"num": "257",
@@ -2327,7 +2475,8 @@
 		"priority": 0,
 		"spread": true,
 		"vento": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 90
 	},
 	"hail": {
 		"num": "258",
@@ -2335,7 +2484,8 @@
 		"type": 5,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"torment": {
 		"num": "259",
@@ -2359,7 +2509,8 @@
 		"type": 1,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 85
 	},
 	"memento": {
 		"num": "262",
@@ -2403,7 +2554,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 2
+		"priority": 2,
+		"accuracy": 101
 	},
 	"nature power": {
 		"num": "267",
@@ -2411,7 +2563,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"charge": {
 		"num": "268",
@@ -2419,7 +2572,8 @@
 		"type": 3,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"taunt": {
 		"num": "269",
@@ -2435,7 +2589,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 5
+		"priority": 5,
+		"accuracy": 101
 	},
 	"trick": {
 		"num": "271",
@@ -2451,7 +2606,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"wish": {
 		"num": "273",
@@ -2459,7 +2615,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"assist": {
 		"num": "274",
@@ -2467,7 +2624,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"ingrain": {
 		"num": "275",
@@ -2475,7 +2633,8 @@
 		"type": 4,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"superpower": {
 		"num": "276",
@@ -2492,7 +2651,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 4
+		"priority": 4,
+		"accuracy": 101
 	},
 	"recycle": {
 		"num": "278",
@@ -2500,7 +2660,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"revenge": {
 		"num": "279",
@@ -2526,7 +2687,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"knock off": {
 		"num": "282",
@@ -2561,7 +2723,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"imprison": {
 		"num": "286",
@@ -2569,7 +2732,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"refresh": {
 		"num": "287",
@@ -2577,7 +2741,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"grudge": {
 		"num": "288",
@@ -2585,7 +2750,8 @@
 		"type": 13,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"snatch": {
 		"num": "289",
@@ -2593,7 +2759,8 @@
 		"type": 15,
 		"category": 2,
 		"power": 0,
-		"priority": 4
+		"priority": 4,
+		"accuracy": 101
 	},
 	"secret power": {
 		"num": "290",
@@ -2632,7 +2799,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"tail glow": {
 		"num": "294",
@@ -2640,7 +2808,8 @@
 		"type": 11,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"luster purge": {
 		"num": "295",
@@ -2667,7 +2836,8 @@
 		"type": 9,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"dance": true
 	},
 	"teeter dance": {
 		"num": "298",
@@ -2676,7 +2846,8 @@
 		"category": 2,
 		"power": 0,
 		"priority": 0,
-		"spread": true
+		"spread": true,
+		"dance": true
 	},
 	"blaze kick": {
 		"num": "299",
@@ -2686,7 +2857,8 @@
 		"power": 85,
 		"priority": 0,
 		"contact": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 90
 	},
 	"mud sport": {
 		"num": "300",
@@ -2694,7 +2866,8 @@
 		"type": 8,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"ice ball": {
 		"num": "301",
@@ -2704,7 +2877,8 @@
 		"power": 30,
 		"priority": 0,
 		"contact": true,
-		"bullet": true
+		"bullet": true,
+		"accuracy": 90
 	},
 	"needle arm": {
 		"num": "302",
@@ -2722,7 +2896,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"hyper voice": {
 		"num": "304",
@@ -2753,7 +2928,8 @@
 		"power": 75,
 		"priority": 0,
 		"contact": true,
-		"slicing": true
+		"slicing": true,
+		"accuracy": 95
 	},
 	"blast burn": {
 		"num": "307",
@@ -2761,7 +2937,8 @@
 		"type": 1,
 		"category": 1,
 		"power": 150,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 90
 	},
 	"hydro cannon": {
 		"num": "308",
@@ -2769,7 +2946,8 @@
 		"type": 2,
 		"category": 1,
 		"power": 150,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 90
 	},
 	"meteor mash": {
 		"num": "309",
@@ -2780,7 +2958,8 @@
 		"priority": 0,
 		"contact": true,
 		"punch": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 90
 	},
 	"astonish": {
 		"num": "310",
@@ -2807,7 +2986,8 @@
 		"type": 4,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"fake tears": {
 		"num": "313",
@@ -2826,7 +3006,8 @@
 		"priority": 0,
 		"spread": true,
 		"slicing": true,
-		"vento": true
+		"vento": true,
+		"accuracy": 95
 	},
 	"overheat": {
 		"num": "315",
@@ -2834,7 +3015,8 @@
 		"type": 1,
 		"category": 1,
 		"power": 130,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 90
 	},
 	"odor sleuth": {
 		"num": "316",
@@ -2842,7 +3024,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"rock tomb": {
 		"num": "317",
@@ -2851,7 +3034,8 @@
 		"category": 0,
 		"power": 60,
 		"priority": 0,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 95
 	},
 	"silver wind": {
 		"num": "318",
@@ -2868,7 +3052,8 @@
 		"type": 16,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"sound": true
 	},
 	"grass whistle": {
 		"num": "320",
@@ -2876,7 +3061,9 @@
 		"type": 4,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"sound": true,
+		"accuracy": 55
 	},
 	"tickle": {
 		"num": "321",
@@ -2892,7 +3079,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"water spout": {
 		"num": "323",
@@ -2920,7 +3108,8 @@
 		"power": 60,
 		"priority": 0,
 		"contact": true,
-		"punch": true
+		"punch": true,
+		"accuracy": 101
 	},
 	"extrasensory": {
 		"num": "326",
@@ -2939,7 +3128,8 @@
 		"power": 85,
 		"priority": 0,
 		"contact": true,
-		"punch": true
+		"punch": true,
+		"accuracy": 90
 	},
 	"sand tomb": {
 		"num": "328",
@@ -2947,7 +3137,8 @@
 		"type": 8,
 		"category": 0,
 		"power": 35,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 85
 	},
 	"sheer cold": {
 		"num": "329",
@@ -2956,7 +3147,8 @@
 		"category": 1,
 		"power": 0,
 		"priority": 0,
-		"koSecco": true
+		"koSecco": true,
+		"accuracy": 30
 	},
 	"muddy water": {
 		"num": "330",
@@ -2966,7 +3158,8 @@
 		"power": 90,
 		"priority": 0,
 		"spread": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 85
 	},
 	"bullet seed": {
 		"num": "331",
@@ -2989,7 +3182,8 @@
 		"power": 60,
 		"priority": 0,
 		"contact": true,
-		"slicing": true
+		"slicing": true,
+		"accuracy": 101
 	},
 	"icicle spear": {
 		"num": "333",
@@ -3009,7 +3203,8 @@
 		"type": 16,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"block": {
 		"num": "335",
@@ -3017,7 +3212,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"howl": {
 		"num": "336",
@@ -3025,7 +3221,9 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"sound": true,
+		"accuracy": 101
 	},
 	"dragon claw": {
 		"num": "337",
@@ -3043,7 +3241,8 @@
 		"type": 4,
 		"category": 1,
 		"power": 150,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 90
 	},
 	"bulk up": {
 		"num": "339",
@@ -3051,7 +3250,8 @@
 		"type": 6,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"bounce": {
 		"num": "340",
@@ -3061,7 +3261,8 @@
 		"power": 85,
 		"priority": 0,
 		"contact": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 85
 	},
 	"mud shot": {
 		"num": "341",
@@ -3070,7 +3271,8 @@
 		"category": 1,
 		"power": 55,
 		"priority": 0,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 95
 	},
 	"poison tail": {
 		"num": "342",
@@ -3115,7 +3317,8 @@
 		"type": 4,
 		"category": 1,
 		"power": 60,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"water sport": {
 		"num": "346",
@@ -3123,7 +3326,8 @@
 		"type": 2,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"calm mind": {
 		"num": "347",
@@ -3131,7 +3335,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"leaf blade": {
 		"num": "348",
@@ -3149,7 +3354,9 @@
 		"type": 14,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"dance": true,
+		"accuracy": 101
 	},
 	"rock blast": {
 		"num": "350",
@@ -3162,7 +3369,8 @@
 		"colpi": [
 			2,
 			5
-		]
+		],
+		"accuracy": 90
 	},
 	"shock wave": {
 		"num": "351",
@@ -3170,7 +3378,8 @@
 		"type": 3,
 		"category": 1,
 		"power": 60,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"water pulse": {
 		"num": "352",
@@ -3196,7 +3405,8 @@
 		"type": 10,
 		"category": 1,
 		"power": 140,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 90
 	},
 	"roost": {
 		"num": "355",
@@ -3204,7 +3414,8 @@
 		"type": 9,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"gravity": {
 		"num": "356",
@@ -3212,7 +3423,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"miracle eye": {
 		"num": "357",
@@ -3220,7 +3432,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"wake-up slap": {
 		"num": "358",
@@ -3239,7 +3452,8 @@
 		"power": 100,
 		"priority": 0,
 		"contact": true,
-		"punch": true
+		"punch": true,
+		"accuracy": 90
 	},
 	"gyro ball": {
 		"num": "360",
@@ -3257,7 +3471,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"brine": {
 		"num": "362",
@@ -3299,7 +3514,9 @@
 		"type": 9,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101,
+		"vento": true
 	},
 	"acupressure": {
 		"num": "367",
@@ -3307,7 +3524,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"metal burst": {
 		"num": "368",
@@ -3384,7 +3602,8 @@
 		"category": 1,
 		"power": 0,
 		"priority": 0,
-		"contact": true
+		"contact": true,
+		"accuracy": 101
 	},
 	"heal block": {
 		"num": "377",
@@ -3409,7 +3628,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"gastro acid": {
 		"num": "380",
@@ -3425,7 +3645,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"me first": {
 		"num": "382",
@@ -3433,7 +3654,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"copycat": {
 		"num": "383",
@@ -3441,7 +3663,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"power swap": {
 		"num": "384",
@@ -3449,7 +3672,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"guard swap": {
 		"num": "385",
@@ -3457,7 +3681,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"punishment": {
 		"num": "386",
@@ -3501,7 +3726,8 @@
 		"type": 7,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"heart swap": {
 		"num": "391",
@@ -3509,7 +3735,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"aqua ring": {
 		"num": "392",
@@ -3517,7 +3744,8 @@
 		"type": 2,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"magnet rise": {
 		"num": "393",
@@ -3525,7 +3753,8 @@
 		"type": 3,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"flare blitz": {
 		"num": "394",
@@ -3563,7 +3792,8 @@
 		"power": 80,
 		"priority": 0,
 		"bullet": true,
-		"pulse": true
+		"pulse": true,
+		"accuracy": 101
 	},
 	"rock polish": {
 		"num": "397",
@@ -3571,7 +3801,8 @@
 		"type": 12,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"poison jab": {
 		"num": "398",
@@ -3610,7 +3841,8 @@
 		"category": 0,
 		"power": 90,
 		"priority": 0,
-		"contact": true
+		"contact": true,
+		"accuracy": 90
 	},
 	"seed bomb": {
 		"num": "402",
@@ -3629,7 +3861,8 @@
 		"power": 75,
 		"priority": 0,
 		"slicing": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 95
 	},
 	"x-scissor": {
 		"num": "404",
@@ -3668,7 +3901,8 @@
 		"power": 100,
 		"priority": 0,
 		"contact": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 75
 	},
 	"power gem": {
 		"num": "408",
@@ -3705,7 +3939,8 @@
 		"power": 120,
 		"priority": 0,
 		"bullet": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 70
 	},
 	"energy ball": {
 		"num": "412",
@@ -3758,7 +3993,8 @@
 		"category": 0,
 		"power": 150,
 		"priority": 0,
-		"contact": true
+		"contact": true,
+		"accuracy": 90
 	},
 	"nasty plot": {
 		"num": "417",
@@ -3766,7 +4002,8 @@
 		"type": 15,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"bullet punch": {
 		"num": "418",
@@ -3816,7 +4053,8 @@
 		"priority": 0,
 		"contact": true,
 		"bite": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 95
 	},
 	"ice fang": {
 		"num": "423",
@@ -3827,7 +4065,8 @@
 		"priority": 0,
 		"contact": true,
 		"bite": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 95
 	},
 	"fire fang": {
 		"num": "424",
@@ -3838,7 +4077,8 @@
 		"priority": 0,
 		"contact": true,
 		"bite": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 95
 	},
 	"shadow sneak": {
 		"num": "425",
@@ -3858,7 +4098,8 @@
 		"power": 65,
 		"priority": 0,
 		"bullet": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 85
 	},
 	"psycho cut": {
 		"num": "427",
@@ -3877,7 +4118,8 @@
 		"power": 80,
 		"priority": 0,
 		"contact": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 90
 	},
 	"mirror shot": {
 		"num": "429",
@@ -3886,7 +4128,8 @@
 		"category": 1,
 		"power": 65,
 		"priority": 0,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 85
 	},
 	"flash cannon": {
 		"num": "430",
@@ -3905,7 +4148,8 @@
 		"power": 90,
 		"priority": 0,
 		"contact": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 85
 	},
 	"defog": {
 		"num": "432",
@@ -3913,7 +4157,8 @@
 		"type": 9,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"trick room": {
 		"num": "433",
@@ -3921,7 +4166,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": -7
+		"priority": -7,
+		"accuracy": 101
 	},
 	"draco meteor": {
 		"num": "434",
@@ -3929,7 +4175,8 @@
 		"type": 14,
 		"category": 1,
 		"power": 130,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 90
 	},
 	"discharge": {
 		"num": "435",
@@ -3957,7 +4204,8 @@
 		"type": 4,
 		"category": 1,
 		"power": 130,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 90
 	},
 	"power whip": {
 		"num": "438",
@@ -3966,7 +4214,8 @@
 		"category": 0,
 		"power": 120,
 		"priority": 0,
-		"contact": true
+		"contact": true,
+		"accuracy": 85
 	},
 	"rock wrecker": {
 		"num": "439",
@@ -3975,7 +4224,8 @@
 		"category": 0,
 		"power": 150,
 		"priority": 0,
-		"bullet": true
+		"bullet": true,
+		"accuracy": 90
 	},
 	"cross poison": {
 		"num": "440",
@@ -3995,7 +4245,8 @@
 		"category": 0,
 		"power": 120,
 		"priority": 0,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 80
 	},
 	"iron head": {
 		"num": "442",
@@ -4014,7 +4265,8 @@
 		"category": 0,
 		"power": 60,
 		"priority": 0,
-		"bullet": true
+		"bullet": true,
+		"accuracy": 101
 	},
 	"stone edge": {
 		"num": "444",
@@ -4022,7 +4274,8 @@
 		"type": 12,
 		"category": 0,
 		"power": 100,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 80
 	},
 	"captivate": {
 		"num": "445",
@@ -4039,7 +4292,8 @@
 		"type": 12,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"grass knot": {
 		"num": "447",
@@ -4084,7 +4338,8 @@
 		"category": 1,
 		"power": 50,
 		"priority": 0,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 90
 	},
 	"wood hammer": {
 		"num": "452",
@@ -4120,7 +4375,8 @@
 		"type": 11,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"heal order": {
 		"num": "456",
@@ -4128,7 +4384,8 @@
 		"type": 11,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"head smash": {
 		"num": "457",
@@ -4145,7 +4402,8 @@
 				2
 			]
 		},
-		"rinculo": true
+		"rinculo": true,
+		"accuracy": 80
 	},
 	"double hit": {
 		"num": "458",
@@ -4158,7 +4416,8 @@
 		"colpi": [
 			2,
 			2
-		]
+		],
+		"accuracy": 90
 	},
 	"roar of time": {
 		"num": "459",
@@ -4166,7 +4425,8 @@
 		"type": 14,
 		"category": 1,
 		"power": 150,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 90
 	},
 	"spacial rend": {
 		"num": "460",
@@ -4174,7 +4434,8 @@
 		"type": 14,
 		"category": 1,
 		"power": 100,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 95
 	},
 	"lunar dance": {
 		"num": "461",
@@ -4182,7 +4443,9 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"dance": true,
+		"accuracy": 101
 	},
 	"crush grip": {
 		"num": "462",
@@ -4199,7 +4462,8 @@
 		"type": 1,
 		"category": 1,
 		"power": 100,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 75
 	},
 	"dark void": {
 		"num": "464",
@@ -4208,7 +4472,8 @@
 		"category": 2,
 		"power": 0,
 		"priority": 0,
-		"spread": true
+		"spread": true,
+		"accuracy": 50
 	},
 	"seed flare": {
 		"num": "465",
@@ -4217,7 +4482,8 @@
 		"category": 1,
 		"power": 120,
 		"priority": 0,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 85
 	},
 	"ominous wind": {
 		"num": "466",
@@ -4243,7 +4509,8 @@
 		"type": 15,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"wide guard": {
 		"num": "469",
@@ -4251,7 +4518,8 @@
 		"type": 12,
 		"category": 2,
 		"power": 0,
-		"priority": 3
+		"priority": 3,
+		"accuracy": 101
 	},
 	"guard split": {
 		"num": "470",
@@ -4259,7 +4527,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"power split": {
 		"num": "471",
@@ -4267,7 +4536,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"wonder room": {
 		"num": "472",
@@ -4275,7 +4545,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"psyshock": {
 		"num": "473",
@@ -4299,7 +4570,8 @@
 		"type": 16,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"rage powder": {
 		"num": "476",
@@ -4307,7 +4579,8 @@
 		"type": 11,
 		"category": 2,
 		"power": 0,
-		"priority": 2
+		"priority": 2,
+		"accuracy": 101
 	},
 	"telekinesis": {
 		"num": "477",
@@ -4315,7 +4588,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"magic room": {
 		"num": "478",
@@ -4323,7 +4597,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"smack down": {
 		"num": "479",
@@ -4366,7 +4641,9 @@
 		"type": 11,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"dance": true,
+		"accuracy": 101
 	},
 	"heavy slam": {
 		"num": "484",
@@ -4419,7 +4696,8 @@
 		"type": 7,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"low sweep": {
 		"num": "490",
@@ -4472,7 +4750,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"round": {
 		"num": "496",
@@ -4507,7 +4786,8 @@
 		"type": 7,
 		"category": 1,
 		"power": 50,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"stored power": {
 		"num": "500",
@@ -4523,7 +4803,8 @@
 		"type": 6,
 		"category": 2,
 		"power": 0,
-		"priority": 3
+		"priority": 3,
+		"accuracy": 101
 	},
 	"ally switch": {
 		"num": "502",
@@ -4531,7 +4812,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 2
+		"priority": 2,
+		"accuracy": 101
 	},
 	"scald": {
 		"num": "503",
@@ -4548,7 +4830,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"heal pulse": {
 		"num": "505",
@@ -4557,7 +4840,8 @@
 		"category": 2,
 		"power": 0,
 		"priority": 0,
-		"pulse": true
+		"pulse": true,
+		"accuracy": 101
 	},
 	"hex": {
 		"num": "506",
@@ -4582,7 +4866,8 @@
 		"type": 16,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"circle throw": {
 		"num": "509",
@@ -4591,7 +4876,8 @@
 		"category": 0,
 		"power": 60,
 		"priority": -6,
-		"contact": true
+		"contact": true,
+		"accuracy": 90
 	},
 	"incinerate": {
 		"num": "510",
@@ -4625,7 +4911,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"retaliate": {
 		"num": "514",
@@ -4650,7 +4937,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"inferno": {
 		"num": "517",
@@ -4659,7 +4947,8 @@
 		"category": 1,
 		"power": 100,
 		"priority": 0,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 50
 	},
 	"water pledge": {
 		"num": "518",
@@ -4728,7 +5017,8 @@
 		"category": 0,
 		"power": 60,
 		"priority": -6,
-		"contact": true
+		"contact": true,
+		"accuracy": 90
 	},
 	"work up": {
 		"num": "526",
@@ -4736,7 +5026,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"electroweb": {
 		"num": "527",
@@ -4746,7 +5037,8 @@
 		"power": 55,
 		"priority": 0,
 		"spread": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 95
 	},
 	"wild charge": {
 		"num": "528",
@@ -4772,7 +5064,8 @@
 		"category": 0,
 		"power": 80,
 		"priority": 0,
-		"contact": true
+		"contact": true,
+		"accuracy": 95
 	},
 	"dual chop": {
 		"num": "530",
@@ -4785,7 +5078,8 @@
 		"colpi": [
 			2,
 			2
-		]
+		],
+		"accuracy": 90
 	},
 	"heart stamp": {
 		"num": "531",
@@ -4825,7 +5119,8 @@
 		"priority": 0,
 		"contact": true,
 		"slicing": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 95
 	},
 	"heat crash": {
 		"num": "535",
@@ -4843,7 +5138,8 @@
 		"category": 1,
 		"power": 65,
 		"priority": 0,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 90
 	},
 	"steamroller": {
 		"num": "537",
@@ -4861,16 +5157,18 @@
 		"type": 4,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"night daze": {
 		"num": "539",
 		"name": "Night Daze",
 		"type": 15,
 		"category": 1,
-		"power": 85,
+		"power": 90,
 		"priority": 0,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 95
 	},
 	"psystrike": {
 		"num": "540",
@@ -4891,7 +5189,8 @@
 		"colpi": [
 			2,
 			5
-		]
+		],
+		"accuracy": 85
 	},
 	"hurricane": {
 		"num": "542",
@@ -4901,7 +5200,8 @@
 		"power": 110,
 		"priority": 0,
 		"vento": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 70
 	},
 	"head charge": {
 		"num": "543",
@@ -4918,13 +5218,14 @@
 		"name": "Gear Grind",
 		"type": 16,
 		"category": 0,
-		"power": 50,
+		"power": 60,
 		"priority": 0,
 		"contact": true,
 		"colpi": [
 			2,
 			2
-		]
+		],
+		"accuracy": 90
 	},
 	"searing shot": {
 		"num": "545",
@@ -4962,7 +5263,8 @@
 		"type": 6,
 		"category": 1,
 		"power": 85,
-		"priority": 0
+		"priority": 0,
+		"slicing": true
 	},
 	"glaciate": {
 		"num": "549",
@@ -4972,7 +5274,8 @@
 		"power": 65,
 		"priority": 0,
 		"spread": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 95
 	},
 	"bolt strike": {
 		"num": "550",
@@ -4982,7 +5285,8 @@
 		"power": 130,
 		"priority": 0,
 		"contact": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 85
 	},
 	"blue flare": {
 		"num": "551",
@@ -4991,7 +5295,8 @@
 		"category": 1,
 		"power": 130,
 		"priority": 0,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 85
 	},
 	"fiery dance": {
 		"num": "552",
@@ -5000,7 +5305,8 @@
 		"category": 1,
 		"power": 80,
 		"priority": 0,
-		"secondario": true
+		"secondario": true,
+		"dance": true
 	},
 	"freeze shock": {
 		"num": "553",
@@ -5009,7 +5315,8 @@
 		"category": 0,
 		"power": 140,
 		"priority": 0,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 90
 	},
 	"ice burn": {
 		"num": "554",
@@ -5018,7 +5325,8 @@
 		"category": 1,
 		"power": 140,
 		"priority": 0,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 90
 	},
 	"snarl": {
 		"num": "555",
@@ -5029,7 +5337,8 @@
 		"priority": 0,
 		"spread": true,
 		"sound": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 95
 	},
 	"icicle crash": {
 		"num": "556",
@@ -5038,7 +5347,8 @@
 		"category": 0,
 		"power": 85,
 		"priority": 0,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 90
 	},
 	"v-create": {
 		"num": "557",
@@ -5047,7 +5357,8 @@
 		"category": 0,
 		"power": 180,
 		"priority": 0,
-		"contact": true
+		"contact": true,
+		"accuracy": 95
 	},
 	"fusion flare": {
 		"num": "558",
@@ -5072,7 +5383,8 @@
 		"category": 0,
 		"power": 100,
 		"priority": 0,
-		"contact": true
+		"contact": true,
+		"accuracy": 95
 	},
 	"mat block": {
 		"num": "561",
@@ -5080,7 +5392,8 @@
 		"type": 6,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"belch": {
 		"num": "562",
@@ -5088,7 +5401,8 @@
 		"type": 7,
 		"category": 1,
 		"power": 120,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 90
 	},
 	"rototiller": {
 		"num": "563",
@@ -5096,7 +5410,8 @@
 		"type": 8,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"sticky web": {
 		"num": "564",
@@ -5104,7 +5419,8 @@
 		"type": 11,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"fell stinger": {
 		"num": "565",
@@ -5138,7 +5454,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"sound": true
 	},
 	"ion deluge": {
 		"num": "569",
@@ -5146,7 +5463,8 @@
 		"type": 3,
 		"category": 2,
 		"power": 0,
-		"priority": 1
+		"priority": 1,
+		"accuracy": 101
 	},
 	"parabolic charge": {
 		"num": "570",
@@ -5181,8 +5499,7 @@
 		"type": 5,
 		"category": 1,
 		"power": 70,
-		"priority": 0,
-		"secondario": true
+		"priority": 0
 	},
 	"disarming voice": {
 		"num": "574",
@@ -5192,7 +5509,8 @@
 		"power": 40,
 		"priority": 0,
 		"spread": true,
-		"sound": true
+		"sound": true,
+		"accuracy": 101
 	},
 	"parting shot": {
 		"num": "575",
@@ -5200,7 +5518,8 @@
 		"type": 15,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"sound": true
 	},
 	"topsy-turvy": {
 		"num": "576",
@@ -5208,7 +5527,8 @@
 		"type": 15,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"draining kiss": {
 		"num": "577",
@@ -5225,7 +5545,8 @@
 		"type": 17,
 		"category": 2,
 		"power": 0,
-		"priority": 3
+		"priority": 3,
+		"accuracy": 101
 	},
 	"flower shield": {
 		"num": "579",
@@ -5233,7 +5554,8 @@
 		"type": 17,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"grassy terrain": {
 		"num": "580",
@@ -5241,7 +5563,8 @@
 		"type": 4,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"misty terrain": {
 		"num": "581",
@@ -5249,7 +5572,8 @@
 		"type": 17,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"electrify": {
 		"num": "582",
@@ -5257,7 +5581,8 @@
 		"type": 3,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"play rough": {
 		"num": "583",
@@ -5267,7 +5592,8 @@
 		"power": 90,
 		"priority": 0,
 		"contact": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 90
 	},
 	"fairy wind": {
 		"num": "584",
@@ -5303,7 +5629,8 @@
 		"type": 17,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"king's shield": {
 		"num": "588",
@@ -5311,7 +5638,8 @@
 		"type": 16,
 		"category": 2,
 		"power": 0,
-		"priority": 4
+		"priority": 4,
+		"accuracy": 101
 	},
 	"play nice": {
 		"num": "589",
@@ -5319,7 +5647,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"confide": {
 		"num": "590",
@@ -5327,7 +5656,9 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"sound": true,
+		"accuracy": 101
 	},
 	"water shuriken": {
 		"num": "594",
@@ -5357,7 +5688,8 @@
 		"type": 4,
 		"category": 2,
 		"power": 0,
-		"priority": 4
+		"priority": 4,
+		"accuracy": 101
 	},
 	"aromatic mist": {
 		"num": "597",
@@ -5365,7 +5697,8 @@
 		"type": 17,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"eerie impulse": {
 		"num": "598",
@@ -5398,7 +5731,8 @@
 		"type": 17,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"magnetic flux": {
 		"num": "602",
@@ -5406,7 +5740,8 @@
 		"type": 3,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"electric terrain": {
 		"num": "604",
@@ -5414,7 +5749,8 @@
 		"type": 3,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"dazzling gleam": {
 		"num": "605",
@@ -5487,7 +5823,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"happy hour": {
 		"num": "???",
@@ -5495,7 +5832,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"precipice blades": {
 		"num": "",
@@ -5504,7 +5842,8 @@
 		"category": 0,
 		"power": 120,
 		"priority": 0,
-		"spread": true
+		"spread": true,
+		"accuracy": 85
 	},
 	"origin pulse": {
 		"num": "",
@@ -5514,7 +5853,8 @@
 		"power": 110,
 		"priority": 0,
 		"spread": true,
-		"pulse": true
+		"pulse": true,
+		"accuracy": 85
 	},
 	"dragon ascent": {
 		"num": "",
@@ -5533,7 +5873,8 @@
 		"power": 100,
 		"priority": 0,
 		"spread": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 95
 	},
 	"accelerock": {
 		"num": "",
@@ -5550,7 +5891,7 @@
 		"name": "Anchor Shot",
 		"type": 16,
 		"category": 0,
-		"power": 80,
+		"power": 90,
 		"priority": 0,
 		"contact": true,
 		"secondario": true
@@ -5561,14 +5902,15 @@
 		"type": 5,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"beak blast": {
 		"num": "",
 		"name": "Beak Blast",
 		"type": 9,
 		"category": 0,
-		"power": 100,
+		"power": 120,
 		"priority": -3,
 		"bullet": true
 	},
@@ -5623,7 +5965,7 @@
 		"name": "Dragon Hammer",
 		"type": 14,
 		"category": 0,
-		"power": 90,
+		"power": 100,
 		"priority": 0,
 		"contact": true
 	},
@@ -5632,7 +5974,7 @@
 		"name": "Fire Lash",
 		"type": 1,
 		"category": 0,
-		"power": 80,
+		"power": 90,
 		"priority": 0,
 		"contact": true,
 		"secondario": true
@@ -5642,7 +5984,7 @@
 		"name": "First Impression",
 		"type": 11,
 		"category": 0,
-		"power": 90,
+		"power": 100,
 		"priority": 2,
 		"contact": true,
 		"prioritaria": true
@@ -5653,7 +5995,8 @@
 		"type": 17,
 		"category": 1,
 		"power": 130,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 90
 	},
 	"floreal healing": {
 		"num": "",
@@ -5661,7 +6004,8 @@
 		"type": 17,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"gear up": {
 		"num": "",
@@ -5669,7 +6013,8 @@
 		"type": 16,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"high horsepower": {
 		"num": "",
@@ -5678,7 +6023,8 @@
 		"category": 0,
 		"power": 95,
 		"priority": 0,
-		"contact": true
+		"contact": true,
+		"accuracy": 95
 	},
 	"ice hammer": {
 		"num": "",
@@ -5688,7 +6034,8 @@
 		"power": 100,
 		"priority": 0,
 		"contact": true,
-		"punch": true
+		"punch": true,
+		"accuracy": 90
 	},
 	"instruct": {
 		"num": "",
@@ -5696,7 +6043,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"laser focus": {
 		"num": "",
@@ -5704,7 +6052,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"leafage": {
 		"num": "",
@@ -5757,7 +6106,8 @@
 		"type": 17,
 		"category": 1,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 90
 	},
 	"pollen puff": {
 		"num": "",
@@ -5774,7 +6124,8 @@
 		"type": 15,
 		"category": 0,
 		"power": 20,
-		"priority": 0
+		"priority": 0,
+		"contact": true
 	},
 	"prismatic laser": {
 		"num": "",
@@ -5800,7 +6151,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"purify": {
 		"num": "",
@@ -5808,15 +6160,17 @@
 		"type": 7,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"revelation dance": {
 		"num": "",
 		"name": "Revelation Dance",
 		"type": 0,
 		"category": 1,
-		"power": 90,
-		"priority": 0
+		"power": 100,
+		"priority": 0,
+		"dance": true
 	},
 	"shadow bone": {
 		"num": "",
@@ -5841,7 +6195,8 @@
 		"type": 8,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"smart strike": {
 		"num": "",
@@ -5850,7 +6205,8 @@
 		"category": 0,
 		"power": 70,
 		"priority": 0,
-		"contact": true
+		"contact": true,
+		"accuracy": 101
 	},
 	"solar blade": {
 		"num": "",
@@ -5888,14 +6244,15 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"spirit shackle": {
 		"num": "",
 		"name": "Spirit Shackle",
 		"type": 13,
 		"category": 0,
-		"power": 80,
+		"power": 90,
 		"priority": 0,
 		"secondario": true
 	},
@@ -5906,7 +6263,8 @@
 		"category": 2,
 		"power": 0,
 		"priority": 3,
-		"prioritaria": true
+		"prioritaria": true,
+		"accuracy": 101
 	},
 	"stomping tantrum": {
 		"num": "",
@@ -5940,7 +6298,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"throat chop": {
 		"num": "",
@@ -5965,7 +6324,7 @@
 		"name": "Trop Kick",
 		"type": 4,
 		"category": 0,
-		"power": 70,
+		"power": 85,
 		"priority": 0,
 		"contact": true,
 		"secondario": true
@@ -5987,7 +6346,8 @@
 		"category": 0,
 		"power": 210,
 		"priority": 0,
-		"contact": true
+		"contact": true,
+		"accuracy": 101
 	},
 	"mind blown": {
 		"num": "",
@@ -6027,7 +6387,7 @@
 		"name": "Apple Acid",
 		"type": 4,
 		"category": 1,
-		"power": 80,
+		"power": 90,
 		"priority": 0,
 		"secondario": true
 	},
@@ -6048,7 +6408,8 @@
 		"power": 80,
 		"priority": 0,
 		"contact": true,
-		"secondario": true
+		"secondario": true,
+		"dance": true
 	},
 	"armor cannon": {
 		"num": "890",
@@ -6063,7 +6424,7 @@
 		"name": "Astral Barrage",
 		"type": 13,
 		"category": 1,
-		"power": 120,
+		"power": 110,
 		"priority": 0,
 		"spread": true
 	},
@@ -6085,7 +6446,8 @@
 		"priority": 0,
 		"contact": true,
 		"rinculo": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 90
 	},
 	"barb barrage": {
 		"num": "839",
@@ -6143,14 +6505,15 @@
 		"priority": 0,
 		"spread": true,
 		"vento": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 80
 	},
 	"blood moon": {
 		"num": "901",
 		"name": "Blood Moon",
 		"type": 0,
 		"category": 1,
-		"power": 140,
+		"power": 130,
 		"priority": 0
 	},
 	"body press": {
@@ -6190,7 +6553,8 @@
 		"category": 2,
 		"power": 0,
 		"priority": 4,
-		"prioritaria": true
+		"prioritaria": true,
+		"accuracy": 101
 	},
 	"burning jealousy": {
 		"num": "807",
@@ -6211,7 +6575,8 @@
 		"priority": 0,
 		"contact": true,
 		"slicing": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 90
 	},
 	"chilling water": {
 		"num": "886",
@@ -6228,7 +6593,8 @@
 		"type": 5,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"chloroblast": {
 		"num": "835",
@@ -6243,7 +6609,8 @@
 				1,
 				2
 			]
-		}
+		},
+		"accuracy": 95
 	},
 	"clangorous soul": {
 		"num": "775",
@@ -6251,7 +6618,10 @@
 		"type": 14,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"dance": true,
+		"sound": true,
+		"accuracy": 101
 	},
 	"coaching": {
 		"num": "811",
@@ -6259,7 +6629,8 @@
 		"type": 6,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"collision course": {
 		"num": "878",
@@ -6293,7 +6664,8 @@
 		"type": 17,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"dire claw": {
 		"num": "827",
@@ -6321,7 +6693,8 @@
 		"category": 0,
 		"power": 120,
 		"priority": 0,
-		"contact": true
+		"contact": true,
+		"punch": true
 	},
 	"dragon cheer": {
 		"num": "913",
@@ -6330,7 +6703,8 @@
 		"category": 2,
 		"power": 0,
 		"priority": 0,
-		"sound": true
+		"sound": true,
+		"accuracy": 101
 	},
 	"dragon darts": {
 		"num": "751",
@@ -6373,7 +6747,8 @@
 		"colpi": [
 			2,
 			2
-		]
+		],
+		"accuracy": 90
 	},
 	"dynamax cannon": {
 		"num": "744",
@@ -6390,7 +6765,8 @@
 		"category": 1,
 		"power": 80,
 		"priority": 0,
-		"secondario": true
+		"secondario": true,
+		"sound": true
 	},
 	"electro drift": {
 		"num": "879",
@@ -6434,7 +6810,8 @@
 		"category": 0,
 		"power": 80,
 		"priority": 0,
-		"contact": true
+		"contact": true,
+		"accuracy": 101
 	},
 	"fickle beam": {
 		"num": "907",
@@ -6460,7 +6837,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"flip turn": {
 		"num": "812",
@@ -6477,7 +6855,8 @@
 		"type": 4,
 		"category": 0,
 		"power": 70,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"freezing glare": {
 		"num": "821",
@@ -6528,7 +6907,7 @@
 		"name": "Grav Apple",
 		"type": 4,
 		"category": 0,
-		"power": 80,
+		"power": 90,
 		"priority": 0,
 		"secondario": true
 	},
@@ -6564,7 +6943,7 @@
 		"name": "Hyper Drill",
 		"type": 0,
 		"category": 0,
-		"power": 100,
+		"power": 120,
 		"priority": 0,
 		"contact": true
 	},
@@ -6582,7 +6961,7 @@
 		"name": "Infernal Parade",
 		"type": 13,
 		"category": 1,
-		"power": 60,
+		"power": 65,
 		"priority": 0,
 		"secondario": true
 	},
@@ -6621,7 +7000,8 @@
 		"type": 4,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"kowtow cleave": {
 		"num": "869",
@@ -6631,7 +7011,8 @@
 		"power": 85,
 		"priority": 0,
 		"contact": true,
-		"slicing": true
+		"slicing": true,
+		"accuracy": 101
 	},
 	"lash out": {
 		"num": "808",
@@ -6656,7 +7037,8 @@
 		"type": 2,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"lumina crash": {
 		"num": "855",
@@ -6673,7 +7055,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"magic powder": {
 		"num": "750",
@@ -6690,7 +7073,8 @@
 		"category": 1,
 		"power": 120,
 		"priority": 0,
-		"spread": true
+		"spread": true,
+		"accuracy": 95
 	},
 	"malignant chain": {
 		"num": "919",
@@ -6709,7 +7093,8 @@
 		"power": 80,
 		"priority": 0,
 		"spread": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 90
 	},
 	"meteor beam": {
 		"num": "800",
@@ -6717,7 +7102,8 @@
 		"type": 12,
 		"category": 1,
 		"power": 120,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 90
 	},
 	"mighty cleave": {
 		"num": "910",
@@ -6754,9 +7140,10 @@
 		"name": "Mountain Gale",
 		"type": 5,
 		"category": 0,
-		"power": 100,
+		"power": 120,
 		"priority": 0,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 85
 	},
 	"mystical power": {
 		"num": "832",
@@ -6765,7 +7152,8 @@
 		"category": 1,
 		"power": 70,
 		"priority": 0,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 90
 	},
 	"no retreat": {
 		"num": "748",
@@ -6773,7 +7161,8 @@
 		"type": 6,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"order up": {
 		"num": "856",
@@ -6800,7 +7189,8 @@
 		"type": 13,
 		"category": 0,
 		"power": 110,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 90
 	},
 	"population bomb": {
 		"num": "860",
@@ -6814,7 +7204,8 @@
 		"colpi": [
 			1,
 			10
-		]
+		],
+		"accuracy": 90
 	},
 	"pounce": {
 		"num": "884",
@@ -6851,10 +7242,11 @@
 		"name": "Psyshield Bash",
 		"type": 10,
 		"category": 0,
-		"power": 70,
+		"power": 90,
 		"priority": 0,
 		"contact": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 90
 	},
 	"pyro ball": {
 		"num": "780",
@@ -6864,7 +7256,8 @@
 		"power": 120,
 		"priority": 0,
 		"bullet": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 90
 	},
 	"rage fist": {
 		"num": "889",
@@ -6899,7 +7292,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"rising voltage": {
 		"num": "804",
@@ -6915,7 +7309,8 @@
 		"type": 15,
 		"category": 1,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 90
 	},
 	"salt cure": {
 		"num": "864",
@@ -6935,7 +7330,8 @@
 		"priority": 0,
 		"spread": true,
 		"vento": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 80
 	},
 	"scale shot": {
 		"num": "799",
@@ -6947,7 +7343,8 @@
 		"colpi": [
 			2,
 			5
-		]
+		],
+		"accuracy": 90
 	},
 	"scorching sands": {
 		"num": "815",
@@ -6964,7 +7361,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"shell side arm": {
 		"num": "801",
@@ -6981,7 +7379,8 @@
 		"type": 16,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"silk trap": {
 		"num": "852",
@@ -6989,7 +7388,8 @@
 		"type": 11,
 		"category": 2,
 		"power": 0,
-		"priority": 4
+		"priority": 4,
+		"accuracy": 101
 	},
 	"skitter smack": {
 		"num": "806",
@@ -6999,14 +7399,15 @@
 		"power": 70,
 		"priority": 0,
 		"contact": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 90
 	},
 	"snipe shot": {
 		"num": "745",
 		"name": "Snipe Shot",
 		"type": 2,
 		"category": 1,
-		"power": 80,
+		"power": 85,
 		"priority": 0
 	},
 	"snowscape": {
@@ -7015,7 +7416,8 @@
 		"type": 5,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"spicy extract": {
 		"num": "858",
@@ -7023,7 +7425,8 @@
 		"type": 4,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"spin out": {
 		"num": "859",
@@ -7053,7 +7456,8 @@
 		"priority": 0,
 		"spread": true,
 		"vento": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 80
 	},
 	"steel beam": {
 		"num": "796",
@@ -7068,7 +7472,8 @@
 				1,
 				2
 			]
-		}
+		},
+		"accuracy": 95
 	},
 	"steel roller": {
 		"num": "798",
@@ -7088,7 +7493,8 @@
 		"priority": 0,
 		"contact": true,
 		"slicing": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 90
 	},
 	"strange steam": {
 		"num": "790",
@@ -7097,7 +7503,8 @@
 		"category": 1,
 		"power": 90,
 		"priority": 0,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 95
 	},
 	"stuff cheeks": {
 		"num": "747",
@@ -7105,7 +7512,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"supercell slam": {
 		"num": "916",
@@ -7115,7 +7523,8 @@
 		"power": 100,
 		"priority": 0,
 		"contact": true,
-		"rinculo": true
+		"rinculo": true,
+		"accuracy": 95
 	},
 	"surging strikes": {
 		"num": "818",
@@ -7139,7 +7548,8 @@
 		"power": 60,
 		"priority": 0,
 		"bullet": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 90
 	},
 	"tachyon cutter": {
 		"num": "911",
@@ -7152,7 +7562,8 @@
 		"colpi": [
 			2,
 			2
-		]
+		],
+		"accuracy": 101
 	},
 	"take heart": {
 		"num": "850",
@@ -7160,7 +7571,8 @@
 		"type": 10,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"tar shot": {
 		"num": "749",
@@ -7176,7 +7588,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"temper flare": {
 		"num": "915",
@@ -7218,7 +7631,8 @@
 		"type": 3,
 		"category": 1,
 		"power": 80,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 90
 	},
 	"thunderclap": {
 		"num": "909",
@@ -7245,7 +7659,8 @@
 		"type": 0,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"accuracy": 101
 	},
 	"torch song": {
 		"num": "871",
@@ -7288,20 +7703,22 @@
 			1,
 			3
 		],
-		"potenzaCrescente": true
+		"potenzaCrescente": true,
+		"accuracy": 90
 	},
 	"triple dive": {
 		"num": "865",
 		"name": "Triple Dive",
 		"type": 2,
 		"category": 0,
-		"power": 30,
+		"power": 35,
 		"priority": 0,
 		"contact": true,
 		"colpi": [
 			3,
 			3
-		]
+		],
+		"accuracy": 95
 	},
 	"twin beam": {
 		"num": "888",
@@ -7332,7 +7749,9 @@
 		"type": 6,
 		"category": 2,
 		"power": 0,
-		"priority": 0
+		"priority": 0,
+		"dance": true,
+		"accuracy": 101
 	},
 	"wave crash": {
 		"num": "834",
@@ -7370,7 +7789,8 @@
 		"priority": 0,
 		"spread": true,
 		"vento": true,
-		"secondario": true
+		"secondario": true,
+		"accuracy": 80
 	},
 	"light of ruin": {
 		"name": "Light of Ruin",
@@ -7385,6 +7805,7 @@
 				2
 			]
 		},
-		"rinculo": true
+		"rinculo": true,
+		"accuracy": 90
 	}
 }

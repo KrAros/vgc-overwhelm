@@ -50,7 +50,7 @@ const IT = foglie(italiano)
  * coincidono per davvero — le Megapietre si chiamano «Garchompite» in
  * entrambe le lingue, e Surf è Surf.
  */
-const eDato = (k) => /^(items|moves|abilities|abilities_desc|abilities_desc_on|abilities_desc_off|natures|types)\./.test(k)
+const eDato = (k) => /^(items|moves|abilities|abilities_desc|natures|types)\./.test(k)
 
 /**
  * Le uniche stringhe di interfaccia che possono restare uguali, e perché.
@@ -164,7 +164,7 @@ describe('traduzioni — l\'interfaccia italiana è in italiano', () => {
       // Nomi lunghi almeno quattro lettere: sotto, il rischio di incrociare
       // una parola comune supera l'informazione.
       const nomi = Object.entries(dizionario.abilities).filter(([, v]) => typeof v === 'string' && v.length > 3)
-      for (const sezione of ['abilities_desc', 'abilities_desc_on', 'abilities_desc_off']) {
+      for (const sezione of ['abilities_desc']) {
         for (const [chiave, testo] of Object.entries(dizionario[sezione] || {})) {
           for (const [abilita, ufficiale] of nomi) {
             if (testo.includes(`$t(abilities.${abilita})`)) continue

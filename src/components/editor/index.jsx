@@ -11,6 +11,8 @@ import PokemonPanel from './SlotEditor.jsx'
 export default function TeamEditor({ team }) {
   const [activeTab, setActiveTab] = useState(0)
   const teamData = useCalcStore(s => s[team])
+  const setSlotAttivo = useCalcStore(s => s.setSlotAttivo)
+  useEffect(() => { setSlotAttivo(team, activeTab) }, [team, activeTab, setSlotAttivo])
   const editorFocus  = useCalcStore(s => s.editorFocus)
   const tailwind     = useCalcStore(s => s.tailwind)
   const team1Focus   = useCalcStore(s => s.team1Focus)
@@ -31,8 +33,9 @@ export default function TeamEditor({ team }) {
     return () => clearTimeout(t)
   }, [directFocus])
 
+  // Il pannello usa il carattere di sistema come il mockup (system-ui): con Inter, più largo, i testi risultavano più grandi.
   return (
-    <div id={`team-editor-${team}`} className="bg-gray-900 rounded-xl border border-gray-700/40">
+    <div id={`team-editor-${team}`} style={{ fontFamily: "system-ui, sans-serif" }} className="bg-gray-900 rounded-xl border border-gray-700/40">
       <div className="flex border-b border-gray-700">
         {teamData.map((p, i) => {
           const sprite = p?.key ? spriteUrl(p.key) : null

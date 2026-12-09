@@ -9,18 +9,18 @@ import useCalcStore from '../../store/useCalcStore'
 import { NATURES, NATURE_MODIFIERS } from '../../data/natures.js'
 import { TYPE_NAMES, TYPE_COLORS } from '../../data/typeChart.js'
 import { spriteUrl, fallbackSpriteUrl } from '../../utils/sprite'
-import { normalizeAbilityKey } from '../../data/abilityEffects.js'
+import { normalizeAbilityKey, ABILITY_EFFECTS } from '../../data/abilityEffects.js'
 import { MAX_SP_TOTAL, MAX_SP_PER_STAT } from '../../lib/rules.js'
-import { statoContatoreSP } from '../../lib/contatoreSP.js'
 
 
 
 
-import PresetSelect, { CustomSetModal } from './PresetSelect.jsx'
-import StatRow from './StatRow.jsx'
+import PresetSelect from './PresetSelect.jsx'
+import StatRow, { COL_NOME, COL_BASE, COL_NAT, COL_SP, COL_TOT, COL_BOOST, COL_MOD } from './StatRow.jsx'
 import StatusSelect from './StatusSelect.jsx'
 import BarraPS from './BarraPS.jsx'
 import { nomeCompleto } from '../../utils/nomiPokemon.js'
+import BadgeTipo from './BadgeTipo.jsx'
 import { PokemonSearch, MoveSearch, ItemSearch, AbilitySelect } from './SearchSelects.jsx'
 import ScegliChip from './ScegliChip.jsx'
 import { IconaNatura } from './iconeChip.jsx'
@@ -30,30 +30,31 @@ import { psMassimi, psCorrenti } from '../../lib/psSlot.js'
 import { teamToShowdown } from '../../utils/showdownIO.js'
 // Si aprono solo con un clic: fuori dal primo scaricamento (soglia del bundle).
 const ImportModal = lazy(() => import('./Modals.jsx').then(m => ({ default: m.ImportModal })))
+const CustomSetModal = lazy(() => import('./CustomSetModal.jsx').then(m => ({ default: m.CustomSetModal })))
 const DuplicateModal = lazy(() => import('./Modals.jsx').then(m => ({ default: m.DuplicateModal })))
 
 // ─── PokemonPanel ─────────────────────────────────────────────────────────────
 
 export default function PokemonPanel({ team, index, tailwindActive = false }) {
   const { t } = useTranslation()
-  const etichettaNatura = (n) => {
-    const STAT_LABELS = ['', 'Atk', 'Def', 'SpA', 'SpD', 'Spe']
-    const mod = NATURE_MODIFIERS[n]
-    const nome = t(`natures.${n}`, { defaultValue: n.charAt(0).toUpperCase() + n.slice(1) })
-    return mod && mod[0] !== 0 ? `${nome} (+${STAT_LABELS[mod[0]]}, -${STAT_LABELS[mod[1]]})` : nome
-  }
+  const STAT_LABELS = ['', 'Atk', 'Def', 'SpA', 'SpD', 'Spe']
+  const nomeNatura = (n) => t(`natures.${n}`, { defaultValue: n.charAt(0).toUpperCase() + n.slice(1) })
+  const modNatura = (n) => { const m = NATURE_MODIFIERS[n]; return m && m[0] !== 0 ? m : null }
+  const etichettaNatura = (n) => { const m = modNatura(n); return m ? `${nomeNatura(n)} (+${STAT_LABELS[m[0]]}, -${STAT_LABELS[m[1]]})` : nomeNatura(n) }
   // Versione colorata (rosso sale, blu scende) per la parte visibile; il nome accessibile resta quello testuale.
+  const effettoNatura = (n) => {
+    const m = modNatura(n)
+    return m ? <><span className="text-red-400">+{STAT_LABELS[m[0]]}</span> <span className="text-blue-400">−{STAT_LABELS[m[1]]}</span></> : t('ui.nature_neutral_short')
+  }
   const nodoNatura = (n) => {
-    const STAT_LABELS = ['', 'Atk', 'Def', 'SpA', 'SpD', 'Spe']
-    const mod = NATURE_MODIFIERS[n]
-    const nome = t(`natures.${n}`, { defaultValue: n.charAt(0).toUpperCase() + n.slice(1) })
-    return mod && mod[0] !== 0 ? (
+    const m = modNatura(n)
+    return m ? (
       <>
-        <span className="min-w-0 truncate">{nome}</span>
-        <span className="shrink-0 text-red-400">+{STAT_LABELS[mod[0]]}</span>
-        <span className="shrink-0 text-blue-400">−{STAT_LABELS[mod[1]]}</span>
+        <span className="min-w-0 truncate">{nomeNatura(n)}</span>
+        <span className="shrink-0 text-red-400">+{STAT_LABELS[m[0]]}</span>
+        <span className="shrink-0 text-blue-400">−{STAT_LABELS[m[1]]}</span>
       </>
-    ) : nome
+    ) : nomeNatura(n)
   }
   const pokemon        = useCalcStore(s => s[team][index])
   const level          = useCalcStore(s => s.level)
@@ -122,9 +123,11 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
   const remaining    = MAX_SP_TOTAL - total
 
   const opponentTeam = useCalcStore(s => s[team === 'team1' ? 'team2' : 'team1'])
-  const opponentHasIntimidateActive = opponentTeam.some(
-    p => p?.ability?.toLowerCase() === 'intimidate' && p?.abilityFlags?.intimidateActive
-  )
+  // Solo il Pokémon avversario in campo (lo slot aperto nell'altro editor): cambiando slot l'effetto passa.
+  const avv = opponentTeam[useCalcStore(s => s.slotAttivo[team === 'team1' ? 'team2' : 'team1'])]
+  const opponentHasIntimidateActive = avv?.ability?.toLowerCase() === 'intimidate' && !!avv.abilityFlags?.intimidateActive
+  const effAbilita = ABILITY_EFFECTS[normalizeAbilityKey(ability)]
+  const abilitaAttivata = opponentHasIntimidateActive && !!(effAbilita?.defiant || effAbilita?.competitive || effAbilita?.rattled || effAbilita?.intimidateInverte)
 
   const boostFields = [null,'atkBoost','defBoost','spAtkBoost','spDefBoost','speBoost']
 
@@ -193,11 +196,11 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
   }
 
   return (
-    <div className="p-3">
+    <div className="px-3 pt-1 pb-3">
       {/* Barra azioni: solo icone da 44x44 (area di tocco), come nel mockup; il
           nome sta in aria-label e nel bollo che compare al passaggio e al focus.
           Duplica/Esporta/Elimina restano disabilitati se lo slot è vuoto. */}
-      <div role="toolbar" aria-label={t('editor.actions')} className="mb-2.5 flex items-center justify-end gap-1 text-xs">
+      <div role="toolbar" aria-label={t('editor.actions')} className="mb-1 flex items-center justify-end gap-1 text-[13.3333px]">
         {[
           // Set personali: visibile solo se c'è un Pokémon nello slot
           data && { k: 'set', nome: t('editor.manage_custom_sets'), onClick: () => setShowCustomModal(true), colore: 'text-amber-300', d: 'M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4' },
@@ -220,7 +223,7 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
             <span role="tooltip" className="pointer-events-none absolute bottom-[calc(100%+4px)] left-1/2 z-40 -translate-x-1/2 whitespace-nowrap rounded-md border border-gray-600 bg-gray-950 px-2 py-1 text-xs text-gray-100 hidden group-hover:block peer-focus-visible:block">{b.nome}</span>
           </span>
         ))}
-        <span className="mx-2 h-[22px] w-px bg-gray-700/70" aria-hidden="true" />
+        <span className="mx-2 h-[22px] w-px bg-[#1f2a44]" aria-hidden="true" />
         <button
           type="button"
           aria-label={t('editor.delete_pokemon')}
@@ -269,12 +272,14 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
         <Suspense fallback={null}><DuplicateModal team={team} sourceIndex={index} onClose={() => setShowDuplicate(false)} /></Suspense>
       )}
       {showCustomModal && data && pokemon?.key && (
-        <CustomSetModal
-          slug={pokemon.key}
-          currentSlot={pokemon}
-          onClose={() => setShowCustomModal(false)}
-          onChanged={() => setCustomRev(r => r + 1)}
-        />
+        <Suspense fallback={null}>
+          <CustomSetModal
+            slug={pokemon.key}
+            currentSlot={pokemon}
+            onClose={() => setShowCustomModal(false)}
+            onChanged={() => setCustomRev(r => r + 1)}
+          />
+        </Suspense>
       )}
 
       <div className="flex gap-3 mb-3">
@@ -294,14 +299,7 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
             {data?.type?.map(typeId => {
               const typeName = TYPE_NAMES[typeId]
               return (
-                <span
-                  key={typeId}
-                  className={`inline-flex h-5 w-[88px] items-center justify-center rounded text-xs font-semibold uppercase shadow-sm ${
-                    TYPE_COLORS[typeName] || 'bg-gray-600 text-white'
-                  }`}
-                >
-                  {t(`types.${typeName}`, { defaultValue: typeName })}
-                </span>
+                <BadgeTipo key={typeId} nome={t(`types.${typeName}`, { defaultValue: typeName })} colore={TYPE_COLORS[typeName] || 'bg-gray-600 text-white'} extra="shadow-sm" />
               )
             })}
           </div>
@@ -338,7 +336,7 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
                una spaziatura in piu' rendeva questa riga piu' staccata di
                tutte le altre. Lo spazio dalla riga di abilita'/natura/strumento
                e' adesso lo stesso che c'e' fra quella e la ricerca sopra. */
-            <div className="flex items-center gap-2 w-full h-9">
+            <div data-ancora className="flex items-center gap-2 w-full h-9">
               {/* Prima i punti salute, poi lo stato: e' la scelta di Simone, e
                   regge da se' — la barra e' il controllo che si guarda per
                   primo quando si legge «quanto e' messo male», e lo stato e'
@@ -366,9 +364,9 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
                Una tendina troppo stretta NON si vede col criterio del testo
                tagliato: il browser clippa da sé l'opzione scelta e scrollWidth
                resta uguale a clientWidth. Serve la misura aggiunta in P-2/4. */
-            <div className="flex flex-col gap-2 w-full min-[700px]:max-[1023px]:flex-row min-[1280px]:flex-row">
+            <div data-ancora className="flex flex-col gap-2 w-full min-[700px]:max-[1023px]:flex-row min-[1280px]:flex-row">
               <div className="min-w-0 min-[700px]:max-[1023px]:flex-auto min-[1280px]:flex-auto">
-                <AbilitySelect value={ability} abilities={data?.abilities} onChange={a => setAbility(team, index, a)} flags={abilityFlags} onFlagChange={(flag, val) => setAbilityFlag(team, index, flag, val)} />
+                <AbilitySelect specie={nomeCompleto(pokemon.key)} value={ability} abilities={data?.abilities} onChange={a => setAbility(team, index, a)} flags={abilityFlags} onFlagChange={(flag, val) => setAbilityFlag(team, index, flag, val)} attivata={abilitaAttivata} />
               </div>
               <div className="min-w-0 min-[700px]:max-[1023px]:flex-auto min-[1280px]:flex-auto min-[700px]:max-[1023px]:shrink-0 min-[1280px]:shrink-0">
                 <ScegliChip
@@ -376,7 +374,7 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
                   nome={t('aria.nature')}
                   valore={nature ? etichettaNatura(nature) : t('ui.nature_neutral')}
                   valoreNodo={nature ? nodoNatura(nature) : null}
-                  opzioni={[{ chiave: '', etichetta: t('ui.nature_neutral') }, ...NATURES.map(n => ({ chiave: n, etichetta: nodoNatura(n) }))]}
+                  opzioni={[{ chiave: '', etichetta: t('ui.nature_neutral') }, ...NATURES.map(n => ({ chiave: n, etichetta: nomeNatura(n), effetto: effettoNatura(n) }))]}
                   selezionato={nature || ''}
                   onScegli={n => setNature(team, index, n || null)}
                 />
@@ -389,15 +387,8 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
           {data && ability && (
             <AbilityFlags
               ability={ability}
-              moves={pokemon?.moves}
-              /* Multiscale e le cinque a vita bassa non hanno piu' una levetta
-                 propria: il loro riquadro legge questo numero. */
-              ps={ps}
-              psMax={psMax}
               flags={abilityFlags}
-              opponentHasIntimidateActive={opponentHasIntimidateActive}
               onFlagChange={(flag, val) => setAbilityFlag(team, index, flag, val)}
-              weather={weather}
             />
           )}
         </div>
@@ -406,24 +397,24 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
       {data && (
         <>
           <div className="border-t border-gray-700/50 pt-2">
-            <div className="flex items-center text-xs text-gray-400 mb-1 gap-1 sm:gap-2">
-              <span className="w-8 text-center">{t("report.stat")}</span>
-              <span className="w-7 text-center">{t("report.base")}</span>
-              <div className="flex-1 flex justify-center items-center gap-1.5">
-                <span className="text-gray-400">SP</span>
-                {/* Gli SP USATI, non i rimasti: «57/66» si legge al naturale.
-                    Il colore dice lo stato (verde pieno, ambra sopra, grigio
-                    sotto); il triangolo compare quando non sono 66. */}
-                <span className={`font-semibold tabular-nums ${
-                  { pieno: 'text-green-400', sopra: 'text-amber-300', sotto: 'text-gray-400' }[statoContatoreSP(total)]
-                }`}>
-                  {total !== MAX_SP_TOTAL && <span aria-hidden="true">⚠ </span>}
-                  {total}/{MAX_SP_TOTAL}
+            <div className="flex items-center gap-1 sm:gap-2.5 min-h-6 text-xs [&>*]:shrink-0 text-gray-400">
+              <span className={COL_NOME}>{t("report.stat")}</span>
+              <span className={`${COL_BASE} text-right`}>{t("report.base")}</span>
+              {/* Gli SP USATI, non i rimasti: «57/66» si legge al naturale.
+                  Giallo quando non sono 66 (anche la micro-barra sotto, in
+                  proporzione agli SP spesi), con il triangolo; verde a 66. */}
+              <span className="flex flex-1 min-w-0 flex-col items-center gap-0.5">
+                <span className={`font-semibold tabular-nums whitespace-nowrap ${total === MAX_SP_TOTAL ? 'text-green-400' : 'text-amber-300'}`}>
+                  {total !== MAX_SP_TOTAL && <span aria-hidden="true" className="max-sm:hidden">⚠ </span>}
+                  <span className="max-sm:hidden">SP </span>{total}/{MAX_SP_TOTAL}
                 </span>
-              </div>
-              <span className="w-8 text-center">{t("report.tot")}</span>
-              <span className="w-12 text-center">{t("report.boost")}</span>
-              <span className="w-8 text-center">{t("report.mod")}</span>
+                <span className="h-1 w-full max-w-[120px]" style={{ background: `linear-gradient(to right,${total === MAX_SP_TOTAL ? '#4ade80' : '#fcd34d'} ${total / MAX_SP_TOTAL * 100}%,#374151 0)` }} />
+              </span>
+              <span className={COL_NAT} />
+              <span className={COL_SP} />
+              <span className={`${COL_TOT} text-right`}>{t("report.tot")}</span>
+              <span className={`${COL_BOOST} text-center`}>{t("report.boost")}</span>
+              <span className={`${COL_MOD} text-center`}>{t("report.mod")}</span>
             </div>
             {STAT_NAMES.map((_, i) => (
               <StatRow
@@ -463,7 +454,7 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
               Costa altezza: quattro righe invece di due. È lo stesso scambio
               accettato per StatRow e per le celle della matrice — non
               nascondere l'informazione si paga in verticale. */}
-          <div className="grid grid-cols-1 min-[700px]:max-[1023px]:grid-cols-2 min-[1280px]:grid-cols-2 gap-1.5 mt-3 border-t border-gray-700/50 pt-3">
+          <div data-ancora className="grid grid-cols-1 min-[700px]:max-[1023px]:grid-cols-2 min-[1280px]:grid-cols-2 gap-2 mt-3 border-t border-gray-700/50 pt-3">
             {[0,1,2,3].map(mi => (
               <MoveSearch
                 key={mi}

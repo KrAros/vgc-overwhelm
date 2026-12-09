@@ -323,7 +323,7 @@ describe('le chiavi di traduzione che non rende nessuno', () => {
     // è morta, è morta. `eot.ko_arrow` per esempio compare solo dentro un
     // altro test, e quello non la rende.
     const CATALOGHI = new Set(['natures', 'types', 'items', 'abilities', 'moves',
-      'statuses', 'abilities_desc', 'abilities_desc_on', 'abilities_desc_off'])
+      'statuses', 'abilities_desc'])
 
     const chiavi = []
     for (const [sez, v] of Object.entries(itLocale)) {

@@ -12,6 +12,7 @@ import { ABILITA_ATE, tipoPallaClima } from '../../lib/rules.js'
 import { potenzaMostrata } from '../../lib/potenzaMostrata.js'
 import { mossaNonCalcolata, abilitaNonCalcolata, strumentoNonCalcolato } from '../../lib/gap.js'
 import BadgeNonCalcolata, { SegnalinoNonCalcolata } from './BadgeNonCalcolata.jsx'
+import BadgeTipo, { TestoAdattato } from './BadgeTipo.jsx'
 import ScegliChip from './ScegliChip.jsx'
 import { LevettaAbilita } from './AbilityFlags.jsx'
 import { flagLevetta } from '../../lib/flagLevetta.js'
@@ -147,8 +148,13 @@ export function PokemonSearch({ value, onChange }) {
 
 // ─── MoveSearch ───────────────────────────────────────────────────────────────
 
+// Fisico arancio, speciale viola, stato grigio (come nel mockup del popup mosse).
+// Flag mostrati come badge nella scheda (prioritaria ed effetto secondario no: la priorità ha il suo riquadro).
+const FLAG_MOSSA = ['contact', 'dance', 'sound', 'bullet', 'pulse', 'punch', 'slicing', 'vento', 'bite', 'spread', 'colpi', 'rinculo', 'koSecco', 'potenzaCrescente', 'useDefAsStat']
+const COLORE_CATEGORIA = ['border-orange-400/50 bg-orange-400/15 text-orange-300', 'border-violet-400/50 bg-violet-400/15 text-violet-300', 'border-gray-400/50 bg-gray-400/15 text-gray-300']
+
 export function MoveSearch({ value, onChange, placeholder, ability, slot = null, terreno = null, avversarioConIntimidate = false, apertoIniziale = false }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const weather = useCalcStore(s => s.weather)
 
   const moveDetails = movesData[value]
@@ -191,23 +197,47 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
         .map(m => ({ chiave: m, etichetta: etichetta(m) }))
     : []
 
-  // Anteprima nel popup: solo ciò che moves.json sa (tipo, categoria, potenza,
-  // priorità, contatto). Precisione ed effetto non ci sono e non si inventano.
+  // Anteprima nel popup: scheda con ciò che moves.json sa (tipo, categoria,
+  // potenza, priorità, contatto). Precisione ed effetto non ci sono e non si inventano.
   const anteprima = (m) => {
     const d = movesData[m]
     if (!d) return null
-    const pr = d.priority ? ` · ${t('editor.priority')} ${d.priority > 0 ? '+' : ''}${d.priority}` : ''
+    const fx = i18n.exists(`moves_fx.${m}`) ? t(`moves_fx.${m}`) : null
+    const celle = [
+      [t('editor.power'), d.power > 0 ? d.power : '—'],
+      [t('editor.accuracy'), (d.accuracy ?? 100) > 100 ? '—' : `${d.accuracy ?? 100}%`], // assente = 100% (gen-effetti-mosse)
+      [t('editor.priority'), d.priority ? `${d.priority > 0 ? '+' : ''}${d.priority}` : '0'],
+    ]
     return (
-      <span>
-        <span className="font-semibold capitalize">{etichetta(m)}</span>
-        {' — '}{nomeTipo(d.type)} · {t(`editor.cat_${d.category}`)}
-        {d.power > 0 ? ` · ${d.power}` : ''}{pr}{d.contact ? ` · ${t('editor.contact')}` : ''}
-      </span>
+      <div className="rounded-[10px] border border-[#2b3858] bg-[#111a2e] p-3">
+        <div className="mb-2 flex items-center gap-2">
+          <BadgeTipo nome={nomeTipo(d.type)} colore={TYPE_COLORS[TYPE_NAMES[d.type]] || 'bg-gray-600 text-white'} />
+          <TestoAdattato testo={etichetta(m)} />
+          <span className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 text-xs font-semibold [&>svg]:size-3.5 ${COLORE_CATEGORIA[d.category] ?? COLORE_CATEGORIA[2]}`}>
+            <IconaCategoria categoria={d.category} />{t(`editor.cat_${d.category}`)}
+          </span>
+        </div>
+        <div className="grid grid-cols-3 gap-2 text-center">
+          {celle.map(([k, v]) => (
+            <div key={k} className="min-w-0 rounded-lg bg-[#0f1729] px-1 py-2">
+              <small className="block truncate text-[13px] text-gray-400">{k}</small>
+              <strong className="text-xl font-semibold">{v}</strong>
+            </div>
+          ))}
+        </div>
+        <div className="mt-2.5 flex flex-wrap gap-1.5">
+          {FLAG_MOSSA.filter(k => d[k] || (k === 'rinculo' && d.recoil)).map(k => (
+            <span key={k} className="inline-flex rounded-full border border-teal-400/40 px-2 text-xs font-semibold text-teal-400">{t(`editor.flag_${k}`)}</span>
+          ))}
+          {fx && <span className="inline-flex rounded-full border border-amber-300/50 px-2 text-xs font-semibold text-amber-300">{t('editor.flag_effect')}</span>}
+        </div>
+        {fx && <p className="mt-2 rounded-lg bg-[#0f1729] px-2.5 py-2 text-[13px] leading-[1.45] text-slate-300">{fx}</p>}
+      </div>
     )
   }
 
   return (
-    <div className="flex items-center gap-1.5 h-9">
+    <div className="flex items-center gap-2 h-9">
       <div className="relative min-w-0 flex-1">
         <ScegliChip
           icona={<IconaCategoria categoria={moveDetails?.category ?? 2} />}
@@ -230,14 +260,10 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
       {moveDetails && (
         <>
           <span className="sr-only">{t(`editor.cat_${moveDetails.category}`)}</span>
-          <span className="text-xs font-mono font-bold text-gray-300 text-right w-7 shrink-0">
+          <span className="text-sm font-semibold tabular-nums text-gray-200 text-center w-[34px] shrink-0">
             {displayBP && displayBP > 0 ? displayBP : '—'}
           </span>
-          <span className={`text-[10px] font-bold uppercase text-center py-0.5 rounded-[3px] shrink-0 w-[88px] truncate ${
-            TYPE_COLORS[TYPE_NAMES[displayType]] || 'bg-gray-600 text-white'
-          }`}>
-            {nomeTipo(displayType)}
-          </span>
+          <BadgeTipo nome={nomeTipo(displayType)} colore={TYPE_COLORS[TYPE_NAMES[displayType]] || 'bg-gray-600 text-white'} />
         </>
       )}
     </div>
@@ -249,13 +275,15 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
 const nomeStrumento = (t, i) => t(`items.${i}`, { defaultValue: i.replace(/-/g, ' ') })
 
 export function ItemSearch({ value, onChange }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const nc = strumentoNonCalcolato(value)
+  // Descrizione solo dove la traduzione esiste: mai un testo di ripiego.
+  const descrizione = (i) => i18n.exists(`items_desc.${i}`) ? t(`items_desc.${i}`) : undefined
   // Come prima: dal secondo carattere, venti risultati al massimo.
   const filtra = (q) => q.length >= 2
     ? ALL_ITEMS.filter(i => corrisponde(i, q.toLowerCase(), 'items')).slice(0, 20)
-        .map(i => ({ chiave: i, etichetta: nomeStrumento(t, i) }))
-    : []
+        .map(i => ({ chiave: i, etichetta: nomeStrumento(t, i), descrizione: descrizione(i) }))
+    : value ? [{ chiave: value, etichetta: nomeStrumento(t, value), descrizione: descrizione(value) }] : [] // a campo vuoto resta visibile lo strumento scelto, come nel mockup
   return (
     <div className="relative">
       <ScegliChip
@@ -287,23 +315,27 @@ export function ItemSearch({ value, onChange }) {
 
 // ─── AbilitySelect ────────────────────────────────────────────────────────────
 
-export function AbilitySelect({ value, abilities, onChange, flags = {}, onFlagChange }) {
-  const { t } = useTranslation()
+export function AbilitySelect({ specie, value, abilities, onChange, flags = {}, onFlagChange, attivata = false }) {
+  const { t, i18n } = useTranslation()
   const options = abilities && abilities.length > 0 ? abilities : (value ? [value] : [])
   const nc = abilitaNonCalcolata(value)
   const flag = value && onFlagChange ? flagLevetta(normalizeAbilityKey(value)) : null
-  const etichetta = (a) => t(`abilities.${a.toLowerCase().replace(/ /g, '-')}`, { defaultValue: a.replace(/-/g, ' ') })
+  const chiave = (a) => a.toLowerCase().replace(/ /g, '-')
+  const etichetta = (a) => t(`abilities.${chiave(a)}`, { defaultValue: a.replace(/-/g, ' ') })
+  // Descrizione solo dove la traduzione esiste: mai un testo di ripiego.
+  const descrizione = (a) => i18n.exists(`abilities_desc.${chiave(a)}`) ? t(`abilities_desc.${chiave(a)}`) : undefined
   return (
     <ScegliChip
       icona={<IconaAbilita />}
       nome={t('aria.ability')}
+      titolo={specie ? t('editor.ability_of', { name: specie }) : null}
       valore={value ? etichetta(value) : ''}
-      opzioni={options.map(a => ({ chiave: a, etichetta: etichetta(a) }))}
+      opzioni={options.map(a => ({ chiave: a, etichetta: etichetta(a), descrizione: descrizione(a) }))}
       selezionato={value}
       onScegli={onChange}
-      extra={flag ? 'pr-12' : ''}
+      extra={flag ? 'pr-12' : attivata ? 'pr-[4.5rem]' : ''}
       avviso={nc ? <SegnalinoNonCalcolata tipo="ability" margine={false} /> : null}
-      destra={flag ? <LevettaAbilita nome={etichetta(value)} acceso={!!flags[flag]} onToggle={() => onFlagChange(flag, !flags[flag])} /> : null}
+      destra={attivata ? <span className="mr-3 mt-1.5 inline-flex h-6 items-center rounded-full border border-green-400/50 bg-green-400/15 px-2 text-xs font-semibold text-green-300">{t('editor.ability_active')}</span> : flag ? <LevettaAbilita nome={etichetta(value)} acceso={!!flags[flag]} onToggle={() => onFlagChange(flag, !flags[flag])} /> : null}
       piede={nc ? <BadgeNonCalcolata tipo="ability" intero /> : null}
     />
   )

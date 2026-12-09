@@ -4,22 +4,26 @@
 import { useTranslation } from 'react-i18next'
 import { calcStat } from '../../lib/stats.js'
 import { STAT_NAMES, MAX_SP_PER_STAT } from '../../lib/rules.js'
-import { statMostrata } from '../../lib/statMostrata.js'
+import { statMostrata, stadiEffettivi, CAMPO_STADIO } from '../../lib/statMostrata.js'
 import { NATURE_MODIFIERS } from '../../data/natures.js'
 
 // ─── StatRow ─────────────────────────────────────────────────────────────────
 
-/* Traccia scura con la parte a sinistra del pallino teal: --p (la percentuale
-   di SP) alimenta il gradiente in Chromium; Firefox ha `-moz-range-progress`. */
-const PISTA_CURSORE = [
-  '[&::-webkit-slider-runnable-track]:h-1 [&::-webkit-slider-runnable-track]:rounded-full',
-  '[&::-webkit-slider-runnable-track]:bg-[linear-gradient(to_right,#2dd4bf_var(--p),#374151_var(--p))]',
-  '[&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:-mt-1.5',
-  '[&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-teal-400',
-  '[&::-moz-range-track]:h-1 [&::-moz-range-track]:rounded-full [&::-moz-range-track]:bg-gray-700',
-  '[&::-moz-range-progress]:h-1 [&::-moz-range-progress]:rounded-full [&::-moz-range-progress]:bg-teal-400',
-  '[&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-teal-400',
-].join(' ')
+/* Colore per statistica (PS, Atk, Def, SpA, SpD, Spe): nome e riempimento. */
+const COLORI_STAT = ['#34d399', '#fb923c', '#facc15', '#60a5fa', '#a78bfa', '#f472b6']
+/* Larghezze delle colonne di destra, condivise con la testata in `SlotEditor`. */
+export const COL_NOME = 'min-w-[30px] sm:min-w-[34px]'
+export const COL_BASE = 'w-[26px] sm:w-[30px]'
+export const COL_NAT = 'w-[16px] min-[400px]:w-[58px]'
+export const COL_SP = 'w-[64px]'
+export const COL_TOT = 'min-w-[36px] sm:min-w-[42px]'
+export const COL_BOOST = 'min-w-[40px] sm:min-w-[44px]'
+export const COL_MOD = 'min-w-[30px] sm:min-w-[36px]'
+
+/* Il range nativo resta (tastiera, nome accessibile) ma è trasparente e copre
+   tutta la barra: resta solo il pallino bianco da 16 px, la pista la disegna
+   il div sotto. */
+const RANGE_SULLA_BARRA = 'cursore-sp absolute inset-x-0 top-[3px] w-full h-4 appearance-none bg-transparent outline-none'
 
 export default function StatRow({
   statIdx, base, sp, level, nature, boostVal, onSpChange, onBoostChange, slot,
@@ -62,94 +66,67 @@ export default function StatRow({
   const boostedStat = modificata ? effettiva : null
   const alzata = modificata && effettiva > finalStat
 
-  const mod = nature && NATURE_MODIFIERS[nature]
-  const isBoost = mod && mod[0] !== 0 && mod[0] === statIdx
-  const isDrop  = mod && mod[0] !== 0 && mod[1] === statIdx
+  // Parte automatica dello stadio (abilità, es. Intimidate avversario) e stadio totale.
+  const auto = statIdx ? Object.values(stadiEffettivi(slot, { meteo: weather, terreno: terrain, avversarioConIntimidate }))[statIdx - 1] - (slot?.[CAMPO_STADIO[statIdx]] || 0) : 0
+  const stadio = (boostVal || 0) + auto
 
-  const statColor  = isBoost ? 'text-red-400' : isDrop ? 'text-blue-400' : 'text-gray-200'
-  const boostColor = boostVal > 0 ? 'text-green-400' : boostVal < 0 ? 'text-red-400' : 'text-gray-400'
-  const hasBoost = statIdx !== 0
+  const mod = NATURE_MODIFIERS[nature] ?? []
+  const isBoost = mod[0] === statIdx && statIdx !== 0
+  const isDrop  = mod[1] === statIdx && mod[0] !== 0
 
+  const statColor  = isBoost ? 'text-red-400' : isDrop ? 'text-blue-400' : ''
+  const boostColor = stadio > 0 ? 'text-green-400' : stadio < 0 ? 'text-red-400' : 'text-gray-400'
+  
   return (
-    /* Tutto su UNA riga, anche su telefono.
-
-       In P-2/2 avevo mandato a capo lo stadio per dare al cursore 142 px invece
-       di 46. Simone ha guardato il risultato sul telefono e la scelta era
-       sbagliata: lo stadio finiva sotto, allineato a destra, e non si capiva
-       più a quale statistica appartenesse. Un controllo largo di cui non sai
-       cosa comanda vale meno di un controllo stretto che si capisce.
-
-       Lo spazio si recupera da `gap-1` invece di `gap-2` — sei spazi, 24 px —
-       e dal badge della natura, che su telefono mostra solo la freccia. Il
-       desktop resta identico: `sm:gap-2` e il testo completo. */
-    <div className="flex items-center gap-1 sm:gap-2 mb-1">
-      <span className="text-xs text-gray-400 w-8 text-center">{STAT_NAMES[statIdx]}</span>
-      <span className="text-xs text-gray-400 w-7 text-center">{base}</span>
-      {/* `min-w-0` non è cosmesi: senza, la riga sborda di 62 px a 360 px.
-          Un elemento flex non scende sotto la propria dimensione minima di
-          contenuto, e un input[type=range] in Chrome ne ha una intrinseca di
-          circa 129 px. Con i sei figli a larghezza fissa (216 px) più gli
-          spazi (56 px) si arriva a 401, e la PAGINA INTERA scorre lateralmente
-          — non solo questa riga. `flex-1` da solo non basta mai in questo caso. */}
-      <input
-        type="range" min="0" max={MAX_SP_PER_STAT} value={sp}
-        aria-label={nome('sp_slider')}
-        onChange={e => onSpChange(parseInt(e.target.value))}
-        style={{ '--p': `${(sp / MAX_SP_PER_STAT) * 100}%` }}
-        className={`flex-1 min-w-0 h-4 appearance-none bg-transparent cursor-pointer ${PISTA_CURSORE}`}
-      />
-      {(isBoost || isDrop) && (
-        /* Su telefono solo la freccia: «+10%» e «-10%» sono gli unici due
-           valori possibili, quindi la freccia da sola dice già tutto e libera
-           una quarantina di pixel per il cursore. Il desktop mostra il testo
-           intero. */
-        <span className={`text-[10px] font-bold shrink-0 sm:ml-1 ${isBoost ? 'text-red-400' : 'text-blue-400'}`}>
-          {isBoost ? '▲' : '▼'}<span className="hidden sm:inline">{isBoost ? ' +10%' : ' -10%'}</span>
-        </span>
-      )}
-      <input
-        type="number" min="0" max={MAX_SP_PER_STAT} value={sp}
-        aria-label={nome('sp_value')}
-        onChange={e => onSpChange(Math.min(MAX_SP_PER_STAT, Math.max(0, parseInt(e.target.value) || 0)))}
-        className="w-11 h-[30px] bg-transparent hover:bg-gray-700 focus:bg-gray-700 text-white text-xs rounded-md px-1 outline-none focus-visible:ring-2 focus-visible:ring-teal-400 text-center [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
-      />
-      <span className={`text-xs font-semibold w-8 text-center ${statColor}`}>
-        {finalStat}
+    /* Flex come nel mockup approvato: nome, barra (flessibile), etichetta
+       natura, pastiglia SP, totale, poi Boost e Mod. Su telefono colonne e
+       passo scendono (la barra prende il resto, `min-w-0`). */
+    <div className="flex items-center gap-1 sm:gap-2.5 min-h-[38px] text-sm [&>*]:shrink-0 text-gray-200">
+      <span className={`${COL_NOME} font-semibold`} style={{ color: COLORI_STAT[statIdx] }}>{STAT_NAMES[statIdx]}</span>
+      <span className={`${COL_BASE} text-right tabular-nums text-gray-400`}>{base}</span>
+      <div className="relative flex-1 min-w-0 h-[22px] rounded-md bg-[#374151] overflow-hidden has-[:focus-visible]:ring-2 ring-teal-300">
+        <div className="h-full rounded-md opacity-90" style={{ width: `${Math.max(2, (sp / MAX_SP_PER_STAT) * 100)}%`, backgroundColor: COLORI_STAT[statIdx] }} />
+        <span className="pointer-events-none absolute inset-0" style={{ background: 'repeating-linear-gradient(to right,#0000 0 calc(15.625% - 1px),#0b1220aa 0 15.625%),repeating-linear-gradient(to right,#0000 0 calc(3.125% - 1px),#0b122099 0 3.125%) bottom/100% 5px no-repeat' }} />
+        <input
+          type="range" min="0" max={MAX_SP_PER_STAT} value={sp}
+          aria-label={nome('sp_slider')}
+          onChange={e => onSpChange(parseInt(e.target.value))}
+          className={RANGE_SULLA_BARRA}
+        />
+      </div>
+      <span className={`${COL_NAT} text-right text-xs font-semibold whitespace-nowrap ${isBoost ? 'text-red-400' : 'text-blue-400'}`}>
+        {(isBoost || isDrop) && <>{isBoost ? '▲' : '▼'}<span className="hidden min-[400px]:inline">{isBoost ? ' +10%' : ' −10%'}</span></>}
       </span>
-      {/* Lo stadio (-6…+6) e il valore che ne risulta, sulla STESSA riga della
-          statistica a cui appartengono.
-
-          In P-2/2 li avevo mandati a capo su telefono per allargare il cursore.
-          Guardato sul telefono, non funzionava: finivano su una riga propria
-          allineata a destra, e non si capiva più a quale statistica si
-          riferissero. Un controllo largo di cui non sai cosa comanda vale meno
-          di un controllo stretto che si capisce. Correzione rifatta. */}
-      {hasBoost ? (
-        <div className="flex items-center gap-1 sm:gap-2">
+      <label className={`flex items-center justify-center gap-1 ${COL_SP} h-[30px] rounded-lg border-[1.5px] has-[:focus-visible]:ring-2 ring-white ${sp > 0 ? 'bg-[#2dd4bf1f] border-[#2dd4bf99]' : 'border-[#374151]'}`}>
+        <span className={`text-[11px] font-semibold ${sp > 0 ? 'text-teal-300' : 'text-gray-400'}`}>SP</span>
+        <input
+          type="number" min="0" max={MAX_SP_PER_STAT} value={sp}
+          aria-label={nome('sp_value')}
+          onChange={e => onSpChange(Math.min(MAX_SP_PER_STAT, Math.max(0, parseInt(e.target.value) || 0)))}
+          className={`w-[28px] bg-transparent p-0 text-center text-base font-semibold outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${sp > 0 ? 'text-cyan-50' : 'text-gray-400'}`}
+        />
+      </label>
+      <span className={`${COL_TOT} text-right text-[17px] font-semibold ${statColor}`}>{finalStat}</span>
+      {statIdx ? (
+        <>
           <select
             value={boostVal}
             aria-label={nome('stage')}
+            title={auto ? `${t('editor.stage_auto')} ${auto > 0 ? '+' : ''}${auto}` : undefined}
             onChange={e => onBoostChange(parseInt(e.target.value))}
-            className={`w-12 h-[30px] appearance-none bg-transparent hover:bg-gray-700 focus:bg-gray-700 text-xs rounded-md px-0.5 outline-none focus-visible:ring-2 focus-visible:ring-teal-400 text-center cursor-pointer ${boostColor}`}
+            className={`${COL_BOOST} h-[30px] appearance-none bg-transparent hover:bg-gray-700 focus:bg-gray-700 rounded-md outline-none focus-visible:ring-2 ring-teal-400 text-center ${boostColor}`}
           >
-            {[-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6].map(v => (
-              <option key={v} value={v}>{v > 0 ? `+${v}` : v === 0 ? '—' : v}</option>
+            {Array.from({ length: 13 }, (_, i) => i - 6).map(v => (
+              <option key={v} value={v}>{(w => w > 0 ? `+${w}` : w || '—')(v === boostVal ? stadio : v)}</option>
             ))}
           </select>
-          <span className={`text-xs w-8 text-center ${boostedStat ? (alzata ? 'text-green-400' : 'text-red-400') : 'text-gray-400'}`}>
+          <span className={`${COL_MOD} text-center ${boostedStat ? (alzata ? 'text-green-400' : 'text-red-400') : 'text-gray-400'}`}>
             {boostedStat ?? '—'}
           </span>
-        </div>
+        </>
       ) : (
-        /* Segnaposto per la riga HP, che non ha stadio. Servono su ENTRAMBI i
-           formati: ora che tutto sta su una riga sola, senza di questi il
-           cursore degli HP sarebbe più lungo di quello delle altre statistiche
-           e le colonne non si allineerebbero più — cioè si ricreerebbe, in
-           altra forma, il problema di leggibilità appena corretto. */
-        <div className="flex items-center gap-1 sm:gap-2" aria-hidden="true">
-          <div className="w-12" />
-          <div className="w-8" />
-        </div>
+        /* La riga HP non ha stadio: due celle vuote tengono le colonne. */
+        <><span className={COL_BOOST} /><span className={COL_MOD} /></>
       )}
     </div>
   )
