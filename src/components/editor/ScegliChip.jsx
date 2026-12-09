@@ -81,15 +81,15 @@ export default function ScegliChip({ icona, nome, valore, opzioni = [], selezion
               aria-selected={sel(o)}
               data-valore={o.chiave}
               onClick={() => { if (anteprima) setEvidenziata(evidenziata === o.chiave ? null : o.chiave); else { onScegli(o.chiave); chiudi() } }}
-              className="grid min-h-11 w-full grid-cols-[24px_1fr] items-start gap-2.5 rounded-lg border border-transparent px-2.5 py-[9px] text-left text-sm leading-[1.4] text-gray-200 hover:bg-white/6 focus-visible:bg-white/6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal-400 aria-selected:border-teal-400/55 aria-selected:bg-teal-400/8 before:mt-0.5 before:grid before:size-5 before:place-items-center before:rounded-full before:border-[1.5px] before:border-gray-600 before:text-xs before:font-semibold before:text-transparent before:content-['✓'] aria-selected:before:border-teal-400 aria-selected:before:bg-teal-400 aria-selected:before:text-[#06231f]"
+              className={`grid min-h-11 w-full grid-cols-[24px_1fr] ${o.descrizione ? 'items-start' : 'items-center'} gap-2.5 rounded-lg border border-transparent px-2.5 py-[9px] text-left text-sm leading-[1.4] text-gray-200 hover:bg-white/6 focus-visible:bg-white/6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal-400 aria-selected:border-teal-400/55 aria-selected:bg-teal-400/8 before:mt-0.5 before:grid before:size-5 before:place-items-center before:rounded-full before:border-[1.5px] before:border-gray-600 before:text-xs before:font-semibold before:text-transparent before:content-['✓'] aria-selected:before:border-teal-400 aria-selected:before:bg-teal-400 aria-selected:before:text-[#06231f]`}
             >
               <span className="min-w-0">
                 <span className="flex min-h-6 flex-wrap items-center gap-x-2">
                   {o.icona && <span className="[&>svg]:block">{o.icona}</span>}
-                  <span className="font-semibold capitalize">{o.etichetta}</span>
+                  <span className="relative top-[0.11em] font-semibold capitalize">{o.etichetta}</span>
                   {o.effetto && <span className="text-[13px] font-normal normal-case">{o.effetto}</span>}
                   {/* Il nome accessibile resta quello della voce: aria-selected dice già «selezionata». */}
-                  {sel(o) && <span aria-hidden="true" className="inline-block rounded-full border border-[#2dd4bf66] px-2 text-xs leading-[1.4] font-semibold text-teal-400 normal-case">{t(tagMasc ? 'editor.selected_m' : 'editor.selected')}</span>}
+                  {sel(o) && <span aria-hidden="true" className="inline-block rounded-full border border-[#2dd4bf66] px-2 text-xs leading-[1.4] font-semibold text-teal-400 normal-case"><span className="relative top-[0.1em]">{t(tagMasc ? 'editor.selected_m' : 'editor.selected')}</span></span>}
                 </span>
                 {o.descrizione && <span className="mt-0.5 block text-[13px] font-normal text-gray-400 normal-case">{o.descrizione}</span>}
               </span>

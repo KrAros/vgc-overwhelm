@@ -43,7 +43,7 @@ const render = (props = {}) => renderToStaticMarkup(
 )
 // Le voci del popup, che qui si rende già aperto (`apertoIniziale`): SSR non clicca.
 // La voce ha span dentro (etichetta «Selezionata» aria-hidden, descrizione): si legge il solo nome.
-const testoVoce = h => h.replace(/<span aria-hidden="true"[^>]*>[^<]*<\/span>/g, '').replace(/<[^>]*>/g, '').trim()
+const testoVoce = h => h.replace(/<span aria-hidden="true"[^>]*>(?:<span[^>]*>[^<]*<\/span>)?[^<]*<\/span>/g, '').replace(/<[^>]*>/g, '').trim()
 const opzioni = (html) => [...html.matchAll(/<button[^>]*role="option"[^>]*data-valore="([^"]*)"[^>]*>([\s\S]*?)<\/button>/g)]
   .map(m => ({ valore: decodifica(m[1]), testo: decodifica(testoVoce(m[2])) }))
 const selezionate = (html) => [...html.matchAll(/<button[^>]*role="option"[^>]*aria-selected="true"[^>]*data-valore="([^"]*)"/g)].map(m => decodifica(m[1]))
