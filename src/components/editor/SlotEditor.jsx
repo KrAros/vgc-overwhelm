@@ -17,7 +17,7 @@ import { statoContatoreSP } from '../../lib/contatoreSP.js'
 
 
 import PresetSelect from './PresetSelect.jsx'
-import StatRow from './StatRow.jsx'
+import StatRow, { COL_TOT, COL_BOOST, COL_MOD } from './StatRow.jsx'
 import StatusSelect from './StatusSelect.jsx'
 import BarraPS from './BarraPS.jsx'
 import { nomeCompleto } from '../../utils/nomiPokemon.js'
@@ -396,22 +396,26 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
       {data && (
         <>
           <div className="border-t border-gray-700/50 pt-2">
-            <div className="grid grid-cols-[30px_28px_minmax(0,1fr)_44px_36px_40px_30px] sm:grid-cols-[36px_32px_minmax(0,1fr)_52px_40px_44px_36px] items-center gap-1 sm:gap-2 min-h-6 text-xs text-gray-400">
-              <span>{t("report.stat")}</span>
-              <span>{t("report.base")}</span>
+            <div className="flex items-center gap-1 sm:gap-2.5 min-h-6 text-xs [&>*]:shrink-0 text-gray-400">
+              <span>{t("report.stat")} · {t("report.base")}</span>
               {/* Gli SP USATI, non i rimasti: «57/66» si legge al naturale.
                   Il colore dice lo stato (verde pieno, ambra sopra, grigio
-                  sotto); il triangolo compare quando non sono 66. */}
-              <span className={`text-center font-semibold tabular-nums ${
-                { pieno: 'text-green-400', sopra: 'text-amber-300', sotto: 'text-gray-400' }[statoContatoreSP(total)]
-              }`}>
-                {total !== MAX_SP_TOTAL && <span aria-hidden="true">⚠ </span>}
-                SP {total}/{MAX_SP_TOTAL}
+                  sotto); il triangolo compare quando non sono 66. Sotto, una
+                  micro-barra in proporzione agli SP spesi. */}
+              <span className="flex flex-1 min-w-0 flex-col items-center gap-0.5">
+                <span className={`font-semibold tabular-nums whitespace-nowrap ${
+                  { pieno: 'text-green-400', sopra: 'text-amber-300', sotto: 'text-gray-400' }[statoContatoreSP(total)]
+                }`}>
+                  {total !== MAX_SP_TOTAL && <span aria-hidden="true">⚠ </span>}
+                  SP {total}/{MAX_SP_TOTAL}
+                </span>
+                <span className="h-1 w-full max-w-[120px] rounded-sm bg-[#374151] overflow-hidden">
+                  <span className="block h-full bg-[#4ade80]" style={{ width: `${Math.min(100, (total / MAX_SP_TOTAL) * 100)}%` }} />
+                </span>
               </span>
-              <span />
-              <span className="text-center">{t("report.tot")}</span>
-              <span className="text-center">{t("report.boost")}</span>
-              <span className="text-center">{t("report.mod")}</span>
+              <span className={`${COL_TOT} text-right`}>{t("report.tot")}</span>
+              <span className={`${COL_BOOST} text-center`}>{t("report.boost")}</span>
+              <span className={`${COL_MOD} text-center`}>{t("report.mod")}</span>
             </div>
             {STAT_NAMES.map((_, i) => (
               <StatRow
