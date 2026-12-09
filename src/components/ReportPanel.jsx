@@ -97,7 +97,7 @@ function TypeBadge({ typeIdx }) {
   const name = TYPE_NAMES[typeIdx] || ''
   const cls  = TYPE_COLORS[name] || 'bg-gray-600 text-white'
   const displayName = t(`types.${name}`, { defaultValue: name })
-  return <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded ${cls}`}>{displayName.toUpperCase()}</span>
+  return <span className={`text-xs font-bold px-2.5 py-0.5 rounded ${cls}`}>{displayName.toUpperCase()}</span>
 }
 
 // ── HpStep — step HP intermedio nel Damage Breakdown ─────────────────────────
@@ -129,8 +129,8 @@ function PsDiPartenza({ psIniziali, defHP, nome }) {
   const ferito = psIniziali < defHP
   return (
     <>
-      <div className="text-[9px] text-gray-400 uppercase tracking-wide leading-tight">{t("report.start")}</div>
-      <div className="text-[10px] text-gray-400 capitalize leading-tight truncate w-full text-center">{nome}</div>
+      <div className="text-xs text-gray-400 uppercase tracking-wide leading-tight">{t("report.start")}</div>
+      <div className="text-xs text-gray-400 capitalize leading-tight truncate w-full text-center">{nome}</div>
       <div className="text-xs font-bold text-white mt-1 whitespace-nowrap">
         {ferito ? `${psIniziali} / ${defHP}` : defHP} HP
       </div>
@@ -159,10 +159,10 @@ function HpStep({ range, defKey }) {
               className="w-10 h-10 object-contain"
               onError={e => { const fb = fallbackSpriteUrl(defKey); if (fb && e.target.src !== fb) e.target.src = fb; else e.target.style.display='none' }}
             />
-            <span className="absolute bottom-0 right-0 text-[10px] leading-none">❤️</span>
+            <span className="absolute bottom-0 right-0 text-xs leading-none">❤️</span>
           </div>
         </div>
-        <div className="text-[9px] text-gray-400 uppercase tracking-wide leading-tight">{t("report.hp")}</div>
+        <div className="text-xs text-gray-400 uppercase tracking-wide leading-tight">{t("report.hp")}</div>
         <div className="text-xs font-bold text-gray-200 mt-1 whitespace-nowrap">
           {range[0] === range[1] ? range[0] : `${range[0]}–${range[1]}`}
         </div>
@@ -307,7 +307,7 @@ function CopyCalcButton({ smogon }) {
     <button
       onClick={() => navigator.clipboard.writeText(smogon).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500) })}
       aria-label={t("report.copy_calc_aria")}
-      className={`text-gray-400 hover:text-white text-[11px] px-2.5 py-1 rounded border transition-colors flex items-center gap-1 ${
+      className={`text-gray-400 hover:text-white text-xs px-2.5 py-1 rounded border transition-colors flex items-center gap-1 ${
         copied ? 'border-teal-600/50 text-teal-300' : 'border-gray-700/50 hover:border-gray-500'
       }`}
     >
@@ -517,11 +517,11 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
       <div className="bg-gray-900 rounded-xl border border-gray-700/40 overflow-hidden mb-3">
         {/* Label + Copy + Close — prima riga della card, ha accesso a smogon e onClose */}
         <div className="flex items-center justify-between px-4 pt-2.5 pb-2 border-b border-gray-700/20">
-          <span className="text-[9px] tracking-[0.2em] text-gray-400 uppercase font-bold">{t("report.selected_matchup")}</span>
+          <span className="text-xs tracking-[0.2em] text-gray-400 uppercase font-bold">{t("report.selected_matchup")}</span>
           <div className="flex items-center gap-1.5">
             <CopyCalcButton smogon={smogon} />
             <button onClick={onClose} aria-label={t("report.close_aria")}
-              className="text-gray-400 hover:text-white text-[11px] px-2.5 py-1 rounded border border-gray-700/50 hover:border-gray-500 transition-colors">
+              className="text-gray-400 hover:text-white text-xs px-2.5 py-1 rounded border border-gray-700/50 hover:border-gray-500 transition-colors">
               {t("ui.close")}
             </button>
           </div>
@@ -597,14 +597,14 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
 
           {/* Mossa selezionata */}
           <div className="flex-1 min-w-0">
-            <div className="text-[10px] text-gray-400 uppercase tracking-[0.12em] font-semibold mb-1">{t("report.selected_move")}</div>
+            <div className="text-xs text-gray-400 uppercase tracking-[0.12em] font-semibold mb-1">{t("report.selected_move")}</div>
             <div className="flex items-center gap-2 mb-1.5 flex-wrap">
               <div className="text-lg font-bold text-white uppercase tracking-wide leading-tight">
                 {t(`moves.${move}`, { defaultValue: move.replace(/-/g, ' ') })}
-                {recoilInfo && <span className="text-orange-400 text-[11px] font-normal ml-2 normal-case tracking-normal">({recoilInfo})</span>}
+                {recoilInfo && <span className="text-orange-400 text-xs font-normal ml-2 normal-case tracking-normal">({recoilInfo})</span>}
               </div>
               {isSpread && (
-                <span className="text-[10px] text-purple-400 font-bold uppercase tracking-widest border border-purple-700/40 rounded px-1.5 py-0.5">🌀 Spread</span>
+                <span className="text-xs text-purple-400 font-bold uppercase tracking-widest border border-purple-700/40 rounded px-1.5 py-0.5">🌀 Spread</span>
               )}
             </div>
             <div className="text-2xl lg:text-3xl font-bold text-white leading-tight tracking-tight mt-1">{result.minPct} – {result.maxPct}%</div>
@@ -616,7 +616,7 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
             {isOHKO ? (
               <div className="border-2 border-red-500/70 rounded-xl px-3 lg:px-5 py-3 lg:py-4 text-center bg-red-950/30 w-28 lg:w-36">
                 <div className="text-3xl font-black text-red-400 leading-tight">100%</div>
-                <div className="text-[10px] font-bold text-red-400 uppercase tracking-widest mt-1">{t('eot.hko_garantito', { n: 1 })}</div>
+                <div className="text-xs font-bold text-red-400 uppercase tracking-widest mt-1">{t('eot.hko_garantito', { n: 1 })}</div>
               </div>
             ) : hasOHKOChance ? (
               <div className="border-2 border-orange-500/60 rounded-xl px-3 lg:px-5 py-3 lg:py-4 text-center bg-orange-950/20 w-28 lg:w-36">
@@ -624,7 +624,7 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
                 {/* Era «1HKO Chance» scritto a mano nel JSX: in inglese anche
                     per chi legge in italiano. Adesso è una stringa tradotta,
                     la stessa che usa il caso a più colpi qui sotto. */}
-                <div className="text-[10px] font-bold text-orange-400 uppercase tracking-widest mt-1">{t('eot.hko_possibile', { n: 1 })}</div>
+                <div className="text-xs font-bold text-orange-400 uppercase tracking-widest mt-1">{t('eot.hko_possibile', { n: 1 })}</div>
               </div>
             ) : endOfTurnInfo ? (
               <div className="border-2 border-yellow-600/40 rounded-xl px-3 lg:px-5 py-3 lg:py-4 text-center bg-yellow-950/10 w-28 lg:w-36">
@@ -641,7 +641,7 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
                     il verdetto, e prima veniva ritagliata dal testo con due
                     espressioni regolari — una delle quali cercava la parola
                     inglese «Guaranteed» e quindi non funzionava in italiano. */}
-                <div className="text-[10px] font-semibold text-yellow-400 leading-tight mt-1 px-1">
+                <div className="text-xs font-semibold text-yellow-400 leading-tight mt-1 px-1">
                   {endOfTurnInfo.hits
                     ? t(endOfTurnInfo.guaranteed ? 'eot.hko_garantito' : 'eot.hko_possibile', { n: endOfTurnInfo.hits })
                     : endOfTurnInfo.text}
@@ -653,7 +653,7 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
             ) : (
               <div className="border-2 border-gray-600/30 rounded-xl px-3 lg:px-5 py-3 lg:py-4 text-center bg-gray-800/30 w-28 lg:w-36">
                 <div className="text-2xl font-black text-gray-400 leading-tight">—</div>
-                <div className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-1">{t('report.no_ko_in_n', { turni: MAX_HITS })}</div>
+                <div className="text-xs font-bold text-gray-400 uppercase tracking-widest mt-1">{t('report.no_ko_in_n', { turni: MAX_HITS })}</div>
               </div>
             )}
           </div>
@@ -690,7 +690,7 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
                   type="button"
                   onClick={() => onMoveSelect(mv)}
                   style={{ borderLeftColor: typeColor }}
-                  className={`text-left rounded-lg border border-gray-700/40 border-l-[3px] bg-gray-800/30 px-3 py-2 transition-all ${isActive ? 'ring-1 ring-teal-400 bg-teal-950/20' : 'hover:bg-gray-800/60'}`}
+                  className={`text-left rounded-lg border border-gray-700/40 border-l-[3px] bg-gray-800/30 px-3 py-2 transition-colors ${isActive ? 'ring-1 ring-teal-400 bg-teal-950/20' : 'hover:bg-gray-800/60'}`}
                 >
                   {/* Niente `truncate` qui. Il nome della mossa è il contenuto
                       più utile del pannello, e su telefono era quello
@@ -712,7 +712,7 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
                       {isStatus ? '—' : `${res.minPct}–${res.maxPct}%`}
                     </div>
                     <span
-                      className="text-[9px] font-bold px-1 py-0.5 rounded shrink-0"
+                      className="text-xs font-bold px-1 py-0.5 rounded shrink-0"
                       style={{ background: typeColor + '33', color: typeColor }}
                     >
                       {t(`types.${moveTypeName}`, { defaultValue: moveTypeName }).toUpperCase()}
@@ -766,7 +766,7 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
           if (isOHKO) {
             return (
               <div id="damage-breakdown-card" className="bg-gray-900 rounded-xl border border-gray-700/40 px-5 py-4 flex flex-col">
-                <div className="text-[11px] tracking-[0.15em] text-gray-400 uppercase font-semibold mb-4">{t("report.turn_breakdown")}</div>
+                <div className="text-xs tracking-[0.15em] text-gray-400 uppercase font-semibold mb-4">{t("report.turn_breakdown")}</div>
                 <div className="flex-1 flex items-center justify-center gap-3">
                   <div className="flex flex-col items-center shrink-0 w-20">
                     <span className="text-3xl mb-2">❤️</span>
@@ -775,13 +775,13 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
                   <span className="text-gray-400 mb-4">→</span>
                   <div className="flex flex-col items-center shrink-0 w-23">
                     <span className="text-3xl mb-2">⚔️</span>
-                    <div className="text-[9px] text-gray-400 uppercase tracking-wide text-center w-full">{t(`moves.${move}`, { defaultValue: move.replace(/-/g, ' ') })}</div>
+                    <div className="text-xs text-gray-400 uppercase tracking-wide text-center w-full">{t(`moves.${move}`, { defaultValue: move.replace(/-/g, ' ') })}</div>
                     <div className="text-xs font-bold text-red-300 mt-1 whitespace-nowrap">−{result.minDmg}–{result.maxDmg}</div>
                   </div>
                   <span className="text-gray-400 mb-4">→</span>
                   <div className="flex flex-col items-center shrink-0 w-20 text-center">
                     <span className="text-3xl mb-2">💀</span>
-                    <div className="text-[9px] text-gray-400 uppercase tracking-wide">KO</div>
+                    <div className="text-xs text-gray-400 uppercase tracking-wide">KO</div>
                     <div className="text-xs font-bold text-red-400 mt-1">0 HP</div>
                   </div>
                 </div>
@@ -794,7 +794,7 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
 
           return (
             <div id="damage-breakdown-card" className="bg-gray-900 rounded-xl border border-gray-700/40 px-5 py-4">
-              <div className="text-[11px] tracking-[0.15em] text-gray-400 uppercase font-semibold mb-4">{cardTitle}</div>
+              <div className="text-xs tracking-[0.15em] text-gray-400 uppercase font-semibold mb-4">{cardTitle}</div>
               {/* Su telefono i passi VANNO A CAPO invece di scorrere.
 
                   Prima erano tre cose insieme, e insieme facevano un difetto:
@@ -829,7 +829,7 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
                   <div className="h-10 flex items-center justify-center mb-2">
                     <span className="text-3xl">⚔️</span>
                   </div>
-                  <div className="text-[9px] text-gray-400 uppercase tracking-wide leading-tight text-center w-full">{t(`moves.${move}`, { defaultValue: move.replace(/-/g, ' ') })}</div>
+                  <div className="text-xs text-gray-400 uppercase tracking-wide leading-tight text-center w-full">{t(`moves.${move}`, { defaultValue: move.replace(/-/g, ' ') })}</div>
                   <div className="text-xs font-bold text-red-300 mt-1 whitespace-nowrap">−{result.minDmg}–{result.maxDmg}</div>
                 </div>
 
@@ -844,7 +844,7 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
                     <div className="h-10 flex items-center justify-center mb-2">
                       <img src={itemIconUrl('sitrus berry')} alt="" className="w-8 h-8 object-contain" onError={e => { e.target.style.display = 'none' }} />
                     </div>
-                    <div className="text-[9px] text-gray-400 uppercase tracking-wide leading-tight text-center">{t("report.sitrus_berry")}</div>
+                    <div className="text-xs text-gray-400 uppercase tracking-wide leading-tight text-center">{t("report.sitrus_berry")}</div>
                     <div className="text-xs font-bold text-green-400 mt-1">+{sitrusHeal} HP</div>
                   </div>
                   <HpStep range={hpAfterSitrus} defKey={def.key} />
@@ -858,7 +858,7 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
                       <div className="h-10 flex items-center justify-center mb-2">
                         <IconaVoce voce={voce} classe="text-3xl" classeImg="w-8 h-8 object-contain" />
                       </div>
-                      <div className="text-[9px] text-gray-400 uppercase tracking-wide leading-tight text-center">{nomeVoce(voce, t)}</div>
+                      <div className="text-xs text-gray-400 uppercase tracking-wide leading-tight text-center">{nomeVoce(voce, t)}</div>
                       <div className={`text-xs font-bold mt-1 ${voce.hp >= 0 ? 'text-green-400' : 'text-red-400'}`}>
                         {voce.hp >= 0 ? '+' : '−'}{Math.abs(voce.hp)} HP
                       </div>
@@ -873,7 +873,7 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
                   <div className="h-10 flex items-center justify-center mb-2">
                     <span className="text-3xl">🎯</span>
                   </div>
-                  <div className="text-[9px] text-gray-400 uppercase tracking-wide leading-tight">{t("report.result")}</div>
+                  <div className="text-xs text-gray-400 uppercase tracking-wide leading-tight">{t("report.result")}</div>
                   {(() => {
                     if (hasOHKOChance) return (
                       <div className="text-sm font-black mt-1 whitespace-nowrap text-orange-400">{ohkoPct}%</div>
@@ -892,7 +892,7 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
                       </div>
                     )
                   })()}
-                  {hasOHKOChance && <div className="text-[9px] text-orange-400 leading-tight whitespace-nowrap">1HKO chance</div>}
+                  {hasOHKOChance && <div className="text-xs text-orange-400 leading-tight whitespace-nowrap">1HKO chance</div>}
                 </div>
               </div>
             </div>
@@ -901,7 +901,7 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
 
         {/* CARD 3: Damage Rolls */}
         <div id="damage-rolls-card" className="bg-gray-900 rounded-xl border border-gray-700/40 px-5 py-4">
-          <div className="text-[11px] tracking-[0.15em] text-gray-400 uppercase font-semibold mb-3">{t("report.damage_rolls")}</div>
+          <div className="text-xs tracking-[0.15em] text-gray-400 uppercase font-semibold mb-3">{t("report.damage_rolls")}</div>
 
           {/* Roll chips */}
           <div className="flex flex-wrap gap-1.5 mb-4">
@@ -922,7 +922,7 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
           {/* Barra segmentata MIN/MAX */}
           <div className="flex items-center gap-3">
             <div className="text-left shrink-0">
-              <div className="text-[10px] text-gray-400 uppercase">{t("report.min")}</div>
+              <div className="text-xs text-gray-400 uppercase">{t("report.min")}</div>
               <div className="text-sm font-bold text-gray-200">{result.minDmg}</div>
             </div>
             <div className="flex-1 flex gap-0.75">
@@ -934,12 +934,12 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
               ))}
             </div>
             <div className="text-right shrink-0">
-              <div className="text-[10px] text-gray-400 uppercase">{t("report.max")}</div>
+              <div className="text-xs text-gray-400 uppercase">{t("report.max")}</div>
               <div className="text-sm font-bold text-gray-200">{result.maxDmg}</div>
             </div>
           </div>
           <div className="text-center mt-2">
-            <span className="text-[10px] font-semibold text-purple-400 uppercase tracking-[0.08em]">{t('report.ko_threshold')}: ≥ {psIniziali} HP</span>
+            <span className="text-xs font-semibold text-purple-400 uppercase tracking-[0.08em]">{t('report.ko_threshold')}: ≥ {psIniziali} HP</span>
           </div>
         </div>
       </div>
@@ -1052,7 +1052,7 @@ export function CumulativePanel({ entries }) {
     <div>
       {/* SELECTED MATCHUP label */}
       <div className="mb-2">
-        <span className="text-[11px] tracking-[0.15em] text-gray-400 uppercase font-semibold">{t("report.selected_matchup")}</span>
+        <span className="text-xs tracking-[0.15em] text-gray-400 uppercase font-semibold">{t("report.selected_matchup")}</span>
       </div>
 
       {/* Card principale: due attaccanti affiancati → difensore */}
@@ -1177,7 +1177,7 @@ export function CumulativePanel({ entries }) {
           {/* Badge danno cumulativo */}
           {cumulative && (
             <div className="shrink-0 w-full text-center lg:w-auto lg:text-right lg:ml-auto">
-              <div className="text-[9px] text-gray-400 uppercase tracking-[0.15em] font-semibold mb-1">{t("report.combined_damage")}</div>
+              <div className="text-xs text-gray-400 uppercase tracking-[0.15em] font-semibold mb-1">{t("report.combined_damage")}</div>
               <div className="text-3xl font-bold text-white tracking-tight">{cumulative.minPct} – {cumulative.maxPct}%</div>
               {/* Il denominatore è il massimo: la percentuale sopra è su
                   quello. Che il bersaglio parta ferito lo dice la SUA scheda,
@@ -1208,7 +1208,7 @@ export function CumulativePanel({ entries }) {
             const labelCls = idx === 0 ? 'text-teal-400' : 'text-violet-400'
             return (
               <div key={idx} className="px-4 py-3 space-y-2">
-                <div className={`text-[9px] uppercase tracking-[0.15em] font-semibold ${labelCls}`}>
+                <div className={`text-xs uppercase tracking-[0.15em] font-semibold ${labelCls}`}>
                   {entry.atk.key.split('-')[0].toUpperCase()} {t('report.moves')}
                 </div>
                 <div className="grid grid-cols-2 gap-1.5">
@@ -1225,7 +1225,7 @@ export function CumulativePanel({ entries }) {
                     return (
                       <button key={mv} type="button" onClick={() => setSel(mv)}
                         style={{ borderLeftColor: typeColor }}
-                        className={`text-left rounded-lg border border-gray-700/40 border-l-[3px] bg-gray-800/30 px-3 py-2 transition-all ${isSel ? `ring-1 ${ringCls} bg-teal-950/20` : 'hover:bg-gray-800/60'}`}>
+                        className={`text-left rounded-lg border border-gray-700/40 border-l-[3px] bg-gray-800/30 px-3 py-2 transition-colors ${isSel ? `ring-1 ${ringCls} bg-teal-950/20` : 'hover:bg-gray-800/60'}`}>
                         {/* Niente `truncate` qui. Il nome della mossa è il contenuto
                       più utile del pannello, e su telefono era quello
                       illeggibile: a 360 px il bottone ha ~124 px utili e
@@ -1245,7 +1245,7 @@ export function CumulativePanel({ entries }) {
                           <div className="text-[13px] font-semibold" style={{ color: isStatus ? 'var(--text-muted)' : pctColor }}>
                             {isStatus ? '—' : `${res.minPct}–${res.maxPct}%`}
                           </div>
-                          <span className="text-[9px] font-bold px-1 py-0.5 rounded shrink-0"
+                          <span className="text-xs font-bold px-1 py-0.5 rounded shrink-0"
                             style={{ background: typeColor + '33', color: typeColor }}>
                             {t(`types.${moveTypeName}`, { defaultValue: moveTypeName }).toUpperCase()}
                           </span>
@@ -1269,7 +1269,7 @@ export function CumulativePanel({ entries }) {
           const segColors = Array.from({ length: 16 }, (_, i) => i >= 16 - koOf16)
           return (
             <div className="px-5 py-4 border-b border-gray-700/20">
-              <div className="text-[11px] tracking-[0.15em] text-gray-400 uppercase font-semibold mb-3">{t('report.combined_damage')}</div>
+              <div className="text-xs tracking-[0.15em] text-gray-400 uppercase font-semibold mb-3">{t('report.combined_damage')}</div>
 
               {/* Chip somme */}
               <div className="flex flex-wrap gap-1.5 mb-4">
@@ -1287,7 +1287,7 @@ export function CumulativePanel({ entries }) {
               {/* Barra MIN/MAX */}
               <div className="flex items-center gap-3">
                 <div className="text-left shrink-0">
-                  <div className="text-[10px] text-gray-400 uppercase">{t('report.min')}</div>
+                  <div className="text-xs text-gray-400 uppercase">{t('report.min')}</div>
                   <div className="text-sm font-bold text-gray-200">{minSum}</div>
                 </div>
                 <div className="flex-1 flex gap-0.75">
@@ -1296,12 +1296,12 @@ export function CumulativePanel({ entries }) {
                   ))}
                 </div>
                 <div className="text-right shrink-0">
-                  <div className="text-[10px] text-gray-400 uppercase">{t('report.max')}</div>
+                  <div className="text-xs text-gray-400 uppercase">{t('report.max')}</div>
                   <div className="text-sm font-bold text-gray-200">{maxSum}</div>
                 </div>
               </div>
               <div className="text-center mt-2">
-                <span className="text-[10px] font-semibold text-purple-400 uppercase tracking-[0.08em]">
+                <span className="text-xs font-semibold text-purple-400 uppercase tracking-[0.08em]">
                   {t('report.ko_threshold')}: ≥ {psIniziali} HP
                 </span>
               </div>
@@ -1317,7 +1317,7 @@ export function CumulativePanel({ entries }) {
           const activeSel = idx === 0 ? active1 : active2
           if (!activeSel) return null
           return (
-            <div key={idx} className="text-[11px] font-mono text-gray-400 leading-relaxed">
+            <div key={idx} className="text-xs font-mono text-gray-400 leading-relaxed">
               {buildSmogonString(entry.atk, def, activeSel.move, activeSel.result)}
             </div>
           )

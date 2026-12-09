@@ -43,7 +43,7 @@ export default function TeamEditor({ team }) {
             <button
               key={i}
               onClick={() => setActiveTab(i)}
-              className="flex-1 flex flex-col items-center py-2 px-1 text-xs transition-colors border-b-2"
+              className="flex-1 min-w-0 flex flex-col items-center py-2 px-1 text-xs transition-colors border-b-2"
               /* I colori erano esadecimali scritti a mano dentro uno `style`
                  inline, fuori dal sistema delle classi. `#6b7280` è gray-500, a
                  3,67 su questo fondo — sotto i 4,5 richiesti — ed è sopravvissuto
@@ -72,7 +72,7 @@ export default function TeamEditor({ team }) {
                   {i+1}
                 </div>
               )}
-              <span className="capitalize truncate w-full text-center" style={{fontSize:'9px'}}>
+              <span className="capitalize truncate w-full text-center text-xs">
                 {p?.key ? p.key.split('-')[0] : `P${i+1}`}
               </span>
             </button>

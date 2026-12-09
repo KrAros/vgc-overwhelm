@@ -484,7 +484,7 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
                     key={n}
                     type="button"
                     onClick={() => setLastRespectsKOs(team, index, n)}
-                    className={`w-5 h-5 rounded text-[10px] font-bold transition-colors ${
+                    className={`w-5 h-5 rounded text-xs font-bold transition-colors ${
                       lastRespectsKOs === n ? 'bg-purple-500 text-white' : 'bg-gray-700 text-gray-400 hover:bg-gray-600'
                     }`}
                   >
@@ -511,7 +511,7 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
                     type="button"
                     disabled={abilitaMultipla}
                     onClick={() => setColpiScelti(team, index, n)}
-                    className={`w-5 h-5 rounded text-[10px] font-bold transition-colors ${
+                    className={`w-5 h-5 rounded text-xs font-bold transition-colors ${
                       colpiScelti === n ? 'bg-purple-500 text-white' : 'bg-gray-700 text-gray-400 hover:bg-gray-600'
                     } ${abilitaMultipla ? 'opacity-60 cursor-not-allowed' : ''}`}
                   >

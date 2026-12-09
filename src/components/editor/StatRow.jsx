@@ -98,7 +98,7 @@ export default function StatRow({
         {(isBoost || isDrop) && <>{isBoost ? '▲' : '▼'}<span className="hidden min-[400px]:inline">{isBoost ? ' +10%' : ' −10%'}</span></>}
       </span>
       <label className={`flex items-center justify-center gap-1 ${COL_SP} h-[30px] rounded-lg border-[1.5px] has-[:focus-visible]:ring-2 ring-white ${sp > 0 ? 'bg-[#2dd4bf1f] border-[#2dd4bf99]' : 'border-[#374151]'}`}>
-        <span className={`text-[11px] font-semibold ${sp > 0 ? 'text-teal-300' : 'text-gray-400'}`}>SP</span>
+        <span className={`text-xs font-semibold ${sp > 0 ? 'text-teal-300' : 'text-gray-400'}`}>SP</span>
         <input
           type="number" min="0" max={MAX_SP_PER_STAT} value={sp}
           aria-label={nome('sp_value')}

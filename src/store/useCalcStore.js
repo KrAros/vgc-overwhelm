@@ -552,6 +552,9 @@ const useCalcStore = create((set) => ({
   editorFocus: null,   // { team: 'team1'|'team2', index: 0-5, ts: number } — usato dal click sprite
   team1Focus: null,    // { index, ts } — focus diretto per team1
   team2Focus: null,    // { index, ts } — focus diretto per team2
+  // Richiesta di aprire il pannello Importa dalla matrice vuota: { mode: 'import1'|'import2', ts }
+  richiestaImport: null,
+  chiediImport: (mode) => set({ richiestaImport: { mode, ts: Date.now() } }),
   setEditorFocus: (team, index) => set({ editorFocus: { team, index, ts: Date.now() } }),
   setTeam1Focus: (index) => set({ team1Focus: { index, ts: Date.now() } }),
   setTeam2Focus: (index) => set({ team2Focus: { index, ts: Date.now() } }),

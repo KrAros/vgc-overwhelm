@@ -294,6 +294,21 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 - I registri dicevano 1945 test, 114 abilità e 41 strumenti col badge, 1879
   chiavi di traduzione: erano 1961, 109, 40 e 1891
 
+### Finestre, conferme e testo leggibile
+- Svuotare una squadra con Pokémon chiede conferma: dice quale squadra e quanti
+  Pokémon si perdono, «Annulla» ha il focus e Esc annulla
+- Libreria team e Set personalizzati sono finestre vere: niente sfocatura, Tab
+  resta dentro, Esc chiude e il focus torna al pulsante; i campi hanno
+  un'etichetta visibile e la chiusura è un bersaglio da 44 px
+- Il pannello Importa ha un'etichetta sopra il campo
+- Con le due squadre vuote la matrice spiega cosa fare e offre «Importa Team 1»
+  e «Importa Team 2»
+- Tutte le etichette sono ora almeno a 12 px (prima 9, 10 e 11); i nomi lunghi nei
+  tab e nella matrice si troncano con i puntini; il piè di pagina sta in colonna
+  fino a 768 px
+- Chi chiede meno movimento al sistema non vede più transizioni
+- Sul tocco i pulsanti piccoli hanno un'area cliccabile da 44 px, senza cambiare aspetto
+
 ## 0.9.0 — 22 agosto 2026
 
 Prima versione numerata. Il calcolatore è completo e verificato; quello che

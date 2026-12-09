@@ -145,7 +145,7 @@ export function DuplicateModal({ team, sourceIndex, onClose }) {
                 <img src={sprite} alt={name} className="w-8 h-8 object-contain"
                   onError={e => { const fb = fallbackSpriteUrl(slot.key); if (fb && e.target.src !== fb) e.target.src = fb; else e.target.style.display = 'none' }} />
               )}
-              <span className="text-[10px] text-gray-300 capitalize">{name}</span>
+              <span className="text-xs text-gray-300 capitalize">{name}</span>
             </button>
           )
         })}

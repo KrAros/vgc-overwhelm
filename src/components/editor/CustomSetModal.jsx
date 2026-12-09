@@ -6,6 +6,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import pokemonData from '../../data/pokemon.json'
 import { loadCustomSets, saveCustomSets } from '../../lib/setPersonali.js'
+import FinestraModale from '../FinestraModale'
 
 // ── Helpers formato anteprima ──────────────────────────────────────────────
 
@@ -96,11 +97,7 @@ export function CustomSetModal({ slug, currentSlot, onClose, onChanged }) {
   }
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
-      onClick={e => { if (e.target === e.currentTarget) onClose() }}
-    >
-      <div className="bg-gray-900 border border-gray-700 rounded-2xl shadow-2xl w-full max-w-sm mx-3 max-h-[85vh] flex flex-col">
+    <FinestraModale nome={t('ui.custom_set_manage')} onChiudi={onClose} larghezza="max-w-sm">
 
         {/* Header */}
         <div className="flex items-center justify-between px-4 pt-4 pb-3 border-b border-gray-700/60 shrink-0">
@@ -112,14 +109,14 @@ export function CustomSetModal({ slug, currentSlot, onClose, onChanged }) {
               </span>
             )}
           </span>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-200 text-lg leading-none">✕</button>
+          <button type="button" aria-label={t('ui.close')} onClick={onClose} className="-my-2 -mr-2 grid size-11 place-items-center rounded-lg text-gray-400 hover:text-gray-200 text-lg leading-none">✕</button>
         </div>
 
         <div className="overflow-y-auto flex-1 p-4 space-y-4">
 
           {/* ── SEZIONE SALVA ─────────────────────────────────────── */}
           <div className="space-y-2">
-            <p className="text-[10px] text-gray-400 uppercase tracking-[0.15em] font-semibold">
+            <p className="text-xs text-gray-400 uppercase tracking-[0.15em] font-semibold">
               {t('ui.custom_set_save_current')}
             </p>
 
@@ -127,7 +124,7 @@ export function CustomSetModal({ slug, currentSlot, onClose, onChanged }) {
             {previewLines.length > 0 && (
               <div className="bg-gray-800/60 rounded-lg px-3 py-2">
                 {previewLines.map((line, i) => (
-                  <p key={i} className={`text-[11px] font-mono leading-relaxed ${
+                  <p key={i} className={`text-xs font-mono leading-relaxed ${
                     i === 0 ? 'text-gray-200 font-semibold' : 'text-gray-400'
                   }`}>
                     {line}
@@ -136,9 +133,11 @@ export function CustomSetModal({ slug, currentSlot, onClose, onChanged }) {
               </div>
             )}
 
+            <label htmlFor="nome-set" className="block text-xs text-gray-400">{t('ui.custom_set_label')}</label>
             <div className="flex gap-2">
               <input
-                className="flex-1 bg-gray-800 text-gray-200 text-xs rounded px-2 py-1.5 border border-gray-600 outline-none focus:border-teal-500 placeholder-gray-500"
+                id="nome-set" data-autofocus
+                className="flex-1 bg-gray-800 text-gray-200 text-xs rounded px-2 py-1.5 border border-gray-600 focus:border-teal-500 placeholder-gray-500"
                 placeholder={t('ui.custom_set_name')}
                 value={saveName}
                 onChange={e => { setSaveName(e.target.value); setSaveError('') }}
@@ -163,7 +162,7 @@ export function CustomSetModal({ slug, currentSlot, onClose, onChanged }) {
             <>
               <div className="h-px bg-gray-700/60" />
               <div className="space-y-1.5">
-                <p className="text-[10px] text-gray-400 uppercase tracking-[0.15em] font-semibold">
+                <p className="text-xs text-gray-400 uppercase tracking-[0.15em] font-semibold">
                   {t('ui.custom_set_manage')}
                 </p>
                 {sets.map(preset => (
@@ -178,7 +177,7 @@ export function CustomSetModal({ slug, currentSlot, onClose, onChanged }) {
                     <button
                       aria-label={t(deleteConfirm === preset.id ? 'ui.team_library_delete_confirm_named' : 'ui.team_library_delete_named', { name: preset.label })}
                       onClick={e => { e.stopPropagation(); handleDelete(preset.id) }}
-                      className={`shrink-0 text-[10px] px-2 py-0.5 rounded border transition-colors ${
+                      className={`shrink-0 text-xs px-2 py-0.5 rounded border transition-colors ${
                         deleteConfirm === preset.id
                           ? 'bg-red-700 border-red-500 text-white'
                           : 'bg-gray-700 hover:bg-red-900/50 border-gray-600 text-red-400'
@@ -196,7 +195,6 @@ export function CustomSetModal({ slug, currentSlot, onClose, onChanged }) {
             <p className="text-xs text-gray-400 text-center py-2">{t('ui.team_library_empty')}</p>
           )}
         </div>
-      </div>
-    </div>
+    </FinestraModale>
   )
 }

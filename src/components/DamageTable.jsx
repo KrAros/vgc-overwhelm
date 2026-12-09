@@ -118,7 +118,7 @@ export function SegnoPS({ slot }) {
   const pct = Math.round((ps / psMax) * 100)
   return (
     <span
-      className="absolute top-0 left-0 px-0.5 rounded text-[9px] font-bold leading-tight bg-gray-900/80"
+      className="absolute top-0 left-0 px-0.5 rounded text-xs font-bold leading-tight bg-gray-900/80"
       style={{ color: colorePS(ps, psMax) }}
       title={`${ps} / ${psMax}`}
     >
@@ -247,7 +247,7 @@ const DamageCell = memo(function DamageCell({ cella, attacker, defender, onSelec
             <div className={`text-xs flex flex-wrap items-center justify-center gap-x-1 wrap-break-word ${goesFirst ? 'text-yellow-200' : 'text-gray-400'}`}>
               {prefix} {t(`moves.${d.move}`, { defaultValue: toTitleCase(d.move) })}
               {goesFirst && (
-                // Fix 3: testo più grande (text-xs invece di text-[9px]), tooltip con nome Pokémon
+                // Fix 3: testo più grande (text-xs invece di text-xs), tooltip con nome Pokémon
                 <span
                   className="text-yellow-400 text-xs font-bold ml-0.5"
                   title={goesFirstTitle}
@@ -281,7 +281,7 @@ const DamageCell = memo(function DamageCell({ cella, attacker, defender, onSelec
             <div className="text-gray-400 text-xs truncate">
               {prefix} {t(`moves.${immune.move}`, { defaultValue: toTitleCase(immune.move) })}
             </div>
-            <div className={`text-[10px] font-medium ${label.cls}`}>
+            <div className={`text-xs font-medium ${label.cls}`}>
               {label.text}
             </div>
           </>
@@ -293,7 +293,7 @@ const DamageCell = memo(function DamageCell({ cella, attacker, defender, onSelec
   }
 
   return (
-    <td className={`border-l border-t border-gray-700 ${cellRing} relative transition-all hover:brightness-125 w-25 min-w-25 max-w-25 ${dimCell && !isFirst && !isSecond ? 'opacity-30' : ''}`}>
+    <td className={`border-l border-t border-gray-700 ${cellRing} relative transition-[filter] hover:brightness-125 w-25 min-w-25 max-w-25 ${dimCell && !isFirst && !isSecond ? 'opacity-30' : ''}`}>
       {renderHalf(d1, firstImmuneT1, '▶', 't1', koFilterDimT1 || (hasSelection && !dimCell && selDir === 't2'), goesFirstT1, attacker?.key, koT1)}
       {renderHalf(d2, firstImmuneT2, '◀', 't2', koFilterDimT2 || (hasSelection && !dimCell && selDir === 't1'), goesFirstT2, defender?.key, koT2)}
     </td>
@@ -323,8 +323,10 @@ export default function DamageTable({ onCellSelect }) {
   const team1 = useCalcStore(s => s.team1)
   const team2 = useCalcStore(s => s.team2)
   const level = useCalcStore(s => s.level)
+  const vuota = !team1.some(s => s?.key) && !team2.some(s => s?.key)
   const campo = useFieldState()
   const setEditorFocus = useCalcStore(s => s.setEditorFocus)
+  const chiediImport   = useCalcStore(s => s.chiediImport)
 
   const focusEditor = (team, index) => {
     setEditorFocus(team, index)
@@ -449,7 +451,23 @@ export default function DamageTable({ onCellSelect }) {
           className="pointer-events-none absolute inset-y-0 right-0 w-8 z-30 rounded-r-xl
                      bg-gradient-to-l from-gray-900 to-transparent" />
       )}
-      <div ref={contenitore} className="overflow-x-auto rounded-xl border border-gray-700/40">
+      {vuota && (
+        <div className="rounded-xl border border-gray-700/40 bg-gray-900/60 px-4 py-8 text-center">
+          <h2 className="mb-1 text-sm font-semibold text-gray-100">{t('ui.matrix_empty_title')}</h2>
+          <p className="mb-4 text-xs text-gray-400">{t('ui.matrix_empty_body')}</p>
+          <div className="flex flex-wrap justify-center gap-2">
+            <button type="button" onClick={() => chiediImport('import1')}
+              className="h-9 rounded-lg border border-teal-600 bg-teal-800 px-4 text-xs text-teal-100 hover:bg-teal-700">
+              {t('ui.matrix_empty_import_t1')}
+            </button>
+            <button type="button" onClick={() => chiediImport('import2')}
+              className="h-9 rounded-lg border border-gray-600 bg-gray-700 px-4 text-xs text-gray-100 hover:bg-gray-600">
+              {t('ui.matrix_empty_import_t2')}
+            </button>
+          </div>
+        </div>
+      )}
+      <div ref={contenitore} className={`overflow-x-auto rounded-xl border border-gray-700/40 ${vuota ? 'hidden' : ''}`}>
         <table className="w-full border-separate border-spacing-0 text-xs" role="grid" aria-label={t("ui.damage_matrix")}>
           <thead>
             <tr>
@@ -457,7 +475,7 @@ export default function DamageTable({ onCellSelect }) {
                 T1 \ T2
               </th>
               {team2.map((p, i) => (
-                <th key={i} className={`sticky top-0 z-10 p-2 text-center font-medium w-25 min-w-25 max-w-25 overflow-hidden transition-all ${
+                <th key={i} className={`sticky top-0 z-10 p-2 text-center font-medium w-25 min-w-25 max-w-25 overflow-hidden transition-colors ${
                   selRi !== null && selDir === 't1' && selCi === i
                     ? 'bg-teal-900/40 border-b border-gray-700'
                     : selRi !== null && selDir === 't2' && selCi === i
@@ -498,10 +516,10 @@ export default function DamageTable({ onCellSelect }) {
                         )}
                         <SegnoPS slot={p} />
                       </div>
-                      <div title={nomeCompleto(p.key)} className="text-gray-300 text-[10px] sm:text-xs mt-0.5 sm:mt-1 leading-tight line-clamp-2 sm:line-clamp-none sm:truncate max-w-16 sm:max-w-none mx-auto">{formatPokeName(p.key)}</div>
+                      <div title={nomeCompleto(p.key)} className="text-gray-300 text-xs sm:text-xs mt-0.5 sm:mt-1 leading-tight truncate max-w-full mx-auto">{formatPokeName(p.key)}</div>
                     </>
                   ) : (
-                    <div className="text-gray-400 text-[10px]">T2·{i+1}</div>
+                    <div className="text-gray-400 text-xs">T2·{i+1}</div>
                   )}
                 </th>
               ))}
@@ -510,7 +528,7 @@ export default function DamageTable({ onCellSelect }) {
           <tbody>
             {team1.map((row, ri) => (
               <tr key={ri} className="transition-colors">
-                <td className={`sticky left-0 z-10 p-2 text-center border-r border-t border-gray-700/50 w-20 min-w-20 max-w-20 h-14 overflow-hidden transition-all ${
+                <td className={`sticky left-0 z-10 px-1 py-2 sm:p-2 text-center border-r border-t border-gray-700/50 w-20 min-w-20 max-w-20 h-14 overflow-hidden transition-colors ${
                   selRi === ri && selDir === 't2'
                     ? 'bg-teal-900/40'
                     : selRi === ri && selDir === 't1'
@@ -551,10 +569,10 @@ export default function DamageTable({ onCellSelect }) {
                         )}
                         <SegnoPS slot={row} />
                       </div>
-                      <div title={nomeCompleto(row.key)} className="text-gray-300 text-[10px] sm:text-xs mt-0.5 sm:mt-1 leading-tight line-clamp-2 sm:line-clamp-none sm:truncate max-w-14 sm:max-w-none mx-auto">{formatPokeName(row.key)}</div>
+                      <div title={nomeCompleto(row.key)} className="text-gray-300 text-xs sm:text-xs mt-0.5 sm:mt-1 leading-tight truncate max-w-full mx-auto">{formatPokeName(row.key)}</div>
                     </>
                   ) : (
-                    <div className="text-gray-400 text-[10px]">T1·{ri+1}</div>
+                    <div className="text-gray-400 text-xs">T1·{ri+1}</div>
                   )}
                 </td>
                 {team2.map((col, ci) => (
@@ -583,22 +601,22 @@ export default function DamageTable({ onCellSelect }) {
 
       {/* ── Legend sidebar (desktop largo) ── */}
       <aside className="hidden xl:block w-47.5 shrink-0 bg-gray-900 rounded-xl border border-gray-700/40 px-4 py-4 self-stretch">
-        <div className="text-[11px] tracking-[0.15em] text-gray-400 uppercase font-semibold mb-3">{t("report.legend")}</div>
+        <div className="text-xs tracking-[0.15em] text-gray-400 uppercase font-semibold mb-3">{t("report.legend")}</div>
         <div className="space-y-2 text-xs text-gray-300">
           <div className="flex items-center gap-2"><span className="text-teal-400">▶</span> {t("report.attacks")}</div>
           <div className="flex items-center gap-2"><span className="text-red-400">◀</span> {t("report.attacked_by")}</div>
           <div className="flex items-center gap-2"><span className="text-yellow-400">⚡</span> {t("ui.moves_first")}</div>
           <div className="flex items-center gap-2"><span className="text-yellow-400 inline-flex"><SpreadIcon /></span> {t("report.spread_move")}</div>
         </div>
-        <div className="text-[11px] text-gray-400 mt-4 mb-2">{t("report.damage")}</div>
+        <div className="text-xs text-gray-400 mt-4 mb-2">{t("report.damage")}</div>
         <div className="space-y-1.5 text-xs">
           <div className="flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-green-400 inline-block" /> <span className="text-green-400">0 – 25%</span></div>
           <div className="flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-teal-300 inline-block" /> <span className="text-teal-300">25 – 50%</span></div>
           <div className="flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-orange-400 inline-block" /> <span className="text-orange-400">50 – 100%</span></div>
           <div className="flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-red-400 inline-block" /> <span className="text-red-400">100%+</span></div>
         </div>
-        <div className="text-[11px] tracking-[0.15em] text-gray-400 uppercase font-semibold mt-5 mb-2">{t("report.quick_info")}</div>
-        <div className="space-y-1.5 text-[11px] text-gray-400 leading-relaxed">
+        <div className="text-xs tracking-[0.15em] text-gray-400 uppercase font-semibold mt-5 mb-2">{t("report.quick_info")}</div>
+        <div className="space-y-1.5 text-xs text-gray-400 leading-relaxed">
           <div className="flex items-start gap-1.5"><span className="text-gray-400 mt-0.5">›</span>{t("report.how_to_1")}</div>
           <div className="flex items-start gap-1.5"><span className="text-gray-400 mt-0.5">›</span>{t("report.how_to_2")}</div>
           <div className="flex items-start gap-1.5"><span className="text-violet-500 mt-0.5">›</span>{t("report.how_to_3")}</div>
@@ -607,18 +625,18 @@ export default function DamageTable({ onCellSelect }) {
       </div>
 
       {/* ── Legend riga compatta (schermi sotto xl) ── */}
-      <div className="xl:hidden flex flex-wrap items-center gap-x-4 gap-y-1.5 px-2 py-2 mt-2 text-[11px] text-gray-400">
-        <span className="text-[10px] uppercase tracking-[0.15em] font-semibold text-gray-400">{t("report.legend")}</span>
+      <div className="xl:hidden flex flex-wrap items-center gap-x-4 gap-y-1.5 px-2 py-2 mt-2 text-xs text-gray-400">
+        <span className="text-xs uppercase tracking-[0.15em] font-semibold text-gray-400">{t("report.legend")}</span>
         <span className="flex items-center gap-1"><span className="text-gray-400">▶</span> {t("report.attacks")}</span>
         <span className="flex items-center gap-1"><span className="text-gray-400">◀</span> {t("report.attacked_by")}</span>
         <span className="flex items-center gap-1"><span className="text-yellow-400">⚡</span> {t("ui.moves_first")}</span>
         <span className="flex items-center gap-1"><span className="text-yellow-400 inline-flex"><SpreadIcon /></span> {t("report.spread_move")}</span>
-        <span className="text-gray-400">|</span>
+        <span className="hidden sm:inline text-gray-400">|</span>
         <span className="text-green-400">0–25%</span>
         <span className="text-teal-300">25–50%</span>
         <span className="text-orange-400">50–100%</span>
         <span className="text-red-400">100%+ KO</span>
-        <span className="text-gray-400">|</span>
+        <span className="hidden sm:inline text-gray-400">|</span>
         <span className="text-violet-400">{t("ui.cumulative_short")}</span>
       </div>
     </div>
