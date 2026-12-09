@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 KrAros
 
-import { memo, useCallback, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import useCalcStore from '../store/useCalcStore'
 import movesData from '../data/moves.json'
 import { formatPokeName, nomeCompleto } from '../utils/nomiPokemon'
 import { spriteUrl, fallbackSpriteUrl, itemIconUrl } from '../utils/sprite'
 import { costruisciMatrice } from '../lib/matrice'
+import { creaVoce, prossimaSelezione, selezioneDaIndirizzo, scriviIndirizzo } from '../lib/selezioneVoce'
 import { verdettoKO } from '../lib/damage'
 import { psMassimi, psCorrenti, colorePS } from '../lib/psSlot'
 import useFieldState from '../hooks/useFieldState'
@@ -127,7 +128,9 @@ export function SegnoPS({ slot }) {
   )
 }
 
-const DamageCell = memo(function DamageCell({ cella, attacker, defender, onSelect, ri, ci, dirPrima, dirSeconda, showKoOnly, isOnAxis, hasSelection, selDir }) {
+// `sommabile`: 't1'/'t2' se quella metà può diventare la seconda del cumulativo
+// (stessa regola di `prossimaSelezione`), null altrimenti. `cumulativo`: c'è la seconda.
+const DamageCell = memo(function DamageCell({ cella, attacker, defender, onSelect, ri, ci, dirPrima, dirSeconda, showKoOnly, isOnAxis, hasSelection, selDir, sommabile, cumulativo }) {
   const { t } = useTranslation()
   const dimCell = hasSelection && !isOnAxis
   if (!cella) {
@@ -138,8 +141,6 @@ const DamageCell = memo(function DamageCell({ cella, attacker, defender, onSelec
   }
 
   const {
-    mosseT1: allMovesT1,
-    mosseT2: allMovesT2,
     migliore1: d1,
     migliore2: d2,
     immune1: firstImmuneT1,
@@ -216,36 +217,55 @@ const DamageCell = memo(function DamageCell({ cella, attacker, defender, onSelec
       ? `${pokeName} — ${t('ui.goes_first')}`
       : t('ui.goes_first')
 
+    // Il «+» (o il tratteggio su telefono) solo dove il click somma davvero:
+    // una metà attenuata non riceve il click, quindi non lo promette.
+    const somma = sommabile === dir && !dim
+    // ① e ② solo a cumulativo attivo: dicono quale cella è entrata per prima.
+    const numero = dirSeconda === dir ? '2' : cumulativo && dirPrima === dir ? '1' : null
+    // Il nome della mossa (o di quella a cui è immune): quando la container
+    // query lo nasconde, o lo tronca, il `title` della metà lo fa leggere al mouse.
+    const mossa = d?.move ?? immune?.move
+    const nomeMossa = mossa && t(`moves.${mossa}`, { defaultValue: toTitleCase(mossa) })
+    // Nel flusso del testo, non sopra: a 360 px un cerchio nell'angolo coprirebbe ⚡ o Y.
+    const badge = numero && (
+      <span aria-hidden="true"
+        className="ml-1 inline-block w-4 h-4 rounded-full bg-gray-100 text-gray-900 text-xs font-semibold leading-4 text-center">
+        {numero}
+      </span>
+    )
+
     return (
       <div
-        onClick={() => { const [a,d,m] = dir === 't1' ? [attacker, defender, allMovesT1] : [defender, attacker, allMovesT2]; onSelect(ri, ci, dir, a, d, m) }}
+        onClick={() => { onSelect(ri, ci, dir) }}
         role="button"
         tabIndex={0}
-        onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); const [a,d,m] = dir === 't1' ? [attacker, defender, allMovesT1] : [defender, attacker, allMovesT2]; onSelect(ri, ci, dir, a, d, m) } }}
+        title={nomeMossa || undefined}
+        onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect(ri, ci, dir) } }}
         aria-label={d
           ? `${dir === 't1' ? attacker?.key : defender?.key} uses ${d.move}, ${d.result.minPct}–${d.result.maxPct}% damage`
             + (ko.stato !== 'no' ? `, ${etichettaKO(t, ko)}` : '')
           : `${dir === 't1' ? '▶' : '◀'} no move`}
-        className={`p-1 text-center cursor-pointer hover:bg-gray-700/40 transition-colors ${
+        className={`p-1 text-center cursor-pointer hover:bg-gray-700/40 transition-colors relative group @max-[560px]:px-0 ${
           dir === 't1' ? 'border-b border-gray-700/50' : ''
-        } ${halfSelected} ${dim ? 'opacity-20 pointer-events-none' : ''}`}
+        } ${halfSelected} ${dim ? 'opacity-20 pointer-events-none' : ''} ${
+          somma ? 'max-[721px]:outline-1 max-[721px]:outline-dashed max-[721px]:outline-gray-400 max-[721px]:-outline-offset-3' : ''}`}
       >
         {d ? (
           <>
-            {/* Niente `truncate`: nasconde il nome della mossa, che è
-                l'informazione della cella.
-
-                Misurato a 360 px: 38 mezze celle su 72 sbordavano, di 2-12 px
-                su 91 disponibili. Allargare la cella di 12 px o rimpicciolire
-                il carattere avrebbe azzerato il conteggio di oggi e lasciato in
-                piedi la classe — «Adesso Faccio sul Serio» chiede ~190 px, e
-                nessuna larghezza di cella in una griglia 6×6 lo regge.
-
-                Andare a capo vale per ogni nome. `flex-wrap` serve perché il
-                contenitore è flex: senza, il ⚡ resterebbe incollato alla riga
-                e la spingerebbe fuori lo stesso. */}
-            <div className={`text-xs flex flex-wrap items-center justify-center gap-x-1 wrap-break-word ${goesFirst ? 'text-yellow-200' : 'text-gray-400'}`}>
-              {prefix} {t(`moves.${d.move}`, { defaultValue: toTitleCase(d.move) })}
+            {/* La matrice non scorre più di lato: le colonne si dividono la
+                larghezza, e a 360 px restano ~46 px. Lì nessun nome di mossa
+                ci sta, e andare a capo (la scelta di prima) farebbe celle alte
+                quattro righe. Il nome si tronca con «…» e, sotto la soglia
+                misurata, sparisce: resta nel nome accessibile e nel dettaglio.
+                ▶/◀, ⚡ e Y restano sempre.
+                Soglia 840 px di matrice, misurata con le squadre del banco
+                layout (9/12/2026): da 826 (it) e 846 (en) in su nessun nome
+                troncato; a 806 se ne troncano 6 (it) e 13 (en) su 72. */}
+            <div className={`text-xs flex items-center justify-center gap-x-1 ${goesFirst ? 'text-yellow-200' : 'text-gray-400'}`}>
+              {prefix}
+              <span data-mossa className="truncate min-w-0 @max-[840px]:hidden">
+                {nomeMossa}
+              </span>
               {goesFirst && (
                 // Fix 3: testo più grande (text-xs invece di text-xs), tooltip con nome Pokémon
                 <span
@@ -259,8 +279,14 @@ const DamageCell = memo(function DamageCell({ cella, attacker, defender, onSelec
                 </span>
               )}
             </div>
-            <div className={`font-medium text-xs ${colorClass(d.result.maxPct, ko.stato)}`}>
-              {d.result.minPct}–{d.result.maxPct}%
+            {/* `flex-wrap`: dove «126% KO» non entra, «KO» va sotto invece di
+                allargare la colonna. Il minimo sparisce sotto i 560 px di
+                matrice (resta nel nome accessibile e nel dettaglio): misurato,
+                da 554 in su vanno a capo al più 6 righe su 72, a 534 ne vanno 61.
+                Sotto la stessa soglia la metà perde il padding laterale: a
+                360 px «122.3%» chiede 42 px e la metà ne ha 45. */}
+            <div className={`font-medium text-xs flex flex-wrap items-baseline justify-center ${colorClass(d.result.maxPct, ko.stato)}`}>
+              <span data-minimo className="@max-[560px]:hidden">{d.result.minPct}–</span>{d.result.maxPct}%
               {/* ─── IL TERZO STATO NON PUO' ESSERE SOLO UN COLORE ──────
                   La matrice è densa e c'è chi il rosso dall'ambra non lo
                   distingue. «KO» e «KO?» sono due FORME diverse: si leggono
@@ -274,26 +300,39 @@ const DamageCell = memo(function DamageCell({ cella, attacker, defender, onSelec
                   {ko.stato === 'certo' ? 'KO' : 'KO?'}
                 </span>
               )}
+              {badge}
             </div>
           </>
         ) : label ? (
           <>
-            <div className="text-gray-400 text-xs truncate">
-              {prefix} {t(`moves.${immune.move}`, { defaultValue: toTitleCase(immune.move) })}
+            <div className="text-gray-400 text-xs flex justify-center gap-x-1">
+              {prefix}
+              <span className="truncate min-w-0 @max-[840px]:hidden">
+                {nomeMossa}
+              </span>
             </div>
-            <div className={`text-xs font-medium ${label.cls}`}>
-              {label.text}
+            <div className={`text-xs font-medium wrap-break-word ${label.cls}`}>
+              {label.text}{badge}
             </div>
           </>
         ) : (
-          <div className="text-gray-400 text-xs">{prefix} —</div>
+          <div className="text-gray-400 text-xs">{prefix} —{badge}</div>
+        )}
+        {somma && (
+          // Il cerchio si riempie al passaggio e al fuoco; su telefono lo
+          // sostituisce il tratteggio della metà (non c'è passaggio col dito).
+          <span aria-hidden="true"
+            className="absolute top-0.5 right-0.5 w-4 h-4 rounded-full border border-gray-400 text-gray-100 text-xs leading-3.5 text-center
+                       group-hover:bg-gray-100 group-hover:text-gray-900 group-focus-visible:bg-gray-100 group-focus-visible:text-gray-900 max-[721px]:hidden">
+            +
+          </span>
         )}
       </div>
     )
   }
 
   return (
-    <td className={`border-l border-t border-gray-700 ${cellRing} relative transition-[filter] hover:brightness-125 w-25 min-w-25 max-w-25 ${dimCell && !isFirst && !isSecond ? 'opacity-30' : ''}`}>
+    <td className={`border-l border-t border-gray-700 ${cellRing} relative transition-[filter] hover:brightness-125 ${dimCell && !isFirst && !isSecond ? 'opacity-30' : ''}`}>
       {renderHalf(d1, firstImmuneT1, '▶', 't1', koFilterDimT1 || (hasSelection && !dimCell && selDir === 't2'), goesFirstT1, attacker?.key, koT1)}
       {renderHalf(d2, firstImmuneT2, '◀', 't2', koFilterDimT2 || (hasSelection && !dimCell && selDir === 't1'), goesFirstT2, defender?.key, koT2)}
     </td>
@@ -317,7 +356,6 @@ export default function DamageTable({ onCellSelect }) {
   const contenitore = useRef(null)
   const bordi = useBordiScorrimento(contenitore)
   const { t } = useTranslation()
-  const [selectionState, setSelectionState] = useState({ first: null, second: null })
   const showKoOnly = useCalcStore(s => s.showKoOnly)
 
   const team1 = useCalcStore(s => s.team1)
@@ -354,53 +392,44 @@ export default function DamageTable({ onCellSelect }) {
     [team1, team2, campo, level],
   )
 
+  // La selezione nasce dall'indirizzo (`#c=…`), alla prima valutazione di
+  // `matrice`. `?share=` è già nello store: lo legge `getInitialState` in modo
+  // sincrono all'import (useCalcStore.js). Non passa da handleSelect, quindi
+  // aprire un link non cambia mai il meteo.
+  const [selectionState, setSelectionState] = useState(() =>
+    selezioneDaIndirizzo(globalThis.window?.location?.hash, team1, team2, matrice)
+      ?? { first: null, second: null })
+
   const setWeatherDirect = useCalcStore(s => s.setWeatherDirect)
 
-  const handleSelect = useCallback((ri, ci, dir, atk, def, allMoves) => {
-    const atkAbility = (atk?.ability || '').toLowerCase()
-    const defAbility = (def?.ability || '').toLowerCase()
+  const handleSelect = useCallback((ri, ci, dir) => {
+    const entry = creaVoce(ri, ci, dir, team1, team2, matrice)
+    const atkAbility = (entry.atk?.ability || '').toLowerCase()
+    const defAbility = (entry.def?.ability || '').toLowerCase()
     const autoWeather = ABILITY_WEATHER[atkAbility] || ABILITY_WEATHER[defAbility] || null
     if (autoWeather) setTimeout(() => setWeatherDirect(autoWeather), 0)
 
-    const atkTeam  = dir === 't1' ? 'team1' : 'team2'
-    const defTeam  = dir === 't1' ? 'team2' : 'team1'
-    const atkIndex = dir === 't1' ? ri : ci
-    const defIndex = dir === 't1' ? ci : ri
-
-    // `field` non entra nell'entry: il ReportPanel lo ricostruisce dallo store
-    // a ogni render, così cambiare meteo col pannello aperto lo aggiorna.
-    // Portarselo dietro qui vorrebbe dire portarsi dietro un valore congelato.
-    const entry = { ri, ci, dir, atk, def, allMoves, atkTeam, atkIndex, defTeam, defIndex }
-
     let nextSel = null
     setSelectionState(prev => {
-      const { first, second } = prev
-
-      if (first && first.ri === ri && first.ci === ci && first.dir === dir) {
-        nextSel = null
-        return { first: null, second: null }
-      }
-      if (second && second.ri === ri && second.ci === ci && second.dir === dir) {
-        nextSel = [first]
-        return { first, second: null }
-      }
-      if (!first) {
-        nextSel = [entry]
-        return { first: entry, second: null }
-      }
-      const sameDefender = first.dir === dir && (
-        dir === 't1' ? (first.ci === ci && first.ri !== ri) :
-                       (first.ri === ri && first.ci !== ci)
-      )
-      if (sameDefender) {
-        nextSel = [first, entry]
-        return { first, second: entry }
-      }
-      nextSel = [entry]
-      return { first: entry, second: null }
+      const next = prossimaSelezione(prev, entry)
+      nextSel = next.first ? (next.second ? [next.first, next.second] : [next.first]) : null
+      return next
     })
     setTimeout(() => onCellSelect?.(nextSel), 0)
-  }, [onCellSelect, setWeatherDirect])
+  }, [onCellSelect, setWeatherDirect, team1, team2, matrice])
+
+  // L'indirizzo segue la selezione (senza selezione: niente hash).
+  useEffect(() => { scriviIndirizzo(selectionState, window) }, [selectionState])
+
+  // Al montaggio, se la selezione è nata da `#c=…`, la si passa ad App per il
+  // dettaglio. Senza `#c=` non si chiama: App scorrerebbe alla tabella.
+  const avvisato = useRef(false)
+  useEffect(() => {
+    if (avvisato.current) return
+    avvisato.current = true
+    const { first, second } = selectionState
+    if (first) onCellSelect?.(second ? [first, second] : [first])
+  }, [selectionState, onCellSelect])
 
   const sel      = selectionState.first
   const selRi    = sel ? sel.ri  : null
@@ -411,6 +440,21 @@ export default function DamageTable({ onCellSelect }) {
     if (!sel) return true
     return sel.dir === 't2' ? ri === sel.ri : ci === sel.ci
   }
+
+  // Le metà che un click aggiungerebbe come seconda: la regola è quella del
+  // click (`prossimaSelezione`), non una copia. Solo fra la prima e la seconda.
+  const inAttesa = sel && !selectionState.second
+  const sommabileIn = (ri, ci) =>
+    inAttesa && prossimaSelezione({ first: sel, second: null }, { ri, ci, dir: sel.dir }).second ? sel.dir : null
+
+  // Il suggerimento del cumulativo compare solo fra la prima e la seconda scelta.
+  // Le due frasi seguono il segno: «+» col puntatore, tratteggio su telefono.
+  const suggerimento = inAttesa && (
+    <span className="text-gray-300">
+      <span className="max-[721px]:hidden"><b className="text-gray-100">+</b> {t('ui.cumulative_hint')}</span>
+      <span className="min-[721px]:hidden">{t('ui.cumulative_hint_touch')}</span>
+    </span>
+  )
 
   return (
     <div id="damage-table" className="mb-4">
@@ -439,7 +483,10 @@ export default function DamageTable({ onCellSelect }) {
           le sfumature scorrerebbero col contenuto invece di restare ai bordi.
           `pointer-events-none` perché non devono intercettare il dito, e
           `aria-hidden` perché non aggiungono informazione a chi non vede: per
-          quello c'è già `role="grid"`. */}
+          quello c'è già `role="grid"`.
+
+          Dal rework S1 la tabella è `table-fixed` e non scorre più fra 360 e
+          1920 px: le sfumature restano solo come rete sotto i 360. */}
       <div className="relative xl:flex-1 xl:min-w-0">
       {bordi.inizio && (
         <div aria-hidden="true"
@@ -467,15 +514,19 @@ export default function DamageTable({ onCellSelect }) {
           </div>
         </div>
       )}
-      <div ref={contenitore} className={`overflow-x-auto rounded-xl border border-gray-700/40 ${vuota ? 'hidden' : ''}`}>
-        <table className="w-full border-separate border-spacing-0 text-xs" role="grid" aria-label={t("ui.damage_matrix")}>
+      {/* `@container`: la cella decide cosa mostrare dalla larghezza della
+          matrice, non della finestra (a 1280 px la legenda laterale la stringe). */}
+      <div ref={contenitore} className={`@container overflow-x-auto rounded-xl border border-gray-700/40 ${vuota ? 'hidden' : ''}`}>
+        {/* `table-fixed`: le larghezze vengono dalla prima riga, non dal
+            contenuto. La colonna dei nomi è fissa, le sei si dividono il resto. */}
+        <table className="w-full table-fixed border-separate border-spacing-0 text-xs" role="grid" aria-label={t("ui.damage_matrix")}>
           <thead>
             <tr>
-              <th className="sticky left-0 top-0 z-20 bg-gray-900 p-2 text-gray-400 font-medium text-center w-20 min-w-20 max-w-20 border-r border-b border-gray-700/50">
+              <th className="sticky left-0 top-0 z-20 bg-gray-900 px-1 py-2 text-gray-400 font-medium text-center w-14 min-[721px]:w-24 border-r border-b border-gray-700/50">
                 T1 \ T2
               </th>
               {team2.map((p, i) => (
-                <th key={i} className={`sticky top-0 z-10 p-2 text-center font-medium w-25 min-w-25 max-w-25 overflow-hidden transition-colors ${
+                <th key={i} className={`sticky top-0 z-10 px-1 py-2 sm:p-2 text-center font-medium overflow-hidden transition-colors ${
                   selRi !== null && selDir === 't1' && selCi === i
                     ? 'bg-teal-900/40 border-b border-gray-700'
                     : selRi !== null && selDir === 't2' && selCi === i
@@ -528,7 +579,7 @@ export default function DamageTable({ onCellSelect }) {
           <tbody>
             {team1.map((row, ri) => (
               <tr key={ri} className="transition-colors">
-                <td className={`sticky left-0 z-10 px-1 py-2 sm:p-2 text-center border-r border-t border-gray-700/50 w-20 min-w-20 max-w-20 h-14 overflow-hidden transition-colors ${
+                <td className={`sticky left-0 z-10 px-1 py-2 sm:p-2 text-center border-r border-t border-gray-700/50 h-14 overflow-hidden transition-colors ${
                   selRi === ri && selDir === 't2'
                     ? 'bg-teal-900/40'
                     : selRi === ri && selDir === 't1'
@@ -590,6 +641,8 @@ export default function DamageTable({ onCellSelect }) {
                     isOnAxis={getIsOnDefenderAxis(ri, ci)}
                     hasSelection={selRi !== null}
                     selDir={selDir}
+                    sommabile={sommabileIn(ri, ci)}
+                    cumulativo={Boolean(selectionState.second)}
                   />
                 ))}
               </tr>
@@ -621,6 +674,7 @@ export default function DamageTable({ onCellSelect }) {
           <div className="flex items-start gap-1.5"><span className="text-gray-400 mt-0.5">›</span>{t("report.how_to_2")}</div>
           <div className="flex items-start gap-1.5"><span className="text-violet-500 mt-0.5">›</span>{t("report.how_to_3")}</div>
         </div>
+        {suggerimento && <div className="mt-3 text-xs">{suggerimento}</div>}
       </aside>
       </div>
 
@@ -638,6 +692,7 @@ export default function DamageTable({ onCellSelect }) {
         <span className="text-red-400">100%+ KO</span>
         <span className="hidden sm:inline text-gray-400">|</span>
         <span className="text-violet-400">{t("ui.cumulative_short")}</span>
+        {suggerimento}
       </div>
     </div>
   )

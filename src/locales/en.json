@@ -50,6 +50,8 @@
     "goes_first": "Goes first",
     "cumulative_short": "✦ 2× same column = cumulative",
     "cumulative_active": "📌 Cumulative mode active — see report above",
+    "cumulative_hint": "Click a cell with + to add up damage on the same defender",
+    "cumulative_hint_touch": "Tap a dashed cell to add up damage",
     "team_library": "Team Library",
     "team_library_save_t1": "Save Team 1",
     "team_library_save_t2": "Save Team 2",
