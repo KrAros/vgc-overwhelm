@@ -12,6 +12,10 @@ import { NATURE_MODIFIERS } from '../../data/natures.js'
 /* Colore per statistica (PS, Atk, Def, SpA, SpD, Spe): nome e riempimento. */
 const COLORI_STAT = ['#34d399', '#fb923c', '#facc15', '#60a5fa', '#a78bfa', '#f472b6']
 /* Larghezze delle colonne di destra, condivise con la testata in `SlotEditor`. */
+export const COL_NOME = 'min-w-[30px] sm:min-w-[34px]'
+export const COL_BASE = 'w-[26px] sm:w-[30px]'
+export const COL_NAT = 'w-[16px] min-[400px]:w-[58px]'
+export const COL_SP = 'w-[64px]'
 export const COL_TOT = 'min-w-[36px] sm:min-w-[42px]'
 export const COL_BOOST = 'min-w-[40px] sm:min-w-[44px]'
 export const COL_MOD = 'min-w-[30px] sm:min-w-[36px]'
@@ -74,8 +78,8 @@ export default function StatRow({
        natura, pastiglia SP, totale, poi Boost e Mod. Su telefono colonne e
        passo scendono (la barra prende il resto, `min-w-0`). */
     <div className="flex items-center gap-1 sm:gap-2.5 min-h-[38px] text-sm [&>*]:shrink-0 text-gray-200">
-      <span className="min-w-[30px] sm:min-w-[34px] font-semibold" style={{ color: COLORI_STAT[statIdx] }}>{STAT_NAMES[statIdx]}</span>
-      <span className="w-[26px] sm:w-[30px] text-right tabular-nums text-gray-400">{base}</span>
+      <span className={`${COL_NOME} font-semibold`} style={{ color: COLORI_STAT[statIdx] }}>{STAT_NAMES[statIdx]}</span>
+      <span className={`${COL_BASE} text-right tabular-nums text-gray-400`}>{base}</span>
       <div className="relative flex-1 min-w-0 h-[22px] rounded-md bg-[#374151] overflow-hidden has-[:focus-visible]:ring-2 ring-teal-300">
         <div className="h-full rounded-md opacity-90" style={{ width: `${Math.max(2, (sp / MAX_SP_PER_STAT) * 100)}%`, backgroundColor: COLORI_STAT[statIdx] }} />
         <span className="pointer-events-none absolute inset-0" style={{ background: 'repeating-linear-gradient(to right,#0000 0 calc(15.625% - 1px),#0b1220aa 0 15.625%),repeating-linear-gradient(to right,#0000 0 calc(3.125% - 1px),#0b122099 0 3.125%) bottom/100% 5px no-repeat' }} />
@@ -86,16 +90,16 @@ export default function StatRow({
           className={RANGE_SULLA_BARRA}
         />
       </div>
-      <span className={`w-[16px] min-[400px]:w-[58px] text-right text-xs font-semibold whitespace-nowrap ${isBoost ? 'text-red-400' : 'text-blue-400'}`}>
+      <span className={`${COL_NAT} text-right text-xs font-semibold whitespace-nowrap ${isBoost ? 'text-red-400' : 'text-blue-400'}`}>
         {(isBoost || isDrop) && <>{isBoost ? '▲' : '▼'}<span className="hidden min-[400px]:inline">{isBoost ? ' +10%' : ' −10%'}</span></>}
       </span>
-      <label className={`flex items-center justify-center gap-1 w-[56px] h-[30px] rounded-lg border-[1.5px] has-[:focus-visible]:ring-2 ring-white ${sp > 0 ? 'bg-[#2dd4bf1f] border-[#2dd4bf99]' : 'border-[#374151]'}`}>
+      <label className={`flex items-center justify-center gap-1 ${COL_SP} h-[30px] rounded-lg border-[1.5px] has-[:focus-visible]:ring-2 ring-white ${sp > 0 ? 'bg-[#2dd4bf1f] border-[#2dd4bf99]' : 'border-[#374151]'}`}>
         <span className={`text-[11px] font-semibold ${sp > 0 ? 'text-teal-300' : 'text-gray-400'}`}>SP</span>
         <input
           type="number" min="0" max={MAX_SP_PER_STAT} value={sp}
           aria-label={nome('sp_value')}
           onChange={e => onSpChange(Math.min(MAX_SP_PER_STAT, Math.max(0, parseInt(e.target.value) || 0)))}
-          className={`w-[22px] bg-transparent p-0 text-center text-base font-semibold outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${sp > 0 ? 'text-cyan-50' : 'text-gray-400'}`}
+          className={`w-[28px] bg-transparent p-0 text-center text-base font-semibold outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${sp > 0 ? 'text-cyan-50' : 'text-gray-400'}`}
         />
       </label>
       <span className={`${COL_TOT} text-right text-[17px] font-semibold ${statColor}`}>{finalStat}</span>

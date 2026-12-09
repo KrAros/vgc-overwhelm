@@ -11,13 +11,12 @@ import { TYPE_NAMES, TYPE_COLORS } from '../../data/typeChart.js'
 import { spriteUrl, fallbackSpriteUrl } from '../../utils/sprite'
 import { normalizeAbilityKey } from '../../data/abilityEffects.js'
 import { MAX_SP_TOTAL, MAX_SP_PER_STAT } from '../../lib/rules.js'
-import { statoContatoreSP } from '../../lib/contatoreSP.js'
 
 
 
 
 import PresetSelect from './PresetSelect.jsx'
-import StatRow, { COL_TOT, COL_BOOST, COL_MOD } from './StatRow.jsx'
+import StatRow, { COL_NOME, COL_BASE, COL_NAT, COL_SP, COL_TOT, COL_BOOST, COL_MOD } from './StatRow.jsx'
 import StatusSelect from './StatusSelect.jsx'
 import BarraPS from './BarraPS.jsx'
 import { nomeCompleto } from '../../utils/nomiPokemon.js'
@@ -397,19 +396,19 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
         <>
           <div className="border-t border-gray-700/50 pt-2">
             <div className="flex items-center gap-1 sm:gap-2.5 min-h-6 text-xs [&>*]:shrink-0 text-gray-400">
-              <span>{t("report.stat")} · {t("report.base")}</span>
+              <span className={COL_NOME}>{t("report.stat")}</span>
+              <span className={`${COL_BASE} text-right`}>{t("report.base")}</span>
+              <span className="flex-1 min-w-0" />
+              <span className={COL_NAT} />
               {/* Gli SP USATI, non i rimasti: «57/66» si legge al naturale.
-                  Il colore dice lo stato (verde pieno, ambra sopra, grigio
-                  sotto); il triangolo compare quando non sono 66. Sotto, una
-                  micro-barra in proporzione agli SP spesi. */}
-              <span className="flex flex-1 min-w-0 flex-col items-center gap-0.5">
-                <span className={`font-semibold tabular-nums whitespace-nowrap ${
-                  { pieno: 'text-green-400', sopra: 'text-amber-300', sotto: 'text-gray-400' }[statoContatoreSP(total)]
-                }`}>
+                  Giallo quando non sono 66 (anche la micro-barra sotto, in
+                  proporzione agli SP spesi), con il triangolo; verde a 66. */}
+              <span className={`${COL_SP} flex flex-col items-center gap-0.5`}>
+                <span className={`font-semibold tabular-nums whitespace-nowrap ${total === MAX_SP_TOTAL ? 'text-green-400' : 'text-amber-300'}`}>
                   {total !== MAX_SP_TOTAL && <span aria-hidden="true">⚠ </span>}
                   SP {total}/{MAX_SP_TOTAL}
                 </span>
-                <span className="h-1 w-full max-w-[120px]" style={{ background: `linear-gradient(to right,#4ade80 ${total / MAX_SP_TOTAL * 100}%,#374151 0)` }} />
+                <span className="h-1 w-full" style={{ background: `linear-gradient(to right,${total === MAX_SP_TOTAL ? '#4ade80' : '#fcd34d'} ${total / MAX_SP_TOTAL * 100}%,#374151 0)` }} />
               </span>
               <span className={`${COL_TOT} text-right`}>{t("report.tot")}</span>
               <span className={`${COL_BOOST} text-center`}>{t("report.boost")}</span>
