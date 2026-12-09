@@ -198,6 +198,7 @@
     "flag_useDefAsStat": "Uses Def",
     "flag_effect": "Effect",
     "stage_auto": "Automatic stage from abilities:",
+    "ability_active": "Active",
     "cat_0": "Physical",
     "cat_1": "Special",
     "cat_2": "Status",

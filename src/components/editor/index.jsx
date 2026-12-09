@@ -11,6 +11,8 @@ import PokemonPanel from './SlotEditor.jsx'
 export default function TeamEditor({ team }) {
   const [activeTab, setActiveTab] = useState(0)
   const teamData = useCalcStore(s => s[team])
+  const setSlotAttivo = useCalcStore(s => s.setSlotAttivo)
+  useEffect(() => { setSlotAttivo(team, activeTab) }, [team, activeTab, setSlotAttivo])
   const editorFocus  = useCalcStore(s => s.editorFocus)
   const tailwind     = useCalcStore(s => s.tailwind)
   const team1Focus   = useCalcStore(s => s.team1Focus)

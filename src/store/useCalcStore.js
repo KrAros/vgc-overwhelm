@@ -489,6 +489,9 @@ const campoIniziale = {
   doubleTarget: true,
   helpingHand: { t1: false, t2: false },
   tailwind:    { t1: false, t2: false },
+  // Lo slot aperto nell'editor di ciascuna squadra (non salvato): serve a sapere chi è «in campo»
+  // per gli effetti fra i due lati, come Intimidate.
+  slotAttivo:  { team1: 0, team2: 0 },
   auroraVeil:  { t1: false, t2: false },
   lightScreen: { t1: false, t2: false },
   reflect:     { t1: false, t2: false },
@@ -555,6 +558,7 @@ const useCalcStore = create((set) => ({
   toggleDoubleTarget: () => set((s) => ({ doubleTarget: !s.doubleTarget })),
   toggleShowKoOnly: () => set((s) => ({ showKoOnly: !s.showKoOnly })),
   setDoubleTarget: (val) => set({ doubleTarget: val }),
+  setSlotAttivo: (team, i) => set((s) => ({ slotAttivo: { ...s.slotAttivo, [team]: i } })),
   setWeather: (w) => set((s) => ({ weather: s.weather === w ? null : w })),
   setWeatherDirect: (w) => set(() => ({ weather: w })),
   setTerrain: (t) => set((s) => ({ terrain: s.terrain === t ? null : t })),

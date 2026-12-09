@@ -315,7 +315,7 @@ export function ItemSearch({ value, onChange }) {
 
 // ─── AbilitySelect ────────────────────────────────────────────────────────────
 
-export function AbilitySelect({ specie, value, abilities, onChange, flags = {}, onFlagChange }) {
+export function AbilitySelect({ specie, value, abilities, onChange, flags = {}, onFlagChange, attivata = false }) {
   const { t, i18n } = useTranslation()
   const options = abilities && abilities.length > 0 ? abilities : (value ? [value] : [])
   const nc = abilitaNonCalcolata(value)
@@ -333,9 +333,9 @@ export function AbilitySelect({ specie, value, abilities, onChange, flags = {}, 
       opzioni={options.map(a => ({ chiave: a, etichetta: etichetta(a), descrizione: descrizione(a) }))}
       selezionato={value}
       onScegli={onChange}
-      extra={flag ? 'pr-12' : ''}
+      extra={flag ? 'pr-12' : attivata ? 'pr-[4.5rem]' : ''}
       avviso={nc ? <SegnalinoNonCalcolata tipo="ability" margine={false} /> : null}
-      destra={flag ? <LevettaAbilita nome={etichetta(value)} acceso={!!flags[flag]} onToggle={() => onFlagChange(flag, !flags[flag])} /> : null}
+      destra={attivata ? <span className="mr-3 mt-1.5 inline-flex h-6 items-center rounded-full border border-green-400/50 bg-green-400/15 px-2 text-xs font-semibold text-green-300">{t('editor.ability_active')}</span> : flag ? <LevettaAbilita nome={etichetta(value)} acceso={!!flags[flag]} onToggle={() => onFlagChange(flag, !flags[flag])} /> : null}
       piede={nc ? <BadgeNonCalcolata tipo="ability" intero /> : null}
     />
   )

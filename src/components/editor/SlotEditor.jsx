@@ -9,7 +9,7 @@ import useCalcStore from '../../store/useCalcStore'
 import { NATURES, NATURE_MODIFIERS } from '../../data/natures.js'
 import { TYPE_NAMES, TYPE_COLORS } from '../../data/typeChart.js'
 import { spriteUrl, fallbackSpriteUrl } from '../../utils/sprite'
-import { normalizeAbilityKey } from '../../data/abilityEffects.js'
+import { normalizeAbilityKey, ABILITY_EFFECTS } from '../../data/abilityEffects.js'
 import { MAX_SP_TOTAL, MAX_SP_PER_STAT } from '../../lib/rules.js'
 
 
@@ -123,9 +123,11 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
   const remaining    = MAX_SP_TOTAL - total
 
   const opponentTeam = useCalcStore(s => s[team === 'team1' ? 'team2' : 'team1'])
-  const opponentHasIntimidateActive = opponentTeam.some(
-    p => p?.ability?.toLowerCase() === 'intimidate' && p?.abilityFlags?.intimidateActive
-  )
+  // Solo il Pokémon avversario in campo (lo slot aperto nell'altro editor): cambiando slot l'effetto passa.
+  const avv = opponentTeam[useCalcStore(s => s.slotAttivo[team === 'team1' ? 'team2' : 'team1'])]
+  const opponentHasIntimidateActive = avv?.ability?.toLowerCase() === 'intimidate' && !!avv.abilityFlags?.intimidateActive
+  const effAbilita = ABILITY_EFFECTS[normalizeAbilityKey(ability)]
+  const abilitaAttivata = opponentHasIntimidateActive && !!(effAbilita?.defiant || effAbilita?.competitive || effAbilita?.rattled || effAbilita?.intimidateInverte)
 
   const boostFields = [null,'atkBoost','defBoost','spAtkBoost','spDefBoost','speBoost']
 
@@ -364,7 +366,7 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
                resta uguale a clientWidth. Serve la misura aggiunta in P-2/4. */
             <div data-ancora className="flex flex-col gap-2 w-full min-[700px]:max-[1023px]:flex-row min-[1280px]:flex-row">
               <div className="min-w-0 min-[700px]:max-[1023px]:flex-auto min-[1280px]:flex-auto">
-                <AbilitySelect specie={nomeCompleto(pokemon.key)} value={ability} abilities={data?.abilities} onChange={a => setAbility(team, index, a)} flags={abilityFlags} onFlagChange={(flag, val) => setAbilityFlag(team, index, flag, val)} />
+                <AbilitySelect specie={nomeCompleto(pokemon.key)} value={ability} abilities={data?.abilities} onChange={a => setAbility(team, index, a)} flags={abilityFlags} onFlagChange={(flag, val) => setAbilityFlag(team, index, flag, val)} attivata={abilitaAttivata} />
               </div>
               <div className="min-w-0 min-[700px]:max-[1023px]:flex-auto min-[1280px]:flex-auto min-[700px]:max-[1023px]:shrink-0 min-[1280px]:shrink-0">
                 <ScegliChip
