@@ -8,12 +8,15 @@
  * probabilità. Fonte: i campi `secondary`/`secondaries` di Showdown
  * (https://play.pokemonshowdown.com/data/moves.json). Le mosse con regole
  * proprie (catena di effetti, condizioni) sono nella tabella SPECIALI.
- * La sezione è del catalogo (scripts/sezioni-locale.mjs): arriva con la lingua,
+ * Scrive anche `accuracy` in src/data/moves.json per ogni mossa (101 = non sbaglia
+ * mai, come `accuracy: true` di Showdown). La sezione è del catalogo (scripts/sezioni-locale.mjs): arriva con la lingua,
  * non pesa sul bundle iniziale. Rieseguibile: riscrive la sezione da capo.
  */
 import fs from 'node:fs'
 
 const norm = (n) => n.toLowerCase().replace(/[^a-z0-9]/g, '')
+// Tre mosse del catalogo hanno il nome scritto male rispetto a Showdown.
+const ALIAS = { vicegrip: 'visegrip', florealhealing: 'floralhealing', strenghtsap: 'strengthsap' }
 const ps = Object.values(JSON.parse(fs.readFileSync(process.argv[2], 'utf8')))
 const idx = new Map(ps.map(m => [norm(m.name), m]))
 const mosse = JSON.parse(fs.readFileSync('src/data/moves.json', 'utf8'))
@@ -79,6 +82,17 @@ const frase = (lang, p) => {
   return parti.includes(null) || !parti.length ? null : parti.join(lang === 'it' ? ' e ' : ' and ')
 }
 
+let conPrecisione = 0
+for (const v of Object.values(mosse)) {
+  const a = idx.get(ALIAS[norm(v.name)] ?? norm(v.name))?.accuracy
+  if (a === undefined) continue
+  // Assente = 100%: è il valore di 417 mosse su 810, e non scriverlo costa meno di mezzo kB di bundle.
+  if (a === 100) { delete v.accuracy; conPrecisione++; continue }
+  v.accuracy = a === true ? 101 : a
+  conPrecisione++
+}
+fs.writeFileSync('src/data/moves.json', JSON.stringify(mosse, null, '\t') + '\n')
+
 const sezione = { it: {}, en: {} }
 const senza = []
 for (const [slug, v] of Object.entries(mosse)) {
@@ -96,4 +110,4 @@ for (const lang of ['it', 'en']) {
   loc.moves_fx = sezione[lang]
   fs.writeFileSync(file, JSON.stringify(loc, null, 2) + '\n')
 }
-console.log(`${Object.keys(sezione.it).length} frasi; senza testo: ${senza.join(', ') || 'nessuna'}`)
+console.log(`${conPrecisione} mosse con precisione; ${Object.keys(sezione.it).length} frasi; senza testo: ${senza.join(', ') || 'nessuna'}`)

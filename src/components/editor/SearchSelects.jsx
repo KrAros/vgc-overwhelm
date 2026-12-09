@@ -205,7 +205,7 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
     const fx = i18n.exists(`moves_fx.${m}`) ? t(`moves_fx.${m}`) : null
     const celle = [
       [t('editor.power'), d.power > 0 ? d.power : '—'],
-      ...(d.accuracy ? [[t('editor.accuracy'), d.accuracy > 100 ? '—' : `${d.accuracy}%`]] : []),
+      [t('editor.accuracy'), (d.accuracy ?? 100) > 100 ? '—' : `${d.accuracy ?? 100}%`], // assente = 100% (gen-effetti-mosse)
       [t('editor.priority'), d.priority ? `${d.priority > 0 ? '+' : ''}${d.priority}` : '0'],
     ]
     return (
@@ -217,7 +217,7 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
             <IconaCategoria categoria={d.category} />{t(`editor.cat_${d.category}`)}
           </span>
         </div>
-        <div className={`grid gap-2 text-center ${celle.length > 2 ? 'grid-cols-3' : 'grid-cols-2'}`}>
+        <div className="grid grid-cols-3 gap-2 text-center">
           {celle.map(([k, v]) => (
             <div key={k} className="min-w-0 rounded-lg bg-[#0f1729] px-1 py-2">
               <small className="block truncate text-[13px] text-gray-400">{k}</small>
