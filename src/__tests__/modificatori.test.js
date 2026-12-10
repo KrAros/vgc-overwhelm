@@ -10,7 +10,7 @@
  */
 
 import { describe, it, expect } from 'vitest'
-import { GRUPPI_MODIFICATORI, NOME_MODIFICATORE, attiviDelLato, gruppoAperto } from '../lib/modificatori.js'
+import { GRUPPI_MODIFICATORI, NOME_MODIFICATORE, attiviDelLato } from '../lib/modificatori.js'
 import en from '../locales/en.json' with { type: 'json' }
 import italiano from '../locales/it.json' with { type: 'json' }
 import useCalcStore from '../store/useCalcStore.js'
@@ -57,10 +57,6 @@ describe('gruppi per lato', () => {
       expect(buildField(campo, 't2')[k], k).toBe(true)
     }
   })
-
-  it('solo il gruppo dell\'alleato è chiuso di partenza', () => {
-    expect(GRUPPI_MODIFICATORI.filter(g => g.chiuso).map(g => g.id)).toEqual(['alleato'])
-  })
 })
 
 describe('attiviDelLato', () => {
@@ -76,23 +72,6 @@ describe('attiviDelLato', () => {
     }
     expect(attiviDelLato(v, 't1')).toEqual(['helpingHand', 'reflect'])
     expect(attiviDelLato(v, 't2')).toEqual(['battery'])
-  })
-})
-
-describe('gruppoAperto', () => {
-  const alleato = GRUPPI_MODIFICATORI.find(g => g.id === 'alleato')
-  const attacca = GRUPPI_MODIFICATORI.find(g => g.id === 'attacca')
-
-  it('il gruppo dell\'alleato è chiuso se nessuna delle sue è attiva', () => {
-    expect(gruppoAperto(alleato, ['helpingHand', 'reflect'])).toBe(false)
-  })
-
-  it('e si apre da solo se una delle sue è attiva', () => {
-    expect(gruppoAperto(alleato, ['flowerGift'])).toBe(true)
-  })
-
-  it('gli altri gruppi sono sempre aperti', () => {
-    expect(gruppoAperto(attacca, [])).toBe(true)
   })
 })
 

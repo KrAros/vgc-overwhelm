@@ -21,7 +21,7 @@ export const GRUPPI_MODIFICATORI = [
   { id: 'attacca',  mods: ['helpingHand', 'crit'] },
   { id: 'difende',  mods: ['reflect', 'lightScreen', 'auroraVeil', 'protect'] },
   { id: 'velocita', mods: ['tailwind'] },
-  { id: 'alleato',  mods: ['friendGuard', 'battery', 'powerSpot', 'steelySpirit', 'flowerGift'], chiuso: true },
+  { id: 'alleato',  mods: ['friendGuard', 'battery', 'powerSpot', 'steelySpirit', 'flowerGift'] },
 ]
 
 /** Da dove prende il nome ogni modificatore: la fonte unica dei nomi tradotti. */
@@ -43,9 +43,4 @@ export const NOME_MODIFICATORE = {
 /** Le chiavi attive su un lato, nell'ordine dei gruppi. */
 export function attiviDelLato(valori, lato) {
   return GRUPPI_MODIFICATORI.flatMap(g => g.mods).filter(k => valori[k]?.[lato])
-}
-
-/** Un gruppo chiuso di partenza si apre da solo se una delle sue è attiva. */
-export function gruppoAperto(gruppo, attivi) {
-  return !gruppo.chiuso || gruppo.mods.some(k => attivi.includes(k))
 }

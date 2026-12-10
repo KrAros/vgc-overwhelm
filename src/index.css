@@ -82,6 +82,15 @@
   }
 }
 
+/* Scelte unite in un gruppo (barra delle condizioni): un bordo solo, chip a filo.
+   Fuori dai layer, quindi vince su `chip`; l'anello di focus sta dentro perché
+   il gruppo taglia ciò che sporge. */
+.seg { display: flex; overflow: hidden; border: 1px solid var(--color-line); border-radius: 0.5rem; }
+.seg > * { justify-content: center; min-width: 1.75rem; padding-inline: 0.375rem; gap: 0.25rem; border: 0; border-radius: 0; }
+/* più specifica di `::focus-visible` più in basso, che altrimenti vince */
+.seg > :focus-visible { outline-offset: -2px; }
+.seg > * + * { border-left: 1px solid var(--color-line); }
+
 /* ── Base ───────────────────────────────────────────────────────────────────── */
 html {
   font-family: var(--font-sans);

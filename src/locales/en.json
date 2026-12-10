@@ -264,7 +264,7 @@
       "attacca": "Attacking",
       "difende": "Defending",
       "velocita": "Speed",
-      "alleato": "Ally abilities"
+      "alleato": "Ally"
     },
     "desc": {
       "helpingHand": "×1.5 power to this team's moves",

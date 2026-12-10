@@ -97,11 +97,11 @@ export default function TopBar() {
           è normale, mentre un bottone che non si vede è un bottone che non
           esiste. Misurato prima: «Sole» stava 323 px fuori a 640 e 129 a 834.
 
-          `flex-wrap` a ogni larghezza, come la `.bar` del mockup A-v2 (S4): i
-          gruppi stanno a sinistra, separati da 20 px, senza divisori. Le
-          sfumature restano come rete: se un giorno il contenuto crescesse
+          Una riga sola da 1110 px circa: le scelte di ogni gruppo sono unite
+          (`.seg`) e i gruppi si distribuiscono sulla larghezza. Sotto va a
+          capo con `flex-wrap`. Le sfumature restano come rete: se un giorno il contenuto crescesse
           ancora, tornerebbero ad accendersi da sole. */}
-      <div ref={striscia} className="flex flex-wrap gap-x-5 gap-y-2 items-center overflow-x-auto">
+      <div ref={striscia} className="flex flex-wrap justify-between gap-x-4 gap-y-2 items-center overflow-x-auto">
 
         {/* Opzioni. Anche Distortozona è una mossa: l'etichetta viene da
             `moves`, la fonte unica dei nomi (la copia in `ui.trick_room` era
@@ -125,7 +125,7 @@ export default function TopBar() {
         {/* Due chip da 28 px come il mockup (prima un segmento giallo da 24). */}
         <div className="flex flex-wrap items-center gap-1">
           <span className="mr-1 text-xs text-gray-400">{t("ui.enemies_on_field")}</span>
-          <div className="flex gap-1" role="group" aria-label={t("ui.enemies_on_field")}>
+          <div className="seg" role="group" aria-label={t("ui.enemies_on_field")}>
             {[true, false].map(due => (
               <Btn key={String(due)} label={due ? '2' : '1'} active={doubleTarget === due}
                 onClick={() => { if (doubleTarget !== due) toggleDoubleTarget() }} />
@@ -136,19 +136,23 @@ export default function TopBar() {
         {/* Campo */}
         <div className="flex flex-wrap items-center gap-1">
           <span className="mr-1 text-xs text-gray-400">{t("ui.field")}</span>
-          <Btn label={t("ui.none")} active={!terrain} onClick={() => setTerrain(null)} />
-          {FIELDS.map(f => (
-            <Btn key={f.key} label={t("ui." + f.key)} active={terrain === f.key} onClick={() => setTerrain(f.key)} />
-          ))}
+          <div className="seg" role="group" aria-label={t("ui.field")}>
+            <Btn label={t("ui.none")} active={!terrain} onClick={() => setTerrain(null)} />
+            {FIELDS.map(f => (
+              <Btn key={f.key} label={t("ui." + f.key)} active={terrain === f.key} onClick={() => setTerrain(f.key)} />
+            ))}
+          </div>
         </div>
 
         {/* Meteo */}
         <div className="flex flex-wrap items-center gap-1">
           <span className="mr-1 text-xs text-gray-400">{t("ui.weather")}</span>
-          <Btn label={t("ui.none")} active={!weather} onClick={() => setWeather(null)} />
-          {WEATHERS.map(w => (
-            <Btn key={w.key} label={t("ui." + w.key)} active={weather === w.key} onClick={() => setWeather(w.key)} />
-          ))}
+          <div className="seg" role="group" aria-label={t("ui.weather")}>
+            <Btn label={t("ui.none")} active={!weather} onClick={() => setWeather(null)} />
+            {WEATHERS.map(w => (
+              <Btn key={w.key} label={t("ui." + w.key)} active={weather === w.key} onClick={() => setWeather(w.key)} />
+            ))}
+          </div>
         </div>
 
       </div>

@@ -16,6 +16,12 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
 
+### Rifinitura dell'impaginazione
+- I sei Pokémon dell'editor riempiono la riga (tre per riga sul telefono)
+- Modificatori di squadra sempre aperti, un riquadro per squadra con i pulsanti in colonne
+- Condizioni di campo e meteo a gruppi uniti, su una riga sugli schermi larghi
+- Pokémon più grandi nella matrice, senza il quadrato dietro; il dettaglio a fianco si vede intero, senza tagli né barra di scorrimento propria
+
 ### Correzioni
 - Friend Guard, Battery, Power Spot, Steely Spirit, Flower Gift e Protect ora cambiano davvero i numeri
 - Cancellare un Pokémon o una squadra con il dettaglio aperto chiude il dettaglio, senza più la schermata di errore
@@ -27,7 +33,7 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 - Il dettaglio è una scheda sola: attaccante e difensore affiancati, mosse in due colonne, turno a righe, i 16 tiri con barra
 
 ### Modificatori, azioni e condizioni al posto giusto
-- I modificatori di squadra sono raggruppati per lato (Se attacca, Se difende, Velocità, Abilità dell'alleato), con titolo e sottotitolo; i blocchi dei due team partono chiusi e, da chiusi, elencano quelli attivi. La descrizione di ogni modificatore compare al passaggio o al focus
+- I modificatori di squadra sono raggruppati per lato (Se attacca, Se difende, Velocità, Alleato), con titolo e sottotitolo; ogni riquadro elenca in testa quelli attivi. La descrizione di ogni modificatore compare al passaggio o al focus
 - «Solo KO» sta nella legenda della matrice; «Libreria team» e «Condividi» nell'intestazione (su telefono sopra gli editor); «Importa», «Esporta» e «Cancella» nell'editor di ciascun team, con il nome del team. I due pannelli Importa possono ora stare aperti insieme
 - La pillola «Damage Calc» sta nel flusso dell'intestazione a ogni larghezza
 - Su telefono le condizioni (Distortozona, avversari, campo, meteo) sono una riga di riassunto che apre un foglio con i chip da 44 px; da 721 px restano i chip di prima. «Nemici in campo» diventa «Avversari in campo»

@@ -539,7 +539,7 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
   const rigaPS = (range, k) => <Riga key={k} etichetta={t('report.hp_left')} valore={intervallo(range)} />
 
   return (
-    <div className="grid gap-4">
+    <div className="grid grid-cols-1 gap-4">
       <Intestazione titolo={t('report.selected_matchup')} smogon={smogon} onClose={onClose} />
 
       {/* Attaccante → difensore, affiancati a ogni larghezza (mockup). */}
@@ -706,7 +706,7 @@ function SinglePanel({ entry, onClose }) {
 
   // Anche senza mosse il titolo e «Chiudi» restano: nel pannello laterale sono l'unica uscita col mouse.
   if (computedMoves.length === 0) return (
-    <div className="grid gap-4">
+    <div className="grid grid-cols-1 gap-4">
       <Intestazione titolo={t('report.selected_matchup')} onClose={onClose} />
       <div className="text-gray-400 text-xs">{t("ui.no_offensive_moves")}</div>
     </div>
@@ -789,7 +789,7 @@ export function CumulativePanel({ entries, onClose }) {
   const psOra = cumulative?.psIniziali ?? psMax
 
   return (
-    <div className="grid gap-4">
+    <div className="grid grid-cols-1 gap-4">
       <Intestazione titolo={t('report.selected_matchup')} onClose={onClose} />
 
       {/* Il difensore: i suoi punti salute stanno sulla SUA scheda (scelta di
