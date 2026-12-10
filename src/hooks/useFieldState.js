@@ -46,10 +46,18 @@ export default function useFieldState() {
   const lightScreen  = useCalcStore(s => s.lightScreen)
   const reflect      = useCalcStore(s => s.reflect)
   const crit         = useCalcStore(s => s.crit)
+  const friendGuard  = useCalcStore(s => s.friendGuard)
+  const battery      = useCalcStore(s => s.battery)
+  const powerSpot    = useCalcStore(s => s.powerSpot)
+  const steelySpirit = useCalcStore(s => s.steelySpirit)
+  const flowerGift   = useCalcStore(s => s.flowerGift)
+  const protect      = useCalcStore(s => s.protect)
 
   return useMemo(() => ({
     weather, terrain, doubleTarget, trickRoom,
     helpingHand, tailwind, auroraVeil, lightScreen, reflect, crit,
+    friendGuard, battery, powerSpot, steelySpirit, flowerGift, protect,
   }), [weather, terrain, doubleTarget, trickRoom,
-       helpingHand, tailwind, auroraVeil, lightScreen, reflect, crit])
+       helpingHand, tailwind, auroraVeil, lightScreen, reflect, crit,
+       friendGuard, battery, powerSpot, steelySpirit, flowerGift, protect])
 }

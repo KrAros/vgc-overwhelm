@@ -41,6 +41,12 @@ export function prossimaSelezione({ first, second }, voce) {
   return { first: voce, second: null }
 }
 
+/** Vero se uno slot scelto è stato svuotato: il dettaglio non ha più di chi parlare. */
+export function selezioneOrfana(selezione, team1, team2) {
+  const pieno = (squadra, i) => !!(squadra === 'team1' ? team1 : team2)[i]?.key
+  return !!selezione?.some(v => !pieno(v.atkTeam, v.atkIndex) || !pieno(v.defTeam, v.defIndex))
+}
+
 /** La selezione letta da `#c=…`, o null se l'indirizzo non indica una cella piena.
  *  `vistaPiena` (`v=1`) si legge qui, prima che `scriviIndirizzo` lo tolga. */
 export function selezioneDaIndirizzo(hash, team1, team2, matrice) {

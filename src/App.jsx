@@ -16,6 +16,7 @@ import RegSelect from './components/RegSelect'
 import DebugPanel from './components/DebugPanel'
 import { IS_DEBUG } from './lib/debugBus'
 import { modoDettaglio, chiedeVistaPiena, lasciaVistaPiena } from './lib/dettaglio'
+import { selezioneOrfana } from './lib/selezioneVoce'
 
 // Il dettaglio (e ReportPanel con lui) si scarica al primo clic su una cella.
 const PannelloDettaglio = lazy(() => import('./components/PannelloDettaglio.jsx'))
@@ -34,6 +35,8 @@ function App() {
   // Ogni chiusura del dettaglio (Close, Esc) deseleziona la cella in DamageTable.
   const [chiusure, setChiusure] = useState(0)
   const chiudiDettaglio = useCallback(() => { setReportSelection(null); setChiusure(n => n + 1) }, [])
+  // Uno slot scelto svuotato (Cancella): si chiude durante il render, prima che il dettaglio lo legga.
+  if (useCalcStore(s => selezioneOrfana(reportSelection, s.team1, s.team2))) chiudiDettaglio()
 
   // Il modo del dettaglio segue la larghezza della finestra (lib/dettaglio.js).
   const [modo, setModo] = useState(() => modoDettaglio(globalThis.window?.innerWidth))
