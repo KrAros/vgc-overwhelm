@@ -16,6 +16,10 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
 
+### Correzioni
+- Friend Guard, Battery, Power Spot, Steely Spirit, Flower Gift e Protect ora cambiano davvero i numeri
+- Cancellare un Pokémon o una squadra con il dettaglio aperto chiude il dettaglio, senza più la schermata di errore
+
 ### Nuovo aspetto
 - Fondo grafite e un solo accento ambra, testo da 14 px senza maiuscolo spaziato; intestazione con logo a pallino, niente bandiera nel selettore lingua
 - La legenda sta in riga sopra la matrice («Solo KO» in testa, «Come si usa» chiuso): la matrice è più larga e a 1280 px mostra i nomi delle mosse

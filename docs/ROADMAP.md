@@ -9,21 +9,17 @@ della stessa lista invecchiano in modo diverso, e nessun test le rilegge.
 Una sessione = un compito = un branch. Si apre con `/apri-sessione`, si chiude
 con `/chiudi-sessione`.
 
-Ultimo aggiornamento: 09/12/2026, alla chiusura di LL (file creato lo stesso giorno, struttura nuova,
-contenuto ricavato da `CLAUDE.md` «Dove siamo» e dal piano; **ultima sessione chiusa: LL, 09/12/2026**).
+Ultimo aggiornamento: 10/12/2026, alla chiusura di NN (**ultima sessione chiusa: NN, 10/12/2026**).
 
 ## Prossima sessione
-
-- **Bug 1 (trovato in S4, già pubblicato):** sei modificatori di squadra non cambiano i numeri (Amicoscudo, Batteria, Fonte d'energia, Spirito d'acciaio, Regalfiore, Protezione): `useFieldState.js` non li legge. Da correggere prima di tutto.
-- **Bug 2 (già pubblicato):** a 1280 px, due celle sommate e poi Cancella Team 1 → errore a schermo.
 
 **Rework matrice e dettaglio: fatto (S1, S2, S3).** Restano i minor in `docs/piano-risanamento.md`, sezione MM (parte S3), e le decisioni di Simone sotto. Non rigenerati `lighthouse:gen`, `og:gen` e `layout:gen` (vedi decisioni).
 
 **Pannello slot, restano:** sotto-riga di Ultimo Rispetto/Pietrataglio sotto la mossa; precisione ed effetto delle mosse (serve una fonte, `moves.json` non li ha); un test SSR dei popup con clic; identificare il nodo di `color-contrast` nel registro Lighthouse.
 
 **I quattro flussi rimasti di L** (piano, sezione L e «KK»): lampo di inglese
-all'avvio, font Inter, telefono, passo «cancella il set». Sigla nuova (NN?):
-KK e LL sono già state usate, e `.claude/mockup-KK/` esiste. Prima va contato quanti hanno già un test (provvisorio: uno
+all'avvio, font Inter, telefono, passo «cancella il set». Sigla nuova (OO?):
+KK, LL e NN sono già state usate, e `.claude/mockup-KK/` esiste. Prima va contato quanti hanno già un test (provvisorio: uno
 parziale, tre nessuno) e sommata a mano la lista (17 voci contro 18).
 
 **Prima, se Simone li ha pronti:** strumenti e moveset di M-C (Megapietre, semi
@@ -68,4 +64,5 @@ Simone dice di farla subito, prima il piano.
 ## Fatte
 La cronaca vera è `docs/piano-risanamento.md` (archivio, una sezione `### <sigla>`
 per sessione). Qui non si duplica: serve solo l'ultima, per orientarsi.
-- Ultima chiusa: **S1+S2+S3 del rework** (sigla MM), 10/12/2026 — matrice senza scorrimento, indirizzo `#c=`, dettaglio a tre modi, modificatori per lato, azioni al posto giusto, condizioni su telefono (piano, sezione MM).
+- Ultima chiusa: **NN**, 10/12/2026 — due bug dall'ispezione di S4 (piano, sezione NN).
+- Prima: **S1+S2+S3 del rework** (sigla MM), 10/12/2026 — matrice senza scorrimento, indirizzo `#c=`, dettaglio a tre modi, modificatori per lato, azioni al posto giusto, condizioni su telefono (piano, sezione MM).

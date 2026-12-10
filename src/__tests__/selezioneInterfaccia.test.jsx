@@ -16,7 +16,7 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { costruisciMatrice } from '../lib/matrice.js'
 import {
-  creaVoce, prossimaSelezione, selezioneDaIndirizzo, scriviIndirizzo,
+  creaVoce, prossimaSelezione, selezioneDaIndirizzo, scriviIndirizzo, selezioneOrfana,
 } from '../lib/selezioneVoce.js'
 
 const slot = (key, ability, moves) => ({
@@ -153,5 +153,22 @@ describe('indirizzo', () => {
     const w = finestra('#c=0.5.t1')
     scriviIndirizzo(VUOTA, w)
     expect(w.history.replace).toEqual(['/vgc-overwhelm/?share=abc'])
+  })
+})
+
+describe('selezioneOrfana', () => {
+  const due = [creaVoce(0, 0, 't1', TEAM_1, TEAM_2, MATRICE), creaVoce(1, 0, 't1', TEAM_1, TEAM_2, MATRICE)]
+  const vuoti = Array(6).fill({ key: null })
+
+  it('con le squadre piene (o senza selezione) non è orfana', () => {
+    expect(selezioneOrfana(due, TEAM_1, TEAM_2)).toBe(false)
+    expect(selezioneOrfana(null, vuoti, vuoti)).toBe(false)
+  })
+
+  it('basta uno slot scelto svuotato, attaccante o difensore', () => {
+    expect(selezioneOrfana(due, vuoti, TEAM_2)).toBe(true)
+    expect(selezioneOrfana(due, TEAM_1, vuoti)).toBe(true)
+    expect(selezioneOrfana(due, TEAM_1.with(1, { key: null }), TEAM_2)).toBe(true)
+    expect(selezioneOrfana(due, TEAM_1.with(5, { key: null }), TEAM_2)).toBe(false)
   })
 })
