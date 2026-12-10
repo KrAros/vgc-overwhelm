@@ -9,7 +9,8 @@ import useFieldState from '../hooks/useFieldState'
 import { IS_DEBUG } from '../lib/debugBus'
 import useCalcStore from '../store/useCalcStore'
 import { buildSmogonString } from '../utils/smogonString'
-import { calcEOT, findBestNHKO, findBestNHKOSitrus, contraccolpoDaMostrare } from '../lib/damage'
+import { calcEOT, findBestNHKO, findBestNHKOSitrus, contraccolpoDaMostrare, verdettoKO } from '../lib/damage'
+import { formatPokeName } from '../utils/nomiPokemon'
 import { MAX_HITS } from '../lib/rules'
 import { colorePS } from '../lib/psSlot'
 import { spriteUrl, fallbackSpriteUrl, itemIconUrl } from '../utils/sprite'
@@ -326,7 +327,7 @@ function CopyCalcButton({ smogon }) {
 // meteo lo legge dallo store, e in SSR Zustand serve lo stato INIZIALE, non
 // quello impostato dal test. Qui il campo arriva come proprieta', e la catena
 // del fine turno si vede davvero disegnata.
-export function MoveCard({ atk, def, move, result, field = {}, computedMoves, activeMoveKey, onMoveSelect, onClose }) {
+export function MoveCard({ atk, def, move, result, field = {}, computedMoves, activeMoveKey, onMoveSelect }) {
   const { t } = useTranslation()
 
   // ── Pannello di debug: la cella cliccata, non l'ultima calcolata ──────────
@@ -515,28 +516,24 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
     <div>
       {/* ═══ CARD 1: MATCHUP ═══ */}
       <div className="bg-gray-900 rounded-xl border border-gray-700/40 overflow-hidden mb-3">
-        {/* Label + Copy + Close — prima riga della card, ha accesso a smogon e onClose */}
+        {/* Label + Copy — prima riga della card. «Chiudi» sta nell'ospite (PannelloDettaglio). */}
         <div className="flex items-center justify-between px-4 pt-2.5 pb-2 border-b border-gray-700/20">
           <span className="text-xs tracking-[0.2em] text-gray-400 uppercase font-bold">{t("report.selected_matchup")}</span>
           <div className="flex items-center gap-1.5">
             <CopyCalcButton smogon={smogon} />
-            <button onClick={onClose} aria-label={t("report.close_aria")}
-              className="text-gray-400 hover:text-white text-xs px-2.5 py-1 rounded border border-gray-700/50 hover:border-gray-500 transition-colors">
-              {t("ui.close")}
-            </button>
           </div>
         </div>
 
         {/* Header: [atk] ⚡→ [def] | [move info] | [buttons] — stacked su mobile */}
-        <div className="flex flex-col lg:flex-row lg:items-center px-4 lg:px-5 py-4 gap-4 lg:gap-0">
+        <div className="flex flex-col @min-[1024px]:flex-row @min-[1024px]:items-center px-4 @min-[1024px]:px-5 py-4 gap-4 @min-[1024px]:gap-0">
 
           {/* Attaccante */}
-          <div className="flex items-center justify-center lg:justify-start gap-3 shrink-0">
-            <div className="w-18 h-18 lg:w-26 lg:h-26 bg-gray-800/60 rounded-full flex items-center justify-center border-2 shrink-0 overflow-hidden" style={{borderColor: TYPE_HEX[TYPE_NAMES[atkTypes2[0]]] || '#4b5563'}}>
+          <div className="flex items-center justify-center @min-[1024px]:justify-start gap-3 shrink-0">
+            <div className="w-18 h-18 @min-[1024px]:w-26 @min-[1024px]:h-26 bg-gray-800/60 rounded-full flex items-center justify-center border-2 shrink-0 overflow-hidden" style={{borderColor: TYPE_HEX[TYPE_NAMES[atkTypes2[0]]] || '#4b5563'}}>
               <img
                 src={spriteUrl(atk.key)}
                 alt={atk.key}
-                className="w-16 h-16 lg:w-24 lg:h-24 object-contain"
+                className="w-16 h-16 @min-[1024px]:w-24 @min-[1024px]:h-24 object-contain"
                 onError={e => { const fb = fallbackSpriteUrl(atk.key); if (fb && e.target.src !== fb) e.target.src = fb; else e.target.style.display='none' }}
               />
             </div>
@@ -553,23 +550,23 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
           {/* Freccia. Su telefono i due Pokémon sono IMPILATI, uno sopra
               l'altro, quindi una freccia orizzontale indica una direzione che
               sullo schermo non esiste: l'avversario sta sotto, non a destra.
-              `rotate-90` la fa puntare in basso, `lg:rotate-0` la rimette
+              `rotate-90` la fa puntare in basso, `@min-[1024px]:rotate-0` la rimette
               orizzontale quando i due tornano affiancati.
 
               `h-10` sul contenitore serve perché una rotazione non cambia il
               riquadro di layout: senza, la freccia verticale sborderebbe dal
               proprio spazio alto 9 px e finirebbe sopra i nomi. */}
-          <div className="flex items-center justify-center px-2 lg:px-6 shrink-0 h-10 lg:h-auto">
-            <FrecciaAttacco className="w-10 lg:w-16 rotate-90 lg:rotate-0" />
+          <div className="flex items-center justify-center px-2 @min-[1024px]:px-6 shrink-0 h-10 @min-[1024px]:h-auto">
+            <FrecciaAttacco className="w-10 @min-[1024px]:w-16 rotate-90 @min-[1024px]:rotate-0" />
           </div>
 
           {/* Difensore */}
-          <div className="flex items-center justify-center lg:justify-start gap-3 shrink-0">
-            <div className="w-18 h-18 lg:w-26 lg:h-26 bg-gray-800/60 rounded-full flex items-center justify-center border-2 shrink-0 overflow-hidden" style={{borderColor: TYPE_HEX[TYPE_NAMES[defTypes2[0]]] || '#4b5563'}}>
+          <div className="flex items-center justify-center @min-[1024px]:justify-start gap-3 shrink-0">
+            <div className="w-18 h-18 @min-[1024px]:w-26 @min-[1024px]:h-26 bg-gray-800/60 rounded-full flex items-center justify-center border-2 shrink-0 overflow-hidden" style={{borderColor: TYPE_HEX[TYPE_NAMES[defTypes2[0]]] || '#4b5563'}}>
               <img
                 src={spriteUrl(def.key)}
                 alt={def.key}
-                className="w-16 h-16 lg:w-24 lg:h-24 object-contain"
+                className="w-16 h-16 @min-[1024px]:w-24 @min-[1024px]:h-24 object-contain"
                 onError={e => { const fb = fallbackSpriteUrl(def.key); if (fb && e.target.src !== fb) e.target.src = fb; else e.target.style.display='none' }}
               />
             </div>
@@ -584,16 +581,16 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
           </div>
 
           {/* Separatore verticale */}
-          <div className="hidden lg:block w-px bg-gray-700/40 mx-6 self-stretch" />
+          <div className="hidden @min-[1024px]:block w-px bg-gray-700/40 mx-6 self-stretch" />
 
           {/* Mossa selezionata e riquadro KO, AFFIANCATI su telefono.
 
-              `lg:contents` è la chiave: sotto i 1024 px questo contenitore
+              `@min-[1024px]:contents` è la chiave: sotto i 1024 px questo contenitore
               mette i due elementi in riga; sopra, `display: contents` lo fa
               sparire dall'albero di layout e i due tornano figli diretti
               dell'intestazione, esattamente com'erano. Il desktop non cambia
               di un pixel e non c'è una seconda copia del markup. */}
-          <div className="flex items-center gap-3 lg:contents">
+          <div className="flex items-center gap-3 @min-[1024px]:contents">
 
           {/* Mossa selezionata */}
           <div className="flex-1 min-w-0">
@@ -607,19 +604,19 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
                 <span className="text-xs text-purple-400 font-bold uppercase tracking-widest border border-purple-700/40 rounded px-1.5 py-0.5">🌀 Spread</span>
               )}
             </div>
-            <div className="text-2xl lg:text-3xl font-bold text-white leading-tight tracking-tight mt-1">{result.minPct} – {result.maxPct}%</div>
+            <div className="text-2xl @min-[1024px]:text-3xl font-bold text-white leading-tight tracking-tight mt-1">{result.minPct} – {result.maxPct}%</div>
             <div className="text-xs text-gray-400 mt-1">{result.minDmg} – {result.maxDmg} HP</div>
           </div>
 
           {/* Colonna destra: badge KO — dimensioni uniformi, centrato */}
-          <div className="shrink-0 flex flex-col items-end justify-center lg:self-center">
+          <div className="shrink-0 flex flex-col items-end justify-center @min-[1024px]:self-center">
             {isOHKO ? (
-              <div className="border-2 border-red-500/70 rounded-xl px-3 lg:px-5 py-3 lg:py-4 text-center bg-red-950/30 w-28 lg:w-36">
+              <div className="border-2 border-red-500/70 rounded-xl px-3 @min-[1024px]:px-5 py-3 @min-[1024px]:py-4 text-center bg-red-950/30 w-28 @min-[1024px]:w-36">
                 <div className="text-3xl font-black text-red-400 leading-tight">100%</div>
                 <div className="text-xs font-bold text-red-400 uppercase tracking-widest mt-1">{t('eot.hko_garantito', { n: 1 })}</div>
               </div>
             ) : hasOHKOChance ? (
-              <div className="border-2 border-orange-500/60 rounded-xl px-3 lg:px-5 py-3 lg:py-4 text-center bg-orange-950/20 w-28 lg:w-36">
+              <div className="border-2 border-orange-500/60 rounded-xl px-3 @min-[1024px]:px-5 py-3 @min-[1024px]:py-4 text-center bg-orange-950/20 w-28 @min-[1024px]:w-36">
                 <div className="text-3xl font-black text-orange-400 leading-tight">{ohkoPct}%</div>
                 {/* Era «1HKO Chance» scritto a mano nel JSX: in inglese anche
                     per chi legge in italiano. Adesso è una stringa tradotta,
@@ -627,7 +624,7 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
                 <div className="text-xs font-bold text-orange-400 uppercase tracking-widest mt-1">{t('eot.hko_possibile', { n: 1 })}</div>
               </div>
             ) : endOfTurnInfo ? (
-              <div className="border-2 border-yellow-600/40 rounded-xl px-3 lg:px-5 py-3 lg:py-4 text-center bg-yellow-950/10 w-28 lg:w-36">
+              <div className="border-2 border-yellow-600/40 rounded-xl px-3 @min-[1024px]:px-5 py-3 @min-[1024px]:py-4 text-center bg-yellow-950/10 w-28 @min-[1024px]:w-36">
                 <div className="text-2xl font-black text-yellow-300 leading-tight">
                   {endOfTurnInfo.pct ? `${endOfTurnInfo.pct}%` : '100%'}
                 </div>
@@ -651,7 +648,7 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
                 </div>
               </div>
             ) : (
-              <div className="border-2 border-gray-600/30 rounded-xl px-3 lg:px-5 py-3 lg:py-4 text-center bg-gray-800/30 w-28 lg:w-36">
+              <div className="border-2 border-gray-600/30 rounded-xl px-3 @min-[1024px]:px-5 py-3 @min-[1024px]:py-4 text-center bg-gray-800/30 w-28 @min-[1024px]:w-36">
                 <div className="text-2xl font-black text-gray-400 leading-tight">—</div>
                 <div className="text-xs font-bold text-gray-400 uppercase tracking-widest mt-1">{t('report.no_ko_in_n', { turni: MAX_HITS })}</div>
               </div>
@@ -673,7 +670,7 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
 
         {/* 4 bottoni mossa */}
         {computedMoves && (
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 px-4 py-3 border-t border-gray-700/20">
+          <div className="grid grid-cols-2 @min-[1024px]:grid-cols-4 gap-2 px-4 py-3 border-t border-gray-700/20">
             {computedMoves.map(({ move: mv, result: res }) => {
               const isActive = mv === activeMoveKey
               const mData = movesData[mv]
@@ -726,7 +723,7 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
       </div>
 
       {/* ═══ CARD 2 + 3: BREAKDOWN | ROLLS ═══ */}
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-3">
+      <div className="grid grid-cols-1 @min-[1024px]:grid-cols-[1fr_1fr] gap-3">
 
         {/* CARD 2: Breakdown Turno — logica differenziata per KO/EOT/no-EOT */}
         {(() => {
@@ -767,8 +764,9 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
             return (
               <div id="damage-breakdown-card" className="bg-gray-900 rounded-xl border border-gray-700/40 px-5 py-4 flex flex-col">
                 <div className="text-xs tracking-[0.15em] text-gray-400 uppercase font-semibold mb-4">{t("report.turn_breakdown")}</div>
+                {/* Le due colonne laterali possono stringersi: nel pannello da 324 px (721) la riga sbordava di 5 px. */}
                 <div className="flex-1 flex items-center justify-center gap-3">
-                  <div className="flex flex-col items-center shrink-0 w-20">
+                  <div className="flex flex-col items-center min-w-0 w-20">
                     <span className="text-3xl mb-2">❤️</span>
                     <PsDiPartenza psIniziali={psIniziali} defHP={defHP} nome={def.key.split('-')[0]} />
                   </div>
@@ -779,7 +777,7 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
                     <div className="text-xs font-bold text-red-300 mt-1 whitespace-nowrap">−{result.minDmg}–{result.maxDmg}</div>
                   </div>
                   <span className="text-gray-400 mb-4">→</span>
-                  <div className="flex flex-col items-center shrink-0 w-20 text-center">
+                  <div className="flex flex-col items-center min-w-0 w-20 text-center">
                     <span className="text-3xl mb-2">💀</span>
                     <div className="text-xs text-gray-400 uppercase tracking-wide">KO</div>
                     <div className="text-xs font-bold text-red-400 mt-1">0 HP</div>
@@ -811,9 +809,9 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
                   come scorrimento voluto. Qui lo scorrimento c'era, la
                   volontà no.
 
-                  Da `lg` in su nulla cambia: i passi stanno in riga e il
+                  Da 1024 px di contenitore (`@min-[1024px]`) in su nulla cambia: i passi stanno in riga e il
                   contenitore torna a scorrere se serve. */}
-              <div className="flex flex-wrap lg:flex-nowrap items-center justify-center gap-1.5 lg:overflow-x-auto pb-1" style={{scrollbarWidth:'none'}}>
+              <div className="flex flex-wrap @min-[1024px]:flex-nowrap items-center justify-center gap-1.5 @min-[1024px]:overflow-x-auto pb-1" style={{scrollbarWidth:'none'}}>
 
                 {/* Start */}
                 <div className="flex flex-col items-center shrink-0 w-20">
@@ -950,9 +948,8 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
 
 // ── SinglePanel ───────────────────────────────────────────────────────────────
 
-function SinglePanel({ entry, onClose }) {
-  const { t } = useTranslation()
-  const { atk, def, dir } = entry
+// Le mosse che fanno danno, col campo attuale, e la migliore. La usano SinglePanel e la fascia.
+function useMosseCalcolate({ atk, def, dir }) {
   const campo = useFieldState()
 
   // Un solo campo, costruito una volta e usato sia dal calcolo che da MoveCard.
@@ -968,8 +965,16 @@ function SinglePanel({ entry, onClose }) {
       .filter(({ result }) => result && !result.immune && result.maxPct > 0)
   }, [atk, def, field])
 
-  const [selectedMove, setSelectedMove] = useState(null)
   const defaultMove = computedMoves.length > 0 ? computedMoves.reduce((a, b) => b.result.maxPct > a.result.maxPct ? b : a) : null
+  return { field, computedMoves, defaultMove }
+}
+
+function SinglePanel({ entry }) {
+  const { t } = useTranslation()
+  const { atk, def } = entry
+  const { field, computedMoves, defaultMove } = useMosseCalcolate(entry)
+
+  const [selectedMove, setSelectedMove] = useState(null)
   const activeMoveKey = selectedMove || defaultMove?.move
   const active = computedMoves.find(m => m.move === activeMoveKey) || defaultMove
 
@@ -985,7 +990,6 @@ function SinglePanel({ entry, onClose }) {
       computedMoves={computedMoves}
       activeMoveKey={activeMoveKey}
       onMoveSelect={setSelectedMove}
-      onClose={onClose}
     />
   ) : null
 }
@@ -1068,20 +1072,20 @@ export function CumulativePanel({ entries }) {
             primo unisce due pari, la seconda indica un bersaglio.
 
             Sopra i 1024 px non cambia niente. */}
-        <div className="flex flex-col items-center lg:items-center lg:flex-row px-5 py-4 gap-4 border-b border-gray-700/20">
+        <div className="flex flex-col items-center @min-[1024px]:items-center @min-[1024px]:flex-row px-5 py-4 gap-4 border-b border-gray-700/20">
 
           {/* Attaccanti */}
-          <div className="flex flex-col items-center gap-4 lg:flex-row lg:flex-wrap">
+          <div className="flex flex-col items-center gap-4 @min-[1024px]:flex-row @min-[1024px]:flex-wrap">
             {[entry1, entry2].map((entry, idx) => {
               const atkTypes = pokemonData[entry.atk.key]?.type || []
               const borderColor = TYPE_HEX[TYPE_NAMES[atkTypes[0]]] || '#4b5563'
               const accentCls = idx === 0 ? 'text-teal-300' : 'text-violet-300'
               return (
-                <div key={idx} className="flex flex-wrap lg:flex-nowrap items-center justify-center lg:justify-start gap-3 shrink-0">
-                  <div className="w-18 h-18 lg:w-20 lg:h-20 bg-gray-800/60 rounded-full flex items-center justify-center border-2 shrink-0 overflow-hidden"
+                <div key={idx} className="flex flex-wrap @min-[1024px]:flex-nowrap items-center justify-center @min-[1024px]:justify-start gap-3 shrink-0">
+                  <div className="w-18 h-18 @min-[1024px]:w-20 @min-[1024px]:h-20 bg-gray-800/60 rounded-full flex items-center justify-center border-2 shrink-0 overflow-hidden"
                     style={{ borderColor }}>
                     <img src={spriteUrl(entry.atk.key)} alt={entry.atk.key}
-                      className="w-16 h-16 lg:w-18 lg:h-18 object-contain"
+                      className="w-16 h-16 @min-[1024px]:w-18 @min-[1024px]:h-18 object-contain"
                       onError={e => { const fb = fallbackSpriteUrl(entry.atk.key); if (fb && e.target.src !== fb) e.target.src = fb; else e.target.style.display='none' }} />
                   </div>
                   <div>
@@ -1099,10 +1103,10 @@ export function CumulativePanel({ entries }) {
                       attaccante: su telefono finiva a destra del nome, dove
                       non univa niente. `w-full` dentro un contenitore
                       `flex-wrap` lo manda su una riga propria, centrata fra i
-                      due attaccanti; `lg:w-auto` lo rimette in linea sopra i
+                      due attaccanti; `@min-[1024px]:w-auto` lo rimette in linea sopra i
                       1024 px. */}
                   {idx === 0 && (
-                    <div className="w-full lg:w-auto flex items-center justify-center px-3 shrink-0 text-gray-400 text-3xl lg:text-xl font-light leading-none">+</div>
+                    <div className="w-full @min-[1024px]:w-auto flex items-center justify-center px-3 shrink-0 text-gray-400 text-3xl @min-[1024px]:text-xl font-light leading-none">+</div>
                   )}
                 </div>
               )
@@ -1111,13 +1115,13 @@ export function CumulativePanel({ entries }) {
           </div>
 
           {/* Separatore */}
-          <div className="hidden lg:block w-px bg-gray-700/30 mx-4 self-stretch" />
+          <div className="hidden @min-[1024px]:block w-px bg-gray-700/30 mx-4 self-stretch" />
 
           {/* Freccia verso il difensore. In questa vista non esisteva: c'era
               solo il separatore verticale qui sopra, che su telefono è
               nascosto. Senza, i tre Pokémon incolonnati non dicevano più chi
               attacca chi. */}
-          <div className="lg:hidden flex items-center justify-center h-10 shrink-0">
+          <div className="@min-[1024px]:hidden flex items-center justify-center h-10 shrink-0">
             <FrecciaAttacco className="w-10 rotate-90" />
           </div>
 
@@ -1132,11 +1136,11 @@ export function CumulativePanel({ entries }) {
             const psOra = cumulative?.psIniziali ?? psMax
             const borderColor = TYPE_HEX[TYPE_NAMES[defTypes[0]]] || '#4b5563'
             return (
-              <div className="flex items-center justify-center lg:justify-start gap-3 shrink-0">
-                <div className="w-18 h-18 lg:w-20 lg:h-20 bg-gray-800/60 rounded-full flex items-center justify-center border-2 shrink-0 overflow-hidden"
+              <div className="flex items-center justify-center @min-[1024px]:justify-start gap-3 shrink-0">
+                <div className="w-18 h-18 @min-[1024px]:w-20 @min-[1024px]:h-20 bg-gray-800/60 rounded-full flex items-center justify-center border-2 shrink-0 overflow-hidden"
                   style={{ borderColor }}>
                   <img src={spriteUrl(def.key)} alt={def.key}
-                    className="w-16 h-16 lg:w-18 lg:h-18 object-contain"
+                    className="w-16 h-16 @min-[1024px]:w-18 @min-[1024px]:h-18 object-contain"
                     onError={e => { const fb = fallbackSpriteUrl(def.key); if (fb && e.target.src !== fb) e.target.src = fb; else e.target.style.display='none' }} />
                 </div>
                 <div>
@@ -1172,11 +1176,11 @@ export function CumulativePanel({ entries }) {
           })()}
 
           {/* Separatore */}
-          <div className="hidden lg:block w-px bg-gray-700/30 mx-4 self-stretch" />
+          <div className="hidden @min-[1024px]:block w-px bg-gray-700/30 mx-4 self-stretch" />
 
           {/* Badge danno cumulativo */}
           {cumulative && (
-            <div className="shrink-0 w-full text-center lg:w-auto lg:text-right lg:ml-auto">
+            <div className="shrink-0 w-full text-center @min-[1024px]:w-auto @min-[1024px]:text-right @min-[1024px]:ml-auto">
               <div className="text-xs text-gray-400 uppercase tracking-[0.15em] font-semibold mb-1">{t("report.combined_damage")}</div>
               <div className="text-3xl font-bold text-white tracking-tight">{cumulative.minPct} – {cumulative.maxPct}%</div>
               {/* Il denominatore è il massimo: la percentuale sopra è su
@@ -1198,7 +1202,7 @@ export function CumulativePanel({ entries }) {
         </div>
 
         {/* Bottoni mossa per ogni attaccante */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-gray-700/30 border-b border-gray-700/20">
+        <div className="grid grid-cols-1 @min-[640px]:grid-cols-2 divide-y @min-[640px]:divide-y-0 @min-[640px]:divide-x divide-gray-700/30 border-b border-gray-700/20">
           {[entry1, entry2].map((entry, idx) => {
             const moves = idx === 0 ? moves1 : moves2
             const sel = idx === 0 ? sel1 : sel2
@@ -1330,17 +1334,24 @@ export function CumulativePanel({ entries }) {
 
 // ── ReportPanel root ──────────────────────────────────────────────────────────
 
-export default function ReportPanel({ selection, onClose }) {
-  const { t } = useTranslation()
-  const isDouble = Array.isArray(selection) && selection.length === 2
+// Le voci con gli slot attuali dello store: quelle della selezione sono la fotografia del clic.
+function useVociVive(selection) {
   const team1 = useCalcStore(s => s.team1)
   const team2 = useCalcStore(s => s.team2)
-  if (!selection || selection.length === 0) return null
   const getSlot = (teamKey, index) => (teamKey === 'team1' ? team1 : team2)[index]
-  const liveEntry = (entry) => ({ ...entry, atk: getSlot(entry.atkTeam, entry.atkIndex) || entry.atk, def: getSlot(entry.defTeam, entry.defIndex) || entry.def })
-  const entry1 = liveEntry(selection[0])
-  const entry2 = isDouble ? liveEntry(selection[1]) : null
-  const liveSelection = isDouble ? [entry1, entry2] : [entry1]
+  return (selection || []).map(entry => ({ ...entry, atk: getSlot(entry.atkTeam, entry.atkIndex) || entry.atk, def: getSlot(entry.defTeam, entry.defIndex) || entry.def }))
+}
+
+// I breakpoint di questo file (`@min-[1024px]:`, `@min-[640px]:`) guardano il
+// contenitore (`@container` nell'ospite, PannelloDettaglio), non la finestra:
+// il dettaglio vive in una colonna o in un pannello stretti anche su schermi larghi.
+export default function ReportPanel({ selection }) {
+  const { t } = useTranslation()
+  const isDouble = Array.isArray(selection) && selection.length === 2
+  const vive = useVociVive(selection)
+  if (!selection || selection.length === 0) return null
+  const entry1 = vive[0]
+  const liveSelection = isDouble ? vive.slice(0, 2) : [entry1]
 
   return (
     <section aria-label={t("report.damage_report_aria")} className="mb-4">
@@ -1348,8 +1359,49 @@ export default function ReportPanel({ selection, onClose }) {
 
       {isDouble
         ? <CumulativePanel entries={liveSelection} />
-        : <SinglePanel entry={entry1} onClose={onClose} />
+        : <SinglePanel entry={entry1} />
       }
     </section>
+  )
+}
+
+
+// ── FasciaDettaglio ───────────────────────────────────────────────────────────
+
+/** Su telefono: il riassunto fisso in basso; toccarlo apre il dettaglio a schermo intero. */
+export function FasciaDettaglio({ selection, onApri, rif }) {
+  const { t } = useTranslation()
+  const [voce, seconda] = useVociVive(selection)
+  const { defaultMove } = useMosseCalcolate(voce)
+  const ko = defaultMove && verdettoKO(defaultMove.result)
+  return (
+    <button ref={rif} type="button" onClick={onApri} aria-haspopup="dialog"
+      className="fixed inset-x-0 bottom-0 z-30 grid w-full min-h-11 gap-1 rounded-t-2xl border-t border-gray-600 bg-gray-900 px-4 pt-2.5 pb-3.5 text-left">
+      <span aria-hidden="true" className="mx-auto mb-1 h-1 w-8 rounded bg-gray-600" />
+      {seconda ? (
+        <span className="flex items-baseline justify-between gap-2 text-sm text-gray-100">
+          <span className="truncate">① + ② → {formatPokeName(voce.def.key)}</span>
+          <span className="shrink-0 text-xs text-gray-400">{t('ui.detail_cumulative')}</span>
+        </span>
+      ) : (
+        <>
+          <span className="flex items-baseline justify-between gap-2 text-sm text-gray-100">
+            <span className="truncate">{`${formatPokeName(voce.atk.key)} → ${formatPokeName(voce.def.key)}`}</span>
+            {defaultMove && <span className="truncate text-xs text-gray-400 capitalize">{t(`moves.${defaultMove.move}`, { defaultValue: defaultMove.move.replace(/-/g, ' ') })}</span>}
+          </span>
+          {defaultMove ? (
+            <span className="flex items-baseline justify-between gap-2">
+              <span className="text-xl font-semibold text-white">{`${defaultMove.result.minPct} – ${defaultMove.result.maxPct}%`}</span>
+              {ko.stato !== 'no' && (
+                <span className={`text-xs ${ko.stato === 'certo' ? 'text-red-400' : 'text-amber-400'}`}>
+                  {ko.stato === 'certo' ? t('ui.ko_certo') : t('ui.ko_possibile', { pct: Math.round(ko.probabilita * 1000) / 10 })}
+                </span>
+              )}
+            </span>
+          ) : <span className="text-xs text-gray-400">{t('ui.no_offensive_moves')}</span>}
+        </>
+      )}
+      <span className="text-xs text-gray-400">{t('ui.detail_tap')}</span>
+    </button>
   )
 }

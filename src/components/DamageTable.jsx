@@ -351,7 +351,7 @@ function dirSelezionata(voce, ri, ci) {
 
 // ── DamageTable ───────────────────────────────────────────────────────────────
 
-export default function DamageTable({ onCellSelect }) {
+export default function DamageTable({ onCellSelect, chiusure = 0 }) {
   // Il riferimento al contenitore che scorre, e i due bordi che ne derivano.
   const contenitore = useRef(null)
   const bordi = useBordiScorrimento(contenitore)
@@ -400,6 +400,14 @@ export default function DamageTable({ onCellSelect }) {
     selezioneDaIndirizzo(globalThis.window?.location?.hash, team1, team2, matrice)
       ?? { first: null, second: null })
 
+  // Il dettaglio chiuso da fuori (Close, Esc, velo) deseleziona: App conta le chiusure.
+  // Stato aggiustato durante il render, non in un effetto (regola di React).
+  const [chiusureViste, setChiusureViste] = useState(chiusure)
+  if (chiusure !== chiusureViste) {
+    setChiusureViste(chiusure)
+    setSelectionState({ first: null, second: null })
+  }
+
   const setWeatherDirect = useCalcStore(s => s.setWeatherDirect)
 
   const handleSelect = useCallback((ri, ci, dir) => {
@@ -422,13 +430,13 @@ export default function DamageTable({ onCellSelect }) {
   useEffect(() => { scriviIndirizzo(selectionState, window) }, [selectionState])
 
   // Al montaggio, se la selezione è nata da `#c=…`, la si passa ad App per il
-  // dettaglio. Senza `#c=` non si chiama: App scorrerebbe alla tabella.
+  // dettaglio, con `v=1` (vista piena) letto prima che l'effetto qui sopra lo togliesse.
   const avvisato = useRef(false)
   useEffect(() => {
     if (avvisato.current) return
     avvisato.current = true
-    const { first, second } = selectionState
-    if (first) onCellSelect?.(second ? [first, second] : [first])
+    const { first, second, vistaPiena } = selectionState
+    if (first) onCellSelect?.(second ? [first, second] : [first], vistaPiena)
   }, [selectionState, onCellSelect])
 
   const sel      = selectionState.first

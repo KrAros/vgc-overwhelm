@@ -14,7 +14,7 @@ contenuto ricavato da `CLAUDE.md` «Dove siamo» e dal piano; **ultima sessione 
 
 ## Prossima sessione
 
-**Rework matrice e dettaglio, S2 (dettaglio) e S3 (modificatori, azioni, condizioni su telefono):** piano in `docs/superpowers/plans/2026-12-09-rework-matrice-dettaglio.md`, mockup locale `mockup/A-v2.html`. S1 è fatta (sigla MM); S2 deve leggere `v=1` dall'indirizzo prima che `scriviIndirizzo` lo cancelli.
+**Rework matrice e dettaglio, resta S3 (modificatori, azioni, condizioni su telefono):** piano in `docs/superpowers/plans/2026-12-09-rework-matrice-dettaglio.md`, mockup locale `mockup/A-v2.html`. S1 e S2 sono fatte (sigla MM; S2 in `fix/rework-dettaglio-s2`); S2 deve leggere `v=1` dall'indirizzo prima che `scriviIndirizzo` lo cancelli.
 
 **Pannello slot, restano:** sotto-riga di Ultimo Rispetto/Pietrataglio sotto la mossa; precisione ed effetto delle mosse (serve una fonte, `moves.json` non li ha); un test SSR dei popup con clic; identificare il nodo di `color-contrast` nel registro Lighthouse.
 
@@ -32,6 +32,7 @@ Non sono lavoro per Claude: sono scelte che sbloccano lavoro. Una decisione si
 scrive come domanda (cosa cambia se scegli in un modo o nell'altro).
 - **Icone Nintendo**: unico elemento che può fermare il lancio; da risolvere prima di registrare `sixthember.gg` (`SCORCIO = false` in `gen-og-image.mjs` produce l'anteprima senza). Dettaglio: CLAUDE.md «Dove siamo».
 - **Metrica gzip** da fissare per il criterio di E (Vite o `gzip -c`: differiscono di ~5 kB).
+- **Rework S2**: nel pannello laterale 721–1180 px la seconda cella del cumulativo (verso t2) può stare sotto il pannello (98–174 px coperti): da tastiera si raggiunge, col mouse no. Va bene o serve un'altra soluzione (es. pannello più stretto, o chiudibile senza perdere la prima cella)? «Lanciafiamme» si spezza a metà parola nelle card mosse (già in `modern` a 360 px, ora visibile anche nel laterale): lo correggo in S3?
 - **GitHub**: descrizione, homepage e topics del repository.
 - **Rework S1**: accettare 21 come nuova base di «testo tagliato» a 360 px (nomi troncati apposta) o far ignorare al banco i troncamenti con `title`? Le righe a 360 px restano alte 82–114 px (mockup 61): va bene, o serve un mockup più compatto? Tipo, bordo e HKO nella cella non c'erano mai: li vuoi?
 
@@ -63,4 +64,4 @@ Simone dice di farla subito, prima il piano.
 ## Fatte
 La cronaca vera è `docs/piano-risanamento.md` (archivio, una sezione `### <sigla>`
 per sessione). Qui non si duplica: serve solo l'ultima, per orientarsi.
-- Ultima chiusa: **S1 del rework** (sigla MM), 09/12/2026 — matrice senza scorrimento e selezione nell'indirizzo (piano, sezione MM).
+- Ultima chiusa: **S1+S2 del rework** (sigla MM), 10/12/2026 — matrice senza scorrimento, selezione nell'indirizzo, dettaglio a tre modi (piano, sezione MM).

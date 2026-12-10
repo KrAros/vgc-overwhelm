@@ -16,6 +16,12 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
 
+### Il dettaglio non sposta più la matrice
+- Da 1181 px il dettaglio sta in una colonna fissa a destra, con un testo guida quando non c'è una cella scelta; la matrice non scende più quando si sceglie una cella
+- Fra 721 e 1180 px è un pannello laterale (largo al massimo 440 px) che si apre dal lato opposto alla cella; la matrice resta cliccabile, quindi si può ancora sommare il danno di due celle. Esc e «Chiudi» lo chiudono e deselezionano la cella
+- Su telefono (fino a 720 px) una fascia in basso riassume il risultato; toccandola si apre il dettaglio a tutto schermo con «‹ Matrice», e Indietro lo chiude senza uscire dal sito. Il link con `&v=1` riapre lo stesso dettaglio a tutto schermo
+- Il contenitore principale arriva a 1680 px
+
 ### Matrice senza scorrimento e selezione nell'indirizzo
 - Su telefono (360 px) la matrice mostra tutte e sei le colonne senza scorrere di lato; sotto 840 px il nome della mossa sparisce dalla cella (resta nel `title` e nel dettaglio) e i nomi dei Pokémon si troncano con «…»
 - Scegliere una cella scrive `#c=riga.colonna.verso` nell'indirizzo (e `&c2=` per la seconda): copiando il link si riapre la stessa cella, senza cambiare il meteo
