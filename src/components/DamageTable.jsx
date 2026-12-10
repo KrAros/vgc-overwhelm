@@ -365,6 +365,7 @@ export default function DamageTable({ onCellSelect, chiusure = 0 }) {
   const campo = useFieldState()
   const setEditorFocus = useCalcStore(s => s.setEditorFocus)
   const chiediImport   = useCalcStore(s => s.chiediImport)
+  const toggleShowKoOnly = useCalcStore(s => s.toggleShowKoOnly)
 
   const focusEditor = (team, index) => {
     setEditorFocus(team, index)
@@ -462,6 +463,18 @@ export default function DamageTable({ onCellSelect, chiusure = 0 }) {
       <span className="max-[721px]:hidden"><b className="text-gray-100">+</b> {t('ui.cumulative_hint')}</span>
       <span className="min-[721px]:hidden">{t('ui.cumulative_hint_touch')}</span>
     </span>
+  )
+
+  // «Solo KO» filtra la matrice: sta nella sua legenda (S3), non nella barra dei modificatori.
+  // Stesso aspetto dei chip dei modificatori; 44 px sul telefono.
+  const soloKo = (
+    <button type="button" aria-pressed={showKoOnly} onClick={toggleShowKoOnly}
+      className={`inline-flex min-h-7 items-center gap-2 whitespace-nowrap rounded-lg border px-3 text-xs transition-colors max-[721px]:min-h-11 ${
+        showKoOnly ? 'border-gray-500 bg-gray-800 text-gray-100' : 'border-gray-700/60 text-gray-400 hover:bg-gray-800/60'
+      }`}>
+      {showKoOnly && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-amber-500" />}
+      {t('ui.ko_only')}
+    </button>
   )
 
   return (
@@ -663,6 +676,7 @@ export default function DamageTable({ onCellSelect, chiusure = 0 }) {
       {/* ── Legend sidebar (desktop largo) ── */}
       <aside className="hidden xl:block w-47.5 shrink-0 bg-gray-900 rounded-xl border border-gray-700/40 px-4 py-4 self-stretch">
         <div className="text-xs tracking-[0.15em] text-gray-400 uppercase font-semibold mb-3">{t("report.legend")}</div>
+        <div className="mb-3">{soloKo}</div>
         <div className="space-y-2 text-xs text-gray-300">
           <div className="flex items-center gap-2"><span className="text-teal-400">▶</span> {t("report.attacks")}</div>
           <div className="flex items-center gap-2"><span className="text-red-400">◀</span> {t("report.attacked_by")}</div>
@@ -689,6 +703,7 @@ export default function DamageTable({ onCellSelect, chiusure = 0 }) {
       {/* ── Legend riga compatta (schermi sotto xl) ── */}
       <div className="xl:hidden flex flex-wrap items-center gap-x-4 gap-y-1.5 px-2 py-2 mt-2 text-xs text-gray-400">
         <span className="text-xs uppercase tracking-[0.15em] font-semibold text-gray-400">{t("report.legend")}</span>
+        {soloKo}
         <span className="flex items-center gap-1"><span className="text-gray-400">▶</span> {t("report.attacks")}</span>
         <span className="flex items-center gap-1"><span className="text-gray-400">◀</span> {t("report.attacked_by")}</span>
         <span className="flex items-center gap-1"><span className="text-yellow-400">⚡</span> {t("ui.moves_first")}</span>

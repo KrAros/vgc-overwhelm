@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react'
 import useCalcStore from '../../store/useCalcStore'
 import { spriteUrl, fallbackSpriteUrl } from '../../utils/sprite'
 import PokemonPanel from './SlotEditor.jsx'
+import AzioniTeam from './AzioniTeam.jsx'
 
 // ─── TeamEditor (root export) ─────────────────────────────────────────────────
 
@@ -36,6 +37,7 @@ export default function TeamEditor({ team }) {
   // Il pannello usa il carattere di sistema come il mockup (system-ui): con Inter, più largo, i testi risultavano più grandi.
   return (
     <div id={`team-editor-${team}`} style={{ fontFamily: "system-ui, sans-serif" }} className="bg-gray-900 rounded-xl border border-gray-700/40">
+      <AzioniTeam team={team} />
       <div className="flex border-b border-gray-700">
         {teamData.map((p, i) => {
           const sprite = p?.key ? spriteUrl(p.key) : null

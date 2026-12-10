@@ -668,9 +668,9 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
           defHP={defHP}
         />
 
-        {/* 4 bottoni mossa */}
+        {/* 4 bottoni mossa. Una colonna sotto 480 px di pannello: la parola più larga fra i nomi di mossa (20 px) è «Megassorbimento», 171 px, e a due colonne il nome ha 101-131 px (misurato). A 480 px ne ha 172. */}
         {computedMoves && (
-          <div className="grid grid-cols-2 @min-[1024px]:grid-cols-4 gap-2 px-4 py-3 border-t border-gray-700/20">
+          <div className="grid grid-cols-1 @min-[480px]:grid-cols-2 @min-[1024px]:grid-cols-4 gap-2 px-4 py-3 border-t border-gray-700/20">
             {computedMoves.map(({ move: mv, result: res }) => {
               const isActive = mv === activeMoveKey
               const mData = movesData[mv]
@@ -1215,7 +1215,8 @@ export function CumulativePanel({ entries }) {
                 <div className={`text-xs uppercase tracking-[0.15em] font-semibold ${labelCls}`}>
                   {entry.atk.key.split('-')[0].toUpperCase()} {t('report.moves')}
                 </div>
-                <div className="grid grid-cols-2 gap-1.5">
+                {/* Una colonna sotto 480 px di pannello: stessa misura dei 4 bottoni sopra (nome a 20 px, parola più larga 171 px). */}
+                <div className="grid grid-cols-1 @min-[480px]:grid-cols-2 gap-1.5">
                   {moves.map(({ move: mv, result: res }) => {
                     const isSel = mv === (sel || deflt?.move)
                     const mData = movesData[mv]

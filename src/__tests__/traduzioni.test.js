@@ -69,7 +69,6 @@ const IDENTICHE_AMMESSE = [
   'report.share_discord',   // nomi propri
   'report.share_twitter',
   'ui.import_tab_showdown',
-  'ui.critShort',           // «Crit» si usa identico nel gergo italiano
   'ui.team1',               // scelta di registro: «team» non si traduce nel VGC
   'ui.team2',
   'aria.preset',            // «Set» è gergo VGC identico in italiano (come «team»)

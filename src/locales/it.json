@@ -40,12 +40,6 @@
     "battle_conditions": "Condizioni di battaglia",
     "cancel": "Annulla",
     "copied": "Copiato",
-    "hhShort": "Alt",
-    "veilShort": "Velo",
-    "lsShort": "SL",
-    "refShort": "Rif",
-    "critShort": "Crit",
-    "twShort": "CV",
     "import_paste_single": "Incolla qui il blocco Showdown di un singolo Pokémon...\n\nEsempio:\nGardevoir @ Choice Specs\nAbility: Trace\nSPs: 4 HP / 32 SpA / 30 Spe\nAdamant Nature\n- Moonblast\n- Psychic\n- Shadow Ball\n- Trick Room",
     "goes_first": "Va per primo",
     "cumulative_short": "✦ 2× stessa colonna = cumulativo",
@@ -104,21 +98,15 @@
     "team_copied": "Team {{n}} copiato!",
     "link_copied": "Link copiato!",
     "import_panel_title": "Importa Team {{n}}",
+    "editor_title": "Editor Team {{n}}",
     "import_names_of": "di",
     "share_error": "Il link condiviso non è leggibile: potrebbe essere danneggiato o incompleto. I team sono stati lasciati vuoti.",
     "dismiss": "Chiudi",
-    "enemies_on_field": "Nemici in campo",
-    "enemies_short": "Nemici",
+    "enemies_on_field": "Avversari in campo",
     "reg_filter": "Set dalla reg",
     "reg_all": "Tutte le reg",
     "reg_current": "{{id}} · in corso",
     "reg_no_sets": "(nessun set)",
-    "fgShort": "Ami",
-    "btShort": "Tmp",
-    "psShort": "FE",
-    "ssShort": "IA",
-    "fwShort": "Reg",
-    "ptShort": "Prot",
     "ko_certo": "KO garantito",
     "ko_possibile": "KO possibile: {{pct}}%",
     "siglaPuntiSalute": "PS"
@@ -248,7 +236,6 @@
     "hko_possibile": "{{n}}HKO Possibile"
   },
   "aria": {
-    "team_modifiers": "Modificatori e azioni del team",
     "switch_language": "Cambia lingua",
     "github_repo": "Repository GitHub",
     "battle_conditions": "Condizioni di battaglia",
@@ -266,6 +253,38 @@
     "status": "Stato del Pokémon",
     "ps_value": "Punti salute — valore esatto",
     "ps_slider": "Punti salute — cursore"
+  },
+  "modificatori": {
+    "titolo": "Modificatori di squadra",
+    "sottotitolo": "Effetti attivi sul campo, come Riflesso o Altruismo. Cambiano i calcoli nella tabella.",
+    "nessuno": "nessun modificatore",
+    "invito": "Passa su un modificatore per leggere cosa fa.",
+    "gruppo": {
+      "attacca": "Se attacca",
+      "difende": "Se difende",
+      "velocita": "Velocità",
+      "alleato": "Abilità dell'alleato"
+    },
+    "desc": {
+      "helpingHand": "Potenza ×1,5 alle mosse di questo team",
+      "crit": "Colpo critico: danno ×1,5, ignora gli schermi del bersaglio",
+      "reflect": "Mosse fisiche contro questo team: danno ×0,67, non sui critici",
+      "lightScreen": "Mosse speciali contro questo team: danno ×0,67, non sui critici",
+      "auroraVeil": "Mosse fisiche e speciali contro questo team: danno ×0,67, non sui critici",
+      "protect": "Conta solo contro Pugni Invisibili e Punta Perforante: danno ×0,25",
+      "tailwind": "Non cambia il danno: Velocità ×2, sposta solo chi muove per primo (⚡)",
+      "friendGuard": "Danno subito da questo team ×0,75",
+      "battery": "Potenza ×1,3 alle mosse speciali di questo team",
+      "powerSpot": "Potenza ×1,3 alle mosse di questo team",
+      "steelySpirit": "Potenza ×1,5 alle mosse Acciaio di questo team",
+      "flowerGift": "Col sole: Attacco ×1,5 e Difesa Speciale ×1,5 a questo team"
+    }
+  },
+  "condizioni": {
+    "titolo": "Condizioni",
+    "applica": "Applica",
+    "avversari_one": "{{count}} avversario",
+    "avversari_other": "{{count}} avversari"
   },
   "natures": {
     "adamant": "Decisa",

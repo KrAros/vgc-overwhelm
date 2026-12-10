@@ -11,6 +11,8 @@ import ErrorBoundary from './components/ErrorBoundary'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import ControlBar from './components/ControlBar'
+import AzioniCondivise from './components/AzioniCondivise'
+import RegSelect from './components/RegSelect'
 import DebugPanel from './components/DebugPanel'
 import { IS_DEBUG } from './lib/debugBus'
 import { modoDettaglio, chiedeVistaPiena, lasciaVistaPiena } from './lib/dettaglio'
@@ -152,6 +154,13 @@ function App() {
           )}
 
           <ControlBar />
+
+          {/* Sul telefono Libreria, Condividi e la reg stanno qui, sopra gli editor:
+              nell'intestazione sotto i 721 px restano logo, pillola e lingua (mockup A-v2). */}
+          <div className="min-[721px]:hidden mb-3 flex flex-wrap items-center gap-2">
+            <AzioniCondivise className="flex items-center gap-2" />
+            <RegSelect className="min-h-11" />
+          </div>
 
           {/* TeamEditor — 1 colonna su mobile, 2 su desktop */}
           <ErrorBoundary>

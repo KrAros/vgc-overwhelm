@@ -36,7 +36,7 @@ import { useTranslation } from 'react-i18next'
 import { REG, regCorrente } from '../lib/reg.js'
 import useReg, { TUTTE, REG_CON_SET } from '../store/useReg.js'
 
-export default function RegSelect() {
+export default function RegSelect({ className = '' }) {
   const { t } = useTranslation()
   const reg = useReg(s => s.reg)
   const setReg = useReg(s => s.setReg)
@@ -48,23 +48,14 @@ export default function RegSelect() {
       onChange={(e) => setReg(e.target.value)}
       aria-label={t('ui.reg_filter')}
       title={t('ui.reg_filter')}
-      /* ─── LA LARGHEZZA E' VINCOLATA SOTTO I 480 px ────────────────────────
+      /* ─── LA LARGHEZZA LA DECIDE CHI LO MONTA ────────────────────────────
          Un <select> nativo si dimensiona sull'opzione PIU' LUNGA, non su
-         quella scelta: con le stagioni «M-5 · in corso (nessun set)» lo
-         portava a 175 px. Su un'intestazione da 360 px erano quasi la meta'
-         della riga, e il blocco di sinistra ha `min-w-0` mentre questo ha
-         `shrink-0`: il marchio si schiacciava da 133 px a 61, cioe' «The
-         Sixt».
-
-         Le voci di oggi sono piu' corte, ma il vincolo resta: la voce piu'
-         lunga e' ancora «M-B · in corso», e una futura M-C con la sua nota
-         riporterebbe il problema. Misurato a 320, 360 e 412 px: il marchio
-         intero chiede 117 px, con 72 li ottiene a tutte e tre.
-
-         Il testo che avanza si vede aprendo la tendina, che sul telefono e'
-         il selettore di sistema a tutto schermo — quindi non si perde niente,
-         si sposta soltanto dove c'e' spazio. */
-      className="w-18 min-[480px]:w-auto text-xs font-bold px-2 py-1 rounded border border-gray-700 hover:border-gray-500 bg-gray-900 text-gray-300 hover:text-white transition-colors cursor-pointer"
+         quella scelta. Fino a S3 qui c'era `w-18` sotto i 480 px, perché
+         nell'intestazione da 360 px schiacciava il marchio. Dal rework S3
+         sotto i 721 px la reg sta sopra gli editor, dove c'è posto, e
+         l'intestazione la restringe da sé: larghezza e visibilità arrivano
+         da `className`. Il testo che avanza si vede aprendo la tendina. */
+      className={`${className} text-xs font-bold px-2 py-1 rounded border border-gray-700 hover:border-gray-500 bg-gray-900 text-gray-300 hover:text-white transition-colors cursor-pointer`}
     >
       <option value={TUTTE}>{t('ui.reg_all')}</option>
       {/* ─── DALLA PIU' RECENTE ALLA PIU' VECCHIA ───────────────────────────
