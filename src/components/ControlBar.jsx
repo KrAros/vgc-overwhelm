@@ -36,19 +36,19 @@ export default function ControlBar() {
   }
 
   return (
-    <div className="mb-3">
+    <div className="mb-4">
       {/* role="region" e non <section>: il banco layout:gen riconosce il
           ReportPanel come l'UNICA <section> della pagina (gen-layout.mjs:165). */}
-      <div role="region" aria-labelledby={idTitolo} className="bg-gray-900 rounded-xl border border-gray-700/40 px-3 pt-2 pb-1.5 space-y-2">
+      <div role="region" aria-labelledby={idTitolo} className="bg-gray-900 rounded-xl border border-line px-4 py-3 grid gap-3">
         <div>
           <h2 id={idTitolo} className="text-sm font-medium text-gray-100">{t('modificatori.titolo')}</h2>
-          <p className="text-xs text-gray-400">{t('modificatori.sottotitolo')}</p>
+          <p className="mt-0.5 text-xs text-gray-400">{t('modificatori.sottotitolo')}</p>
         </div>
 
         {/* Un riquadro per squadra, con un solo albero per telefono e desktop:
             prima i dodici interruttori erano scritti due volte, con sigle sul
             telefono («CV» per Ventoincoda). */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
+        <div className="grid grid-cols-1 min-[1181px]:grid-cols-2 gap-3">
           {[
             { lato: 't1', nome: 'Team 1' },
             { lato: 't2', nome: 'Team 2' },

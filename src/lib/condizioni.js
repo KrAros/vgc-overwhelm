@@ -7,19 +7,10 @@
  * pura del foglio. Sta qui perché i test sono SSR, senza DOM.
  */
 
-export const FIELDS = [
-  { key: 'grassy',   color: 'text-green-400  border-green-400',  active: 'bg-green-400  text-gray-900' },
-  { key: 'electric', color: 'text-yellow-400 border-yellow-400', active: 'bg-yellow-400 text-gray-900' },
-  { key: 'misty',    color: 'text-pink-300   border-pink-300',   active: 'bg-pink-300   text-gray-900' },
-  { key: 'psychic',  color: 'text-purple-400 border-purple-400', active: 'bg-purple-400 text-gray-900' },
-]
+// Chip uniformi (S4): campo e meteo non hanno più un colore proprio, conta solo la chiave.
+export const FIELDS = ['grassy', 'electric', 'misty', 'psychic'].map(key => ({ key }))
 
-export const WEATHERS = [
-  { key: 'sun',  color: 'text-orange-400 border-orange-400', active: 'bg-orange-400 text-gray-900' },
-  { key: 'rain', color: 'text-blue-400   border-blue-400',   active: 'bg-blue-400   text-gray-900' },
-  { key: 'sand', color: 'text-amber-600  border-amber-600',  active: 'bg-amber-600  text-gray-900' },
-  { key: 'snow', color: 'text-sky-200    border-sky-200',    active: 'bg-sky-200    text-gray-900' },
-]
+export const WEATHERS = ['sun', 'rain', 'sand', 'snow'].map(key => ({ key }))
 
 /** Le voci della riga del telefono: si nomina solo ciò che è attivo (decisione di Simone), in
  *  quest'ordine: Distortozona, avversari, campo, meteo. Gli avversari ci sono sempre, anche a 2:

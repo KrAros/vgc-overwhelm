@@ -230,7 +230,8 @@ describe('e il pannello lo scrive davvero', () => {
     // markup: la prima stesura contava anche il riquadro del tipo VELENO di
     // Amoonguss, che è viola pure lui. Sbagliava di uno esattamente, e da
     // «3 invece di 2» sembrava un difetto del codice invece che del test.
-    const viola = (html) => (html.match(/h-2\.5 flex-1 rounded-sm bg-purple-500/g) || []).length
+    // Dal Task 6 di S4 i segmenti KO sono rossi (il colore del KO nel mockup), non viola.
+    const viola = (html) => (html.match(/h-1\.5 flex-1 rounded-sm bg-red-400/g) || []).length
 
     const meta = Math.floor(DIF_MAX / 2)
     const rMeta = calcola(meta)
@@ -349,7 +350,8 @@ describe('nel danno cumulativo il fatto sta sulla scheda di chi lo riguarda', ()
    * prima stesura cercava «DIFENSORE» e non trovava niente, perché il markup
    * dice «Difensore» e il maiuscolo lo fa il CSS.
    */
-  const CONFINE = '@min-[1024px]:text-right @min-[1024px]:ml-auto'
+  // Dal Task 6 di S4 il riquadro del danno combinato si riconosce da un attributo, non da classi di layout.
+  const CONFINE = 'data-danno-cumulativo'
   const sezioni = (html) => {
     const iDanno = html.indexOf(CONFINE)
     const iDif = html.indexOf(`>${it_.report.defender}<`)

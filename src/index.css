@@ -4,6 +4,82 @@
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system,
     'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Palette del mockup A-v2: i grigi di Tailwind (blu) diventano neutri, così
+     ogni classe gray-* dell'app prende il colore nuovo senza toccare i componenti.
+     Ruolo di ogni gradino: */
+  --color-gray-100: #e8eaee; /* testo primario (t1) */
+  --color-gray-200: #e8eaee; /* testo primario: il mockup ha un solo primario */
+  --color-gray-300: #a3a9b5; /* testo secondario (t2) */
+  --color-gray-400: #8a91a0; /* testo terziario (t3): etichette, sottotitoli */
+  --color-gray-500: #6b707b; /* segnaposto, separatori, bordo attivo */
+  --color-gray-600: #474a52; /* bordo dei controlli, riempimento al passaggio */
+  /* bordo pieno e riempimento dei controlli: /40 sulla card ≈ la linea del mockup,
+     e il testo secondario ci sta sopra a 4,6:1 (line2 esatto darebbe 4,26) */
+  --color-gray-700: #3a3d45;
+  --color-gray-800: #1c2029; /* rilievo: chip attivo, intestazioni, menu */
+  --color-gray-900: #161920; /* card */
+  --color-gray-950: #0f1115; /* fondo pagina */
+  /* linee trasparenti del mockup, per i bordi che stanno su superfici diverse */
+  --color-line: rgba(226, 232, 240, 0.09);
+  --color-line2: rgba(226, 232, 240, 0.2);
+  /* unico accento del mockup (--brace): sostituisce il teal come colore di chrome.
+     Il teal-300 resta solo come colore del danno 25-50% */
+  --color-brace: #f59e0b;
+}
+
+/* ── Controllo dell'intestazione (`.ctl` del mockup A-v2) ────────────────────
+   Libreria, Condividi, reg, lingua e GitHub: fondo card, linea sottile, raggio 8,
+   testo 12 px. L'altezza la mette chi lo usa (min-h-8, min-h-11 sul telefono),
+   così non c'è conflitto d'ordine con altre classi di altezza. */
+@utility ctl {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-gray-900);
+  color: var(--color-gray-100);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  white-space: nowrap;
+  &:hover {
+    background-color: var(--color-gray-800);
+  }
+}
+
+/* ── Chip (`.chip` del mockup A-v2) ──────────────────────────────────────────
+   Condizioni, Solo KO, modificatori, Importa/Esporta/Cancella, Libreria/Condividi
+   sul telefono: trasparente, linea sottile, raggio 8, testo 12 px t2. Lo stato
+   attivo lo legge dall'ARIA che il chip ha già (pressed, checked nel foglio,
+   expanded per Importa): sfondo raise, linea più chiara, pallino ambra da 6 px.
+   L'altezza la mette chi lo usa, come `ctl` (min-h-7, min-h-11 sul telefono). */
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline: 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-line);
+  color: var(--color-gray-300);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  white-space: nowrap;
+  &:hover {
+    background-color: color-mix(in oklab, var(--color-gray-800) 60%, transparent);
+  }
+  &:is([aria-pressed='true'], [aria-checked='true'], [aria-expanded='true']) {
+    background-color: var(--color-gray-800);
+    border-color: var(--color-line2);
+    color: var(--color-gray-100);
+    &::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--color-brace);
+    }
+  }
 }
 
 /* ── Base ───────────────────────────────────────────────────────────────────── */
@@ -14,13 +90,11 @@ html {
 }
 
 body {
-  /* Navy profondo con gradiente radiale appena percettibile: dà profondità
-     e fa staccare le card gray-900 dal fondo */
-  background-color: #0a0f1a;
-  background-image:
-    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(30, 41, 59, 0.55), transparent 70%),
-    radial-gradient(ellipse 60% 50% at 85% 110%, rgba(15, 23, 42, 0.8), transparent 70%);
-  background-attachment: fixed;
+  /* Fondo piatto del mockup; testo base 14 px sul body, non sulla radice:
+     così text-xs resta 12 px (rem = 16) e nulla scende sotto il minimo */
+  background-color: var(--color-gray-950);
+  color: var(--color-gray-100);
+  font-size: 14px;
   min-height: 100vh;
   /* Numeri tabellari: percentuali e HP perfettamente allineati in colonna */
   font-variant-numeric: tabular-nums;
@@ -28,21 +102,33 @@ body {
 
 /* ── Selezione testo brand ──────────────────────────────────────────────────── */
 ::selection {
-  background-color: rgba(45, 212, 191, 0.25); /* teal-400 soft */
-  color: #f0fdfa;
+  background-color: rgba(245, 158, 11, 0.3); /* accento ambra tenue */
+  color: var(--color-gray-100);
 }
 
 /* ── Focus ring coerente (solo da tastiera) ─────────────────────────────────── */
+/* bianco t1 come nel mockup; scarto 1 px e non 2 per non farlo tagliare dai
+   contenitori che scorrono */
 :focus-visible {
-  outline: 2px solid rgba(45, 212, 191, 0.6);
+  outline: 2px solid var(--color-gray-100);
   outline-offset: 1px;
+}
+/* I contenitori a fuoco solo da programma (`tabindex="-1"`: il pannello aperto da
+   un link, la vista piena) non sono controlli: l'anello li bordava di bianco. */
+[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+/* Le metà della matrice: anello all'interno. Fuori, a sinistra, lo copriva
+   l'intestazione fissa della riga (prima colonna). */
+[role="grid"] [role="button"]:focus-visible {
+  outline-offset: -2px;
 }
 
 /* ── Scrollbar custom scure ─────────────────────────────────────────────────── */
 /* Firefox */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #334155 transparent;
+  scrollbar-color: var(--color-gray-700) transparent;
 }
 /* WebKit (Chrome, Edge, Safari) */
 ::-webkit-scrollbar {
@@ -53,11 +139,11 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background-color: #334155;
+  background-color: var(--color-gray-700);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background-color: #475569;
+  background-color: var(--color-gray-600);
 }
 
 /* ── Micro-transizioni globali su elementi interattivi ──────────────────────── */

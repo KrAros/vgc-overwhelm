@@ -14,6 +14,9 @@ contenuto ricavato da `CLAUDE.md` «Dove siamo» e dal piano; **ultima sessione 
 
 ## Prossima sessione
 
+- **Bug 1 (trovato in S4, già pubblicato):** sei modificatori di squadra non cambiano i numeri (Amicoscudo, Batteria, Fonte d'energia, Spirito d'acciaio, Regalfiore, Protezione): `useFieldState.js` non li legge. Da correggere prima di tutto.
+- **Bug 2 (già pubblicato):** a 1280 px, due celle sommate e poi Cancella Team 1 → errore a schermo.
+
 **Rework matrice e dettaglio: fatto (S1, S2, S3).** Restano i minor in `docs/piano-risanamento.md`, sezione MM (parte S3), e le decisioni di Simone sotto. Non rigenerati `lighthouse:gen`, `og:gen` e `layout:gen` (vedi decisioni).
 
 **Pannello slot, restano:** sotto-riga di Ultimo Rispetto/Pietrataglio sotto la mossa; precisione ed effetto delle mosse (serve una fonte, `moves.json` non li ha); un test SSR dei popup con clic; identificare il nodo di `color-contrast` nel registro Lighthouse.

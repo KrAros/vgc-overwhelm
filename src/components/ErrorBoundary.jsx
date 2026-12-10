@@ -27,14 +27,14 @@ class ErrorBoundary extends Component {
     if (this.state.hasError) {
       return (
         <div className="rounded-xl bg-gray-800 border border-red-700 p-6 my-2 text-sm text-gray-200">
-          <p className="font-bold text-red-400 mb-2">⚠ Qualcosa è andato storto</p>
+          <p className="font-medium text-red-400 mb-2">⚠ Qualcosa è andato storto</p>
           <details className="text-xs text-gray-400 mb-4 whitespace-pre-wrap font-mono">
             <summary className="cursor-pointer mb-1">{t('editor.error_details')}</summary>
             {this.state.error?.toString()}
           </details>
           <button
             onClick={() => window.location.reload()}
-            className="px-4 py-1.5 rounded bg-red-700 hover:bg-red-600 text-white text-xs font-semibold"
+            className="px-4 py-1.5 rounded bg-red-700 hover:bg-red-600 text-white text-xs font-medium"
           >
             Ricarica
           </button>

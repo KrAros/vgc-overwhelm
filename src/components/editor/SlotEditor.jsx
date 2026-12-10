@@ -196,7 +196,8 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
   }
 
   return (
-    <div className="px-3 pt-1 pb-3">
+    // Il margine lo dà la card dell'editor (p-4, come `.ed` del mockup).
+    <div>
       {/* Barra azioni: solo icone da 44x44 (area di tocco), come nel mockup; il
           nome sta in aria-label e nel bollo che compare al passaggio e al focus.
           Duplica/Esporta/Elimina restano disabilitati se lo slot è vuoto. */}
@@ -204,9 +205,9 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
         {[
           // Set personali: visibile solo se c'è un Pokémon nello slot
           data && { k: 'set', nome: t('editor.manage_custom_sets'), onClick: () => setShowCustomModal(true), colore: 'text-amber-300', d: 'M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4' },
-          { k: 'dup', nome: t('editor.duplicate_pokemon'), onClick: handleDuplicate, vuoto: !data, colore: showDuplicate ? 'bg-teal-800 text-teal-200' : 'text-gray-400', d: 'M9 9h9a2 2 0 012 2v7a2 2 0 01-2 2h-7a2 2 0 01-2-2V9zM5 15V6a2 2 0 012-2h9' },
+          { k: 'dup', nome: t('editor.duplicate_pokemon'), onClick: handleDuplicate, vuoto: !data, colore: showDuplicate ? 'bg-brace/15 text-brace' : 'text-gray-400', d: 'M9 9h9a2 2 0 012 2v7a2 2 0 01-2 2h-7a2 2 0 01-2-2V9zM5 15V6a2 2 0 012-2h9' },
           { k: 'exp', nome: exportCopied ? t('ui.copied') : t('editor.export_showdown'), onClick: handleExport, vuoto: !data, colore: exportCopied ? 'bg-green-800 text-green-200' : 'text-gray-400', d: exportCopied ? 'M5 13l4 4L19 7' : 'M12 3v12m0-12l-4 4m4-4l4 4M5 15v3a3 3 0 003 3h8a3 3 0 003-3v-3' },
-          { k: 'imp', nome: t('editor.import_showdown'), onClick: handleImport, colore: showImport ? 'bg-teal-800 text-teal-200' : 'text-gray-400', d: 'M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4' },
+          { k: 'imp', nome: t('editor.import_showdown'), onClick: handleImport, colore: showImport ? 'bg-brace/15 text-brace' : 'text-gray-400', d: 'M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4' },
         ].filter(Boolean).map(b => (
           // Il tooltip sta FUORI dal bottone: dentro, il suo testo allargava lo
           // scrollWidth del bottone e la misura di layout lo contava come sbordo.
@@ -216,20 +217,20 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
               aria-label={b.nome}
               onClick={b.vuoto ? undefined : b.onClick}
               disabled={b.vuoto}
-              className={`peer grid size-11 place-items-center rounded-lg transition hover:bg-gray-700 hover:text-gray-100 focus-visible:outline-2 focus-visible:outline-teal-400 disabled:cursor-not-allowed disabled:text-gray-600 disabled:hover:bg-transparent ${b.colore}`}
+              className={`peer grid size-11 place-items-center rounded-lg transition hover:bg-gray-700 hover:text-gray-100 focus-visible:outline-2 focus-visible:outline-gray-100 disabled:cursor-not-allowed disabled:text-gray-600 disabled:hover:bg-transparent ${b.colore}`}
             >
               <svg className="size-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={b.d} /></svg>
             </button>
             <span role="tooltip" className="pointer-events-none absolute bottom-[calc(100%+4px)] left-1/2 z-40 -translate-x-1/2 whitespace-nowrap rounded-md border border-gray-600 bg-gray-950 px-2 py-1 text-xs text-gray-100 hidden group-hover:block peer-focus-visible:block">{b.nome}</span>
           </span>
         ))}
-        <span className="mx-2 h-[22px] w-px bg-[#1f2a44]" aria-hidden="true" />
+        <span className="mx-2 h-[22px] w-px bg-gray-700" aria-hidden="true" />
         <button
           type="button"
           aria-label={t('editor.delete_pokemon')}
           onClick={data ? () => setConfermaElimina(true) : undefined}
           disabled={!data}
-          className="flex h-11 items-center gap-2 rounded-lg px-3 text-red-400 transition hover:bg-red-950/50 hover:text-red-300 focus-visible:outline-2 focus-visible:outline-teal-400 disabled:cursor-not-allowed disabled:text-gray-600 disabled:hover:bg-transparent"
+          className="flex h-11 items-center gap-2 rounded-lg px-3 text-red-400 transition hover:bg-red-950/50 hover:text-red-300 focus-visible:outline-2 focus-visible:outline-gray-100 disabled:cursor-not-allowed disabled:text-gray-600 disabled:hover:bg-transparent"
         >
           <svg className="size-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-4v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
           <span>{t('ui.delete')}</span>
@@ -250,14 +251,14 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
             type="button"
             autoFocus
             onClick={() => setConfermaElimina(false)}
-            className="h-9 rounded-full bg-gray-700 px-4 text-gray-100 hover:bg-gray-600 focus-visible:outline-2 focus-visible:outline-teal-400"
+            className="h-9 rounded-lg bg-gray-700 px-4 text-gray-100 hover:bg-gray-600 focus-visible:outline-2 focus-visible:outline-gray-100"
           >
             {t('ui.cancel')}
           </button>
           <button
             type="button"
             onClick={() => { setConfermaElimina(false); setPokemon(team, index, ''); setAbility(team, index, '') }}
-            className="h-9 rounded-full bg-red-700 px-4 font-semibold text-white hover:bg-red-600 focus-visible:outline-2 focus-visible:outline-white"
+            className="h-9 rounded-lg bg-red-700 px-4 font-medium text-white hover:bg-red-600 focus-visible:outline-2 focus-visible:outline-white"
           >
             {t('editor.delete_named', { name: nomeCompleto(pokemon.key) })}
           </button>
@@ -404,11 +405,11 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
                   Giallo quando non sono 66 (anche la micro-barra sotto, in
                   proporzione agli SP spesi), con il triangolo; verde a 66. */}
               <span className="flex flex-1 min-w-0 flex-col items-center gap-0.5">
-                <span className={`font-semibold tabular-nums whitespace-nowrap ${total === MAX_SP_TOTAL ? 'text-green-400' : 'text-amber-300'}`}>
+                <span className={`font-medium tabular-nums whitespace-nowrap ${total === MAX_SP_TOTAL ? 'text-green-400' : 'text-amber-300'}`}>
                   {total !== MAX_SP_TOTAL && <span aria-hidden="true" className="max-sm:hidden">⚠ </span>}
                   <span className="max-sm:hidden">SP </span>{total}/{MAX_SP_TOTAL}
                 </span>
-                <span className="h-1 w-full max-w-[120px]" style={{ background: `linear-gradient(to right,${total === MAX_SP_TOTAL ? '#4ade80' : '#fcd34d'} ${total / MAX_SP_TOTAL * 100}%,#374151 0)` }} />
+                <span className="h-1 w-full max-w-[120px]" style={{ background: `linear-gradient(to right,${total === MAX_SP_TOTAL ? '#4ade80' : '#fcd34d'} ${total / MAX_SP_TOTAL * 100}%,var(--color-gray-700) 0)` }} />
               </span>
               <span className={COL_NAT} />
               <span className={COL_SP} />
@@ -478,14 +479,15 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
           {hasLastRespects && (
             <div className="flex items-center gap-2 mt-1.5 px-1 py-1 bg-purple-950/30 border border-purple-800/30 rounded text-xs">
               <span className="text-gray-400 shrink-0">{t("editor.last_respects_allies")}</span>
+              {/* Scelta su viola-600 (qui e nei colpi): il bianco sul 500 stava a 4,1:1. */}
               <div className="flex gap-1">
                 {[0,1,2,3].map(n => (
                   <button
                     key={n}
                     type="button"
                     onClick={() => setLastRespectsKOs(team, index, n)}
-                    className={`w-5 h-5 rounded text-xs font-bold transition-colors ${
-                      lastRespectsKOs === n ? 'bg-purple-500 text-white' : 'bg-gray-700 text-gray-400 hover:bg-gray-600'
+                    className={`w-5 h-5 rounded text-xs font-medium transition-colors ${
+                      lastRespectsKOs === n ? 'bg-purple-600 text-white' : 'bg-gray-700 text-gray-300 hover:bg-gray-600 hover:text-gray-100'
                     }`}
                   >
                     {n}
@@ -511,8 +513,8 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
                     type="button"
                     disabled={abilitaMultipla}
                     onClick={() => setColpiScelti(team, index, n)}
-                    className={`w-5 h-5 rounded text-xs font-bold transition-colors ${
-                      colpiScelti === n ? 'bg-purple-500 text-white' : 'bg-gray-700 text-gray-400 hover:bg-gray-600'
+                    className={`w-5 h-5 rounded text-xs font-medium transition-colors ${
+                      colpiScelti === n ? 'bg-purple-600 text-white' : 'bg-gray-700 text-gray-300 hover:bg-gray-600 hover:text-gray-100'
                     } ${abilitaMultipla ? 'opacity-60 cursor-not-allowed' : ''}`}
                   >
                     {n}

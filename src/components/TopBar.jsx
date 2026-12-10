@@ -11,15 +11,11 @@ import ErrorBoundary from './ErrorBoundary'
 // Lazy come i modali: caricato subito costava 1,29 kB gzip sul primo carico, lazy 0,28 (misurato in S3).
 const FoglioCondizioni = lazy(() => import('./FoglioCondizioni'))
 
-function Btn({ label, active, activeClass, onClick }) {
+// Chip uniformi come nel mockup A-v2 (`chip` in index.css): niente colore per campo o meteo,
+// l'attivo ha sfondo raise e pallino ambra.
+function Btn({ label, active, onClick }) {
   return (
-    <button
-      onClick={onClick}
-      aria-pressed={active}
-      className={`text-xs px-3 py-1 rounded border transition-colors ${
-        active ? activeClass : 'text-gray-400 border-gray-600/40 hover:bg-gray-800/60'
-      }`}
-    >
+    <button type="button" onClick={onClick} aria-pressed={active} className="chip min-h-7">
       {label}
     </button>
   )
@@ -79,7 +75,7 @@ export default function TopBar() {
   const valori = { trickRoom, doubleTarget, terrain, weather }
 
   return (
-    <div role="group" aria-label={t("aria.battle_conditions")} className="bg-gray-900 rounded-xl border border-gray-700/40 px-3 py-2 mb-4 max-[721px]:p-0">
+    <div role="group" aria-label={t("aria.battle_conditions")} className="bg-gray-900 rounded-xl border border-line px-4 py-3 mb-4 max-[721px]:p-0">
 
       {/* ── DESKTOP (da 721 px): layout orizzontale originale ── */}
       {/* Le sfumature sono `aria-hidden`: non aggiungono informazione a chi non
@@ -101,110 +97,58 @@ export default function TopBar() {
           è normale, mentre un bottone che non si vede è un bottone che non
           esiste. Misurato prima: «Sole» stava 323 px fuori a 640 e 129 a 834.
 
-          `flex-wrap` sotto `xl` è la stessa scelta che la sessione S ha fatto
-          per le due file di levette, ed è il motivo per cui esiste già quel
-          precedente qui accanto. Le sfumature restano come rete: se un giorno
-          il contenuto crescesse ancora, tornerebbero ad accendersi da sole. */}
-      <div ref={striscia} className="flex flex-wrap xl:flex-nowrap gap-x-3 gap-y-2 items-center xl:justify-between overflow-x-auto">
+          `flex-wrap` a ogni larghezza, come la `.bar` del mockup A-v2 (S4): i
+          gruppi stanno a sinistra, separati da 20 px, senza divisori. Le
+          sfumature restano come rete: se un giorno il contenuto crescesse
+          ancora, tornerebbero ad accendersi da sole. */}
+      <div ref={striscia} className="flex flex-wrap gap-x-5 gap-y-2 items-center overflow-x-auto">
 
-        {/* Options */}
-        <div className="flex items-center gap-2">
-          <span className="text-xs text-gray-400 uppercase tracking-[0.15em] font-semibold">{t("ui.options")}</span>
-          <button
-            onClick={toggleTrickRoom}
-            aria-pressed={trickRoom}
-            className={`text-xs px-2 py-1 rounded border transition-colors ${
-              trickRoom ? 'bg-yellow-500 text-gray-900 border-yellow-500' : 'border-gray-600 text-gray-400 hover:bg-gray-700'
-            }`}
-          >
-            {/* Anche questa è una mossa: l'etichetta viene da `moves`, che è la
-                fonte unica dei nomi. La copia in `ui.trick_room` era rimasta
-                «Trick Room» anche in italiano, mentre `moves` dice
-                «Distortozona» da sempre. */}
-            {t("moves.trick room")}
-          </button>
-          {/* ─── Avversari in campo (fino a S3 «Nemici») ─────────────────────
-              Era un interruttore chiamato «2× Target», acceso o spento. Il
-              problema non era il nome: era che uno stato spento non dice cosa
-              sia lo stato spento. «2× Target» disattivato significa un
-              bersaglio solo, ma per saperlo bisognava conoscere il codice.
-              Due bottoni con l'etichetta sopra rendono visibili entrambe le
-              possibilità, e quale delle due è attiva.
-
-              La chiave nello store resta `doubleTarget`: cambiarla romperebbe
-              in silenzio i link condivisi già in giro (sessione C). `true` = 2
-              nemici = penalità d'area ×0.75, verificato in calcEngine:519. */}
-          <div className="flex items-center gap-1.5">
-            <span className="text-xs text-gray-400">{t("ui.enemies_on_field")}</span>
-            <div className="flex rounded border border-gray-600 overflow-hidden" role="group"
-                 aria-label={t("ui.enemies_on_field")}>
-              {[true, false].map(due => (
-                <button
-                  key={String(due)}
-                  onClick={() => { if (doubleTarget !== due) toggleDoubleTarget() }}
-                  aria-pressed={doubleTarget === due}
-                  /* `min-w-6` = 24 px. I due bottoni misuravano 23,8 × 24:
-                     mancavano DUE DECIMI di pixel al minimo di WCAG 2.5.8, ed
-                     erano gli ultimi due nodi fra 96 e 100 sul desktop. */
-                  className={`text-xs px-2 py-1 min-w-6 transition-colors ${
-                    doubleTarget === due
-                      ? 'bg-yellow-500 text-gray-900'
-                      : 'text-gray-400 hover:bg-gray-700'
-                  }`}
-                >
-                  {due ? '2' : '1'}
-                </button>
-              ))}
-            </div>
-          </div>
+        {/* Opzioni. Anche Distortozona è una mossa: l'etichetta viene da
+            `moves`, la fonte unica dei nomi (la copia in `ui.trick_room` era
+            rimasta «Trick Room» anche in italiano). */}
+        <div className="flex flex-wrap items-center gap-1">
+          <span className="mr-1 text-xs text-gray-400">{t("ui.options")}</span>
+          <Btn label={t("moves.trick room")} active={trickRoom} onClick={toggleTrickRoom} />
         </div>
 
-        {/* Il divisore separa due gruppi sulla STESSA riga. Quando la striscia
-            va a capo sotto `xl` non separa più niente: resta una stanghetta
-            orfana a inizio riga. Visto guardando lo scatto, non misurando. */}
-        <div className="hidden xl:block w-px h-6 bg-gray-700" />
+        {/* ─── Avversari in campo (fino a S3 «Nemici») ─────────────────────
+            Era un interruttore chiamato «2× Target», acceso o spento. Il
+            problema non era il nome: era che uno stato spento non dice cosa
+            sia lo stato spento. «2× Target» disattivato significa un
+            bersaglio solo, ma per saperlo bisognava conoscere il codice.
+            Due bottoni con l'etichetta sopra rendono visibili entrambe le
+            possibilità, e quale delle due è attiva.
 
-        {/* Field */}
-        <div className="flex items-center gap-2">
-          <span className="text-xs text-gray-400 uppercase tracking-[0.15em] font-semibold">{t("ui.field")}</span>
-          <div className="flex gap-1">
-            <button
-              onClick={() => setTerrain(null)}
-              aria-pressed={!terrain}
-              className={`text-xs px-2 py-1 rounded border transition-colors ${
-                !terrain ? 'bg-gray-500 text-white border-gray-500' : 'border-gray-600 text-gray-400 hover:bg-gray-700'
-              }`}
-            >
-              {t("ui.none")}
-            </button>
-            {FIELDS.map(f => (
-              <Btn key={f.key} label={t("ui." + f.key)} active={terrain === f.key} activeClass={f.active} onClick={() => setTerrain(f.key)} />
+            La chiave nello store resta `doubleTarget`: cambiarla romperebbe
+            in silenzio i link condivisi già in giro (sessione C). `true` = 2
+            nemici = penalità d'area ×0.75, verificato in calcEngine:519. */}
+        {/* Due chip da 28 px come il mockup (prima un segmento giallo da 24). */}
+        <div className="flex flex-wrap items-center gap-1">
+          <span className="mr-1 text-xs text-gray-400">{t("ui.enemies_on_field")}</span>
+          <div className="flex gap-1" role="group" aria-label={t("ui.enemies_on_field")}>
+            {[true, false].map(due => (
+              <Btn key={String(due)} label={due ? '2' : '1'} active={doubleTarget === due}
+                onClick={() => { if (doubleTarget !== due) toggleDoubleTarget() }} />
             ))}
           </div>
         </div>
 
-        {/* Il divisore separa due gruppi sulla STESSA riga. Quando la striscia
-            va a capo sotto `xl` non separa più niente: resta una stanghetta
-            orfana a inizio riga. Visto guardando lo scatto, non misurando. */}
-        <div className="hidden xl:block w-px h-6 bg-gray-700" />
+        {/* Campo */}
+        <div className="flex flex-wrap items-center gap-1">
+          <span className="mr-1 text-xs text-gray-400">{t("ui.field")}</span>
+          <Btn label={t("ui.none")} active={!terrain} onClick={() => setTerrain(null)} />
+          {FIELDS.map(f => (
+            <Btn key={f.key} label={t("ui." + f.key)} active={terrain === f.key} onClick={() => setTerrain(f.key)} />
+          ))}
+        </div>
 
-        {/* Weather */}
-        <div className="flex items-center gap-2">
-          <span className="text-xs text-gray-400 uppercase tracking-[0.15em] font-semibold">{t("ui.weather")}</span>
-          <div className="flex gap-1">
-            <button
-              onClick={() => setWeather(null)}
-              aria-pressed={!weather}
-              className={`text-xs px-2 py-1 rounded border transition-colors ${
-                !weather ? 'bg-gray-500 text-white border-gray-500' : 'border-gray-600 text-gray-400 hover:bg-gray-700'
-              }`}
-            >
-              {t("ui.none")}
-            </button>
-            {WEATHERS.map(w => (
-              <Btn key={w.key} label={t("ui." + w.key)} active={weather === w.key} activeClass={w.active} onClick={() => setWeather(w.key)} />
-            ))}
-          </div>
+        {/* Meteo */}
+        <div className="flex flex-wrap items-center gap-1">
+          <span className="mr-1 text-xs text-gray-400">{t("ui.weather")}</span>
+          <Btn label={t("ui.none")} active={!weather} onClick={() => setWeather(null)} />
+          {WEATHERS.map(w => (
+            <Btn key={w.key} label={t("ui." + w.key)} active={weather === w.key} onClick={() => setWeather(w.key)} />
+          ))}
         </div>
 
       </div>
@@ -216,11 +160,11 @@ export default function TopBar() {
           attivo e la matrice parte subito sotto. Il foglio si monta solo aperto. */}
       <button ref={riga} type="button" aria-haspopup="dialog" aria-expanded={foglioAperto}
         onClick={() => setFoglioAperto(true)}
-        className="min-[721px]:hidden flex w-full min-h-11 items-center gap-2 rounded-xl px-3 text-left text-xs">
-        <span className="shrink-0 text-gray-400">{t('condizioni.titolo')}</span>
+        className="min-[721px]:hidden flex w-full min-h-11 items-center gap-2 rounded-xl px-3 text-left text-sm">
+        <span className="shrink-0 text-gray-300">{t('condizioni.titolo')}</span>
         <span className="min-w-0 flex-1 truncate text-gray-100">
           {vociRiassunto(valori, t).map((v, i) => (
-            <Fragment key={i}><span className="text-gray-500"> · </span>{v}</Fragment>
+            <Fragment key={i}><span> · </span>{v}</Fragment>
           ))}
         </span>
         <span aria-hidden="true" className="text-gray-400">▾</span>

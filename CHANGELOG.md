@@ -16,6 +16,12 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
 
+### Nuovo aspetto
+- Fondo grafite e un solo accento ambra, testo da 14 px senza maiuscolo spaziato; intestazione con logo a pallino, niente bandiera nel selettore lingua
+- La legenda sta in riga sopra la matrice («Solo KO» in testa, «Come si usa» chiuso): la matrice è più larga e a 1280 px mostra i nomi delle mosse
+- La cella scelta ha un contorno bianco; con «Solo KO» le metà senza KO non si vedono
+- Il dettaglio è una scheda sola: attaccante e difensore affiancati, mosse in due colonne, turno a righe, i 16 tiri con barra
+
 ### Modificatori, azioni e condizioni al posto giusto
 - I modificatori di squadra sono raggruppati per lato (Se attacca, Se difende, Velocità, Abilità dell'alleato), con titolo e sottotitolo; i blocchi dei due team partono chiusi e, da chiusi, elencano quelli attivi. La descrizione di ogni modificatore compare al passaggio o al focus
 - «Solo KO» sta nella legenda della matrice; «Libreria team» e «Condividi» nell'intestazione (su telefono sopra gli editor); «Importa», «Esporta» e «Cancella» nell'editor di ciascun team, con il nome del team. I due pannelli Importa possono ora stare aperti insieme

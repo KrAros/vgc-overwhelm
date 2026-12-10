@@ -34,17 +34,17 @@ export default function AzioniCondivise({ className }) {
     })
   }
 
-  // 28 px col puntatore, 44 px sul telefono (bersaglio di tocco).
-  const chip = 'inline-flex items-center min-h-7 max-[721px]:min-h-11 px-3 rounded-lg border text-xs transition-colors hover:bg-gray-700'
+  // Come il mockup: `ctl` da 32 px nell'intestazione, `chip` da 44 px sopra gli editor sul telefono.
+  const chip = 'min-[721px]:ctl min-h-8 max-[721px]:chip max-[721px]:min-h-11'
 
   return (
     <div className={`relative ${className}`}>
       {/* Il messaggio sta sotto i pulsanti, fuori dal flusso: nell'intestazione non sposta niente. */}
       {feedback && <span className="absolute right-0 top-full z-10 mt-1 whitespace-nowrap rounded border border-gray-700 bg-gray-900 px-2 py-1 text-xs text-green-400">{feedback}</span>}
-      <button type="button" onClick={() => setShowLibrary(true)} className={`${chip} border-amber-700/40 text-amber-300`}>
+      <button type="button" onClick={() => setShowLibrary(true)} className={chip}>
         {t('ui.team_library')}
       </button>
-      <button type="button" onClick={handleShare} className={`${chip} border-gray-600 text-gray-300`}>
+      <button type="button" onClick={handleShare} className={chip}>
         {t('ui.share')}
       </button>
       {showLibrary && (

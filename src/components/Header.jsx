@@ -2,26 +2,10 @@
 // Copyright (C) 2026 KrAros
 
 import { useState } from 'react'
-import FiammaLogo from './FiammaLogo'
 import { useTranslation } from 'react-i18next'
 import RegSelect from './RegSelect.jsx'
 import AzioniCondivise from './AzioniCondivise.jsx'
 import { caricaLingua } from '../i18n.js'
-
-const IconGitHub = () => (
-  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-    <path fillRule="evenodd" clipRule="evenodd"
-      d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.865 8.185 6.839 9.504.5.092.682-.217.682-.482
-         0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466
-         -.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832
-         .092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688
-         -.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0
-         012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595
-         1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012
-         2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.021C22 6.484 17.522 2 12 2z"
-    />
-  </svg>
-)
 
 function LangToggle() {
   const { i18n, t } = useTranslation()
@@ -52,8 +36,8 @@ function LangToggle() {
   }
 
   const LANGS = [
-    { code: 'en', flag: '🇬🇧', label: 'English' },
-    { code: 'it', flag: '🇮🇹', label: 'Italiano' },
+    { code: 'en', label: 'English' },
+    { code: 'it', label: 'Italiano' },
   ]
   const current = LANGS.find(l => l.code === lang) || LANGS[0]
 
@@ -67,24 +51,24 @@ function LangToggle() {
       <button
         type="button"
         onClick={() => setOpen(v => !v)}
-        className="flex items-center gap-1 max-[721px]:min-h-11 text-xs font-bold px-2 py-1 rounded border border-gray-700 hover:border-gray-500 text-gray-300 hover:text-white transition-colors"
+        // 44×44 sul telefono: «EN» da solo faceva un bersaglio largo 40 px.
+        className="ctl min-h-8 justify-center max-[721px]:min-h-11 max-[721px]:min-w-11"
         aria-label={`${t('aria.switch_language')} (${current.code.toUpperCase()})`}
       >
-        <span>{current.flag}</span>
-        <span>{current.code.toUpperCase()}</span>
-        <span className="text-gray-400">▾</span>
+        {/* Solo la sigla, come nel mockup: niente bandiera (decisione di Simone, S4). */}
+        {current.code.toUpperCase()}
       </button>
       {open && (
-        <div className="absolute right-0 top-full mt-1 bg-gray-800 border border-gray-700 rounded shadow-lg z-50 min-w-27.5">
+        <div className="absolute right-0 top-full mt-1 bg-gray-800 border border-line2 rounded-lg shadow-lg z-50 min-w-27.5 py-1">
           {LANGS.map(l => (
             <button
               key={l.code}
               type="button"
               onClick={() => select(l.code)}
-              className={`flex items-center gap-2 w-full px-3 py-1.5 text-xs hover:bg-gray-700 transition-colors ${l.code === lang ? 'text-white font-bold' : 'text-gray-400'}`}
+              // t2 e non t3: sul fondo del passaggio (gray-700) t3 scendeva a 3,4:1
+              className={`flex items-center w-full px-3 py-1.5 max-[721px]:min-h-11 text-xs hover:bg-gray-700 hover:text-gray-100 transition-colors ${l.code === lang ? 'text-gray-100 font-medium' : 'text-gray-300'}`}
             >
-              <span>{l.flag}</span>
-              <span>{l.label}</span>
+              {l.label}
             </button>
           ))}
         </div>
@@ -96,16 +80,15 @@ function LangToggle() {
 export default function Header() {
   const { t } = useTranslation()
   return (
-    <header className="bg-gray-800 border-b border-gray-700 h-12 px-4 flex items-center gap-3 shrink-0">
+    // 52 px, trasparente, linea sottile sotto: come l'intestazione del mockup A-v2
+    <header className="h-13 px-4 flex items-center gap-3 shrink-0 border-b border-line">
 
-      {/* ── SINISTRA: fiamma + nome inline ── */}
-      <div className="flex items-center gap-2 min-w-0">
-        <FiammaLogo />
-        <span className="text-sm whitespace-nowrap">
-          <span className="text-gray-400 font-normal">The Sixth </span>
-          <span className="text-white font-medium">Ember</span>
+      {/* ── SINISTRA: pallino ambra + nome (decisione di Simone: non la fiamma) ── */}
+      <div className="flex items-center gap-3 min-w-0">
+        <span className="flex items-center gap-2 text-sm font-medium whitespace-nowrap">
+          <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-brace" />
+          The Sixth Ember
         </span>
-        <span className="text-gray-400 hidden lg:inline">|</span>
         <span className="text-gray-400 text-xs hidden lg:inline whitespace-nowrap">
           Champions Damage Calculator
         </span>
@@ -117,31 +100,36 @@ export default function Header() {
           nel flusso subito dopo il logo, come nel mockup A-v2: non può
           sovrapporsi a niente per costruzione, ed è visibile a ogni larghezza.
           Sotto i 721 px le fanno posto reg e GitHub, che si nascondono come
-          nel mockup (la reg scende sopra gli editor, in App; GitHub resta nel footer). */}
+          nel mockup (la reg scende sopra gli editor, in App; GitHub resta nel footer).
+          È un'etichetta, non un controllo: grigia come la `.pill` del mockup. */}
       <nav className="flex items-center shrink-0 min-[721px]:ml-2">
-        <span className="inline-flex items-center min-h-8 max-[721px]:min-h-11 text-xs px-3 rounded-full bg-teal-800 border border-teal-600 text-teal-200 font-medium whitespace-nowrap">
+        <span className="inline-flex items-center min-h-8 max-[721px]:min-h-11 text-xs px-3 rounded-lg bg-gray-800 border border-line2 whitespace-nowrap">
           Damage Calc
         </span>
       </nav>
 
       {/* ── DESTRA: Libreria, Condividi, reg, lingua, GitHub ── */}
-      <div className="flex items-center gap-2 shrink-0 ml-auto">
+      {/* Spazi di 12 px come il mockup solo da 1181 px: fra 721 e 1180, in italiano,
+          con 12 px e la reg a 128 px il nome urtava la pillola (misurato a 721: 28 px mancanti). */}
+      <div className="flex items-center gap-2 min-[1181px]:gap-3 shrink-0 ml-auto">
         {/* Libreria e Condividi qui col puntatore; sul telefono sopra gli editor (App). */}
-        <AzioniCondivise className="max-[721px]:hidden flex items-center gap-2" />
+        <AzioniCondivise className="max-[721px]:hidden flex items-center gap-2 min-[1181px]:gap-3" />
         {/* La reg sta con la lingua perché è della stessa specie: una
             preferenza di chi usa l'app, non una condizione della battaglia.
             Le condizioni stanno in TopBar, e cambiano i numeri.
-            Fra 721 e 1180 px è stretta (max-w-32) per lasciare posto alla pillola. */}
-        <RegSelect className="max-[721px]:hidden max-w-32 min-[1181px]:max-w-none" />
+            È larga quanto la reg scelta (field-sizing in RegSelect). Fra 721 e 839 px
+            resta max-w-28 per lasciare posto alla pillola: «M-D · in corso (nessun set)»
+            senza limite schiacciava il logo fino a 807 px (misurato in S4, it). */}
+        <RegSelect className="min-h-8 max-[721px]:hidden max-w-28 min-[840px]:max-w-none" />
         <LangToggle />
         <a
           href="https://github.com/KrAros/vgc-overwhelm"
           target="_blank"
           rel="noopener noreferrer"
-          className="max-[721px]:hidden text-gray-400 hover:text-white transition-colors"
+          className="ctl min-h-8 max-[721px]:hidden"
           aria-label={t("aria.github_repo")}
         >
-          <IconGitHub />
+          GitHub
         </a>
       </div>
 

@@ -100,8 +100,8 @@ export function CustomSetModal({ slug, currentSlot, onClose, onChanged }) {
     <FinestraModale nome={t('ui.custom_set_manage')} onChiudi={onClose} larghezza="max-w-sm">
 
         {/* Header */}
-        <div className="flex items-center justify-between px-4 pt-4 pb-3 border-b border-gray-700/60 shrink-0">
-          <span className="text-sm font-semibold text-gray-200">
+        <div className="flex items-center justify-between px-4 pt-4 pb-3 border-b border-line shrink-0">
+          <span className="text-sm font-medium text-gray-200">
             ⚙ {t('ui.custom_set_manage')}
             {slug && (
               <span className="ml-2 text-xs font-normal text-amber-400">
@@ -116,7 +116,7 @@ export function CustomSetModal({ slug, currentSlot, onClose, onChanged }) {
 
           {/* ── SEZIONE SALVA ─────────────────────────────────────── */}
           <div className="space-y-2">
-            <p className="text-xs text-gray-400 uppercase tracking-[0.15em] font-semibold">
+            <p className="text-xs text-gray-400">
               {t('ui.custom_set_save_current')}
             </p>
 
@@ -125,7 +125,7 @@ export function CustomSetModal({ slug, currentSlot, onClose, onChanged }) {
               <div className="bg-gray-800/60 rounded-lg px-3 py-2">
                 {previewLines.map((line, i) => (
                   <p key={i} className={`text-xs font-mono leading-relaxed ${
-                    i === 0 ? 'text-gray-200 font-semibold' : 'text-gray-400'
+                    i === 0 ? 'text-gray-200 font-medium' : 'text-gray-400'
                   }`}>
                     {line}
                   </p>
@@ -137,7 +137,7 @@ export function CustomSetModal({ slug, currentSlot, onClose, onChanged }) {
             <div className="flex gap-2">
               <input
                 id="nome-set" data-autofocus
-                className="flex-1 bg-gray-800 text-gray-200 text-xs rounded px-2 py-1.5 border border-gray-600 focus:border-teal-500 placeholder-gray-500"
+                className="flex-1 bg-gray-800 text-gray-200 text-xs rounded-lg px-2 py-1.5 border border-gray-600 focus:border-brace placeholder-gray-400"
                 placeholder={t('ui.custom_set_name')}
                 value={saveName}
                 onChange={e => { setSaveName(e.target.value); setSaveError('') }}
@@ -145,10 +145,10 @@ export function CustomSetModal({ slug, currentSlot, onClose, onChanged }) {
               />
               <button
                 onClick={handleSave}
-                className={`shrink-0 text-xs px-3 py-1.5 rounded border font-medium transition-colors ${
+                className={`shrink-0 text-xs px-3 py-1.5 rounded-lg border font-medium transition-colors ${
                   saveFeedback
                     ? 'bg-green-800 border-green-600 text-green-200'
-                    : 'bg-teal-700 hover:bg-teal-600 border-teal-600 text-white'
+                    : 'bg-brace hover:bg-amber-400 border-brace text-gray-950'
                 }`}
               >
                 {saveFeedback ? '✓' : t('ui.team_library_save')}
@@ -162,13 +162,13 @@ export function CustomSetModal({ slug, currentSlot, onClose, onChanged }) {
             <>
               <div className="h-px bg-gray-700/60" />
               <div className="space-y-1.5">
-                <p className="text-xs text-gray-400 uppercase tracking-[0.15em] font-semibold">
+                <p className="text-xs text-gray-400">
                   {t('ui.custom_set_manage')}
                 </p>
                 {sets.map(preset => (
                   <div
                     key={preset.id}
-                    className="flex items-center gap-2 bg-gray-800/50 rounded-lg px-3 py-1.5 border border-gray-700/40"
+                    className="flex items-center gap-2 bg-gray-800/50 rounded-lg px-3 py-1.5 border border-line"
                     onClick={() => { if (deleteConfirm === preset.id) setDeleteConfirm(null) }}
                   >
                     <span className="flex-1 text-xs text-amber-300 truncate" title={preset.label}>
@@ -177,10 +177,11 @@ export function CustomSetModal({ slug, currentSlot, onClose, onChanged }) {
                     <button
                       aria-label={t(deleteConfirm === preset.id ? 'ui.team_library_delete_confirm_named' : 'ui.team_library_delete_named', { name: preset.label })}
                       onClick={e => { e.stopPropagation(); handleDelete(preset.id) }}
-                      className={`shrink-0 text-xs px-2 py-0.5 rounded border transition-colors ${
+                      // Come «Elimina» della Libreria: senza riempimento grigio, il rosso passa 4,5:1.
+                      className={`shrink-0 text-xs px-2 py-0.5 rounded-lg border transition-colors ${
                         deleteConfirm === preset.id
                           ? 'bg-red-700 border-red-500 text-white'
-                          : 'bg-gray-700 hover:bg-red-900/50 border-gray-600 text-red-400'
+                          : 'border-line hover:bg-red-900/50 text-red-400'
                       }`}
                     >
                       {deleteConfirm === preset.id ? t('ui.team_library_delete_confirm') : t('ui.team_library_delete')}

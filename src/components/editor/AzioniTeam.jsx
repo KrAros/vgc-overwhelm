@@ -158,37 +158,39 @@ export default function AzioniTeam({ team }) {
     else setDaSvuotare(true)
   }
 
-  // 28 px col puntatore, 44 px sul telefono (bersaglio di tocco).
-  const chip = 'inline-flex items-center min-h-7 max-[721px]:min-h-11 px-3 rounded-lg border text-xs transition-colors'
-  const chipNormale = `${chip} border-gray-600/60 text-gray-300 hover:bg-gray-800`
-  const chipPiccolo = 'text-xs px-3 py-1 max-[721px]:min-h-11 rounded'
+  // `chip` condiviso (index.css): 28 px col puntatore, 44 px sul telefono (bersaglio di tocco).
+  // Importa aperto prende lo stato attivo da aria-expanded.
+  const chip = 'chip min-h-7 max-[721px]:min-h-11'
+  const chipPiccolo = 'text-xs px-3 py-1 max-[721px]:min-h-11 rounded-lg'
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-1 max-[721px]:gap-2 px-3 py-2 border-b border-gray-700">
+      {/* Riga `.edh` del mockup: niente fascia né bordo, il margine lo dà la card dell'editor. */}
+      <div className="flex flex-wrap items-center gap-1 max-[721px]:gap-2">
         <h3 className="text-sm font-medium text-gray-100">{t('ui.editor_title', { n })}</h3>
         {feedback && <span className="text-xs text-green-400">{feedback}</span>}
         {/* Sul telefono i tre pulsanti vanno a capo insieme, non uno solo. */}
         <span className="flex-1 max-[721px]:basis-full" />
         <button type="button" aria-label={`${t('ui.import')} ${nome}`} aria-expanded={aperto}
           onClick={() => apri(!aperto)}
-          className={aperto ? `${chip} border-teal-600 bg-teal-800 text-teal-200` : chipNormale}>
+          className={chip}>
           {t('ui.import')}
         </button>
-        <button type="button" aria-label={`${t('ui.export')} ${nome}`} onClick={handleExport} className={chipNormale}>
+        <button type="button" aria-label={`${t('ui.export')} ${nome}`} onClick={handleExport} className={chip}>
           {t('ui.export')}
         </button>
+        {/* Grigio come gli altri, come nel mockup: il rosso resta alla conferma, dove l'azione avviene. */}
         <button type="button" aria-label={`${t('ui.clear')} ${nome}`} onClick={richiediSvuota}
-          className={`${chip} border-red-900/40 text-red-400 hover:bg-red-950/40`}>
+          className={chip}>
           {t('ui.clear')}
         </button>
       </div>
 
       {/* ── Pannello import, dentro l'editor del team che riempie ── */}
       {aperto && (
-        <div className="p-3 border-b border-gray-700">
+        <div className="rounded-lg border border-line p-3">
           <div className="flex justify-between items-center mb-2">
-            <span className="text-xs text-gray-400 uppercase tracking-[0.15em] font-semibold">
+            <span className="text-xs text-gray-400">
               {t('ui.import_panel_title', { n })}
             </span>
             <button type="button" aria-label={t('ui.close')} onClick={() => setAperto(false)}
@@ -202,11 +204,8 @@ export default function AzioniTeam({ team }) {
                 key={tab}
                 type="button"
                 onClick={() => { setImportTab(tab); setNamesResults([]) }}
-                className={`${chipPiccolo} border transition-colors ${
-                  importTab === tab
-                    ? 'bg-teal-800 border-teal-600 text-teal-200'
-                    : 'text-gray-400 border-gray-700 hover:bg-gray-800'
-                }`}
+                // Aspetto del chip condiviso; la scelta come il chip attivo (rilievo e linea più chiara).
+                className={`${chip} ${importTab === tab ? 'bg-gray-800 border-line2 text-gray-100' : ''}`}
               >
                 {tab === 'showdown' ? t('ui.import_tab_showdown') : t('ui.import_tab_names')}
               </button>
@@ -220,18 +219,18 @@ export default function AzioniTeam({ team }) {
               <textarea
                 id={`incolla-showdown-${team}`}
                 autoFocus
-                className="w-full h-52 bg-gray-800 text-gray-200 text-xs font-mono p-2 rounded border border-gray-700 resize-y focus:border-teal-500"
+                className="w-full h-52 bg-gray-800 text-gray-200 text-xs font-mono p-2 rounded-lg border border-gray-700 resize-y focus:border-brace"
                 placeholder={t('ui.import_paste')}
                 value={pasteText}
                 onChange={e => setPasteText(e.target.value)}
               />
               <div className="flex gap-2 mt-2 items-center flex-wrap">
                 <button type="button" onClick={handleImport}
-                  className={`${chipPiccolo} bg-teal-700 hover:bg-teal-600 text-white`}>
+                  className={`${chipPiccolo} bg-brace hover:bg-amber-400 text-gray-950`}>
                   ✔ {t('ui.import')}
                 </button>
                 <button type="button" onClick={() => setAperto(false)}
-                  className={`${chipPiccolo} bg-gray-700 hover:bg-gray-600 text-gray-300`}>
+                  className={chip}>
                   {t('ui.cancel')}
                 </button>
                 {warnings.map((w, i) => (
@@ -248,18 +247,18 @@ export default function AzioniTeam({ team }) {
               <textarea
                 id={`incolla-nomi-${team}`}
                 autoFocus
-                className="w-full h-36 bg-gray-800 text-gray-200 text-xs font-mono p-2 rounded border border-gray-700 resize-y focus:border-teal-500"
+                className="w-full h-36 bg-gray-800 text-gray-200 text-xs font-mono p-2 rounded-lg border border-gray-700 resize-y focus:border-brace"
                 placeholder={t('ui.import_names_placeholder')}
                 value={namesText}
                 onChange={e => { setNamesText(e.target.value); setNamesResults([]) }}
               />
               <div className="flex gap-2 mt-2 items-center flex-wrap">
                 <button type="button" onClick={handleImportNames}
-                  className={`${chipPiccolo} bg-teal-700 hover:bg-teal-600 text-white`}>
+                  className={`${chipPiccolo} bg-brace hover:bg-amber-400 text-gray-950`}>
                   {t('ui.import_names_do')}
                 </button>
                 <button type="button" onClick={() => setAperto(false)}
-                  className={`${chipPiccolo} bg-gray-700 hover:bg-gray-600 text-gray-300`}>
+                  className={chip}>
                   {t('ui.cancel')}
                 </button>
               </div>

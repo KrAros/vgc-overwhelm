@@ -54,8 +54,13 @@ export default function RegSelect({ className = '' }) {
          nell'intestazione da 360 px schiacciava il marchio. Dal rework S3
          sotto i 721 px la reg sta sopra gli editor, dove c'è posto, e
          l'intestazione la restringe da sé: larghezza e visibilità arrivano
-         da `className`. Il testo che avanza si vede aprendo la tendina. */
-      className={`${className} text-xs font-bold px-2 py-1 rounded border border-gray-700 hover:border-gray-500 bg-gray-900 text-gray-300 hover:text-white transition-colors cursor-pointer`}
+         da `className`. Il testo che avanza si vede aprendo la tendina.
+         Aspetto: `ctl` come gli altri controlli dell'intestazione (S4); resta
+         un <select> vero, l'altezza la passa chi lo monta.
+         `field-sizing-content` (S4): largo quanto la reg scelta, non quanto
+         l'opzione più lunga, come il «M-B ▾» del mockup. Dove il browser non
+         lo conosce (Firefox) resta largo come prima. */
+      className={`${className} ctl field-sizing-content cursor-pointer`}
     >
       <option value={TUTTE}>{t('ui.reg_all')}</option>
       {/* ─── DALLA PIU' RECENTE ALLA PIU' VECCHIA ───────────────────────────

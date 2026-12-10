@@ -32,6 +32,17 @@ const ABILITY_WEATHER = {
   'snow warning':   'snow',
 }
 
+// Fasce di danno della legenda: pallino col colore del numero, testo t3 (mockup).
+const FASCE_LEGENDA = [['bg-green-400', '0–25%'], ['bg-teal-300', '25–50%'], ['bg-orange-400', '50–100%'], ['bg-red-400', '100%+']]
+
+// «Muove per primo». Era l'emoji ⚡, larga 15 px: a 360 px la riga «KO? ⚡ Y»
+// chiedeva 53 px in una colonna da 45. Il disegno è lo stesso, largo 8.
+const Fulmine = () => (
+  <svg width="8" height="12" viewBox="0 0 8 12" fill="currentColor" aria-hidden="true" className="block">
+    <polygon points="5,0 0,7 3.5,7 2.5,12 8,4.6 4.4,4.6" />
+  </svg>
+)
+
 const SpreadIcon = () => (
   <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
     <line x1="5" y1="9" x2="5" y2="5" />
@@ -119,7 +130,7 @@ export function SegnoPS({ slot }) {
   const pct = Math.round((ps / psMax) * 100)
   return (
     <span
-      className="absolute top-0 left-0 px-0.5 rounded text-xs font-bold leading-tight bg-gray-900/80"
+      className="absolute top-0 left-0 px-0.5 rounded text-xs font-medium leading-tight bg-gray-900/80"
       style={{ color: colorePS(ps, psMax) }}
       title={`${ps} / ${psMax}`}
     >
@@ -134,9 +145,9 @@ const DamageCell = memo(function DamageCell({ cella, attacker, defender, onSelec
   const { t } = useTranslation()
   const dimCell = hasSelection && !isOnAxis
   if (!cella) {
-    if (showKoOnly) return <td className="border-l border-gray-700 opacity-0 pointer-events-none"><div className="p-1 h-8" /></td>
+    if (showKoOnly) return <td className="border-l border-b border-line"><div className="p-1 h-8" /></td>
     return (
-      <td className="p-1 text-center border-l border-gray-700 text-gray-400 text-xs">—</td>
+      <td className="p-1 text-center border-l border-b border-line text-gray-400 text-xs">—</td>
     )
   }
 
@@ -165,7 +176,8 @@ const DamageCell = memo(function DamageCell({ cella, attacker, defender, onSelec
     const t2Ko = koT2.stato !== 'no'
     if (!t1Ko && !t2Ko) {
       return (
-        <td className="border-l border-gray-700 opacity-0 pointer-events-none"><div className="p-1 h-8" /></td>
+        // La cella resta (con le sue linee, come nel mockup), il contenuto no.
+        <td className="border-l border-b border-line"><div className="p-1 h-8" /></td>
       )
     }
   }
@@ -187,30 +199,29 @@ const DamageCell = memo(function DamageCell({ cella, attacker, defender, onSelec
     return 'text-teal-300'
   }
 
+  // Tinte del mockup A-v2 (g1-g4): lo stesso colore del numero, molto diluito;
+  // la fascia 25-50% non ne ha. Contrasto calcolato sulle tinte: minimo 4,89:1
+  // (freccia t3 sul KO?), numero ≥ 5,37:1 (rosso sul KO).
   const bgClass = (pct, ko) => {
-    if (ko === 'certo') return 'bg-red-900/30'
-    if (ko === 'possibile') return 'bg-amber-900/20'
+    if (ko === 'certo') return 'bg-red-400/10'
+    if (ko === 'possibile') return 'bg-amber-400/7'
     if (!pct) return ''
-    if (pct <= 25)  return 'bg-green-900/20'
+    if (pct >= 50)  return 'bg-orange-400/5'
+    if (pct <= 25)  return 'bg-green-400/4'
     return ''
   }
 
   const isFirst  = dirPrima   !== null
   const isSecond = dirSeconda !== null
 
-  const cellRing = isFirst
-    ? 'ring-2 ring-teal-400 ring-inset shadow-[0_0_16px_rgba(45,212,191,0.25)]'
-    : isSecond
-    ? 'ring-2 ring-violet-400 ring-inset shadow-[0_0_16px_rgba(167,139,250,0.25)]'
-    : ''
-
-  const renderHalf = (d, immune, prefix, dir, dim = false, goesFirst = false, pokeName = '', ko = { stato: 'no', probabilita: 0 }) => {
+  const renderHalf = (d, immune, prefix, dir, dim = false, goesFirst = false, pokeName = '', ko = { stato: 'no', probabilita: 0 }, nascosta = false) => {
     const label = immune ? immuneLabel(immune.result) : null
 
+    // Selezione come nel mockup: contorno bianco sulla metà, pieno la prima e
+    // tratteggiato la seconda; la tinta del danno resta sotto.
     const halfSelected =
-      dirPrima   === dir ? 'bg-teal-900/40'   :
-      dirSeconda === dir ? 'bg-violet-900/40' :
-      d ? bgClass(d.result.maxPct, ko.stato) : ''
+      dirPrima   === dir ? 'outline-2 outline-gray-100 -outline-offset-2' :
+      dirSeconda === dir ? 'outline-2 outline-dashed outline-gray-100 -outline-offset-2' : ''
 
     // Fix 3: tooltip del fulmine con nome Pokémon + testo i18n
     const goesFirstTitle = pokeName
@@ -219,19 +230,56 @@ const DamageCell = memo(function DamageCell({ cella, attacker, defender, onSelec
 
     // Il «+» (o il tratteggio su telefono) solo dove il click somma davvero:
     // una metà attenuata non riceve il click, quindi non lo promette.
-    const somma = sommabile === dir && !dim
+    // Dove c'è, la riga del nome gli lascia 16 px (`pr-4`): il nome si tronca prima del cerchio.
+    const somma = sommabile === dir && !dim && !nascosta
     // ① e ② solo a cumulativo attivo: dicono quale cella è entrata per prima.
     const numero = dirSeconda === dir ? '2' : cumulativo && dirPrima === dir ? '1' : null
     // Il nome della mossa (o di quella a cui è immune): quando la container
     // query lo nasconde, o lo tronca, il `title` della metà lo fa leggere al mouse.
     const mossa = d?.move ?? immune?.move
     const nomeMossa = mossa && t(`moves.${mossa}`, { defaultValue: toTitleCase(mossa) })
+    // ▶/◀ in una colonna da 12 px come nel mockup; sotto i 760 px di matrice sparisce
+    // (mockup: la direzione la dice la posizione, sopra T1 e sotto T2, e la legenda).
+    const freccia = <span className="w-3 shrink-0 text-center text-gray-400 @max-[760px]:hidden">{prefix}</span>
     // Nel flusso del testo, non sopra: a 360 px un cerchio nell'angolo coprirebbe ⚡ o Y.
     const badge = numero && (
       <span aria-hidden="true"
         className="ml-1 inline-block w-4 h-4 rounded-full bg-gray-100 text-gray-900 text-xs font-semibold leading-4 text-center">
         {numero}
       </span>
+    )
+    const koTesto = ko.stato === 'certo' ? 'KO' : 'KO?'
+    // Il segno KO: accanto al numero da 760 px di matrice in su; sotto, in una
+    // colonna da 46 px «122.3%» (46 px) la riempie da solo, e il segno va nella
+    // riga dei simboli. Due copie, una nascosta: il CSS non sposta un nodo da una
+    // riga all'altra. Il nome accessibile è quello della metà (aria-label).
+    const segnoKO = (cls) => ko.stato !== 'no' && (
+      <span className={`font-semibold ${colorClass(d?.result.maxPct, ko.stato)} ${cls}`} title={etichettaKO(t, ko)}>
+        {koTesto}
+      </span>
+    )
+
+    // Riga dei simboli: freccia, nome, ⚡, Y (e, stretta, il segno KO).
+    // `pr-3` col «+»: il cerchio da 16 px copre 12 px del contenuto, il nome si
+    // tronca prima. Misurato a 1280: «Terremoto» (58,5 px) resta intero.
+    const rigaSimboli = (
+      <div className={`flex items-center gap-1 text-xs @max-[760px]:justify-center @max-[760px]:gap-px @max-[760px]:leading-3.5 ${somma ? 'min-[721px]:pr-3.5' : ''}`}>
+        {freccia}
+        {nomeMossa && (
+          <span data-mossa className="truncate min-w-0 text-gray-300 @max-[840px]:hidden">
+            {nomeMossa}
+          </span>
+        )}
+        {segnoKO('hidden @max-[840px]:inline')}
+        {goesFirst && (
+          <span className="shrink-0 text-amber-400" title={goesFirstTitle}><Fulmine /></span>
+        )}
+        {d && movesData[d.move]?.spread === true && (
+          <span title={t("ui.spread_move")} className="shrink-0 text-gray-300 inline-flex items-center">
+            <SpreadIcon />
+          </span>
+        )}
+      </div>
     )
 
     return (
@@ -245,85 +293,59 @@ const DamageCell = memo(function DamageCell({ cella, attacker, defender, onSelec
           ? `${dir === 't1' ? attacker?.key : defender?.key} uses ${d.move}, ${d.result.minPct}–${d.result.maxPct}% damage`
             + (ko.stato !== 'no' ? `, ${etichettaKO(t, ko)}` : '')
           : `${dir === 't1' ? '▶' : '◀'} no move`}
-        className={`p-1 text-center cursor-pointer hover:bg-gray-700/40 transition-colors relative group @max-[560px]:px-0 ${
-          dir === 't1' ? 'border-b border-gray-700/50' : ''
-        } ${halfSelected} ${dim ? 'opacity-20 pointer-events-none' : ''} ${
+        // La metà riempie la sua metà di cella (griglia a due righe uguali nel <td>):
+        // tinta senza buchi e confine fra le due alla stessa altezza su tutta la riga.
+        // Sotto i 760 px di matrice va su due righe da 14 px, numero sopra e simboli
+        // sotto (`flex-col-reverse`): a 360 la riga della matrice scende verso i 61 px del mockup.
+        className={`p-1 text-center cursor-pointer hover:bg-gray-700/40 transition-colors relative group min-w-0 min-h-10 flex flex-col justify-center px-1 @max-[760px]:min-h-0 @max-[760px]:flex-col-reverse @max-[760px]:px-0 @max-[760px]:py-px ${
+          dir === 't1' ? 'border-b border-line' : ''
+        } ${d ? bgClass(d.result.maxPct, ko.stato) : ''} ${halfSelected} ${
+          // «Solo KO» nasconde la metà senza KO (mockup: visibility hidden); la
+          // selezione attenua quella dell'altra direzione, che il click non prende.
+          nascosta ? 'invisible' : dim ? 'opacity-40 pointer-events-none' : ''} ${
           somma ? 'max-[721px]:outline-1 max-[721px]:outline-dashed max-[721px]:outline-gray-400 max-[721px]:-outline-offset-3' : ''}`}
       >
         {d ? (
           <>
             {/* La matrice non scorre più di lato: le colonne si dividono la
-                larghezza, e a 360 px restano ~46 px. Lì nessun nome di mossa
-                ci sta, e andare a capo (la scelta di prima) farebbe celle alte
-                quattro righe. Il nome si tronca con «…» e, sotto la soglia
-                misurata, sparisce: resta nel nome accessibile e nel dettaglio.
-                ▶/◀, ⚡ e Y restano sempre.
-                Soglia 840 px di matrice, misurata con le squadre del banco
-                layout (9/12/2026): da 826 (it) e 846 (en) in su nessun nome
-                troncato; a 806 se ne troncano 6 (it) e 13 (en) su 72. */}
-            <div className={`text-xs flex items-center justify-center gap-x-1 ${goesFirst ? 'text-yellow-200' : 'text-gray-400'}`}>
-              {prefix}
-              <span data-mossa className="truncate min-w-0 @max-[840px]:hidden">
-                {nomeMossa}
-              </span>
-              {goesFirst && (
-                // Fix 3: testo più grande (text-xs invece di text-xs), tooltip con nome Pokémon
-                <span
-                  className="text-yellow-400 text-xs font-bold ml-0.5"
-                  title={goesFirstTitle}
-                >⚡</span>
-              )}
-              {movesData[d.move]?.spread === true && (
-                <span title={t("ui.spread_move")} className="text-yellow-400 inline-flex items-center">
-                  <SpreadIcon />
-                </span>
-              )}
-            </div>
-            {/* `flex-wrap`: dove «126% KO» non entra, «KO» va sotto invece di
-                allargare la colonna. Il minimo sparisce sotto i 560 px di
-                matrice (resta nel nome accessibile e nel dettaglio): misurato,
-                da 554 in su vanno a capo al più 6 righe su 72, a 534 ne vanno 61.
-                Sotto la stessa soglia la metà perde il padding laterale: a
-                360 px «122.3%» chiede 42 px e la metà ne ha 45. */}
-            <div className={`font-medium text-xs flex flex-wrap items-baseline justify-center ${colorClass(d.result.maxPct, ko.stato)}`}>
+                larghezza, e a 360 px restano ~46 px. Il nome si tronca con «…» e,
+                sotto i 840 px di matrice (soglia misurata il 9/12/2026: da 826 it
+                e 846 en in su nessun nome troncato), sparisce: resta nel nome
+                accessibile, nel `title` e nel dettaglio. ⚡ e Y restano sempre. */}
+            {rigaSimboli}
+            {/* Numero e segno KO su UNA riga (S4, Task 6): il numero parte sotto la
+                freccia, non sotto il nome, finché la matrice è sotto i 1000 px —
+                col rientro da 16 px «102.9–122.3% KO?» (114 px) non entrava nei 116
+                della cella a 1280 e il segno andava a capo, alzando la riga di 16 px.
+                `flex-wrap` resta come rete: meglio a capo che tagliato.
+                Il minimo sparisce sotto i 560 px di matrice (misurato: da 554 in su
+                vanno a capo al più 6 righe su 72, a 534 ne vanno 61). */}
+            <div className={`font-medium text-xs flex flex-wrap items-baseline @min-[1000px]:pl-4 @max-[760px]:justify-center @max-[760px]:leading-3.5 ${colorClass(d.result.maxPct, ko.stato)}`}>
               <span data-minimo className="@max-[560px]:hidden">{d.result.minPct}–</span>{d.result.maxPct}%
               {/* ─── IL TERZO STATO NON PUO' ESSERE SOLO UN COLORE ──────
-                  La matrice è densa e c'è chi il rosso dall'ambra non lo
-                  distingue. «KO» e «KO?» sono due FORME diverse: si leggono
-                  in bianco e nero, e si leggono anche a 360 px.
-
-                  La probabilità esatta sta nel `title` e nel nome
-                  accessibile: nella cella non ci sta, e sarebbe un quarto
-                  numero accanto a tre che ci sono già. */}
-              {ko.stato !== 'no' && (
-                <span className="ml-1 font-bold" title={etichettaKO(t, ko)}>
-                  {ko.stato === 'certo' ? 'KO' : 'KO?'}
-                </span>
-              )}
+                  «KO» e «KO?» sono due FORME diverse: si leggono in bianco e
+                  nero, e si leggono anche a 360 px. La probabilità esatta sta
+                  nel `title` e nel nome accessibile. */}
+              {segnoKO('ml-1 @max-[840px]:hidden')}
               {badge}
             </div>
           </>
         ) : label ? (
           <>
-            <div className="text-gray-400 text-xs flex justify-center gap-x-1">
-              {prefix}
-              <span className="truncate min-w-0 @max-[840px]:hidden">
-                {nomeMossa}
-              </span>
-            </div>
-            <div className={`text-xs font-medium wrap-break-word ${label.cls}`}>
+            {rigaSimboli}
+            <div className={`text-xs font-medium wrap-break-word text-left @min-[1000px]:pl-4 @max-[760px]:text-center @max-[760px]:leading-3.5 ${label.cls}`}>
               {label.text}{badge}
             </div>
           </>
         ) : (
-          <div className="text-gray-400 text-xs">{prefix} —{badge}</div>
+          <div className="text-gray-400 text-xs flex items-center gap-x-1 @max-[760px]:justify-center">{freccia}—{badge}</div>
         )}
         {somma && (
           // Il cerchio si riempie al passaggio e al fuoco; su telefono lo
           // sostituisce il tratteggio della metà (non c'è passaggio col dito).
           <span aria-hidden="true"
-            className="absolute top-0.5 right-0.5 w-4 h-4 rounded-full border border-gray-400 text-gray-100 text-xs leading-3.5 text-center
-                       group-hover:bg-gray-100 group-hover:text-gray-900 group-focus-visible:bg-gray-100 group-focus-visible:text-gray-900 max-[721px]:hidden">
+            className="absolute top-0.5 right-0.5 w-4 h-4 rounded-full border border-line2 text-gray-100 text-xs leading-3.5 text-center
+                       group-hover:bg-gray-100 group-hover:text-gray-950 group-focus-visible:bg-gray-100 group-focus-visible:text-gray-950 max-[721px]:hidden">
             +
           </span>
         )}
@@ -331,10 +353,15 @@ const DamageCell = memo(function DamageCell({ cella, attacker, defender, onSelec
     )
   }
 
+  // `h-px` sul <td> e `h-full` sulla griglia: l'unico modo perché un figlio di
+  // cella prenda l'altezza della RIGA (la decide la cella più alta). Le due
+  // righe `1fr` dividono a metà: confine allineato fra le celle della riga.
   return (
-    <td className={`border-l border-t border-gray-700 ${cellRing} relative transition-[filter] hover:brightness-125 ${dimCell && !isFirst && !isSecond ? 'opacity-30' : ''}`}>
-      {renderHalf(d1, firstImmuneT1, '▶', 't1', koFilterDimT1 || (hasSelection && !dimCell && selDir === 't2'), goesFirstT1, attacker?.key, koT1)}
-      {renderHalf(d2, firstImmuneT2, '◀', 't2', koFilterDimT2 || (hasSelection && !dimCell && selDir === 't1'), goesFirstT2, defender?.key, koT2)}
+    <td className={`h-px p-0 border-l border-b border-line relative transition-[filter] hover:brightness-125 ${dimCell && !isFirst && !isSecond ? 'opacity-40' : ''}`}>
+      <div className="grid h-full grid-rows-2">
+        {renderHalf(d1, firstImmuneT1, '▶', 't1', hasSelection && !dimCell && selDir === 't2', goesFirstT1, attacker?.key, koT1, koFilterDimT1)}
+        {renderHalf(d2, firstImmuneT2, '◀', 't2', hasSelection && !dimCell && selDir === 't1', goesFirstT2, defender?.key, koT2, koFilterDimT2)}
+      </div>
     </td>
   )
 })
@@ -466,13 +493,10 @@ export default function DamageTable({ onCellSelect, chiusure = 0 }) {
   )
 
   // «Solo KO» filtra la matrice: sta nella sua legenda (S3), non nella barra dei modificatori.
-  // Stesso aspetto dei chip dei modificatori; 44 px sul telefono.
+  // `chip` condiviso (index.css), come i modificatori; 44 px sul telefono.
   const soloKo = (
     <button type="button" aria-pressed={showKoOnly} onClick={toggleShowKoOnly}
-      className={`inline-flex min-h-7 items-center gap-2 whitespace-nowrap rounded-lg border px-3 text-xs transition-colors max-[721px]:min-h-11 ${
-        showKoOnly ? 'border-gray-500 bg-gray-800 text-gray-100' : 'border-gray-700/60 text-gray-400 hover:bg-gray-800/60'
-      }`}>
-      {showKoOnly && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-amber-500" />}
+      className="chip min-h-7 max-[721px]:min-h-11">
       {t('ui.ko_only')}
     </button>
   )
@@ -480,16 +504,6 @@ export default function DamageTable({ onCellSelect, chiusure = 0 }) {
   return (
     <div id="damage-table" className="mb-4">
 
-      {/* Indicatore modalità cumulativa */}
-      {selectionState.second && (
-        <div className="mb-2 px-1">
-          <span className="text-xs text-violet-400">
-            {t('ui.cumulative_active')}
-          </span>
-        </div>
-      )}
-
-      <div className="xl:flex xl:gap-3 xl:items-start">
       {/* ─── LA MATRICE DICHIARA DI SCORRERE ─────────────────────────────
           Difetto 3 delle foto: a 360 px si vedono tre colonne su sei e niente
           segnala che ce ne siano altre. La barra di scorrimento su telefono
@@ -508,7 +522,7 @@ export default function DamageTable({ onCellSelect, chiusure = 0 }) {
 
           Dal rework S1 la tabella è `table-fixed` e non scorre più fra 360 e
           1920 px: le sfumature restano solo come rete sotto i 360. */}
-      <div className="relative xl:flex-1 xl:min-w-0">
+      <div className="relative">
       {bordi.inizio && (
         <div aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 left-0 w-8 z-30 rounded-l-xl
@@ -521,11 +535,11 @@ export default function DamageTable({ onCellSelect, chiusure = 0 }) {
       )}
       {vuota && (
         <div className="rounded-xl border border-gray-700/40 bg-gray-900/60 px-4 py-8 text-center">
-          <h2 className="mb-1 text-sm font-semibold text-gray-100">{t('ui.matrix_empty_title')}</h2>
+          <h2 className="mb-1 text-sm font-medium text-gray-100">{t('ui.matrix_empty_title')}</h2>
           <p className="mb-4 text-xs text-gray-400">{t('ui.matrix_empty_body')}</p>
           <div className="flex flex-wrap justify-center gap-2">
             <button type="button" onClick={() => chiediImport('import1')}
-              className="h-9 rounded-lg border border-teal-600 bg-teal-800 px-4 text-xs text-teal-100 hover:bg-teal-700">
+              className="h-9 rounded-lg border border-brace/50 bg-brace/15 px-4 text-xs text-brace hover:bg-brace/25">
               {t('ui.matrix_empty_import_t1')}
             </button>
             <button type="button" onClick={() => chiediImport('import2')}
@@ -536,37 +550,62 @@ export default function DamageTable({ onCellSelect, chiusure = 0 }) {
         </div>
       )}
       {/* `@container`: la cella decide cosa mostrare dalla larghezza della
-          matrice, non della finestra (a 1280 px la legenda laterale la stringe). */}
-      <div ref={contenitore} className={`@container overflow-x-auto rounded-xl border border-gray-700/40 ${vuota ? 'hidden' : ''}`}>
+          matrice, non della finestra. Dal Task 4 di S4 la card (fondo, linea,
+          raggio 12 del mockup A-v2) contiene anche la legenda in riga: la
+          colonna laterale da 190 px non c'è più, e la matrice li guadagna. */}
+      <div ref={contenitore} className={`@container overflow-x-auto rounded-xl border border-line bg-gray-900 ${vuota ? 'hidden' : ''}`}>
+        {/* Legenda del mockup: Solo KO in testa, poi i segni e le fasce, 12 px t3.
+            «Come si usa» resta, chiuso: aperto va a capo su tutta la riga. */}
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line px-4 py-2 text-xs text-gray-400 max-[721px]:px-3">
+          {soloKo}
+          <span>▶ {t('report.attacks')}</span>
+          <span>◀ {t('report.attacked_by')}</span>
+          <span className="inline-flex items-center gap-1"><span className="text-amber-400"><Fulmine /></span> {t('ui.moves_first')}</span>
+          <span className="inline-flex items-center gap-1"><SpreadIcon /> {t('report.spread_move')}</span>
+          {suggerimento}
+          {selectionState.second && <span className="text-gray-100">{t('ui.cumulative_active')}</span>}
+          {/* Fasce e «Come si usa» vanno a capo insieme: da solo, «Come si usa»
+              finiva su una riga sua a 1181-1280 px. Aperto, il gruppo prende la riga intera. */}
+          <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-2 has-open:basis-full">
+            {FASCE_LEGENDA.map(([colore, testo]) => (
+              <span key={testo} className="inline-flex items-center gap-1.5">
+                <span aria-hidden="true" className={`size-1.5 rounded-full ${colore}`} />{testo}
+              </span>
+            ))}
+            <details className="group/uso open:basis-full">
+              <summary className="inline-flex min-h-7 cursor-pointer list-none items-center gap-1.5 [&::-webkit-details-marker]:hidden max-[721px]:min-h-11">
+                <span aria-hidden="true" className="group-open/uso:rotate-90">▸</span>{t('report.quick_info')}
+              </summary>
+              <ul className="mb-1 space-y-1 text-gray-300">
+                {['report.how_to_1', 'report.how_to_2', 'report.how_to_3'].map(k => <li key={k}>› {t(k)}</li>)}
+              </ul>
+            </details>
+          </span>
+        </div>
         {/* `table-fixed`: le larghezze vengono dalla prima riga, non dal
             contenuto. La colonna dei nomi è fissa, le sei si dividono il resto. */}
         <table className="w-full table-fixed border-separate border-spacing-0 text-xs" role="grid" aria-label={t("ui.damage_matrix")}>
           <thead>
             <tr>
-              <th className="sticky left-0 top-0 z-20 bg-gray-900 px-1 py-2 text-gray-400 font-medium text-center w-14 min-[721px]:w-24 border-r border-b border-gray-700/50">
+              <th className="sticky left-0 top-0 z-20 bg-gray-900 px-1 py-2 min-[721px]:px-2 text-gray-300 font-normal text-center w-14 min-[721px]:w-24 border-b border-line">
                 T1 \ T2
               </th>
               {team2.map((p, i) => (
-                <th key={i} className={`sticky top-0 z-10 px-1 py-2 sm:p-2 text-center font-medium overflow-hidden transition-colors ${
-                  selRi !== null && selDir === 't1' && selCi === i
-                    ? 'bg-teal-900/40 border-b border-gray-700'
-                    : selRi !== null && selDir === 't2' && selCi === i
-                    ? 'bg-orange-900/40 border-b border-gray-700'
-                    : selRi !== null
-                    ? 'bg-gray-900 opacity-30 border-b border-gray-700'
-                    : 'bg-gray-900 border-b border-gray-700'
-                }`}>
+                // Mockup: niente tinte di direzione; a selezione attiva le
+                // intestazioni fuori dall'asse si attenuano (.4), le altre restano.
+                <th key={i} className={`sticky top-0 z-10 h-18 px-1 py-2 sm:p-2 text-center font-normal overflow-hidden bg-gray-900 border-b border-line ${
+                  selRi !== null && selCi !== i ? 'opacity-40' : ''}`}>
                   {p?.key ? (
                     <>
                       <div
-                        className="relative inline-block cursor-pointer hover:opacity-80 transition-opacity"
+                        className="relative mx-auto block size-8 cursor-pointer rounded-lg bg-gray-800 hover:opacity-80 transition-opacity"
                         onClick={() => focusEditor('team2', i)}
                         title={t("ui.open_in_team_editor")}
                       >
                         <img
                           src={spriteUrl(p.key)}
                           alt={p.key}
-                          className="w-8 h-8 sm:w-12 sm:h-12 object-contain mx-auto"
+                          className="block size-8 object-contain"
                           onError={e => {
                             const fb = fallbackSpriteUrl(p.key)
                             if (fb && e.target.src !== fb) { e.target.src = fb } else { e.target.style.display = 'none' }
@@ -588,7 +627,7 @@ export default function DamageTable({ onCellSelect, chiusure = 0 }) {
                         )}
                         <SegnoPS slot={p} />
                       </div>
-                      <div title={nomeCompleto(p.key)} className="text-gray-300 text-xs sm:text-xs mt-0.5 sm:mt-1 leading-tight truncate max-w-full mx-auto">{formatPokeName(p.key)}</div>
+                      <div title={nomeCompleto(p.key)} className="text-gray-300 text-xs mt-1 leading-tight truncate max-w-full mx-auto">{formatPokeName(p.key)}</div>
                     </>
                   ) : (
                     <div className="text-gray-400 text-xs">T2·{i+1}</div>
@@ -599,27 +638,20 @@ export default function DamageTable({ onCellSelect, chiusure = 0 }) {
           </thead>
           <tbody>
             {team1.map((row, ri) => (
-              <tr key={ri} className="transition-colors">
-                <td className={`sticky left-0 z-10 px-1 py-2 sm:p-2 text-center border-r border-t border-gray-700/50 h-14 overflow-hidden transition-colors ${
-                  selRi === ri && selDir === 't2'
-                    ? 'bg-teal-900/40'
-                    : selRi === ri && selDir === 't1'
-                    ? 'bg-orange-900/40'
-                    : selRi !== null
-                    ? 'bg-gray-900 opacity-30'
-                    : 'bg-gray-900'
-                }`}>
+              <tr key={ri}>
+                <td className={`sticky left-0 z-10 px-1 py-2 max-[721px]:py-1 text-center border-b border-line h-14 overflow-hidden bg-gray-900 ${
+                  selRi !== null && selRi !== ri ? 'opacity-40' : ''}`}>
                   {row?.key ? (
                     <>
                       <div
-                        className="relative inline-block cursor-pointer hover:opacity-80 transition-opacity"
+                        className="relative mx-auto block size-8 cursor-pointer rounded-lg bg-gray-800 hover:opacity-80 transition-opacity"
                         onClick={() => focusEditor('team1', ri)}
                         title={t("ui.open_in_team_editor")}
                       >
                         <img
                           src={spriteUrl(row.key)}
                           alt={row.key}
-                          className="w-8 h-8 sm:w-12 sm:h-12 object-contain mx-auto"
+                          className="block size-8 object-contain"
                           onError={e => {
                             const fb = fallbackSpriteUrl(row.key)
                             if (fb && e.target.src !== fb) { e.target.src = fb } else { e.target.style.display = 'none' }
@@ -641,7 +673,7 @@ export default function DamageTable({ onCellSelect, chiusure = 0 }) {
                         )}
                         <SegnoPS slot={row} />
                       </div>
-                      <div title={nomeCompleto(row.key)} className="text-gray-300 text-xs sm:text-xs mt-0.5 sm:mt-1 leading-tight truncate max-w-full mx-auto">{formatPokeName(row.key)}</div>
+                      <div title={nomeCompleto(row.key)} className="text-gray-300 text-xs mt-1 leading-tight truncate max-w-full mx-auto">{formatPokeName(row.key)}</div>
                     </>
                   ) : (
                     <div className="text-gray-400 text-xs">T1·{ri+1}</div>
@@ -671,51 +703,6 @@ export default function DamageTable({ onCellSelect, chiusure = 0 }) {
           </tbody>
         </table>
       </div>
-      </div>
-
-      {/* ── Legend sidebar (desktop largo) ── */}
-      <aside className="hidden xl:block w-47.5 shrink-0 bg-gray-900 rounded-xl border border-gray-700/40 px-4 py-4 self-stretch">
-        <div className="text-xs tracking-[0.15em] text-gray-400 uppercase font-semibold mb-3">{t("report.legend")}</div>
-        <div className="mb-3">{soloKo}</div>
-        <div className="space-y-2 text-xs text-gray-300">
-          <div className="flex items-center gap-2"><span className="text-teal-400">▶</span> {t("report.attacks")}</div>
-          <div className="flex items-center gap-2"><span className="text-red-400">◀</span> {t("report.attacked_by")}</div>
-          <div className="flex items-center gap-2"><span className="text-yellow-400">⚡</span> {t("ui.moves_first")}</div>
-          <div className="flex items-center gap-2"><span className="text-yellow-400 inline-flex"><SpreadIcon /></span> {t("report.spread_move")}</div>
-        </div>
-        <div className="text-xs text-gray-400 mt-4 mb-2">{t("report.damage")}</div>
-        <div className="space-y-1.5 text-xs">
-          <div className="flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-green-400 inline-block" /> <span className="text-green-400">0 – 25%</span></div>
-          <div className="flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-teal-300 inline-block" /> <span className="text-teal-300">25 – 50%</span></div>
-          <div className="flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-orange-400 inline-block" /> <span className="text-orange-400">50 – 100%</span></div>
-          <div className="flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-red-400 inline-block" /> <span className="text-red-400">100%+</span></div>
-        </div>
-        <div className="text-xs tracking-[0.15em] text-gray-400 uppercase font-semibold mt-5 mb-2">{t("report.quick_info")}</div>
-        <div className="space-y-1.5 text-xs text-gray-400 leading-relaxed">
-          <div className="flex items-start gap-1.5"><span className="text-gray-400 mt-0.5">›</span>{t("report.how_to_1")}</div>
-          <div className="flex items-start gap-1.5"><span className="text-gray-400 mt-0.5">›</span>{t("report.how_to_2")}</div>
-          <div className="flex items-start gap-1.5"><span className="text-violet-500 mt-0.5">›</span>{t("report.how_to_3")}</div>
-        </div>
-        {suggerimento && <div className="mt-3 text-xs">{suggerimento}</div>}
-      </aside>
-      </div>
-
-      {/* ── Legend riga compatta (schermi sotto xl) ── */}
-      <div className="xl:hidden flex flex-wrap items-center gap-x-4 gap-y-1.5 px-2 py-2 mt-2 text-xs text-gray-400">
-        <span className="text-xs uppercase tracking-[0.15em] font-semibold text-gray-400">{t("report.legend")}</span>
-        {soloKo}
-        <span className="flex items-center gap-1"><span className="text-gray-400">▶</span> {t("report.attacks")}</span>
-        <span className="flex items-center gap-1"><span className="text-gray-400">◀</span> {t("report.attacked_by")}</span>
-        <span className="flex items-center gap-1"><span className="text-yellow-400">⚡</span> {t("ui.moves_first")}</span>
-        <span className="flex items-center gap-1"><span className="text-yellow-400 inline-flex"><SpreadIcon /></span> {t("report.spread_move")}</span>
-        <span className="hidden sm:inline text-gray-400">|</span>
-        <span className="text-green-400">0–25%</span>
-        <span className="text-teal-300">25–50%</span>
-        <span className="text-orange-400">50–100%</span>
-        <span className="text-red-400">100%+ KO</span>
-        <span className="hidden sm:inline text-gray-400">|</span>
-        <span className="text-violet-400">{t("ui.cumulative_short")}</span>
-        {suggerimento}
       </div>
     </div>
   )
