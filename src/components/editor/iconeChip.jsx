@@ -32,5 +32,5 @@ export const IconaCategoria = ({ categoria }) => (
 // Un tratto per stato (mockup); il primo è il battito di IconaStato.
 const D = { healthy: 'M3 12h4l2.2-6 4.6 12 2.2-6H21', burned: 'M12 2.5c.8 3.2 5.5 5.3 5.5 10.5a5.5 5.5 0 01-11 0c0-2.6 1.3-4.3 2.8-5.5.2 1.8 1 2.8 2.2 3 .3-2.6-.2-5.3.5-8zM12 21a2.3 2.3 0 01-2.3-2.3c0-1.3 1-2.2 2.3-3.5 1.3 1.3 2.3 2.2 2.3 3.5A2.3 2.3 0 0112 21z', paralyzed: 'M13.5 3L5.5 13.5h6L10.5 21l8-10.5h-6z', poisoned: 'M12 3c3 4 6 7 6 11a6 6 0 01-12 0c0-4 3-7 6-11zM13.6 14.5a1.6 1.6 0 10-3.2 0 1.6 1.6 0 003.2 0z', 'badly-poisoned': 'M10 4c2.6 3.4 5 6 5 9.5a5 5 0 01-10 0C5 10 7.4 7.4 10 4zM17.5 4c1.2 1.6 2.5 3 2.5 4.6a2.5 2.5 0 01-5 0c0-1.6 1.3-3 2.5-4.6z', asleep: 'M19.5 14.5A8 8 0 019.5 4.5a8 8 0 1010 10zM14 3.5h4l-4 4.5h4' }
 export const IconaStatoVoce = ({ stato }) => (
-  <svg {...base} width={18} height={18} aria-hidden="true" className="text-teal-400"><path d={D[stato]} /></svg>
+  <svg {...base} width={18} height={18} aria-hidden="true" className="text-brace"><path d={D[stato]} /></svg>
 )

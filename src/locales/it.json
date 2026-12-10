@@ -126,6 +126,7 @@
     "combined_damage": "Danno Combinato",
     "defender": "Difensore",
     "hp": "PS",
+    "hp_left": "PS rimasti",
     "stat": "Stat",
     "base": "Base",
     "mod": "Mod",

@@ -102,9 +102,9 @@ export function PokemonSearch({ value, onChange }) {
 
   return (
     <div className="relative flex items-center">
-      <svg className="pointer-events-none absolute left-3 text-teal-400" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2" /></svg>
+      <svg className="pointer-events-none absolute left-3 text-brace" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2" /></svg>
       <input
-        className="h-9 w-full rounded-full bg-gray-800 text-xs text-white pl-10 pr-9 outline-none capitalize hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-teal-400"
+        className="h-9 w-full rounded-lg bg-gray-800 text-xs text-gray-100 pl-10 pr-9 outline-none capitalize hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-gray-100"
         aria-label={t("ui.search_pokemon")}
         placeholder={t("ui.search_pokemon")}
         value={focused ? query : (value || '')}
@@ -124,7 +124,7 @@ export function PokemonSearch({ value, onChange }) {
              centrava l'uno per l'altro. Il glifo resta della stessa dimensione
              — cresce solo l'area toccabile. `top-1/2 -translate-y-1/2` allinea
              questa copia all'altra (riga ~237), che già lo faceva. */
-          className="absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 flex items-center justify-center text-gray-400 hover:text-white text-xs font-bold focus:outline-none"
+          className="absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 flex items-center justify-center text-gray-400 hover:text-white text-xs font-medium focus:outline-none"
         >
           ✕
         </button>
@@ -209,29 +209,29 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
       [t('editor.priority'), d.priority ? `${d.priority > 0 ? '+' : ''}${d.priority}` : '0'],
     ]
     return (
-      <div className="rounded-[10px] border border-[#2b3858] bg-[#111a2e] p-3">
+      <div className="rounded-[10px] border border-gray-700 bg-gray-900 p-3">
         <div className="mb-2 flex items-center gap-2">
           <BadgeTipo nome={nomeTipo(d.type)} colore={TYPE_COLORS[TYPE_NAMES[d.type]] || 'bg-gray-600 text-white'} />
           <TestoAdattato testo={etichetta(m)} />
-          <span className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 text-xs font-semibold [&>svg]:size-3.5 ${COLORE_CATEGORIA[d.category] ?? COLORE_CATEGORIA[2]}`}>
+          <span className={`inline-flex shrink-0 items-center gap-1 rounded-md border px-2 text-xs font-medium [&>svg]:size-3.5 ${COLORE_CATEGORIA[d.category] ?? COLORE_CATEGORIA[2]}`}>
             <IconaCategoria categoria={d.category} />{t(`editor.cat_${d.category}`)}
           </span>
         </div>
         <div className="grid grid-cols-3 gap-2 text-center">
           {celle.map(([k, v]) => (
-            <div key={k} className="min-w-0 rounded-lg bg-[#0f1729] px-1 py-2">
-              <small className="block truncate text-[13px] text-gray-400">{k}</small>
-              <strong className="text-xl font-semibold">{v}</strong>
+            <div key={k} className="min-w-0 rounded-lg bg-gray-800 px-1 py-2">
+              <small className="block truncate text-xs text-gray-400">{k}</small>
+              <strong className="text-xl font-medium">{v}</strong>
             </div>
           ))}
         </div>
         <div className="mt-2.5 flex flex-wrap gap-1.5">
           {FLAG_MOSSA.filter(k => d[k] || (k === 'rinculo' && d.recoil)).map(k => (
-            <span key={k} className="inline-flex rounded-full border border-teal-400/40 px-2 text-xs font-semibold text-teal-400">{t(`editor.flag_${k}`)}</span>
+            <span key={k} className="inline-flex rounded-md border border-brace/40 px-2 text-xs font-medium text-brace">{t(`editor.flag_${k}`)}</span>
           ))}
-          {fx && <span className="inline-flex rounded-full border border-amber-300/50 px-2 text-xs font-semibold text-amber-300">{t('editor.flag_effect')}</span>}
+          {fx && <span className="inline-flex rounded-md border border-amber-300/50 px-2 text-xs font-medium text-amber-300">{t('editor.flag_effect')}</span>}
         </div>
-        {fx && <p className="mt-2 rounded-lg bg-[#0f1729] px-2.5 py-2 text-[13px] leading-[1.45] text-slate-300">{fx}</p>}
+        {fx && <p className="mt-2 rounded-lg bg-gray-800 px-2.5 py-2 text-xs leading-[1.45] text-gray-300">{fx}</p>}
       </div>
     )
   }
@@ -260,7 +260,7 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
       {moveDetails && (
         <>
           <span className="sr-only">{t(`editor.cat_${moveDetails.category}`)}</span>
-          <span className="text-sm font-semibold tabular-nums text-gray-200 text-center w-[34px] shrink-0">
+          <span className="text-sm font-medium tabular-nums text-gray-200 text-center w-[34px] shrink-0">
             {displayBP && displayBP > 0 ? displayBP : '—'}
           </span>
           <BadgeTipo nome={nomeTipo(displayType)} colore={TYPE_COLORS[TYPE_NAMES[displayType]] || 'bg-gray-600 text-white'} />
@@ -304,7 +304,7 @@ export function ItemSearch({ value, onChange }) {
           aria-label={t('aria.clear_item')}
           onClick={() => onChange(null)}
           /* 24×24, minimo di WCAG 2.5.8. */
-          className="absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 flex items-center justify-center text-gray-400 hover:text-white text-xs font-bold focus:outline-none"
+          className="absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 flex items-center justify-center text-gray-400 hover:text-white text-xs font-medium focus:outline-none"
         >
           ✕
         </button>
@@ -335,7 +335,7 @@ export function AbilitySelect({ specie, value, abilities, onChange, flags = {}, 
       onScegli={onChange}
       extra={flag ? 'pr-12' : attivata ? 'pr-[4.5rem]' : ''}
       avviso={nc ? <SegnalinoNonCalcolata tipo="ability" margine={false} /> : null}
-      destra={attivata ? <span className="mr-3 mt-1.5 inline-flex h-6 items-center rounded-full border border-green-400/50 bg-green-400/15 px-2 text-xs font-semibold text-green-300">{t('editor.ability_active')}</span> : flag ? <LevettaAbilita nome={etichetta(value)} acceso={!!flags[flag]} onToggle={() => onFlagChange(flag, !flags[flag])} /> : null}
+      destra={attivata ? <span className="mr-3 mt-1.5 inline-flex h-6 items-center rounded-md border border-green-400/50 bg-green-400/15 px-2 text-xs font-medium text-green-300">{t('editor.ability_active')}</span> : flag ? <LevettaAbilita nome={etichetta(value)} acceso={!!flags[flag]} onToggle={() => onFlagChange(flag, !flags[flag])} /> : null}
       piede={nc ? <BadgeNonCalcolata tipo="ability" intero /> : null}
     />
   )

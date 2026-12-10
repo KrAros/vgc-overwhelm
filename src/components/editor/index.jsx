@@ -34,47 +34,40 @@ export default function TeamEditor({ team }) {
     return () => clearTimeout(t)
   }, [directFocus])
 
-  // Il pannello usa il carattere di sistema come il mockup (system-ui): con Inter, più largo, i testi risultavano più grandi.
+  // Card `.ed` del mockup: margine 16 e 12 fra intestazione, schede e corpo, senza fasce bordo a bordo.
+  // Sul telefono margine 12: con 16 la riga dei PS sborda di 7 px a 360 (misurato), il corpo non ha spazio da cedere.
   return (
-    <div id={`team-editor-${team}`} style={{ fontFamily: "system-ui, sans-serif" }} className="bg-gray-900 rounded-xl border border-gray-700/40">
+    <div id={`team-editor-${team}`} className="bg-gray-900 rounded-xl border border-line p-4 max-[721px]:p-3 grid grid-cols-1 gap-3 content-start">
       <AzioniTeam team={team} />
-      <div className="flex border-b border-gray-700">
+      {/* Schede degli slot come `.slot` del mockup: riquadri a misura di nome che vanno a capo,
+          l'attivo in rilievo con la linea più chiara. Almeno 44×44 anche coi nomi corti («Chi»). */}
+      <div className="flex flex-wrap gap-1">
         {teamData.map((p, i) => {
           const sprite = p?.key ? spriteUrl(p.key) : null
           return (
             <button
               key={i}
               onClick={() => setActiveTab(i)}
-              className="flex-1 min-w-0 flex flex-col items-center py-2 px-1 text-xs transition-colors border-b-2"
-              /* I colori erano esadecimali scritti a mano dentro uno `style`
-                 inline, fuori dal sistema delle classi. `#6b7280` è gray-500, a
-                 3,67 su questo fondo — sotto i 4,5 richiesti — ed è sopravvissuto
-                 alla sostituzione dei grigi in U proprio perché non era una
-                 classe: dodici nodi su dodici erano questo.
-
-                 Ora le variabili del tema, così una tonalità che cambia lì
-                 cambia anche qui. */
-              style={{
-                borderColor: activeTab === i ? 'var(--color-teal-400)' : 'transparent',
-                color: activeTab === i ? 'var(--color-teal-400)' : 'var(--color-gray-400)'
-              }}
+              className={`min-h-11 min-w-11 flex flex-col items-center gap-0.5 rounded-lg border px-2 py-1 text-xs ${
+                activeTab === i ? 'bg-gray-800 border-line2 text-gray-100' : 'border-line text-gray-300 hover:bg-gray-800/60'
+              }`}
             >
               {sprite ? (
                 <img
                   src={sprite}
                   alt={p.key}
-                  className="w-8 h-8 object-contain"
+                  className="size-6 object-contain"
                   onError={e => {
                     const fb = fallbackSpriteUrl(p.key)
                     if (fb && e.target.src !== fb) { e.target.src = fb } else { e.target.style.display = 'none' }
                   }}
                 />
               ) : (
-                <div className="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center text-gray-400 text-xs">
+                <div className="size-6 rounded-lg bg-gray-800 flex items-center justify-center text-gray-300 text-xs">
                   {i+1}
                 </div>
               )}
-              <span className="capitalize truncate w-full text-center text-xs">
+              <span className="capitalize max-w-full truncate text-xs">
                 {p?.key ? p.key.split('-')[0] : `P${i+1}`}
               </span>
             </button>

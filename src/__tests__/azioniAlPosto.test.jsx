@@ -54,15 +54,16 @@ describe('Solo KO nella legenda della matrice', () => {
     expect(nomi.filter(n => /^(Importa|Esporta|Cancella)/.test(n))).toEqual([])
   })
 
-  it('la matrice ha Solo KO in entrambe le legende (laterale e compatta), spento', () => {
+  // S4 Task 4: la legenda è una sola, in riga dentro la card della matrice.
+  it('la matrice ha Solo KO nella sua legenda, spento', () => {
     const ko = bottoni(renderToStaticMarkup(<DamageTable onCellSelect={() => {}} />)).filter(b => nome(b) === 'Solo KO')
-    expect(ko.map(b => b.pressed)).toEqual(['false', 'false'])
+    expect(ko.map(b => b.pressed)).toEqual(['false'])
   })
 
   it('legge showKoOnly: con il filtro acceso è premuto', () => {
     iniziale.showKoOnly = true
     const ko = bottoni(renderToStaticMarkup(<DamageTable onCellSelect={() => {}} />)).filter(b => nome(b) === 'Solo KO')
-    expect(ko.map(b => b.pressed)).toEqual(['true', 'true'])
+    expect(ko.map(b => b.pressed)).toEqual(['true'])
   })
 })
 

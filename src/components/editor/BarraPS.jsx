@@ -86,7 +86,7 @@ export default function BarraPS({ ps, psMax, onChange }) {
         type="number" min="1" max={psMax} value={valore}
         aria-label={t('aria.ps_value')}
         onChange={e => onChange(Math.min(psMax, Math.max(1, parseInt(e.target.value) || 1)))}
-        className="w-12 h-full shrink-0 bg-transparent hover:bg-gray-700 focus-visible:bg-gray-700 text-white text-sm font-semibold rounded-md px-1 outline-none focus-visible:ring-2 focus-visible:ring-teal-400 text-right [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+        className="w-12 h-full shrink-0 bg-transparent hover:bg-gray-700 focus-visible:bg-gray-700 text-gray-100 text-sm font-medium rounded-md px-1 outline-none focus-visible:ring-2 focus-visible:ring-gray-100 text-right [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
       />
       <span className="text-sm text-gray-400 shrink-0 -ml-1">/ {psMax}</span>
 

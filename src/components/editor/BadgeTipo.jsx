@@ -40,7 +40,7 @@ export default function BadgeTipo({ nome, colore = '', extra = '' }) {
 export function TestoAdattato({ testo: nome }) {
   const [cassa, testo] = useScala(nome, 0)
   return (
-    <b ref={cassa} className="min-w-0 flex-1 overflow-hidden text-lg font-semibold capitalize">
+    <b ref={cassa} className="min-w-0 flex-1 overflow-hidden text-lg font-medium capitalize">
       <span ref={testo} className="inline-block origin-left whitespace-nowrap">{nome}</span>
     </b>
   )

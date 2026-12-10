@@ -21,7 +21,8 @@ export default function PannelloDettaglio({ selection, onClose, modo, apriPieno 
   // `v=1` vale una volta: consumato al primo montaggio, qualunque sia il modo. Un cambio
   // di modo dopo (rotazione) non riapre la vista piena e non aggiunge voci di cronologia.
   useEffect(() => { onVistaPienaUsata?.() }, []) // eslint-disable-line react-hooks/exhaustive-deps -- solo al montaggio
-  if (modo === 'colonna') return <div className="@container"><ReportPanel selection={selection} /></div>
+  // Una card sola (mockup): in colonna la card è questa; nel laterale è il pannello; nella vista piena niente card.
+  if (modo === 'colonna') return <div className="@container rounded-xl border border-line bg-gray-900 p-4"><ReportPanel selection={selection} /></div>
   if (modo === 'laterale') return <Laterale selection={selection} onClose={onClose} />
   return <Telefono selection={selection} apriPieno={apriPieno} />
 }
@@ -60,19 +61,15 @@ function Laterale({ selection, onClose }) {
     return () => document.removeEventListener('keydown', sulTasto)
   }, [onClose])
 
+  // Linee e ombra leggera del mockup, l'ombra verso il lato da cui il pannello entra.
+  // Il pannello è la card (fondo card, 16 px); titolo, Copia e Chiudi stanno nel report,
+  // su una riga sola. Niente anello sul pannello: vedi `[tabindex="-1"]` in index.css.
   return (
     <div ref={rif} role="dialog" aria-label={t('ui.detail_title')} tabIndex={-1}
-      className={`fixed inset-y-0 z-40 w-[min(440px,45vw)] overflow-y-auto bg-gray-950 p-3 shadow-2xl ${destra
-        ? 'right-0 rounded-l-xl border-l border-gray-700 motion-safe:animate-[entra-da-destra_200ms_ease-out]'
-        : 'left-0 rounded-r-xl border-r border-gray-700 motion-safe:animate-[entra-da-sinistra_200ms_ease-out]'}`}>
-      <div className="mb-2 flex items-center justify-between gap-2">
-        <h2 className="text-sm font-medium text-gray-100">{t('ui.detail_title')}</h2>
-        <button type="button" onClick={onClose} aria-label={t('report.close_aria')}
-          className="min-h-11 rounded-md border border-gray-700 px-3 text-xs text-gray-300 hover:border-gray-500 hover:text-white">
-          {t('ui.close')}
-        </button>
-      </div>
-      <div className="@container"><ReportPanel selection={selection} /></div>
+      className={`fixed inset-y-0 z-40 w-[min(440px,45vw)] overflow-y-auto bg-gray-900 p-4 ${destra
+        ? 'right-0 rounded-l-xl border-l border-line shadow-[-8px_0_24px_rgba(0,0,0,.35)] motion-safe:animate-[entra-da-destra_200ms_ease-out]'
+        : 'left-0 rounded-r-xl border-r border-line shadow-[8px_0_24px_rgba(0,0,0,.35)] motion-safe:animate-[entra-da-sinistra_200ms_ease-out]'}`}>
+      <div className="@container"><ReportPanel selection={selection} onClose={onClose} /></div>
     </div>
   )
 }
@@ -121,7 +118,7 @@ function VistaPiena({ selection, onChiudi }) {
   return (
     <div ref={rif} role="dialog" aria-modal="true" aria-label={t('ui.detail_title')} tabIndex={-1} onKeyDown={sulTasto}
       className="fixed inset-0 z-40 flex flex-col bg-gray-950">
-      <div className="flex h-13 flex-none items-center border-b border-gray-700 px-2">
+      <div className="flex h-13 flex-none items-center border-b border-line px-2">
         <button type="button" data-autofocus onClick={onChiudi}
           className="min-h-11 px-3 text-sm text-gray-100">
           {t('ui.detail_back')}

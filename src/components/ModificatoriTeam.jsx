@@ -30,21 +30,21 @@ export default function ModificatoriTeam({ lato, nome, valori, onToggle }) {
       <button key={k} type="button" data-mod={k} aria-pressed={acceso}
         onClick={() => { onToggle(k); setDescritto(k) }}
         onMouseEnter={() => setDescritto(k)} onFocus={() => setDescritto(k)}
-        className={`inline-flex min-h-7 items-center gap-2 whitespace-nowrap rounded-lg border px-3 text-xs transition-colors max-[721px]:min-h-11 ${
-          acceso ? 'border-gray-500 bg-gray-800 text-gray-100' : 'border-gray-700/60 text-gray-400 hover:bg-gray-800/60'
-        }`}>
-        {/* un solo colore di stato per tutti: il pallino dice «attivo», il nome dice quale */}
-        {acceso && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-amber-500" />}
+        /* `chip` condiviso. Qui senza pallino, come `.chip[aria-pressed=true]` del mockup:
+           l'attivo lo dicono sfondo e bordo, e il riepilogo della squadra lo scrive per nome.
+           Sul telefono 44 px e 14 px di lato, come `.tools .chip` del mockup. */
+        className="chip min-h-7 before:hidden! max-[721px]:min-h-11 max-[721px]:px-3.5">
         {nomeDi(k)}
       </button>
     )
   }
 
   return (
-    <div role="group" aria-label={nome} className="space-y-2 rounded-lg border border-gray-700/40 bg-gray-800/30 px-2.5 py-2">
+    // Nessun riquadro intorno alla squadra: nel mockup (`.tm`) le due colonne stanno direttamente nella card.
+    <div role="group" aria-label={nome} className="min-w-0">
       <details className="group/team">
         <summary className="flex min-h-8 cursor-pointer list-none items-center [&::-webkit-details-marker]:hidden gap-2 text-xs max-[721px]:min-h-11">
-          <span aria-hidden="true" className="text-gray-400 group-open/team:rotate-90">▸</span>
+          <span aria-hidden="true" className="text-gray-100 group-open/team:rotate-90">▸</span>
           <h3 className="font-medium text-gray-300">{nome}</h3>
           <span className="min-w-0 text-gray-400">{attivi.length ? attivi.map(nomeDi).join(' · ') : t('modificatori.nessuno')}</span>
         </summary>

@@ -126,6 +126,7 @@
     "combined_damage": "Combined Damage",
     "defender": "Defender",
     "hp": "HP",
+    "hp_left": "HP left",
     "stat": "Stat",
     "base": "Base",
     "mod": "Mod",

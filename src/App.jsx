@@ -84,7 +84,7 @@ function App() {
   )
 
   return (
-    <div className="min-h-screen text-white flex flex-col">
+    <div className="min-h-screen flex flex-col">
       {/* Skip link. Tre difetti corretti in P, tutti nello stesso punto:
 
           1. puntava a #main-content, e NESSUN elemento aveva quell'id — il
@@ -101,8 +101,8 @@ function App() {
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-9999
-                   focus:rounded-md focus:bg-teal-500 focus:px-3 focus:py-1.5
-                   focus:text-sm focus:font-semibold focus:text-gray-900"
+                   focus:rounded-md focus:bg-brace focus:px-3 focus:py-1.5
+                   focus:text-sm focus:font-medium focus:text-gray-900"
       >
         {t('ui.skip_to_content')}
       </a>
@@ -127,9 +127,9 @@ function App() {
             {modo === 'colonna' && (
               <aside aria-label={t('ui.detail_title')} className="sticky top-4 mb-4 max-h-[calc(100vh-2rem)] overflow-y-auto">
                 {dettaglio || (
-                  <div className="rounded-xl border border-gray-700/40 bg-gray-900 p-4">
+                  <div className="rounded-xl border border-line bg-gray-900 p-4">
                     <h2 className="text-sm font-medium text-gray-100">{t('report.selected_matchup')}</h2>
-                    <p className="py-6 text-center text-sm leading-relaxed text-gray-400">{t('ui.detail_empty')}</p>
+                    <p className="py-6 text-center text-sm leading-normal text-gray-400">{t('ui.detail_empty')}</p>
                   </div>
                 )}
               </aside>

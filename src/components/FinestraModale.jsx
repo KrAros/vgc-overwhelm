@@ -33,7 +33,7 @@ export default function FinestraModale({ nome, onChiudi, larghezza = 'max-w-lg',
         aria-label={nome}
         tabIndex={-1}
         onKeyDown={sulTasto}
-        className={`bg-gray-900 border border-gray-700 rounded-2xl shadow-2xl w-full ${larghezza} mx-3 max-h-[85vh] flex flex-col`}
+        className={`bg-gray-900 border border-line rounded-xl shadow-2xl w-full ${larghezza} mx-3 max-h-[85vh] flex flex-col`}
       >
         {children}
       </div>

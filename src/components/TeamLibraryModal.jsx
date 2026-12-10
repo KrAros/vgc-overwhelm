@@ -106,7 +106,7 @@ export default function TeamLibraryModal({ onClose, team1, team2, setTeam }) {
   // Componente sprite mini (24px) con fallback
   function MiniSprite({ slotKey }) {
     const [err, setErr] = useState(false)
-    if (!slotKey) return <div className="w-6 h-6 rounded bg-gray-700/50" />
+    if (!slotKey) return <div className="w-6 h-6 rounded-md bg-gray-700/50" />
     const src = err ? fallbackSpriteUrl(slotKey) : spriteUrl(slotKey)
     return (
       <img
@@ -122,8 +122,8 @@ export default function TeamLibraryModal({ onClose, team1, team2, setTeam }) {
     <FinestraModale nome={t('ui.team_library')} onChiudi={onClose}>
 
         {/* Header modal */}
-        <div className="flex items-center justify-between px-4 pt-4 pb-3 border-b border-gray-700/60 shrink-0">
-          <span className="text-sm font-semibold text-gray-200 flex items-center gap-2">
+        <div className="flex items-center justify-between px-4 pt-4 pb-3 border-b border-line shrink-0">
+          <span className="text-sm font-medium text-gray-200 flex items-center gap-2">
             <IconLibrary />
             {t('ui.team_library')}
           </span>
@@ -140,7 +140,7 @@ export default function TeamLibraryModal({ onClose, team1, team2, setTeam }) {
             <div className="flex gap-2 items-start">
               <input
                 id="nome-team1" data-autofocus
-                className="flex-1 bg-gray-800 text-gray-200 text-xs rounded px-2 py-1.5 border border-gray-600 focus:border-teal-500 placeholder-gray-500"
+                className="flex-1 bg-gray-800 text-gray-200 text-xs rounded-lg px-2 py-1.5 border border-gray-600 focus:border-brace placeholder-gray-400"
                 placeholder={t('ui.team_library_name')}
                 maxLength={40}
                 value={nameT1}
@@ -148,7 +148,7 @@ export default function TeamLibraryModal({ onClose, team1, team2, setTeam }) {
               />
               <button
                 onClick={() => saveTeam(team1, nameT1, setNameT1, setErrorT1)}
-                className="text-xs px-2.5 py-1.5 rounded bg-teal-800 hover:bg-teal-700 border border-teal-600 text-teal-200 whitespace-nowrap shrink-0"
+                className="text-xs px-2.5 py-1.5 rounded-lg bg-brace/15 hover:bg-brace/25 border border-brace/50 text-brace whitespace-nowrap shrink-0"
               >
                 {t('ui.team_library_save_t1')}
               </button>
@@ -160,7 +160,7 @@ export default function TeamLibraryModal({ onClose, team1, team2, setTeam }) {
             <div className="flex gap-2 items-start">
               <input
                 id="nome-team2"
-                className="flex-1 bg-gray-800 text-gray-200 text-xs rounded px-2 py-1.5 border border-gray-600 focus:border-teal-500 placeholder-gray-500"
+                className="flex-1 bg-gray-800 text-gray-200 text-xs rounded-lg px-2 py-1.5 border border-gray-600 focus:border-brace placeholder-gray-400"
                 placeholder={t('ui.team_library_name')}
                 maxLength={40}
                 value={nameT2}
@@ -168,7 +168,7 @@ export default function TeamLibraryModal({ onClose, team1, team2, setTeam }) {
               />
               <button
                 onClick={() => saveTeam(team2, nameT2, setNameT2, setErrorT2)}
-                className="text-xs px-2.5 py-1.5 rounded bg-teal-800 hover:bg-teal-700 border border-teal-600 text-teal-200 whitespace-nowrap shrink-0"
+                className="text-xs px-2.5 py-1.5 rounded-lg bg-brace/15 hover:bg-brace/25 border border-brace/50 text-brace whitespace-nowrap shrink-0"
               >
                 {t('ui.team_library_save_t2')}
               </button>
@@ -186,7 +186,7 @@ export default function TeamLibraryModal({ onClose, team1, team2, setTeam }) {
               {savedTeams.map(entry => (
                 <div
                   key={entry.id}
-                  className="bg-gray-800/60 rounded-lg border border-gray-700/40 px-3 py-2"
+                  className="bg-gray-800/60 rounded-lg border border-line px-3 py-2"
                   onClick={() => { if (deleteConfirm === entry.id) setDeleteConfirm(null) }}
                 >
                   <div className="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
@@ -197,22 +197,23 @@ export default function TeamLibraryModal({ onClose, team1, team2, setTeam }) {
                     <div className="flex items-center gap-1 shrink-0">
                       <button
                         onClick={e => { e.stopPropagation(); loadTeam(entry, 'team1') }}
-                        className="text-xs px-2 py-1 rounded bg-gray-700 hover:bg-teal-900/60 border border-gray-600 text-teal-300 whitespace-nowrap"
+                        className="text-xs px-2 py-1 rounded-lg border border-line hover:bg-brace/15 text-brace whitespace-nowrap"
                       >
                         {t('ui.team_library_load_t1')}
                       </button>
                       <button
                         onClick={e => { e.stopPropagation(); loadTeam(entry, 'team2') }}
-                        className="text-xs px-2 py-1 rounded bg-gray-700 hover:bg-teal-900/60 border border-gray-600 text-teal-300 whitespace-nowrap"
+                        className="text-xs px-2 py-1 rounded-lg border border-line hover:bg-brace/15 text-brace whitespace-nowrap"
                       >
                         {t('ui.team_library_load_t2')}
                       </button>
                       <button
                         onClick={e => { e.stopPropagation(); deleteTeam(entry.id) }}
-                        className={`text-xs px-2 py-1 rounded border transition-colors ${
+                        // «Elimina» senza riempimento grigio: il rosso su gray-700 era 3,9:1, sulla card 6,1:1.
+                        className={`text-xs px-2 py-1 rounded-lg border transition-colors ${
                           deleteConfirm === entry.id
                             ? 'bg-red-700 border-red-500 text-white'
-                            : 'bg-gray-700 hover:bg-red-900/50 border-gray-600 text-red-400'
+                            : 'border-line hover:bg-red-900/50 text-red-400'
                         }`}
                       >
                         {deleteConfirm === entry.id

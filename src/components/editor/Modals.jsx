@@ -61,10 +61,10 @@ export function ImportModal({ team, index, onClose, alwaysOpen = false }) {
   }
 
   return (
-    <div className={alwaysOpen ? '' : 'my-3 mx-1 p-3 bg-gray-900 rounded border border-gray-700'}>
+    <div className={alwaysOpen ? '' : 'my-3 p-3 bg-gray-900 rounded-lg border border-line'}>
       <textarea
         autoFocus={!alwaysOpen}
-        className="w-full h-36 bg-gray-800 text-gray-200 text-xs font-mono p-2 rounded border border-gray-700 resize-none outline-none focus:border-teal-500"
+        className="w-full h-36 bg-gray-800 text-gray-200 text-xs font-mono p-2 rounded-lg border border-gray-700 resize-none outline-none focus:border-brace"
         placeholder={t("ui.import_paste_single")}
         value={text}
         onChange={e => setText(e.target.value)}
@@ -72,14 +72,14 @@ export function ImportModal({ team, index, onClose, alwaysOpen = false }) {
       <div className="flex gap-2 mt-1.5 items-center flex-wrap">
         <button
           onClick={handleImport}
-          className="text-xs px-3 py-1 rounded bg-teal-700 hover:bg-teal-600 text-white transition-colors"
+          className="text-xs px-3 py-1 rounded-lg bg-brace hover:bg-amber-400 text-gray-950 transition-colors"
         >
           ✔ {t('ui.import')}
         </button>
         {!alwaysOpen && (
           <button
             onClick={onClose}
-            className="text-xs px-2 py-1 rounded bg-gray-700 hover:bg-gray-600 text-gray-300 transition-colors"
+            className="chip min-h-7"
           >
             Annulla
           </button>
