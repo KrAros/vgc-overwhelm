@@ -97,3 +97,9 @@ a,
     }
   }
 }
+
+/* ── Pannello laterale del dettaglio (721–1180 px) ─────────────────────────────
+   Entra dal suo lato; in PannelloDettaglio solo dietro `motion-safe:`, quindi con
+   prefers-reduced-motion non c'è animazione. */
+@keyframes entra-da-destra { from { transform: translateX(100%); } }
+@keyframes entra-da-sinistra { from { transform: translateX(-100%); } }

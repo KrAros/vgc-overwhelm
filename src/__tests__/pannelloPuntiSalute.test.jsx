@@ -349,7 +349,7 @@ describe('nel danno cumulativo il fatto sta sulla scheda di chi lo riguarda', ()
    * prima stesura cercava «DIFENSORE» e non trovava niente, perché il markup
    * dice «Difensore» e il maiuscolo lo fa il CSS.
    */
-  const CONFINE = 'lg:text-right lg:ml-auto'
+  const CONFINE = '@min-[1024px]:text-right @min-[1024px]:ml-auto'
   const sezioni = (html) => {
     const iDanno = html.indexOf(CONFINE)
     const iDif = html.indexOf(`>${it_.report.defender}<`)

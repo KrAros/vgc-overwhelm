@@ -41,17 +41,21 @@ export function prossimaSelezione({ first, second }, voce) {
   return { first: voce, second: null }
 }
 
-/** La selezione letta da `#c=…`, o null se l'indirizzo non indica una cella piena. */
+/** La selezione letta da `#c=…`, o null se l'indirizzo non indica una cella piena.
+ *  `vistaPiena` (`v=1`) si legge qui, prima che `scriviIndirizzo` lo tolga. */
 export function selezioneDaIndirizzo(hash, team1, team2, matrice) {
   const d = decodificaSelezione(hash, matrice)
   if (!d) return null
   const voce = (s) => s && creaVoce(s.ri, s.ci, s.dir, team1, team2, matrice)
-  return { first: voce(d.first), second: voce(d.second) }
+  return { first: voce(d.first), second: voce(d.second), vistaPiena: d.vistaPiena }
 }
 
 /** Scrive la selezione nell'indirizzo con replaceState: la cronologia non cresce. */
 export function scriviIndirizzo({ first, second }, win) {
   const h = codificaSelezione(first, second)
   const { pathname, search } = win.location
-  win.history.replaceState(win.history.state, '', pathname + search + (h ? `#${h}` : ''))
+  // Il marcatore della vista piena (lib/dettaglio.js) vale solo sulla voce con v=1: qui non si copia.
+  const stato = { ...win.history.state }
+  delete stato.vistaPiena
+  win.history.replaceState(Object.keys(stato).length ? stato : null, '', pathname + search + (h ? `#${h}` : ''))
 }

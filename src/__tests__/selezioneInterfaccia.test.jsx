@@ -115,7 +115,7 @@ describe('prossimaSelezione (la regola del click)', () => {
 describe('indirizzo', () => {
   it('all\'apertura con #c=… il ripristino dà le voci di quella cella, senza meteo', () => {
     const sel = selezioneDaIndirizzo('#c=4.1.t1', TEAM_1, TEAM_2, MATRICE)
-    expect(sel).toEqual({ first: creaVoce(4, 1, 't1', TEAM_1, TEAM_2, MATRICE), second: null })
+    expect(sel).toEqual({ first: creaVoce(4, 1, 't1', TEAM_1, TEAM_2, MATRICE), second: null, vistaPiena: false })
     expect(sel.first.atk.ability).toBe('drought') // il caso che accenderebbe il sole
     // Strutturale: il modulo del ripristino non può toccare lo store, quindi il meteo.
     const src = readFileSync(new URL('../lib/selezioneVoce.js', import.meta.url), 'utf8')
@@ -144,7 +144,7 @@ describe('indirizzo', () => {
     const sel = prossimaSelezione(prossimaSelezione(VUOTA, v(0, 1)), v(2, 1))
     scriviIndirizzo(sel, w)
     expect(w.history.replace).toEqual(['/vgc-overwhelm/?share=abc#c=0.1.t1&c2=2.1.t1'])
-    expect(selezioneDaIndirizzo('#c=0.1.t1&c2=2.1.t1', TEAM_1, TEAM_2, MATRICE)).toEqual(sel)
+    expect(selezioneDaIndirizzo('#c=0.1.t1&c2=2.1.t1', TEAM_1, TEAM_2, MATRICE)).toEqual({ ...sel, vistaPiena: false })
   })
 
   it('#c= su cella null viene ignorato e ripulito', () => {

@@ -1,19 +1,22 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 KrAros
 
-import { useCallback, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import useCalcStore from './store/useCalcStore'
 import TopBar from './components/TopBar'
 import DamageTable from './components/DamageTable'
 import TeamEditor from './components/TeamEditor'
-import ReportPanel from './components/ReportPanel'
 import ErrorBoundary from './components/ErrorBoundary'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import ControlBar from './components/ControlBar'
 import DebugPanel from './components/DebugPanel'
 import { IS_DEBUG } from './lib/debugBus'
+import { modoDettaglio, chiedeVistaPiena, lasciaVistaPiena } from './lib/dettaglio'
+
+// Il dettaglio (e ReportPanel con lui) si scarica al primo clic su una cella.
+const PannelloDettaglio = lazy(() => import('./components/PannelloDettaglio.jsx'))
 
 
 
@@ -22,7 +25,26 @@ import { IS_DEBUG } from './lib/debugBus'
 function App() {
   const { t } = useTranslation()
   const [reportSelection, setReportSelection] = useState(null)
-  const reportRef = useRef(null)
+  // `v=1` nell'indirizzo all'apertura: il dettaglio parte a schermo intero (solo su telefono).
+  // Vale una volta: il dettaglio lo consuma al primo montaggio (`vistaPienaUsata`).
+  const [apriPieno, setApriPieno] = useState(false)
+  const vistaPienaUsata = useCallback(() => setApriPieno(false), [])
+  // Ogni chiusura del dettaglio (Close, Esc) deseleziona la cella in DamageTable.
+  const [chiusure, setChiusure] = useState(0)
+  const chiudiDettaglio = useCallback(() => { setReportSelection(null); setChiusure(n => n + 1) }, [])
+
+  // Il modo del dettaglio segue la larghezza della finestra (lib/dettaglio.js).
+  const [modo, setModo] = useState(() => modoDettaglio(globalThis.window?.innerWidth))
+  useEffect(() => {
+    const segui = () => {
+      const m = modoDettaglio(window.innerWidth)
+      // Uscendo dal telefono la vista piena si smonta senza Indietro: la voce perde v=1 e il marcatore.
+      if (m !== 'schermo-intero') lasciaVistaPiena(window)
+      setModo(m)
+    }
+    window.addEventListener('resize', segui)
+    return () => window.removeEventListener('resize', segui)
+  }, [])
   // Un ?share= illeggibile prima falliva in silenzio: due team vuoti e nessuna
   // spiegazione. Ora lo store lo segnala e qui lo diciamo.
   const shareError      = useCalcStore(s => s.shareError)
@@ -34,8 +56,9 @@ function App() {
   // se cambiasse identità a ogni render di App — e App rirende a ogni
   // selezione — `handleSelect` cambierebbe con lei e il `memo` sulle celle
   // non salterebbe un solo render.
-  const handleCellSelect = useCallback((sel) => {
+  const handleCellSelect = useCallback((sel, vistaPiena) => {
     setReportSelection(sel || null)
+    setApriPieno(chiedeVistaPiena(vistaPiena, window.innerWidth))
     if (sel) {
       // Seleziona in background i tab del TeamEditor per attaccante e difensore
       // sel è un array — prendi il primo elemento
@@ -46,16 +69,17 @@ function App() {
         setTeam1Focus(t1idx)
         setTeam2Focus(t2idx)
       }
-      setTimeout(() => {
-        reportRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      }, 50)
-    } else {
-      // Deselezione: il report si smonta e il contenuto sale — riporta la tabella in vista
-      setTimeout(() => {
-        document.getElementById('damage-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      }, 50)
     }
+    // Niente scrollIntoView: il dettaglio non sta più sopra la matrice e non la sposta.
   }, [setTeam1Focus, setTeam2Focus])
+
+  const dettaglio = reportSelection && (
+    <ErrorBoundary>
+      <Suspense fallback={null}>
+        <PannelloDettaglio selection={reportSelection} modo={modo} apriPieno={apriPieno} onVistaPienaUsata={vistaPienaUsata} onClose={chiudiDettaglio} />
+      </Suspense>
+    </ErrorBoundary>
+  )
 
   return (
     <div className="min-h-screen text-white flex flex-col">
@@ -88,27 +112,27 @@ function App() {
       {/* id="main-content": il bersaglio dello skip link qui sopra. Prima di P
           non esisteva in tutto src/, quindi il link cadeva nel vuoto. */}
       <main id="main-content" className="flex-1 px-3 py-3 sm:p-4">
-        <div className="max-w-7xl mx-auto">
-
-          {/* ReportPanel */}
-          <div ref={reportRef}>
-            <ErrorBoundary>
-              {reportSelection && (
-                <ReportPanel
-                  selection={reportSelection}
-                  onClose={() => setReportSelection(null)}
-                />
-              )}
-            </ErrorBoundary>
-          </div>
+        <div className="max-w-[1680px] mx-auto">
 
           {/* TopBar */}
           <TopBar />
 
-          {/* DamageTable */}
-          <ErrorBoundary>
-            <DamageTable onCellSelect={handleCellSelect} />
-          </ErrorBoundary>
+          {/* DamageTable, e da 1181 px il dettaglio in colonna accanto (stato vuoto senza selezione) */}
+          <div className={modo === 'colonna' ? 'grid grid-cols-[minmax(0,1fr)_360px] gap-4 items-start' : undefined}>
+            <ErrorBoundary>
+              <DamageTable onCellSelect={handleCellSelect} chiusure={chiusure} />
+            </ErrorBoundary>
+            {modo === 'colonna' && (
+              <aside aria-label={t('ui.detail_title')} className="sticky top-4 mb-4 max-h-[calc(100vh-2rem)] overflow-y-auto">
+                {dettaglio || (
+                  <div className="rounded-xl border border-gray-700/40 bg-gray-900 p-4">
+                    <h2 className="text-sm font-medium text-gray-100">{t('report.selected_matchup')}</h2>
+                    <p className="py-6 text-center text-sm leading-relaxed text-gray-400">{t('ui.detail_empty')}</p>
+                  </div>
+                )}
+              </aside>
+            )}
+          </div>
 
           {/* ControlBar */}
           {shareError && (
@@ -142,6 +166,9 @@ function App() {
 
       {/* ── Footer ── */}
       <Footer />
+
+      {/* Dettaglio laterale o su telefono: fuori dal flusso (fixed), qui in fondo */}
+      {modo !== 'colonna' && dettaglio}
 
       {/* Pannello di debug: solo con ?debug=yes nell'URL */}
       {IS_DEBUG && <DebugPanel />}
