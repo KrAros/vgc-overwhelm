@@ -406,13 +406,15 @@ describe('setPS', () => {
 
 describe('la barra dice cosa è', () => {
   it('porta la sigla, e non è quella di Fonte di Energia', () => {
-    // `ui.psShort` esiste già e in inglese vale «PS»: è la sigla di Power Spot
-    // nella barra dei modificatori. In italiano quella dice «FE», quindi sullo
-    // schermo le due non si incontrano — ma la chiave qui è un'altra apposta,
-    // e questo test lo tiene fermo.
+    // `ui.psShort` era la sigla di Power Spot nella vecchia barra dei
+    // modificatori («PS» in inglese, «FE» in italiano): per questo la chiave qui
+    // è un'altra. Da S3 i modificatori mostrano il nome intero e le dodici
+    // sigle `ui.*Short` sono state tolte; il test tiene ferma la chiave giusta
+    // e che la sigla omonima non torni.
     expect(it_.ui.siglaPuntiSalute).toBe('PS')
     expect(en.ui.siglaPuntiSalute).toBe('HP')
-    expect(it_.ui.psShort).toBe('FE')
+    expect(it_.ui.psShort).toBeUndefined()
+    expect(en.ui.psShort).toBeUndefined()
   })
 
   it('e lo stato «sano» in italiano si legge «In Salute»', () => {

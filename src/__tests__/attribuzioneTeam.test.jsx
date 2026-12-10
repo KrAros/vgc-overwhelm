@@ -25,6 +25,9 @@
  * Non la posizione, che dipende dalla larghezza e non si può asserire in SSR.
  * Sorveglia la proprietà che rende la posizione irrilevante: **il nome
  * accessibile di ogni azione di squadra contiene il nome della squadra**.
+ *
+ * Dal rework S3 le azioni stanno nell'intestazione dell'editor di ogni team e
+ * si chiamano «Importa Team 1» (prima «Importa — Team 1», nella barra).
  */
 
 import { describe, it, expect, beforeAll } from 'vitest'
@@ -76,15 +79,15 @@ describe('l’attribuzione delle azioni di squadra', () => {
     // Le azioni di squadra sono quelle con l'aria-label composta: se una
     // perdesse il suffisso, il suo nome tornerebbe uguale a quello del gemello
     // dell'altra squadra e a quello dei bottoni del singolo Pokémon.
-    const conSquadra = bottoni(html).filter(b => b.aria && / — Team [12]$/.test(b.aria))
+    const conSquadra = bottoni(html).filter(b => b.aria && / Team [12]$/.test(b.aria))
     expect(conSquadra.length, 'tre azioni per due squadre').toBe(6)
     expect(new Set(conSquadra.map(b => b.aria)).size, 'tutte distinte').toBe(6)
   })
 
   it('nessuna coppia di azioni di squadra si chiama allo stesso modo', () => {
     // IL CONTROLLO CHE SI MUOVE: senza, il caso sopra passerebbe anche se i
-    // sei nomi fossero tutti «Importa — Team 1».
-    const conSquadra = bottoni(html).filter(b => b.aria && / — Team [12]$/.test(b.aria))
+    // sei nomi fossero tutti «Importa Team 1».
+    const conSquadra = bottoni(html).filter(b => b.aria && / Team [12]$/.test(b.aria))
     const t1 = conSquadra.filter(b => b.aria.endsWith('Team 1')).length
     const t2 = conSquadra.filter(b => b.aria.endsWith('Team 2')).length
     expect([t1, t2]).toEqual([3, 3])

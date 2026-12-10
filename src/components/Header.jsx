@@ -5,6 +5,7 @@ import { useState } from 'react'
 import FiammaLogo from './FiammaLogo'
 import { useTranslation } from 'react-i18next'
 import RegSelect from './RegSelect.jsx'
+import AzioniCondivise from './AzioniCondivise.jsx'
 import { caricaLingua } from '../i18n.js'
 
 const IconGitHub = () => (
@@ -66,7 +67,7 @@ function LangToggle() {
       <button
         type="button"
         onClick={() => setOpen(v => !v)}
-        className="flex items-center gap-1 text-xs font-bold px-2 py-1 rounded border border-gray-700 hover:border-gray-500 text-gray-300 hover:text-white transition-colors"
+        className="flex items-center gap-1 max-[721px]:min-h-11 text-xs font-bold px-2 py-1 rounded border border-gray-700 hover:border-gray-500 text-gray-300 hover:text-white transition-colors"
         aria-label={`${t('aria.switch_language')} (${current.code.toUpperCase()})`}
       >
         <span>{current.flag}</span>
@@ -95,7 +96,7 @@ function LangToggle() {
 export default function Header() {
   const { t } = useTranslation()
   return (
-    <header className="bg-gray-800 border-b border-gray-700 h-12 px-4 flex items-center justify-between shrink-0">
+    <header className="bg-gray-800 border-b border-gray-700 h-12 px-4 flex items-center gap-3 shrink-0">
 
       {/* ── SINISTRA: fiamma + nome inline ── */}
       <div className="flex items-center gap-2 min-w-0">
@@ -110,34 +111,34 @@ export default function Header() {
         </span>
       </div>
 
-      {/* ── CENTRO: nav tab — solo Damage Calc, le voci future rimosse ──
-          `absolute left-1/2` la centrava rispetto alla FINESTRA, ignorando che
-          il titolo a sinistra occupasse già quello spazio. Misurato: la pill
-          copriva il titolo di 40 px a 320, **20 a 360**, 5 a 390, e i due si
-          separavano solo a 414.
-          360 è la larghezza che il banco misura, e il criterio del testo
-          tagliato dava zero — perché una sovrapposizione non è un troncamento
-          e `scrollWidth` non la vede.
-          Da 414 in su resta centrata come prima; sotto, sparisce invece di
-          coprire il nome del sito. */}
-      <nav className="hidden min-[414px]:flex items-center gap-1 absolute left-1/2 -translate-x-1/2">
-        <span className="text-xs px-3 py-1 rounded-full bg-teal-800 border border-teal-600 text-teal-200 font-medium">
+      {/* ── nav tab — solo Damage Calc ──
+          Era `absolute left-1/2`, centrata sulla FINESTRA: copriva il titolo
+          sotto i 414 px e la reg fra 414 e ~716 (misurato). Dal rework S3 sta
+          nel flusso subito dopo il logo, come nel mockup A-v2: non può
+          sovrapporsi a niente per costruzione, ed è visibile a ogni larghezza.
+          Sotto i 721 px le fanno posto reg e GitHub, che si nascondono come
+          nel mockup (la reg scende sopra gli editor, in App; GitHub resta nel footer). */}
+      <nav className="flex items-center shrink-0 min-[721px]:ml-2">
+        <span className="inline-flex items-center min-h-8 max-[721px]:min-h-11 text-xs px-3 rounded-full bg-teal-800 border border-teal-600 text-teal-200 font-medium whitespace-nowrap">
           Damage Calc
         </span>
       </nav>
 
-      {/* ── DESTRA: reg + toggle lingua + link GitHub ── */}
-      <div className="flex items-center gap-2 shrink-0">
+      {/* ── DESTRA: Libreria, Condividi, reg, lingua, GitHub ── */}
+      <div className="flex items-center gap-2 shrink-0 ml-auto">
+        {/* Libreria e Condividi qui col puntatore; sul telefono sopra gli editor (App). */}
+        <AzioniCondivise className="max-[721px]:hidden flex items-center gap-2" />
         {/* La reg sta con la lingua perché è della stessa specie: una
             preferenza di chi usa l'app, non una condizione della battaglia.
-            Le condizioni stanno in TopBar, e cambiano i numeri. */}
-        <RegSelect />
+            Le condizioni stanno in TopBar, e cambiano i numeri.
+            Fra 721 e 1180 px è stretta (max-w-32) per lasciare posto alla pillola. */}
+        <RegSelect className="max-[721px]:hidden max-w-32 min-[1181px]:max-w-none" />
         <LangToggle />
         <a
           href="https://github.com/KrAros/vgc-overwhelm"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-gray-400 hover:text-white transition-colors"
+          className="max-[721px]:hidden text-gray-400 hover:text-white transition-colors"
           aria-label={t("aria.github_repo")}
         >
           <IconGitHub />

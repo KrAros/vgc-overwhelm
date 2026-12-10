@@ -1,24 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 KrAros
 
-import { useRef } from 'react'
+import { Fragment, lazy, Suspense, useEffect, useRef, useState } from 'react'
 import useCalcStore from '../store/useCalcStore'
 import useBordiScorrimento from '../hooks/useBordiScorrimento'
 import { useTranslation } from 'react-i18next'
+import { FIELDS, WEATHERS, vociRiassunto, foglioSulTelefono } from '../lib/condizioni'
+import ErrorBoundary from './ErrorBoundary'
 
-const FIELDS = [
-  { label: 'Grassy',   key: 'grassy',   color: 'text-green-400  border-green-400',  active: 'bg-green-400  text-gray-900' },
-  { label: 'Electric', key: 'electric', color: 'text-yellow-400 border-yellow-400', active: 'bg-yellow-400 text-gray-900' },
-  { label: 'Misty',    key: 'misty',    color: 'text-pink-300   border-pink-300',   active: 'bg-pink-300   text-gray-900' },
-  { label: 'Psychic',  key: 'psychic',  color: 'text-purple-400 border-purple-400', active: 'bg-purple-400 text-gray-900' },
-]
-
-const WEATHERS = [
-  { label: 'Sun',  key: 'sun',  color: 'text-orange-400 border-orange-400', active: 'bg-orange-400 text-gray-900' },
-  { label: 'Rain', key: 'rain', color: 'text-blue-400   border-blue-400',   active: 'bg-blue-400   text-gray-900' },
-  { label: 'Sand', key: 'sand', color: 'text-amber-600  border-amber-600',  active: 'bg-amber-600  text-gray-900' },
-  { label: 'Snow', key: 'snow', color: 'text-sky-200    border-sky-200',    active: 'bg-sky-200    text-gray-900' },
-]
+// Lazy come i modali: caricato subito costava 1,29 kB gzip sul primo carico, lazy 0,28 (misurato in S3).
+const FoglioCondizioni = lazy(() => import('./FoglioCondizioni'))
 
 function Btn({ label, active, activeClass, onClick }) {
   return (
@@ -67,13 +58,33 @@ export default function TopBar() {
   const setWeather         = useCalcStore(s => s.setWeather)
   const setTerrain         = useCalcStore(s => s.setTerrain)
 
-  return (
-    <div role="group" aria-label={t("aria.battle_conditions")} className="bg-gray-900 rounded-xl border border-gray-700/40 px-3 py-2 mb-4">
+  // Il foglio del telefono. Chiuso, il focus torna sulla riga: lo si rimette qui
+  // perché su iOS il tocco non mette a fuoco il pulsante, e la trappola tornerebbe al body.
+  const [foglioAperto, setFoglioAperto] = useState(false)
+  const riga = useRef(null)
+  const eraAperto = useRef(false)
+  // Oltre i 720 px (rotazione) la riga è nascosta: il focus va al primo chip desktop.
+  useEffect(() => {
+    if (eraAperto.current && !foglioAperto)
+      (foglioSulTelefono(window.innerWidth) ? riga.current : striscia.current?.querySelector('button'))?.focus()
+    eraAperto.current = foglioAperto
+  }, [foglioAperto])
+  // Il foglio esiste solo sul telefono: se la finestra si allarga oltre i 720 px, si chiude.
+  useEffect(() => {
+    if (!foglioAperto) return
+    const segui = () => { if (!foglioSulTelefono(window.innerWidth)) setFoglioAperto(false) }
+    window.addEventListener('resize', segui)
+    return () => window.removeEventListener('resize', segui)
+  }, [foglioAperto])
+  const valori = { trickRoom, doubleTarget, terrain, weather }
 
-      {/* ── DESKTOP: layout orizzontale originale ── */}
+  return (
+    <div role="group" aria-label={t("aria.battle_conditions")} className="bg-gray-900 rounded-xl border border-gray-700/40 px-3 py-2 mb-4 max-[721px]:p-0">
+
+      {/* ── DESKTOP (da 721 px): layout orizzontale originale ── */}
       {/* Le sfumature sono `aria-hidden`: non aggiungono informazione a chi non
           vede, che raggiunge i bottoni con la tastiera comunque. */}
-      <div className="relative hidden sm:block">
+      <div className="relative hidden min-[721px]:block">
       {bordi.inizio && (
         <div aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 left-0 w-8 z-30
@@ -112,7 +123,7 @@ export default function TopBar() {
                 «Distortozona» da sempre. */}
             {t("moves.trick room")}
           </button>
-          {/* ─── Nemici in campo ───────────────────────────────────────────
+          {/* ─── Avversari in campo (fino a S3 «Nemici») ─────────────────────
               Era un interruttore chiamato «2× Target», acceso o spento. Il
               problema non era il nome: era che uno stato spento non dice cosa
               sia lo stato spento. «2× Target» disattivato significa un
@@ -199,81 +210,31 @@ export default function TopBar() {
       </div>
       </div>
 
-      {/* ── MOBILE: layout a griglia compatta ── */}
-      <div className="sm:hidden space-y-2">
-
-        {/* Riga 1: Level + {t("ui.trick_room")} + {t("ui.double_target")} */}
-        <div className="flex items-center gap-2 flex-wrap">
-          <button
-            onClick={toggleTrickRoom}
-            className={`text-xs px-3 py-2.5 rounded border transition-colors ${
-              trickRoom ? 'bg-yellow-500 text-gray-900 border-yellow-500' : 'border-gray-600 text-gray-400'
-            }`}
-          >
-            TR
-          </button>
-          <div className="flex rounded border border-gray-600 overflow-hidden" role="group"
-               aria-label={t("ui.enemies_on_field")}>
-            {[true, false].map(due => (
-              <button
-                key={String(due)}
-                onClick={() => { if (doubleTarget !== due) toggleDoubleTarget() }}
-                aria-pressed={doubleTarget === due}
-                className={`text-xs px-3 py-2.5 transition-colors ${
-                  doubleTarget === due ? 'bg-yellow-500 text-gray-900' : 'text-gray-400'
-                }`}
-              >
-                {t("ui.enemies_short")} {due ? '2' : '1'}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="h-px bg-gray-700/60" />
-
-        {/* Riga 2: Field + Weather come select
-
-            `aria-labelledby` invece di `aria-label`: il nome accessibile PUNTA
-            allo <span> già visibile qui accanto, invece di ricopiarne la
-            stringa. Se un giorno l'etichetta cambia, il nome per gli screen
-            reader cambia con lei — non c'è una seconda copia che possa
-            invecchiare. È la regola nata in M applicata all'accessibilità.
-
-            Perché servivano: questo ramo `sm:hidden` rende Campo e Meteo come
-            <select>, mentre il ramo desktop (riga 51) li rende come gruppi di
-            bottoni, dove il testo del bottone È già il nome accessibile. I due
-            markup sono diversi apposta — un <select> nativo su telefono apre
-            la rotella di sistema — ma la copia mobile era l'unica senza nome,
-            e valeva 10 punti su 100 di Accessibilità. */}
-        <div className="flex items-center gap-2">
-          <span id="tb-mob-campo" className="text-xs text-gray-400 uppercase tracking-wider shrink-0">{t("ui.field")}</span>
-          <select
-            aria-labelledby="tb-mob-campo"
-            value={terrain ?? ''}
-            onChange={e => setTerrain(e.target.value || null)}
-            className="flex-1 bg-gray-700 text-xs text-gray-200 rounded px-2 py-1 outline-none border border-gray-600"
-          >
-            <option value="">{t("ui.none")}</option>
-            {FIELDS.map(f => (
-              <option key={f.key} value={f.key}>{t("ui." + f.key)}</option>
-            ))}
-          </select>
-
-          <span id="tb-mob-meteo" className="text-xs text-gray-400 uppercase tracking-wider shrink-0">{t("ui.weather")}</span>
-          <select
-            aria-labelledby="tb-mob-meteo"
-            value={weather ?? ''}
-            onChange={e => setWeather(e.target.value || null)}
-            className="flex-1 bg-gray-700 text-xs text-gray-200 rounded px-2 py-1 outline-none border border-gray-600"
-          >
-            <option value="">{t("ui.none")}</option>
-            {WEATHERS.map(w => (
-              <option key={w.key} value={w.key}>{t("ui." + w.key)}</option>
-            ))}
-          </select>
-        </div>
-
-      </div>
+      {/* ── TELEFONO (fino a 720 px): una riga che riassume, un foglio che sceglie ──
+          Le stesse tredici scelte del desktop (condizioniTelefono.test.jsx), che
+          prima erano due righe di bottoni e due <select>: la riga dice cosa è
+          attivo e la matrice parte subito sotto. Il foglio si monta solo aperto. */}
+      <button ref={riga} type="button" aria-haspopup="dialog" aria-expanded={foglioAperto}
+        onClick={() => setFoglioAperto(true)}
+        className="min-[721px]:hidden flex w-full min-h-11 items-center gap-2 rounded-xl px-3 text-left text-xs">
+        <span className="shrink-0 text-gray-400">{t('condizioni.titolo')}</span>
+        <span className="min-w-0 flex-1 truncate text-gray-100">
+          {vociRiassunto(valori, t).map((v, i) => (
+            <Fragment key={i}><span className="text-gray-500"> · </span>{v}</Fragment>
+          ))}
+        </span>
+        <span aria-hidden="true" className="text-gray-400">▾</span>
+      </button>
+      {foglioAperto && (
+        // Come il dettaglio in App: se il chunk non arriva (offline, nuova pubblicazione) l'errore
+        // resta qui, la riga resta, e il riquadro dell'errore offre «Ricarica» (React non ritenta un lazy fallito).
+        <ErrorBoundary>
+          <Suspense fallback={null}>
+            <FoglioCondizioni valori={valori} onChiudi={() => setFoglioAperto(false)}
+              azioni={{ toggleTrickRoom, toggleDoubleTarget, setTerrain, setWeather }} />
+          </Suspense>
+        </ErrorBoundary>
+      )}
     </div>
   )
 }

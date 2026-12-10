@@ -44,10 +44,10 @@
  *
  * L'etichetta costa ~28 px alla larghezza del cursore, ed è il prezzo giusto.
  *
- * Attenzione al nome della chiave: `ui.psShort` esiste già e in inglese vale
- * «PS» — ma è la sigla di **Power Spot** nella barra dei modificatori. In
- * italiano quella dice «FE», quindi le due non si incontrano mai sullo
- * schermo; il rischio è nel codice, e per questo la chiave qui si chiama
+ * Attenzione al nome della chiave: `ui.psShort` (tolta in S3) valeva in inglese
+ * «PS» — ma era la sigla di **Power Spot** nella barra dei modificatori. In
+ * italiano quella diceva «FE», quindi le due non si incontravano mai sullo
+ * schermo; il rischio era nel codice, e per questo la chiave qui si chiama
  * `siglaPuntiSalute` e non `ps` qualcosa.
  *
  * ─── L'ALTEZZA ─────────────────────────────────────────────────────────────

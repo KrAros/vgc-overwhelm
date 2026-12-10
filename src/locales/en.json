@@ -40,12 +40,6 @@
     "battle_conditions": "Battle conditions",
     "cancel": "Cancel",
     "copied": "Copied",
-    "hhShort": "HH",
-    "veilShort": "Veil",
-    "lsShort": "LS",
-    "refShort": "Ref",
-    "critShort": "Crit",
-    "twShort": "TW",
     "import_paste_single": "Paste the Showdown block for a single Pokémon here...\n\nExample:\nGardevoir @ Choice Specs\nAbility: Trace\nEVs: 4 HP / 32 SpA / 30 Spe\nTimid Nature\n- Moonblast\n- Psychic\n- Shadow Ball\n- Trick Room",
     "goes_first": "Goes first",
     "cumulative_short": "✦ 2× same column = cumulative",
@@ -104,21 +98,15 @@
     "team_copied": "Team {{n}} copied!",
     "link_copied": "Link copied!",
     "import_panel_title": "Import Team {{n}}",
+    "editor_title": "Team {{n}} editor",
     "import_names_of": "of",
     "share_error": "This shared link could not be read — it may be damaged or incomplete. Your teams have been left empty.",
     "dismiss": "Dismiss",
-    "enemies_on_field": "Enemies on field",
-    "enemies_short": "Enemies",
+    "enemies_on_field": "Opponents on field",
     "reg_filter": "Sets from reg",
     "reg_all": "All regs",
     "reg_current": "{{id}} · current",
     "reg_no_sets": "(no sets)",
-    "fgShort": "FG",
-    "btShort": "Bat",
-    "psShort": "PS",
-    "ssShort": "SS",
-    "fwShort": "Flw",
-    "ptShort": "Pro",
     "ko_certo": "Guaranteed KO",
     "ko_possibile": "Possible KO: {{pct}}%",
     "siglaPuntiSalute": "HP"
@@ -248,7 +236,6 @@
     "hko_possibile": "{{n}}HKO Chance"
   },
   "aria": {
-    "team_modifiers": "Team modifiers and actions",
     "switch_language": "Switch language",
     "github_repo": "GitHub repository",
     "battle_conditions": "Battle conditions",
@@ -266,6 +253,38 @@
     "status": "Pokémon status",
     "ps_value": "HP — exact value",
     "ps_slider": "HP — slider"
+  },
+  "modificatori": {
+    "titolo": "Team modifiers",
+    "sottotitolo": "Field effects in play, like Reflect or Helping Hand. They change the numbers in the table.",
+    "nessuno": "no modifiers",
+    "invito": "Hover over a modifier to read what it does.",
+    "gruppo": {
+      "attacca": "Attacking",
+      "difende": "Defending",
+      "velocita": "Speed",
+      "alleato": "Ally abilities"
+    },
+    "desc": {
+      "helpingHand": "×1.5 power to this team's moves",
+      "crit": "Critical hit: ×1.5 damage, ignores the target's screens",
+      "reflect": "Physical moves against this team: ×0.67 damage, not on crits",
+      "lightScreen": "Special moves against this team: ×0.67 damage, not on crits",
+      "auroraVeil": "Physical and special moves against this team: ×0.67 damage, not on crits",
+      "protect": "Only counts against Unseen Fist and Piercing Drill: ×0.25 damage",
+      "tailwind": "Doesn't change damage: Speed ×2, only changes who moves first (⚡)",
+      "friendGuard": "Damage taken by this team ×0.75",
+      "battery": "×1.3 power to this team's special moves",
+      "powerSpot": "×1.3 power to this team's moves",
+      "steelySpirit": "×1.5 power to this team's Steel moves",
+      "flowerGift": "In sun: ×1.5 Attack and ×1.5 Special Defense for this team"
+    }
+  },
+  "condizioni": {
+    "titolo": "Conditions",
+    "applica": "Apply",
+    "avversari_one": "{{count}} opponent",
+    "avversari_other": "{{count}} opponents"
   },
   "natures": {
     "adamant": "Adamant",

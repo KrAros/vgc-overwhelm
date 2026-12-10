@@ -103,3 +103,7 @@ a,
    prefers-reduced-motion non c'è animazione. */
 @keyframes entra-da-destra { from { transform: translateX(100%); } }
 @keyframes entra-da-sinistra { from { transform: translateX(-100%); } }
+
+/* ── Foglio delle condizioni (≤720 px) ─────────────────────────────────────────
+   Sale dal basso; in FoglioCondizioni solo dietro `motion-safe:`. */
+@keyframes entra-dal-basso { from { transform: translateY(100%); } }

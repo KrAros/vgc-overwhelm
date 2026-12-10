@@ -16,6 +16,13 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
 
+### Modificatori, azioni e condizioni al posto giusto
+- I modificatori di squadra sono raggruppati per lato (Se attacca, Se difende, Velocità, Abilità dell'alleato), con titolo e sottotitolo; i blocchi dei due team partono chiusi e, da chiusi, elencano quelli attivi. La descrizione di ogni modificatore compare al passaggio o al focus
+- «Solo KO» sta nella legenda della matrice; «Libreria team» e «Condividi» nell'intestazione (su telefono sopra gli editor); «Importa», «Esporta» e «Cancella» nell'editor di ciascun team, con il nome del team. I due pannelli Importa possono ora stare aperti insieme
+- La pillola «Damage Calc» sta nel flusso dell'intestazione a ogni larghezza
+- Su telefono le condizioni (Distortozona, avversari, campo, meteo) sono una riga di riassunto che apre un foglio con i chip da 44 px; da 721 px restano i chip di prima. «Nemici in campo» diventa «Avversari in campo»
+- Le card delle mosse si impilano nei pannelli stretti: «Lanciafiamme» non si spezza più a metà parola
+
 ### Il dettaglio non sposta più la matrice
 - Da 1181 px il dettaglio sta in una colonna fissa a destra, con un testo guida quando non c'è una cella scelta; la matrice non scende più quando si sceglie una cella
 - Fra 721 e 1180 px è un pannello laterale (largo al massimo 440 px) che si apre dal lato opposto alla cella; la matrice resta cliccabile, quindi si può ancora sommare il danno di due celle. Esc e «Chiudi» lo chiudono e deselezionano la cella
