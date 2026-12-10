@@ -121,7 +121,7 @@ describe('modificatori di squadra', () => {
 
   it('i quattro gruppi per lato, nell\'ordine Attacca / Difende / Velocità / Alleato', () => {
     const t1 = gruppo(html(), 'Team 1')
-    const pos = ['Se attacca', 'Se difende', 'Velocità', 'Abilità dell&#x27;alleato'].map(e => t1.indexOf(e))
+    const pos = ['Se attacca', 'Se difende', 'Velocità', '>Alleato<'].map(e => t1.indexOf(e))
     expect(pos.every(p => p > -1), pos.join()).toBe(true)
     expect([...pos].sort((a, b) => a - b)).toEqual(pos)
   })
@@ -133,25 +133,20 @@ describe('modificatori di squadra', () => {
     for (const a of chip) expect(a).toContain('type="button"')
   })
 
+  const testata = (h) => h.match(/<header[^>]*>(.*?)<\/header>/s)[1].replace(/<[^>]+>/g, ' ')
+
   it('l\'intestazione dice «nessun modificatore» se non ce n\'è nessuno', () => {
-    expect(riquadro(spenti())).toMatch(/<summary[^>]*>.*Team 1.*nessun modificatore.*<\/summary>/s)
+    expect(testata(riquadro(spenti()))).toMatch(/Team 1\s+nessun modificatore/)
   })
 
-  it('l\'intestazione elenca gli attivi anche a blocco chiuso', () => {
+  it('l\'intestazione elenca gli attivi', () => {
     const h = riquadro({ ...spenti(), helpingHand: { t1: true, t2: false }, reflect: { t1: true, t2: false } })
-    const sommario = h.match(/<summary[^>]*>(.*?)<\/summary>/s)[1].replace(/<[^>]+>/g, '')
-    expect(sommario).toContain('Altruismo · Riflesso')
-    expect(sommario).not.toContain('nessun modificatore')
-    // il riquadro della squadra parte chiuso: è il sommario a dire cosa c'è dentro
-    expect(h).toMatch(/^<div role="group" aria-label="Team 1"[^>]*><details(?![^>]*open)/)
+    expect(testata(h)).toContain('Altruismo · Riflesso')
+    expect(testata(h)).not.toContain('nessun modificatore')
   })
 
-  it('il gruppo dell\'alleato è chiuso, e si apre da solo se una delle sue è attiva', () => {
-    const aperti = (h) => [...h.matchAll(/<details([^>]*)>/g)].slice(1).map(m => / open=""/.test(m[1]))
-    expect(aperti(riquadro(spenti()))).toEqual([false])
-    expect(aperti(riquadro({ ...spenti(), flowerGift: { t1: true, t2: false } }))).toEqual([true])
-    // l'altro lato non conta
-    expect(aperti(riquadro({ ...spenti(), flowerGift: { t1: false, t2: true } }))).toEqual([false])
+  it('niente da aprire: tutti i gruppi, alleato compreso, sono sempre in vista', () => {
+    expect(riquadro(spenti())).not.toContain('<details')
   })
 
   it('ogni chip legge il proprio campo dello store, sul proprio lato', () => {

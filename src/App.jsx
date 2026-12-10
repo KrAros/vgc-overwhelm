@@ -123,12 +123,12 @@ function App() {
           <TopBar />
 
           {/* DamageTable, e da 1181 px il dettaglio in colonna accanto (stato vuoto senza selezione) */}
-          <div className={modo === 'colonna' ? 'grid grid-cols-[minmax(0,1fr)_360px] gap-4 items-start' : undefined}>
+          <div className={modo === 'colonna' ? 'grid grid-cols-[minmax(0,1fr)_clamp(360px,26vw,420px)] gap-4 items-start' : undefined}>
             <ErrorBoundary>
               <DamageTable onCellSelect={handleCellSelect} chiusure={chiusure} />
             </ErrorBoundary>
             {modo === 'colonna' && (
-              <aside aria-label={t('ui.detail_title')} className="sticky top-4 mb-4 max-h-[calc(100vh-2rem)] overflow-y-auto">
+              <aside aria-label={t('ui.detail_title')} className="mb-4 min-w-0">
                 {dettaglio || (
                   <div className="rounded-xl border border-line bg-gray-900 p-4">
                     <h2 className="text-sm font-medium text-gray-100">{t('report.selected_matchup')}</h2>

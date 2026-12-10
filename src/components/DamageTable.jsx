@@ -598,14 +598,14 @@ export default function DamageTable({ onCellSelect, chiusure = 0 }) {
                   {p?.key ? (
                     <>
                       <div
-                        className="relative mx-auto block size-8 cursor-pointer rounded-lg bg-gray-800 hover:opacity-80 transition-opacity"
+                        className="relative mx-auto block size-8 min-[721px]:size-14 cursor-pointer rounded-lg hover:opacity-80 transition-opacity"
                         onClick={() => focusEditor('team2', i)}
                         title={t("ui.open_in_team_editor")}
                       >
                         <img
                           src={spriteUrl(p.key)}
                           alt={p.key}
-                          className="block size-8 object-contain"
+                          className="block size-full object-contain"
                           onError={e => {
                             const fb = fallbackSpriteUrl(p.key)
                             if (fb && e.target.src !== fb) { e.target.src = fb } else { e.target.style.display = 'none' }
@@ -621,7 +621,7 @@ export default function DamageTable({ onCellSelect, chiusure = 0 }) {
                           <img
                             src={itemIconUrl(p.item)}
                             alt={p.item}
-                            className="absolute bottom-0 right-0 w-4 h-4 object-contain"
+                            className="absolute bottom-0 right-0 size-4 min-[721px]:size-5 object-contain"
                             onError={e => { e.target.style.display = 'none' }}
                           />
                         )}
@@ -644,14 +644,14 @@ export default function DamageTable({ onCellSelect, chiusure = 0 }) {
                   {row?.key ? (
                     <>
                       <div
-                        className="relative mx-auto block size-8 cursor-pointer rounded-lg bg-gray-800 hover:opacity-80 transition-opacity"
+                        className="relative mx-auto block size-8 min-[721px]:size-14 cursor-pointer rounded-lg hover:opacity-80 transition-opacity"
                         onClick={() => focusEditor('team1', ri)}
                         title={t("ui.open_in_team_editor")}
                       >
                         <img
                           src={spriteUrl(row.key)}
                           alt={row.key}
-                          className="block size-8 object-contain"
+                          className="block size-full object-contain"
                           onError={e => {
                             const fb = fallbackSpriteUrl(row.key)
                             if (fb && e.target.src !== fb) { e.target.src = fb } else { e.target.style.display = 'none' }
@@ -667,7 +667,7 @@ export default function DamageTable({ onCellSelect, chiusure = 0 }) {
                           <img
                             src={itemIconUrl(row.item)}
                             alt={row.item}
-                            className="absolute bottom-0 right-0 w-4 h-4 object-contain"
+                            className="absolute bottom-0 right-0 size-4 min-[721px]:size-5 object-contain"
                             onError={e => { e.target.style.display = 'none' }}
                           />
                         )}

@@ -39,16 +39,16 @@ export default function TeamEditor({ team }) {
   return (
     <div id={`team-editor-${team}`} className="bg-gray-900 rounded-xl border border-line p-4 max-[721px]:p-3 grid grid-cols-1 gap-3 content-start">
       <AzioniTeam team={team} />
-      {/* Schede degli slot come `.slot` del mockup: riquadri a misura di nome che vanno a capo,
+      {/* Schede degli slot come `.slot` del mockup: sei colonne uguali che riempiono la riga (tre sul telefono),
           l'attivo in rilievo con la linea più chiara. Almeno 44×44 anche coi nomi corti («Chi»). */}
-      <div className="flex flex-wrap gap-1">
+      <div className="grid grid-cols-6 max-[721px]:grid-cols-3 gap-1">
         {teamData.map((p, i) => {
           const sprite = p?.key ? spriteUrl(p.key) : null
           return (
             <button
               key={i}
               onClick={() => setActiveTab(i)}
-              className={`min-h-11 min-w-11 flex flex-col items-center gap-0.5 rounded-lg border px-2 py-1 text-xs ${
+              className={`min-h-11 min-w-0 flex flex-col items-center gap-0.5 rounded-lg border px-1 py-2 text-xs ${
                 activeTab === i ? 'bg-gray-800 border-line2 text-gray-100' : 'border-line text-gray-300 hover:bg-gray-800/60'
               }`}
             >
@@ -56,14 +56,14 @@ export default function TeamEditor({ team }) {
                 <img
                   src={sprite}
                   alt={p.key}
-                  className="size-6 object-contain"
+                  className="size-12 object-contain"
                   onError={e => {
                     const fb = fallbackSpriteUrl(p.key)
                     if (fb && e.target.src !== fb) { e.target.src = fb } else { e.target.style.display = 'none' }
                   }}
                 />
               ) : (
-                <div className="size-6 rounded-lg bg-gray-800 flex items-center justify-center text-gray-300 text-xs">
+                <div className="size-12 rounded-lg bg-gray-800 flex items-center justify-center text-gray-300 text-xs">
                   {i+1}
                 </div>
               )}
