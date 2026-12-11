@@ -50,6 +50,10 @@
     "roster:report": "node scripts/gen-roster.mjs --report",
     "bundle:check": "node scripts/misura-bundle.mjs --check",
     "bundle:report": "node scripts/misura-bundle.mjs --report",
+    "font:check": "node scripts/controlla-font.mjs",
+    "prova:lampo": "node scripts/prova-lampo.mjs",
+    "prova:telefono": "node scripts/prova-telefono.mjs",
+    "prova:cancella-set": "node scripts/prova-cancella-set.mjs",
     "forme:sonda": "node scripts/gen-forme-sonda.mjs"
   },
   "dependencies": {

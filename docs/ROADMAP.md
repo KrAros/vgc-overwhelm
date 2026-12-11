@@ -19,10 +19,7 @@ Ultimo aggiornamento: 11/12/2026, alla chiusura di SS (**ultima sessione chiusa:
 
 **Pannello slot, restano:** sotto-riga di Ultimo Rispetto/Pietrataglio sotto la mossa; precisione ed effetto delle mosse (serve una fonte, `moves.json` non li ha); un test SSR dei popup con clic; identificare il nodo di `color-contrast` nel registro Lighthouse.
 
-**I quattro flussi rimasti di L** (piano, sezione L e «KK»): lampo di inglese
-all'avvio, font Inter, telefono, passo «cancella il set». Sigla nuova (OO?):
-KK, LL e NN sono già state usate, e `.claude/mockup-KK/` esiste. Prima va contato quanti hanno già un test (provvisorio: uno
-parziale, tre nessuno) e sommata a mano la lista (17 voci contro 18).
+**Flussi di L: fatti (WW).** Restano solo i residui in `docs/piano-risanamento.md`, sezione WW (lingua del browser da decidere, prove Chrome fuori dalla CI).
 
 **Prima, se Simone li ha pronti:** strumenti e moveset di M-C (Megapietre, semi
 dei campi, Elmo Roccioso, Palloncino, mosse di Archaludon e Politoed). Le cinque

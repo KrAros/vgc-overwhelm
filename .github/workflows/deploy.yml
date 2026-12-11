@@ -71,6 +71,11 @@ jobs:
       - name: Peso del bundle sotto la soglia
         run: npm run bundle:check
 
+      # Il CSS di `dist/` dichiara Inter e i woff2 citati esistono (errore di E:
+      # senza l'import di fonts.css la build passa lo stesso, senza font).
+      - name: Font Inter presente in dist
+        run: npm run font:check
+
       # L'artefatto lo carica solo il ramo che pubblica, ma il build gira
       # comunque su tutti: un errore di build su un branch di sessione va visto
       # lì, non al momento del merge.
