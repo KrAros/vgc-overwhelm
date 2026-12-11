@@ -5,7 +5,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import ReportPanel, { FasciaDettaglio } from './ReportPanel'
 import useTrappolaFocus from '../hooks/useTrappolaFocus'
-import { latoPannello, apriVistaPiena, chiudiVistaPiena, vistaPienaInStato, escChiudeLaterale } from '../lib/dettaglio'
+import { latoPannello, apriVistaPiena, rimarcaVistaPiena, chiudiVistaPiena, vistaPienaInStato, escChiudeLaterale } from '../lib/dettaglio'
+import { scriviIndirizzo } from '../lib/selezioneVoce'
 
 /**
  * L'ospite del dettaglio della matrice: ReportPanel, invariato, in tre modi
@@ -17,17 +18,17 @@ import { latoPannello, apriVistaPiena, chiudiVistaPiena, vistaPienaInStato, escC
  *   cliccabile (cumulativo, altra cella). Niente velo né trappola: quella è solo dello schermo intero.
  * - schermo-intero (≤720): fascia in basso; toccandola, vista piena con voce di cronologia `v=1`.
  */
-export default function PannelloDettaglio({ selection, onClose, modo, apriPieno = false, onVistaPienaUsata }) {
+export default function PannelloDettaglio({ selection, onClose, onDirezione, modo, apriPieno = false, onVistaPienaUsata }) {
   // `v=1` vale una volta: consumato al primo montaggio, qualunque sia il modo. Un cambio
   // di modo dopo (rotazione) non riapre la vista piena e non aggiunge voci di cronologia.
   useEffect(() => { onVistaPienaUsata?.() }, []) // eslint-disable-line react-hooks/exhaustive-deps -- solo al montaggio
   // Una card sola (mockup): in colonna la card è questa; nel laterale è il pannello; nella vista piena niente card.
-  if (modo === 'colonna') return <div className="@container rounded-xl border border-line bg-gray-900 p-4"><ReportPanel selection={selection} /></div>
-  if (modo === 'laterale') return <Laterale selection={selection} onClose={onClose} />
-  return <Telefono selection={selection} apriPieno={apriPieno} />
+  if (modo === 'colonna') return <div className="@container rounded-xl border border-line bg-gray-900 p-4"><ReportPanel selection={selection} onDirezione={onDirezione} /></div>
+  if (modo === 'laterale') return <Laterale selection={selection} onClose={onClose} onDirezione={onDirezione} />
+  return <Telefono selection={selection} apriPieno={apriPieno} onDirezione={onDirezione} />
 }
 
-function Laterale({ selection, onClose }) {
+function Laterale({ selection, onClose, onDirezione }) {
   const { t } = useTranslation()
   const rif = useRef(null)
   const ritorno = useRef(null)
@@ -62,19 +63,19 @@ function Laterale({ selection, onClose }) {
   }, [onClose])
 
   // Linee e ombra leggera del mockup, l'ombra verso il lato da cui il pannello entra.
-  // Il pannello è la card (fondo card, 16 px); titolo, Copia e Chiudi stanno nel report,
+  // Il pannello è la card (fondo card, 16 px); titolo e Copia stanno nel report,
   // su una riga sola. Niente anello sul pannello: vedi `[tabindex="-1"]` in index.css.
   return (
     <div ref={rif} role="dialog" aria-label={t('ui.detail_title')} tabIndex={-1}
       className={`fixed inset-y-0 z-40 w-[min(440px,45vw)] overflow-y-auto bg-gray-900 p-4 ${destra
         ? 'right-0 rounded-l-xl border-l border-line shadow-[-8px_0_24px_rgba(0,0,0,.35)] motion-safe:animate-[entra-da-destra_200ms_ease-out]'
         : 'left-0 rounded-r-xl border-r border-line shadow-[8px_0_24px_rgba(0,0,0,.35)] motion-safe:animate-[entra-da-sinistra_200ms_ease-out]'}`}>
-      <div className="@container"><ReportPanel selection={selection} onClose={onClose} /></div>
+      <div className="@container"><ReportPanel selection={selection} onDirezione={onDirezione} /></div>
     </div>
   )
 }
 
-function Telefono({ selection, apriPieno }) {
+function Telefono({ selection, apriPieno, onDirezione }) {
   // `v=1` nell'indirizzo apre subito la vista piena.
   const [pieno, setPieno] = useState(apriPieno)
   const fascia = useRef(null)
@@ -92,12 +93,28 @@ function Telefono({ selection, apriPieno }) {
     return () => window.removeEventListener('popstate', segui)
   }, [])
 
-  // Chiusa la vista piena, il focus torna sulla fascia.
+  // Chiusa la vista piena, il focus torna sulla fascia, e l'indirizzo alla selezione attuale:
+  // la voce su cui si torna può ancora dire la direzione di prima del cambio di scheda.
   const eraPieno = useRef(pieno)
   useEffect(() => {
-    if (eraPieno.current && !pieno) fascia.current?.focus()
+    if (eraPieno.current && !pieno) {
+      scriviIndirizzo({ first: selection[0], second: selection[1] ?? null }, window)
+      fascia.current?.focus()
+    }
     eraPieno.current = pieno
-  }, [pieno])
+  }, [pieno]) // eslint-disable-line react-hooks/exhaustive-deps -- solo all'apertura e alla chiusura
+
+  // Le schede cambiano la selezione dalla vista piena: la matrice riscrive l'indirizzo senza `v=1`,
+  // e senza rimarcarla la chiusura lascerebbe una voce di cronologia in più.
+  const daRimarcare = useRef(false)
+  const cambiaDirezione = (voce, dir) => {
+    daRimarcare.current = vistaPienaInStato(window.history.state)
+    onDirezione?.(voce, dir)
+  }
+  useEffect(() => {
+    if (daRimarcare.current) rimarcaVistaPiena(selection, window)
+    daRimarcare.current = false
+  }, [selection])
 
   const apri = () => { apriVistaPiena(selection, window); setPieno(true) }
   const chiudi = () => { if (chiudiVistaPiena(window)) setPieno(false) }
@@ -106,12 +123,12 @@ function Telefono({ selection, apriPieno }) {
     <>
       <div aria-hidden="true" className="h-36" />
       <FasciaDettaglio selection={selection} onApri={apri} rif={fascia} />
-      {pieno && <VistaPiena selection={selection} onChiudi={chiudi} />}
+      {pieno && <VistaPiena selection={selection} onChiudi={chiudi} onDirezione={cambiaDirezione} />}
     </>
   )
 }
 
-function VistaPiena({ selection, onChiudi }) {
+function VistaPiena({ selection, onChiudi, onDirezione }) {
   const { t } = useTranslation()
   const rif = useRef(null)
   const sulTasto = useTrappolaFocus(rif, onChiudi)
@@ -125,7 +142,7 @@ function VistaPiena({ selection, onChiudi }) {
         </button>
       </div>
       <div className="@container flex-1 overflow-y-auto p-3">
-        <ReportPanel selection={selection} />
+        <ReportPanel selection={selection} onDirezione={onDirezione} />
       </div>
     </div>
   )

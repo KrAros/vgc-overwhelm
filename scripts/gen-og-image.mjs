@@ -45,6 +45,9 @@ const SCORCIO = true
 const FIAMMA = fs.readFileSync(path.join(RADICE, 'public/favicon.svg'), 'utf8')
   .replace(/<\?xml[^>]*\?>/, '').trim()
 
+// Il logo «brace» (generato con Gemini) solo qui, dov'è grande: a 16 px crepe e bagliore si impastano.
+const LOGO = `<img src="data:image/webp;base64,${fs.readFileSync(path.join(RADICE, 'scripts/assets/logo-brace.webp'), 'base64')}">`
+
 const slot = (k, m) => ({
   key: k, moves: m, sps: [8, 20, 4, 0, 4, 30], nature: 'jolly',
   ability: null, item: null, atkBoost: 0, defBoost: 0, spAtkBoost: 0,
@@ -108,7 +111,7 @@ await conAnteprima(async () => {
       .find(f => /^inter-latin-wght.*\.woff2$/.test(f))
     if (!woff) throw new Error('font Inter non trovato in dist/assets')
 
-    await p.evaluate(({ fiamma, sfondo, woff }) => {
+    await p.evaluate(({ logo, sfondo, woff }) => {
       document.head.innerHTML = `<style>
         @font-face { font-family:'InterOG'; src:url('/vgc-overwhelm/assets/${woff}') format('woff2'); font-weight:100 900; }
         *{margin:0;padding:0;box-sizing:border-box}
@@ -126,7 +129,8 @@ await conAnteprima(async () => {
         .contenuto{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
                    padding:0 78px;gap:20px;max-width:74%}
         .riga{display:flex;align-items:center;gap:20px}
-        .riga svg{width:92px;height:92px;filter:drop-shadow(0 0 26px rgba(249,115,22,.45))}
+        .riga img{width:190px;height:190px;margin:-30px -24px -30px -40px;mix-blend-mode:lighten;
+                  -webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent)}
         h1{font-size:78px;font-weight:300;letter-spacing:-.02em;line-height:1}
         h1 b{font-weight:700}
         .sotto{font-size:31px;color:#cbd5e1;font-weight:400;letter-spacing:.005em}
@@ -140,12 +144,12 @@ await conAnteprima(async () => {
         ${sfondo ? `<div class="scorcio" style="background-image:url('data:image/png;base64,${sfondo}')"></div>` : ''}
         <div class="velo"></div>
         <div class="contenuto">
-          <div class="riga">${fiamma}<h1>The Sixth <b>Ember</b></h1></div>
+          <div class="riga">${logo}<h1>The Sixth <b>Ember</b></h1></div>
           <div class="sotto">Pokémon Champions Damage Calculator</div>
-          <div class="chip"><span>Doubles</span><span>SP system</span><span>Mega Evolution</span></div>
+          <div class="chip"><span>6v6</span><span>Doubles</span><span>SP system</span><span>Mega Evolution</span></div>
         </div>
         <div class="filo"></div>`
-    }, { fiamma: FIAMMA, sfondo, woff })
+    }, { logo: LOGO, sfondo, woff })
 
     await p.evaluate(() => document.fonts.ready)
     await new Promise(r => setTimeout(r, 400))
@@ -159,8 +163,7 @@ await conAnteprima(async () => {
  *
  * iOS ignora la favicon SVG quando si aggiunge il sito alla schermata home:
  * vuole un PNG. Senza, mette uno screenshot sgranato della pagina. Si genera
- * dalla STESSA fiamma, cosi' non esiste una seconda copia del logo da tenere
- * allineata.
+ * dalla favicon, il disegno semplice del logo.
  */
 await conAnteprima(async () => {
   const b = await puppeteer.launch({ executablePath: chrome, args: ['--no-sandbox'] })

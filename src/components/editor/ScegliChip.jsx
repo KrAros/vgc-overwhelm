@@ -33,7 +33,7 @@ export default function ScegliChip({ icona, nome, valore, opzioni = [], selezion
   const { t } = useTranslation()
   const [aperto, setAperto] = useState(apertoIniziale)
   const [query, setQuery] = useState('')
-  const [evidenziata, setEvidenziata] = useState(null)
+  const [evidenziata, setEvidenziata] = useState(apertoIniziale && anteprima ? selezionato || null : null) // come il clic che apre
   const rif = useRef(null)
 
   // Clic fuori dal chip+popup chiude. Il chip sta dentro `rif`: il suo stesso
@@ -59,7 +59,7 @@ export default function ScegliChip({ icona, nome, valore, opzioni = [], selezion
       <Popup aperto={aperto} onChiudi={chiudi} nome={nome} titolo={titolo} sopra={sopra} destra={popupDestra} larghezza={larghezza}>
       <div className="px-1.5">
         {filtra && (
-          <label className="mb-1.5 flex h-10 items-center gap-2 rounded-lg bg-gray-700 px-2.5 text-gray-400 focus-within:outline-2 focus-within:outline-gray-100">
+          <label className="mb-1.5 flex h-10 items-center gap-2 rounded-lg bg-gray-700 px-2.5 text-gray-400 border border-gray-600 focus-within:border-brace">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6" /><path d="M20 20l-4-4" /></svg>
           <input
             className="min-w-0 flex-1 bg-transparent text-gray-200 outline-none! placeholder:text-gray-400"

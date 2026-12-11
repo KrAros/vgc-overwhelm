@@ -60,7 +60,7 @@ export default function RegSelect({ className = '' }) {
          `field-sizing-content` (S4): largo quanto la reg scelta, non quanto
          l'opzione più lunga, come il «M-B ▾» del mockup. Dove il browser non
          lo conosce (Firefox) resta largo come prima. */
-      className={`${className} ctl field-sizing-content cursor-pointer`}
+      className={`${className} ctl ctl-freccia field-sizing-content cursor-pointer`}
     >
       <option value={TUTTE}>{t('ui.reg_all')}</option>
       {/* ─── DALLA PIU' RECENTE ALLA PIU' VECCHIA ───────────────────────────

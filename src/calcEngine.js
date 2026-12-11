@@ -21,7 +21,7 @@ import {
   normalizzaMeteo,
   totalSPs,
   STAT_HP, STAT_ATT, STAT_DEF, STAT_SPA, STAT_SPD,
-  ABILITA_ATE,
+  tipoDaAbilita,
   tipiEffettivi,
   MOSSE_SENZA_PARENTAL_BOND,
   MOSSE_ANNULLATE_DA_DAMP,
@@ -61,7 +61,6 @@ import {
   ABILITA_NON_IGNORABILI,
   tipoPallaClima,
   tipiDoppioStrumento,
-  MOSSE_CON_TIPO_PROPRIO,
   potenzaLancio,
   nonSiPuoLanciare,
 } from './lib/rules.js'
@@ -455,12 +454,7 @@ export function calculateDamage({ attacker, defender, move, field = {}, debug = 
   // Tabella e regola stanno in `lib/rules.js` dalla sessione Q: la stessa
   // domanda serve al motore, al badge del tipo mossa e al riquadro delle -ate.
   const isWeatherBall = move === 'weather ball'
-  // Mega Sol la porta a Fuoco a prescindere dal meteo, ed e' il PRIMO ramo del
-  // ternario nel riferimento (`:729`): viene prima del sole vero, quindi vince
-  // anche sotto pioggia o sabbia.
-  const weatherBallType = isWeatherBall && atkAbilEffect?.megaSol === true
-    ? TYPES.FIRE
-    : tipoPallaClima(move, meteo)
+  const weatherBallType = tipoPallaClima(move, meteo, atkAbilKey)
   // ── Dononaturale: la bacca decide tipo e potenza ─────────────────────────
   //
   // `checkMoveTypeChange` (`damage_MASTER.js:749`) e' la stessa catena di
@@ -639,29 +633,9 @@ export function calculateDamage({ attacker, defender, move, field = {}, debug = 
   // L'elenco si trascrive intero e non solo per le due che ci riguardano:
   // e' una riga sola del riferimento, e tenerne meta' vorrebbe dire che il
   // giorno che arriva Giudizio il difetto rinasce in silenzio.
-  const tipoSceltoDallaMossa = MOSSE_CON_TIPO_PROPRIO.has(move)
-
-  let ateBoost = false
-  // Liquid Voice sta nella STESSA condizione del riferimento (`:130`, in `or`
-  // con le «-ate»), quindi l'esclusione vale anche per lei.
-  if (atkAbilEffect?.liquidVoice && isSound && !tipoSceltoDallaMossa) {
-    moveType = TYPES.WATER
-  }
-  else if (atkAbilEffect?.normalize && !tipoSceltoDallaMossa) {
-    // Normalize e' l'`else if` DOPO le «-ate» (`damage_MASTER.js:1091`), e la
-    // sua condizione e' l'opposto: le altre chiedono che la mossa sia gia'
-    // Normale, lei la rende Normale qualunque fosse.
-    //
-    // Prende il x1,2 come le altre — `isBoosted = gen >= 7 ? true : false`, e
-    // noi giriamo a 10.
-    moveType = TYPES.NORMAL
-    ateBoost = true
-  }
-  else if (moveType === TYPES.NORMAL && !tipoSceltoDallaMossa
-      && ABILITA_ATE[atkAbilKey] !== undefined) {
-    moveType = ABILITA_ATE[atkAbilKey]
-    ateBoost = true
-  }
+  // I tre rami (Liquid Voice, Normalize, «-ate») stanno in `tipoDaAbilita`.
+  const { tipo: tipoFinale, ate: ateBoost } = tipoDaAbilita(atkAbilKey, move, moveType, isSound)
+  moveType = tipoFinale
 
   // effectiveness calcolata DOPO la conversione ate
   // Scrappy e Mind's Eye stanno nella stessa clausola del riferimento
@@ -2380,6 +2354,7 @@ export function calculateDamage({ attacker, defender, move, field = {}, debug = 
     finalMods.push(MOD.X0_5)
   }
   if (defAbilEffect?.fluffy && isContact)          finalMods.push(MOD.X0_5)
+  if (defAbilEffect?.auraGuard && isContact)       finalMods.push(MOD.X0_5)
   // i — Punk Rock dal lato del DIFENSORE: le mosse sonore fanno metà danno.
   // È la seconda metà dell'abilità, e sta fra h (Fluffy da contatto) e j
   // (Ice Scales), dove la mette il riferimento (`:2370`).

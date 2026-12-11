@@ -609,9 +609,10 @@ function primoKO(cumulativa, { minHits = 1, maxHits = MAX_HITS } = {}) {
  * @param {number}   [opzioni.eotNet=0]
  * @param {boolean}  [opzioni.conSitrus=true]
  * @param {number}   [opzioni.maxHits=MAX_HITS]
+ * @param {number}   [opzioni.psIniziali=defHP] — da dove si parte; cura e soglia restano sul massimo
  * @returns {number[]} probabilità di aver fatto KO **entro** h colpi
  */
-export function koChanceSitrus(rolls, defHP, { eotNet = 0, conSitrus = true, maxHits = MAX_HITS, colpiPerTurno = 1, rollsFiglio = null } = {}) {
+export function koChanceSitrus(rolls, defHP, { eotNet = 0, conSitrus = true, maxHits = MAX_HITS, colpiPerTurno = 1, rollsFiglio = null, psIniziali = defHP, tiriDelTurno: tiriDati = null } = {}) {
   const cumulativa = new Array(Math.max(maxHits, 0)).fill(0)
   if (!rolls || rolls.length === 0 || maxHits < 1) return cumulativa
 
@@ -619,12 +620,13 @@ export function koChanceSitrus(rolls, defHP, { eotNet = 0, conSitrus = true, max
   const soglia = Math.floor(defHP / 2)
   // Stessa costruzione di `koChanceCumulative`: N volte lo stesso tiro per una
   // mossa multi-colpo, due tiri diversi per Parental Bond.
-  const tiriDelTurno = rollsFiglio
+  // `tiriDati`: colpi già in fila (il cumulativo, dove le mosse sono due).
+  const tiriDelTurno = tiriDati ?? (rollsFiglio
     ? [rolls, rollsFiglio]
-    : new Array(Math.max(1, Math.floor(colpiPerTurno))).fill(rolls)
+    : new Array(Math.max(1, Math.floor(colpiPerTurno))).fill(rolls))
 
   // chiave = hp * 2 + (bacca usata ? 1 : 0)
-  let stati = new Map([[defHP * 2, 1]])
+  let stati = new Map([[psIniziali * 2, 1]])
   let koTotale = 0
 
   for (let h = 0; h < maxHits; h++) {
@@ -703,8 +705,8 @@ export function koChanceSitrus(rolls, defHP, { eotNet = 0, conSitrus = true, max
  * @param {object}   [opzioni] — come `koChanceSitrus`, più `minHits`
  * @returns {{hits:number, chance:number, pct:number, guaranteed:boolean}|null}
  */
-export function findBestNHKOSitrus(rolls, defHP, { eotNet = 0, conSitrus = true, minHits = 1, maxHits = MAX_HITS, colpiPerTurno = 1, rollsFiglio = null } = {}) {
-  return primoKO(koChanceSitrus(rolls, defHP, { eotNet, conSitrus, maxHits, colpiPerTurno, rollsFiglio }), { minHits, maxHits })
+export function findBestNHKOSitrus(rolls, defHP, { eotNet = 0, conSitrus = true, minHits = 1, maxHits = MAX_HITS, colpiPerTurno = 1, rollsFiglio = null, psIniziali = defHP } = {}) {
+  return primoKO(koChanceSitrus(rolls, defHP, { eotNet, conSitrus, maxHits, colpiPerTurno, rollsFiglio, psIniziali }), { minHits, maxHits })
 }
 /**
  * ═══ IL VERDETTO DI KO, IN TRE STATI ══════════════════════════════════════
@@ -765,4 +767,13 @@ export function verdettoKO(risultato, psResidui = undefined) {
     rolls, ps, 0, 1, risultato.colpi ?? 1, risultato.rollsFiglio ?? null,
   )
   return { stato: 'possibile', probabilita: entroUnTurno }
+}
+
+/**
+ * Probabilità che più mosse, una dopo l'altra nello stesso turno, mandino KO.
+ * L'ordine conta con la Baccacedro: cura fra un colpo e l'altro.
+ */
+export function koCombinato(risultati, { ps, max, bacca = false }) {
+  const colpi = risultati.flatMap((r) => r.rollsFiglio ? [r.rolls, r.rollsFiglio] : new Array(r.colpi ?? 1).fill(r.rolls))
+  return koChanceSitrus(colpi[0], max, { psIniziali: ps, conSitrus: bacca, maxHits: 1, tiriDelTurno: colpi })[0]
 }

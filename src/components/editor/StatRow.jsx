@@ -12,9 +12,9 @@ import { NATURE_MODIFIERS } from '../../data/natures.js'
 /* Colore per statistica (PS, Atk, Def, SpA, SpD, Spe): nome e riempimento. */
 const COLORI_STAT = ['#34d399', '#fb923c', '#facc15', '#60a5fa', '#a78bfa', '#f472b6']
 /* Larghezze delle colonne di destra, condivise con la testata in `SlotEditor`. */
-export const COL_NOME = 'min-w-[30px] sm:min-w-[34px]'
+export const COL_NOME = 'w-[38px]'
 export const COL_BASE = 'w-[26px] sm:w-[30px]'
-export const COL_NAT = 'w-[16px] min-[400px]:w-[58px]'
+export const COL_NAT = 'w-[16px] min-[400px]:w-[58px] sm:w-[68px]'
 export const COL_SP = 'w-[64px]'
 export const COL_TOT = 'min-w-[36px] sm:min-w-[42px]'
 export const COL_BOOST = 'min-w-[40px] sm:min-w-[44px]'
@@ -75,7 +75,8 @@ export default function StatRow({
   const isDrop  = mod[1] === statIdx && mod[0] !== 0
 
   const statColor  = isBoost ? 'text-red-400' : isDrop ? 'text-blue-400' : ''
-  const boostColor = stadio > 0 ? 'text-green-400' : stadio < 0 ? 'text-red-400' : 'text-gray-400'
+  const coloreStadio = (v) => v > 0 ? 'text-green-400' : v < 0 ? 'text-red-400' : 'text-gray-400'
+  const boostColor = coloreStadio(stadio)
   
   return (
     /* Flex come nel mockup approvato: nome, barra (flessibile), etichetta
@@ -94,16 +95,16 @@ export default function StatRow({
           className={RANGE_SULLA_BARRA}
         />
       </div>
-      <span className={`${COL_NAT} text-right text-xs font-medium whitespace-nowrap ${isBoost ? 'text-red-400' : 'text-blue-400'}`}>
+      <span className={`${COL_NAT} text-center text-xs font-medium whitespace-nowrap ${isBoost ? 'text-red-400' : 'text-blue-400'}`}>
         {(isBoost || isDrop) && <>{isBoost ? '▲' : '▼'}<span className="hidden min-[400px]:inline">{isBoost ? ' +10%' : ' −10%'}</span></>}
       </span>
-      <label className={`flex items-center justify-center gap-1 ${COL_SP} h-[30px] rounded-lg border-[1.5px] has-[:focus-visible]:ring-2 ring-white ${sp > 0 ? 'bg-brace/12 border-brace/60' : 'border-[#374151]'}`}>
+      <label className={`flex items-center justify-center gap-1 ${COL_SP} h-[30px] rounded-lg border-[1.5px] has-[:focus-visible]:border-brace! ${sp > 0 ? 'bg-brace/12 border-brace/60' : 'border-[#374151]'}`}>
         <span className={`text-xs font-medium ${sp > 0 ? 'text-brace' : 'text-gray-400'}`}>SP</span>
         <input
           type="number" min="0" max={MAX_SP_PER_STAT} value={sp}
           aria-label={nome('sp_value')}
           onChange={e => onSpChange(Math.min(MAX_SP_PER_STAT, Math.max(0, parseInt(e.target.value) || 0)))}
-          className={`w-[28px] bg-transparent p-0 text-center text-base font-medium outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${sp > 0 ? 'text-cyan-50' : 'text-gray-400'}`}
+          className={`senza-anello w-[28px] bg-transparent p-0 text-center text-base sm:text-sm font-medium outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${sp > 0 ? 'text-cyan-50' : 'text-gray-400'}`}
         />
       </label>
       <span className={`${COL_TOT} text-right text-[17px] font-medium ${statColor}`}>{finalStat}</span>
@@ -114,10 +115,11 @@ export default function StatRow({
             aria-label={nome('stage')}
             title={auto ? `${t('editor.stage_auto')} ${auto > 0 ? '+' : ''}${auto}` : undefined}
             onChange={e => onBoostChange(parseInt(e.target.value))}
-            className={`${COL_BOOST} h-[30px] appearance-none bg-transparent hover:bg-gray-700 focus:bg-gray-700 rounded-md outline-none focus-visible:ring-2 ring-gray-100 text-center ${boostColor}`}
+            className={`${COL_BOOST} h-[30px] appearance-none bg-transparent hover:bg-gray-700 focus:bg-gray-700 rounded-md border border-transparent outline-none focus:border-brace text-center ${boostColor}`}
           >
+            {/* Il colore sta sulla voce: senza, tutte prendono quello del valore scelto. */}
             {Array.from({ length: 13 }, (_, i) => i - 6).map(v => (
-              <option key={v} value={v}>{(w => w > 0 ? `+${w}` : w || '—')(v === boostVal ? stadio : v)}</option>
+              <option key={v} className={coloreStadio(v === boostVal ? stadio : v)} value={v}>{(w => w > 0 ? `+${w}` : w || '—')(v === boostVal ? stadio : v)}</option>
             ))}
           </select>
           <span className={`${COL_MOD} text-center ${boostedStat ? (alzata ? 'text-green-400' : 'text-red-400') : 'text-gray-400'}`}>

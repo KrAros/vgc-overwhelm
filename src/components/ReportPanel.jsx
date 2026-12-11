@@ -1,15 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 KrAros
 
-import { Fragment, useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, Fragment, useRef, useLayoutEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { calculateDamage } from '../calcEngine'
 import { buildAttackerInput, buildDefenderInput, buildField } from '../lib/battleState'
 import useFieldState from '../hooks/useFieldState'
 import { IS_DEBUG } from '../lib/debugBus'
 import useCalcStore from '../store/useCalcStore'
-import { buildSmogonString } from '../utils/smogonString'
-import { calcEOT, findBestNHKO, findBestNHKOSitrus, contraccolpoDaMostrare, verdettoKO } from '../lib/damage'
+import { buildSmogonString, buildSmogonCumulativo } from '../utils/smogonString'
+import { ordineCumulativo, chiaveVoce } from '../lib/ordineCumulativo'
+import { calcEOT, findBestNHKO, findBestNHKOSitrus, koCombinato, contraccolpoDaMostrare, verdettoKO } from '../lib/damage'
 import { formatPokeName } from '../utils/nomiPokemon'
 import { MAX_HITS } from '../lib/rules'
 import { colorePS } from '../lib/psSlot'
@@ -35,53 +36,18 @@ import { TYPE_NAMES, TYPE_COLORS } from '../data/typeChart'
 // posto c'è la frase che dice quello che il motore sa davvero:
 // «nessun KO in N turni», con N = MAX_HITS.
 //
-// ── Sitrus Berry ──────────────────────────────────────────────────────────────
-
-/**
- * Il riassunto testuale della Sitrus Berry.
- *
- * Il calcolo sta in `lib/damage.js` (`findBestNHKOSitrus`). Qui resta solo la
- * presentazione — quali etichette accostare al numero — che è l'unica parte
- * legata a i18n e ai componenti.
- *
- * Prima di F-1 questa funzione conteneva anche la DP con lo stato della bacca,
- * un tetto di 6 turni scritto a mano contro i 9 di `findBestNHKO`, e una
- * narrativa turno per turno che nessun componente renderizzava.
- */
-function riassuntoSitrus(rolls, defHP, eotNet = 0, condParts = [], conSitrus = true, colpiPerTurno = 1, rollsFiglio = null) {
-  const best = findBestNHKOSitrus(rolls, defHP, { eotNet, conSitrus, colpiPerTurno, rollsFiglio })
-  // `condParts` sono le VOCI di `calcEOT` — {chiave, hp} — e non piu' tre
-  // stringhe che il chiamante traduceva con una catena di ternari. La bacca si
-  // aggiunge qui perche' non e' una voce di fine turno: si attiva sotto meta'
-  // PS, e il suo recupero e' gia' dentro questa simulazione. `hp: 0` lo dice.
-  const parti = conSitrus ? [...condParts, { chiave: 'sitrus', hp: 0 }] : [...condParts]
-
-  if (!best) return { summary: { type: 'noKo', condParts: parti } }
-
-  if (best.guaranteed) {
-    return {
-      summary: {
-        type: 'guaranteed', turn: best.hits, condParts: parti,
-        color: 'text-orange-400',
-      },
-    }
-  }
-  return {
-    summary: {
-      type: 'chance', pct: best.pct, turn: best.hits, condParts: parti,
-      color: best.pct >= 50 ? 'text-orange-400' : 'text-yellow-400',
-    },
-  }
-}
-
 // ── Type badge ────────────────────────────────────────────────────────────────
 
-function TypeBadge({ typeIdx }) {
+function TypeBadge({ typeIdx, testo, piccolo }) {
   const { t } = useTranslation()
   const name = TYPE_NAMES[typeIdx] || ''
   const cls  = TYPE_COLORS[name] || 'bg-gray-600 text-white'
   const displayName = t(`types.${name}`, { defaultValue: name })
-  return <span className={`inline-block rounded-md px-2 text-[12px]/[1.4] font-semibold ${cls}`}>{displayName.toUpperCase()}</span>
+  const intero = displayName.toUpperCase()
+  return (
+    <span title={testo && testo !== intero ? intero : undefined}
+      className={`inline-block whitespace-nowrap rounded-md px-2 text-[12px] ${piccolo ? 'leading-4' : 'leading-[1.4]'} font-semibold ${cls}`}>{testo ?? intero}</span>
+  )
 }
 
 /** Il colore dei bordi (cerchio, card mossa) è lo stesso del badge, non un secondo elenco. */
@@ -144,7 +110,7 @@ function CopyCalcButton({ smogon }) {
       aria-label={t("report.copy_calc_aria")}
       className={`${MINI} ${copied ? 'border-brace/50 text-brace' : ''}`}
     >
-      {copied ? 'Copied' : t('report.copy_calc')}
+      {copied ? t('ui.copied') : t('report.copy_calc')}
     </button>
   )
 }
@@ -182,7 +148,12 @@ function esitoKO(result, def, field, t) {
   const endOfTurnInfo = (() => {
     if (result.minPct >= 100) return null
 
-    const best = findBestNHKO(rolls, psIniziali, eotAlTurno, { colpiPerTurno: colpi, rollsFiglio })
+    // Con la Baccacedro si conta con la bacca: il riquadro diceva «Garantito 2HKO»
+    // e la riga sotto «4,7% di 2HKO».
+    const bacca = def.item === 'sitrus berry' && result.minDmg < psIniziali
+    const best = bacca
+      ? findBestNHKOSitrus(rolls, defHP, { psIniziali, eotNet: eotAlTurno, colpiPerTurno: colpi, rollsFiglio })
+      : findBestNHKO(rolls, psIniziali, eotAlTurno, { colpiPerTurno: colpi, rollsFiglio })
     if (!best || best.hits === 1) return null
 
     // ─── L'ETICHETTA LA COMPONE IL BADGE, NON QUESTA FUNZIONE ─────────────
@@ -190,16 +161,18 @@ function esitoKO(result, def, field, t) {
     // tradotta per lingua: l'italiano vuole «2HKO Possibile» e «Garantito 2HKO».
     const label = `${best.hits}HKO`
 
-    if (voci.length === 0) {
+    if (!bacca && voci.length === 0) {
       // Nessun EOT — solo badge, nessun breadcrumb
       return best.guaranteed
         ? { hits: best.hits, hkoSuffix: label, guaranteed: true }
         : { hits: best.hits, hkoSuffix: label, pct: best.pct }
     }
 
-    const condStr = voci.map(v => etichettaVoce(v, t)).join(` ${t('eot.and')} `)
+    // Le voci che si annullano non si nominano; la bacca sì, anche accanto a loro.
+    const condStr = [...(eot !== 0 ? voci.map(v => etichettaVoce(v, t)) : []), ...(bacca ? [t('eot.sitrus_recovery')] : [])]
+      .join(` ${t('eot.and')} `)
 
-    if (eot === 0) return { text: `${condStr} ${t('eot.neutralize')}`, hkoSuffix: null }
+    if (!bacca && eot === 0) return { text: `${voci.map(v => etichettaVoce(v, t)).join(` ${t('eot.and')} `)} ${t('eot.neutralize')}`, hkoSuffix: null }
 
     if (best.guaranteed) {
       return { text: `${t('eot.guaranteed')} ${label} ${t('eot.after')} ${condStr}`, hits: best.hits, hkoSuffix: label, guaranteed: true, coda: condStr }
@@ -236,39 +209,93 @@ function riquadroKO({ isOHKO, hasOHKOChance, ohkoPct, endOfTurnInfo }, t) {
 
 // ── Pezzi del dettaglio (mockup A-v2) ─────────────────────────────────────────
 
-/** Titolo, «Copia» e, nel pannello laterale, «Chiudi»: una riga sola (prima
- *  il pannello laterale aveva un suo titolo sopra quello del report). */
-function Intestazione({ titolo, smogon, onClose }) {
-  const { t } = useTranslation()
+/** Titolo e «Copia», su una riga sola. */
+function Intestazione({ titolo, smogon }) {
   return (
     <div className="flex items-center justify-between gap-2">
-      <h2 className="text-sm/[1.4] font-medium text-gray-100">{titolo}</h2>
-      <div className="flex items-center gap-1">
-        {smogon && <CopyCalcButton smogon={smogon} />}
-        {onClose && (
-          <button type="button" onClick={onClose} aria-label={t('report.close_aria')} className={MINI}>
-            {t('ui.close')}
-          </button>
-        )}
-      </div>
+      <h2 className="text-sm/[1.4] font-semibold text-gray-100">{titolo}</h2>
+      {smogon && <CopyCalcButton smogon={smogon} />}
     </div>
   )
 }
 
-/** Il Pokémon: cerchio da 56 px col bordo del primo tipo, nome, tipi. */
+const nomeScheda = (pkey) => pkey?.replace(/-/g, ' ') ?? ''
+
+/** «Heatran / attacca», «Basculegion M / attacca»: le due direzioni della cella scelta.
+ *  `atk` e `def` sono quelli della direzione `dir`; a sinistra sta sempre la squadra 1. */
+function Direzioni({ dir, atk, def, onDirezione }) {
+  const { t } = useTranslation()
+  const [uno, due] = dir === 't1' ? [atk, def] : [def, atk]
+  return (
+    <div className="grid grid-cols-2 gap-2">
+      {[['t1', uno], ['t2', due]].map(([d, slot]) => (
+        <button key={d} type="button" aria-pressed={dir === d}
+          // La direzione già scelta non fa nulla: un secondo clic sulla matrice deseleziona.
+          onClick={() => { if (dir !== d) onDirezione?.(d) }}
+          className={`min-h-9 max-[721px]:min-h-11 min-w-0 rounded-lg border px-2 py-1 text-xs/[1.4] ${dir === d
+            ? 'border-line2 bg-gray-800 text-gray-100' : 'border-line text-gray-300 hover:bg-gray-800/50'}`}>
+          {/* Nome sopra (si tronca se lungo), verbo sotto. */}
+          <span className="block truncate capitalize">{nomeScheda(slot.key)}</span>
+          <span className="block">{t('report.attacks_verb')}</span>
+        </button>
+      ))}
+    </div>
+  )
+}
+
+const tronca = (nome) => (nome.length > 6 ? `${nome.slice(0, 5)}.` : nome)
+
+/** I tipi affiancati, a corpo fisso. Solo se non ci stanno: prima si tronca col punto
+ *  il nome più lungo, poi anche l'altro. La larghezza si misura sul testo vero. */
+function Tipi({ tipi, allinea = 'justify-center' }) {
+  const { t } = useTranslation()
+  const rif = useRef(null)
+  const [livello, setLivello] = useState(0)
+  const nomi = tipi.map(ti => t(`types.${TYPE_NAMES[ti]}`, { defaultValue: TYPE_NAMES[ti] }).toUpperCase())
+  const lungo = nomi.reduce((m, n, i) => (n.length > nomi[m].length ? i : m), 0)
+  const varianti = [nomi, nomi.map((n, i) => (i === lungo ? tronca(n) : n)), nomi.map(tronca)]
+  const chiave = nomi.join()
+
+  useLayoutEffect(() => {
+    const box = rif.current
+    if (!box || typeof ResizeObserver === 'undefined') return
+    const misura = () => {
+      const ctx = document.createElement('canvas').getContext('2d')
+      if (!ctx || !box.firstElementChild) return
+      // La scorciatoia `font` di getComputedStyle torna vuota: si compone dalle parti.
+      const stile = getComputedStyle(box.firstElementChild)
+      ctx.font = `${stile.fontWeight} ${stile.fontSize} ${stile.fontFamily}`
+      // 16 px di padding per badge, 4 px fra i due.
+      const largo = (v) => v.reduce((somma, n) => somma + Math.ceil(ctx.measureText(n).width) + 16, 4 * (v.length - 1))
+      const i = varianti.findIndex(v => largo(v) <= box.clientWidth)
+      setLivello(i < 0 ? 2 : i)
+    }
+    const ro = new ResizeObserver(misura)
+    ro.observe(box)
+    document.fonts?.ready.then(misura)
+    return () => ro.disconnect()
+  }, [chiave]) // eslint-disable-line react-hooks/exhaustive-deps -- `varianti` dipende solo dai nomi
+
+  return (
+    <div ref={rif} className={`flex gap-1 ${allinea}`}>
+      {tipi.map((ti, i) => <TypeBadge key={ti} typeIdx={ti} testo={varianti[livello][i]} />)}
+    </div>
+  )
+}
+
+/** Il Pokémon: cerchio da 72 px col bordo del primo tipo, nome, tipi. */
 function Scheda({ pkey, etichetta, children }) {
   const tipi = pokemonData[pkey]?.type || []
   return (
     <div className="min-w-0 text-center">
-      {etichetta && <div className="text-[12px] text-gray-400">{etichetta}</div>}
-      <div className="mx-auto mb-1.5 flex size-14 items-center justify-center overflow-hidden rounded-full border-2 bg-gray-800"
+      {etichetta && <div className="mb-3 text-[12px] text-gray-400">{etichetta}</div>}
+      <div className="mx-auto mb-3 flex size-18 items-center justify-center overflow-hidden rounded-full border-2 bg-gray-800"
         style={{ borderColor: coloreTipo(TYPE_NAMES[tipi[0]]) }}>
-        <img src={spriteUrl(pkey)} alt={pkey} className="size-12 object-contain"
+        <img src={spriteUrl(pkey)} alt={pkey} className="size-16 object-contain"
           onError={e => { const fb = fallbackSpriteUrl(pkey); if (fb && e.target.src !== fb) e.target.src = fb; else e.target.style.display = 'none' }} />
       </div>
-      <div className="text-gray-100 capitalize break-words">{pkey.replace(/-/g, ' ')}</div>
-      {/* In linea con uno spazio, non in flex: è la spaziatura del mockup. */}
-      <div>{tipi.map((ti, i) => <Fragment key={ti}>{i > 0 && ' '}<TypeBadge typeIdx={ti} /></Fragment>)}</div>
+      <div className="mb-1 text-gray-100 capitalize break-words">{nomeScheda(pkey)}</div>
+      <Tipi tipi={tipi} />
       {children}
     </div>
   )
@@ -277,10 +304,10 @@ function Scheda({ pkey, etichetta, children }) {
 /** Una riga di «turno per turno»: etichetta a sinistra, valore a destra, linea sopra. */
 function Riga({ etichetta, valore, cls = '', children }) {
   return (
-    <div className="border-t border-line py-2 text-gray-300">
+    <div className="border-t border-line py-1.5 text-[12px]/[1.4] text-gray-400">
       <div className="flex items-baseline justify-between gap-3">
         <span className="min-w-0 first-letter:uppercase">{etichetta}</span>
-        <span className={`shrink-0 whitespace-nowrap ${cls}`}>{valore}</span>
+        <span className={`shrink-0 whitespace-nowrap font-medium ${cls || 'text-gray-100'}`}>{valore}</span>
       </div>
       {children}
     </div>
@@ -320,27 +347,29 @@ function Valori({ valori, soglia, ko, min, max }) {
 // Bottoni piccoli del dettaglio (Copia, Chiudi): 28 px, 44 sul telefono.
 const MINI = 'inline-flex min-h-7 items-center justify-center gap-2 rounded-lg border border-line px-3 text-[12px] text-gray-300 transition-colors hover:border-line2 hover:text-gray-100 max-[721px]:min-h-11'
 
-/** Una mossa dell'attaccante: nome, percentuale, tipo. La usano il singolo e il cumulativo. */
+/** Il tipo con cui la mossa colpisce davvero (Palla Clima, abilità che lo cambiano). */
+const tipoMossa = (move, result) => TYPE_NAMES[result.effectiveMoveType
+  ?? ((move === 'weather ball' && result.weatherBallType != null) ? result.weatherBallType : movesData[move]?.type)] || 'Normal'
+
+/** Una mossa dell'attaccante: nome, percentuale, tipo (dal colore del bordo). La usano il singolo e il cumulativo. */
 function MossaCard({ move, result, attiva, onClick }) {
   const { t } = useTranslation()
   const mData = movesData[move]
-  const tipo = result.effectiveMoveType ?? ((move === 'weather ball' && result.weatherBallType != null) ? result.weatherBallType : mData?.type)
-  const nomeTipo = TYPE_NAMES[tipo] || 'Normal'
+  const nomeTipo = tipoMossa(move, result)
   const isStatus = mData?.category === 2
   // Come nella matrice: rosso il KO certo, arancio da metà vita in su.
   const colore = isStatus ? 'text-gray-400'
     : verdettoKO(result).stato === 'certo' ? 'text-red-400'
-    : result.maxPct >= 50 ? 'text-orange-400' : 'text-gray-100'
+    : result.maxPct >= 50 ? 'text-orange-400' : 'text-gray-400'
   return (
-    <button type="button" onClick={onClick} style={{ borderLeftColor: coloreTipo(nomeTipo) }}
-      className={`grid min-h-11 content-start rounded-lg border border-l-[3px] px-3 py-2 text-left transition-colors ${attiva ? 'border-line2 bg-gray-800' : 'border-line hover:bg-gray-800/60'}`}>
+    <button type="button" onClick={onClick} aria-pressed={attiva} style={{ borderLeftColor: coloreTipo(nomeTipo) }}
+      // La scelta ha il contorno chiaro, come la casella scelta nella matrice.
+      className={`grid min-h-11 content-start gap-0.5 rounded-lg border border-l-[3px] px-3 py-2 text-left transition-colors ${attiva ? 'border-gray-100 bg-gray-800' : 'border-line hover:bg-gray-800/60'}`}>
       {/* Solo l'iniziale: `capitalize` faceva «Omaggio Ai KO» del nome tradotto. */}
       <span className="text-gray-100 first-letter:uppercase break-words">{t(`moves.${move}`, { defaultValue: move.replace(/-/g, ' ') })}</span>
-      <span className="flex flex-wrap items-center justify-between gap-x-1">
-        <b className={colore}>{isStatus ? '—' : `${result.minPct}–${result.maxPct}%`}</b>
-        {/* Tipo con i colori pieni dei badge dell'app: il colore su colore al 20% era sotto 4,5:1 (Spettro 2,2). */}
-        <TypeBadge typeIdx={TYPE_NAMES.indexOf(nomeTipo)} />
-      </span>
+      <span className={`text-[12px] ${colore}`}>{isStatus ? '—' : `${result.minPct}–${result.maxPct}%`}</span>
+      {/* Il tipo a vista è il bordo colorato; qui lo dice a chi non lo vede. */}
+      <span className="sr-only">{t(`types.${nomeTipo}`, { defaultValue: nomeTipo })}</span>
     </button>
   )
 }
@@ -352,7 +381,7 @@ function MossaCard({ move, result, attiva, onClick }) {
 // meteo lo legge dallo store, e in SSR Zustand serve lo stato INIZIALE, non
 // quello impostato dal test. Qui il campo arriva come proprieta', e la catena
 // del fine turno si vede davvero disegnata.
-export function MoveCard({ atk, def, move, result, field = {}, computedMoves, activeMoveKey, onMoveSelect, onClose }) {
+export function MoveCard({ atk, def, move, result, field = {}, computedMoves, activeMoveKey, onMoveSelect, dir, onDirezione }) {
   const { t } = useTranslation()
 
   // ── Pannello di debug: la cella cliccata, non l'ultima calcolata ──────────
@@ -378,35 +407,14 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
 
   const smogon = buildSmogonString(atk, def, move, result, field)
   // I roll sono di UN colpo (vedi il contratto in cima a `calculateDamage`).
-  // `colpi` dice quante volte, e va passato a chi calcola la probabilità di
-  // KO: dieci colpi da 10-13 non sono un colpo da 100-130.
-  // `?? 1` perché un risultato di immunità esce da un `return` anticipato e
-  // non porta il campo: lì il danno è zero e il numero di colpi non conta.
   const rolls  = result.rolls
-  const colpi  = result.colpi ?? 1
-  // Parental Bond: i due colpi hanno numeri diversi, quindi non basta contarli.
-  const rollsFiglio = result.rollsFiglio ?? null
   // `defHP` (il massimo) e `psIniziali` (i correnti), il fine turno e il verdetto:
   // tutto in `esitoKO`, che la fascia su telefono legge uguale.
   const esito = esitoKO(result, def, field, t)
-  const { defHP, psIniziali, voci, eotAlTurno, isOHKO, hasOHKOChance } = esito
+  const { defHP, psIniziali, voci, isOHKO, hasOHKOChance } = esito
   // La Baccarancia conta solo se il Pokémon al colpo peggiore sopravvive, e
   // «sopravvive» si misura sui punti salute che ha, non sul massimo.
   const hasSitrus = def.item === 'sitrus berry' && result.minDmg < psIniziali
-  const sitrus = hasSitrus ? riassuntoSitrus(rolls, psIniziali, eotAlTurno, voci, true, colpi, rollsFiglio) : null
-
-  const formatSummary = (s) => {
-    if (!s) return ''
-    const partLabels = (s.condParts || []).map(v =>
-      v.chiave === 'sitrus' ? t('eot.sitrus_recovery') : etichettaVoce(v, t)
-    )
-    const condStr = partLabels.join(` ${t('eot.and')} `)
-    if (s.type === 'noKo')       return `${t('eot.no_ko_in_n', { turni: MAX_HITS })} ${condStr}`
-    if (s.type === 'guaranteed') return `${t('eot.guaranteed')} ${s.turn}HKO ${t('eot.after')} ${condStr}`
-    if (s.type === 'chance')     return `${s.pct}% ${t('eot.chance_to')} ${s.turn}HKO ${t('eot.after')} ${condStr}`
-    return condStr
-  }
-
   // Rock Head lo azzera sulle dieci di tipo `damage`. La decisione sta in
   // `contraccolpoDaMostrare`, non qui, perche' cosi' e' provabile senza
   // montare il componente.
@@ -429,9 +437,9 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
       const maxRecoilHP = Math.floor(maxRoll * rNum / rDen)
       const minPct = Math.round(minRecoilHP * 1000 / atkHP) / 10
       const maxPct = Math.round(maxRecoilHP * 1000 / atkHP) / 10
-      recoilInfo = t('report.recoil', { valore: `${minPct} - ${maxPct}` })
+      recoilInfo = `${minPct}–${maxPct}%`
     } else {
-      recoilInfo = t('report.recoil', { valore: Math.floor(rNum / rDen * 1000) / 10 })
+      recoilInfo = `${Math.floor(rNum / rDen * 1000) / 10}%`
     }
   }
 
@@ -448,7 +456,16 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
   let hpMin = Math.max(0, psIniziali - result.maxDmg)
   let hpMax = Math.max(0, psIniziali - result.minDmg)
   const hpAfterMove = [hpMin, hpMax]
-  if (sitrus) { hpMin = Math.min(hpMin + sitrusHeal, defHP); hpMax = Math.min(hpMax + sitrusHeal, defHP) }
+  // Scatta solo a metà del massimo o sotto, e non resuscita. Se la soglia cade dentro
+  // l'intervallo, i tiri che la superano restano come sono.
+  const metà = Math.floor(defHP / 2)
+  const baccaScatta = hasSitrus && hpMin <= metà && hpMax > 0
+  if (baccaScatta) {
+    const curato = (ps) => ps > 0 ? Math.min(ps + sitrusHeal, defHP) : 0
+    const [a, b] = hpAfterMove
+    hpMin = b > metà ? Math.min(curato(a), a > 0 ? metà + 1 : 0) : curato(a)
+    hpMax = b > metà ? Math.max(curato(metà), b) : curato(b)
+  }
   const hpAfterSitrus = [hpMin, hpMax]
   // Un passo per voce, nell'ordine di `calcEOT`; `reduce` perché la catena è un accumulo.
   const passi = voci.reduce((acc, voce) => {
@@ -462,7 +479,7 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
     })
     return acc
   }, [])
-  const finalRange = passi.length > 0 ? passi[passi.length - 1].range : sitrus ? hpAfterSitrus : hpAfterMove
+  const finalRange = passi.length > 0 ? passi[passi.length - 1].range : hpAfterSitrus
   // Quanto ha perso IN QUESTO TURNO (da dove partiva), in percentuale del massimo.
   const minFinalPct = Math.round(Math.max(0, psIniziali - finalRange[1]) / defHP * 1000) / 10
   const maxFinalPct = Math.round(Math.max(0, psIniziali - finalRange[0]) / defHP * 1000) / 10
@@ -473,29 +490,35 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
 
   return (
     <div className="grid grid-cols-1 gap-4 text-sm/[1.4]">
-      <Intestazione titolo={t('report.selected_matchup')} smogon={smogon} onClose={onClose} />
+      <Intestazione titolo={t('report.selected_matchup')} smogon={smogon} />
+      {dir && <Direzioni dir={dir} atk={atk} def={def} onDirezione={onDirezione} />}
 
       {/* Attaccante → difensore, affiancati a ogni larghezza (mockup). */}
-      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-3">
+      <div className="-mt-1 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-3">
         <Scheda pkey={atk.key} />
         <span aria-hidden="true" className="self-center text-[12px] text-gray-400">→</span>
         <Scheda pkey={def.key} />
       </div>
 
-      {/* Mossa, numero grande (mai a capo) e riquadro del verdetto */}
-      <div className="flex items-end justify-between gap-3">
+      {/* Mossa, numero grande (mai a capo) e riquadro del verdetto. Il titolo le separa da sprite e tipi. */}
+      {/* Le tre righe a sinistra fanno 64 px, come il riquadro: 16 + 32 + 16. */}
+      {/* pt-3 stacca da sprite e tipi; riga sotto al titolo come in «Analisi del turno». */}
+      <div className="-mb-2 pt-[13px]">
+        <h3 className="border-b border-line pb-1 text-sm/[1.4] font-semibold text-gray-100">{t('report.selected_move')}</h3>
+      </div>
+      <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <div>
-            <span className="text-[12px] text-gray-400"><span className="sr-only">{t('report.selected_move')}: </span>{nomeMossa}</span>
-            {recoilInfo && <span className="ml-2 text-[12px] text-orange-400">({recoilInfo})</span>}
-            {isSpread && <span className="ml-2 rounded border border-line2 px-1.5 text-[12px] text-gray-300">Spread</span>}
+          <div className="leading-4">
+            <span className="text-sm/4 text-gray-300">{nomeMossa}</span>
+            {isSpread && <span className="ml-2 inline-block rounded border border-line2 px-1.5 align-top text-[12px]/[14px] text-gray-300">Spread</span>}
           </div>
           {/* 28 px come nel mockup; nei pannelli stretti scende, o finisce sopra il riquadro KO. */}
-          <div className="whitespace-nowrap text-[length:clamp(20px,7.4cqw,28px)]/[1.2] font-medium text-gray-100">{result.minPct} – {result.maxPct}%</div>
-          <div><span className="text-[12px] text-gray-400">{result.minDmg} – {result.maxDmg} HP</span></div>
+          <div className="whitespace-nowrap text-[length:clamp(20px,6.8cqw,26px)]/8 font-medium text-gray-100">{result.minPct} – {result.maxPct}%</div>
+          {/* `flex`: il badge è alto 16 px e il blocco resta di 64. I PS stanno in «Danno», sotto. */}
+          <div className="flex"><TypeBadge typeIdx={TYPE_NAMES.indexOf(tipoMossa(move, result))} piccolo /></div>
         </div>
         <div className="shrink-0 flex flex-col items-end">
-          <div className="w-28 rounded-lg border border-line2 p-2 text-center">
+          <div className="flex min-h-16 w-28 flex-col justify-center rounded-lg border border-line2 px-2 py-1 text-center">
             <div className={`text-xl/[1.4] font-medium ${riquadro.cls}`}>{riquadro.valore}</div>
             <div><span className="text-[12px] text-gray-400">{riquadro.testo}</span></div>
           </div>
@@ -513,7 +536,7 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
 
       {/* Turno per turno */}
       <div id="damage-breakdown-card">
-        <h3 className="mb-1 text-sm/[1.4] font-medium text-gray-100">{t('report.turn_breakdown')}</h3>
+        <h3 className="mb-1 text-sm/[1.4] font-semibold text-gray-100">{t('report.turn_breakdown')}</h3>
         <div>
           <Riga etichetta={`${t('report.start')} · ${nomeDif}`} valore={`${ferito ? `${psIniziali} / ${defHP}` : defHP} HP`}>
             {/* Da quanti punti salute parte il turno: «111 HP» da solo non dice che
@@ -530,7 +553,7 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
           <Riga etichetta={t('report.damage')} valore={`${result.minDmg}–${result.maxDmg}`} />
           {rigaPS(hpAfterMove, 'dopo-mossa')}
           {!isOHKO && <>
-            {sitrus && <>
+            {baccaScatta && <>
               <Riga etichetta={t('report.sitrus_berry')} valore={`+${sitrusHeal} HP`} cls="text-green-400" />
               {rigaPS(hpAfterSitrus, 'dopo-sitrus')}
             </>}
@@ -542,17 +565,16 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
               </Fragment>
             ))}
           </>}
-          <Riga etichetta={t('report.result')}
+          {/* Col KO in un colpo la riga porta il verdetto, non i PS persi: tiene il nome di prima. */}
+          <Riga etichetta={t(isOHKO || hasOHKOChance ? 'report.result' : 'report.hp_lost')}
             valore={isOHKO || hasOHKOChance ? `${riquadro.valore} · ${riquadro.testo}` : `${minFinalPct}–${maxFinalPct}%`}
-            cls={isOHKO || hasOHKOChance ? riquadro.cls : ''}>
-            {/* Il verdetto che conta la Baccarancia: lo diceva solo la riga a frecce, tolta. */}
-            {sitrus && !hasOHKOChance && <div className="text-right text-[12px] text-orange-400">{formatSummary(sitrus.summary)}</div>}
-          </Riga>
+            cls={isOHKO || hasOHKOChance ? riquadro.cls : ''} />
+          {recoilInfo && <Riga etichetta={t('report.recoil', { nome: formatPokeName(atk.key) })} valore={recoilInfo} cls="text-orange-400" />}
         </div>
       </div>
 
       <div id="damage-rolls-card">
-        <h3 className="mb-2 text-sm/[1.4] font-medium text-gray-100">{t('report.damage_rolls')}</h3>
+        <h3 className="mb-2 border-b border-line pb-1 text-sm/[1.4] font-semibold text-gray-100">{t('report.damage_rolls')}</h3>
         <Valori valori={rolls} soglia={psIniziali} />
       </div>
     </div>
@@ -582,19 +604,23 @@ function useMosseCalcolate({ atk, def, dir }) {
   return { field, computedMoves, defaultMove }
 }
 
-function SinglePanel({ entry, onClose }) {
+function SinglePanel({ entry, onDirezione }) {
   const { t } = useTranslation()
   const { atk, def } = entry
   const { field, computedMoves, defaultMove } = useMosseCalcolate(entry)
 
-  const [selectedMove, setSelectedMove] = useState(null)
+  // La mossa scelta vale per la direzione in cui la si è scelta.
+  const chiave = `${entry.ri}.${entry.ci}.${entry.dir}`
+  const [scelta, setScelta] = useState(null)
+  const selectedMove = scelta?.chiave === chiave ? scelta.mossa : null
   const activeMoveKey = selectedMove || defaultMove?.move
   const active = computedMoves.find(m => m.move === activeMoveKey) || defaultMove
 
-  // Anche senza mosse il titolo e «Chiudi» restano: nel pannello laterale sono l'unica uscita col mouse.
+  // Anche senza mosse le due schede restano: da lì si torna all'altra direzione.
   if (computedMoves.length === 0) return (
     <div className="grid grid-cols-1 gap-4">
-      <Intestazione titolo={t('report.selected_matchup')} onClose={onClose} />
+      <Intestazione titolo={t('report.selected_matchup')} />
+      <Direzioni dir={entry.dir} atk={atk} def={def} onDirezione={onDirezione} />
       <div className="text-gray-400 text-xs">{t("ui.no_offensive_moves")}</div>
     </div>
   )
@@ -608,15 +634,16 @@ function SinglePanel({ entry, onClose }) {
       field={field}
       computedMoves={computedMoves}
       activeMoveKey={activeMoveKey}
-      onMoveSelect={setSelectedMove}
-      onClose={onClose}
+      onMoveSelect={(mossa) => setScelta({ chiave, mossa })}
+      dir={entry.dir}
+      onDirezione={onDirezione}
     />
   ) : null
 }
 
 // ── CumulativePanel ───────────────────────────────────────────────────────────
 
-export function CumulativePanel({ entries, onClose }) {
+export function CumulativePanel({ entries }) {
   const { t } = useTranslation()
   const [entry1, entry2] = entries
   const def = entry1.def
@@ -636,48 +663,72 @@ export function CumulativePanel({ entries, onClose }) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const moves2 = useMemo(() => buildMoves(entry2.atk, entry2.dir), [entry2.atk, entry2.dir, def, campo])
 
-  const [sel1, setSel1] = useState(null)
-  const [sel2, setSel2] = useState(null)
+  const scelte = useCalcStore(s => s.mosseCumulativo)
+  const scegli = useCalcStore(s => s.scegliMossaCumulativo)
+  const sel1 = scelte[chiaveVoce(entry1)]
+  const sel2 = scelte[chiaveVoce(entry2)]
   const default1 = moves1.length > 0 ? moves1.reduce((a, b) => b.result.maxPct > a.result.maxPct ? b : a) : null
   const default2 = moves2.length > 0 ? moves2.reduce((a, b) => b.result.maxPct > a.result.maxPct ? b : a) : null
   const active1  = moves1.find(m => m.move === (sel1 || default1?.move)) || default1
   const active2  = moves2.find(m => m.move === (sel2 || default2?.move)) || default2
 
-  const cumulative = useMemo(() => {
-    if (!active1 || !active2) return null
-    const r1 = active1.result, r2 = active2.result
+  // ① è chi colpisce per primo, non la prima casella cliccata. A parità decide la sorte.
+  const ordine = active1 && active2 ? ordineCumulativo([entry1, entry2], [active1.move, active2.move], campo) : 0
+  const a = { entry: entry1, moves: moves1, active: active1 }
+  const b = { entry: entry2, moves: moves2, active: active2 }
+  const lati = ordine === 1 ? [b, a] : [a, b]
+  const [primo, secondo] = lati
+
+  const cumulative = (() => {
+    if (!primo.active || !secondo.active) return null
+    const r1 = primo.active.result, r2 = secondo.active.result
     // La stessa divisione del pannello singolo: il massimo è il denominatore,
     // i residui sono la soglia. Qui la domanda è «i due insieme lo ammazzano?»,
     // e la risposta dipende da quanti punti salute ha ADESSO.
     const defHP = r1.defHP
     const psIniziali = r1.defPS ?? defHP
-    const rolls1 = r1.rolls, rolls2 = r2.rolls
-    let koCount = 0
-    for (const a of rolls1) for (const b of rolls2) if (a + b >= psIniziali) koCount++
-    const totalCombos = rolls1.length * rolls2.length
-    const minSum = rolls1[0] + rolls2[0]
-    const maxSum = rolls1[rolls1.length - 1] + rolls2[rolls2.length - 1]
+    // Con la Baccacedro l'ordine cambia l'esito; a parità di velocità vale la media dei due.
+    const bacca = def.item === 'sitrus berry'
+    const opz = { ps: psIniziali, max: defHP, bacca }
+    const prob = ordine === null
+      ? (koCombinato([r1, r2], opz) + koCombinato([r2, r1], opz)) / 2
+      : koCombinato([r1, r2], opz)
+    const conBacca = bacca && prob !== koCombinato([r1, r2], { ...opz, bacca: false })
+    const minSum = r1.minDmg + r2.minDmg
+    const maxSum = r1.maxDmg + r2.maxDmg
     const minPct = Math.floor(minSum / defHP * 1000) / 10
     const maxPct = Math.floor(maxSum / defHP * 1000) / 10
-    const koOf16 = Math.round(koCount / (totalCombos / 16))
-    return { minPct, maxPct, defHP, psIniziali, minSum, maxSum, koCount, totalCombos, koOf16, rolls1, rolls2 }
-  }, [active1, active2])
+    // Mai «0/16» quando si può, né «16/16» quando non è certo.
+    const koOf16 = prob <= 0 ? 0 : prob >= 1 ? 16 : Math.min(15, Math.max(1, Math.round(prob * 16)))
+    // shortcut: soglia unica; se la bacca scatta solo su alcuni tiri del primo colpo
+    // la griglia resta sui PS correnti, e fa fede il verdetto del riquadro.
+    const soglia = bacca && psIniziali - r1.minDmg <= Math.floor(defHP / 2) ? psIniziali + Math.floor(defHP / 4) : psIniziali
+    return { minPct, maxPct, defHP, psIniziali, minSum, maxSum, prob, conBacca, koOf16, soglia }
+  })()
 
   // Il KO garantito è «anche il tiro peggiore basta», e basta CONTRO I PUNTI
   // SALUTE CHE HA, non contro il 100% del massimo. Colori del mockup: rosso il
   // KO certo, ambra il probabile, terziario il «niente KO».
-  const badge = !cumulative ? null :
-    cumulative.minSum >= cumulative.psIniziali ? { text: '✓ ' + t('eot.guaranteed') + ' KO', cls: 'text-red-400' } :
+  const verdetto = !cumulative ? null :
+    cumulative.prob >= 1 ? { text: '✓ ' + t('eot.guaranteed') + ' KO', cls: 'text-red-400' } :
     cumulative.koOf16 > 0    ? { text: `⚡ ${t('report.likely_ko')} (${cumulative.koOf16}/16)`, cls: 'text-amber-400' } :
                                { text: '✗ ' + t('report.no_ko'), cls: 'text-gray-400' }
+  // Se è la bacca a cambiare l'esito lo si dice: «Nessun KO» con 115% sembra un errore.
+  const badge = verdetto && cumulative.conBacca
+    ? { ...verdetto, text: `${verdetto.text} ${t('eot.after')} ${t('eot.sitrus_recovery')}` }
+    : verdetto
 
   // Gli stessi due numeri del pannello singolo, presi dal risultato del motore.
   const psMax = cumulative?.defHP ?? 0
   const psOra = cumulative?.psIniziali ?? psMax
 
+  // «Copia»: una riga con i due attaccanti. Il campo è quello del lato di ciascuno.
+  const voce = (entry, sel) => ({ atk: entry.atk, move: sel.move, result: sel.result, field: buildField(campo, entry.dir) })
+  const smogon = cumulative ? buildSmogonCumulativo(lati.map(l => voce(l.entry, l.active)), def, cumulative) : ''
+
   return (
     <div className="grid grid-cols-1 gap-4 text-sm/[1.4]">
-      <Intestazione titolo={t('report.selected_matchup')} onClose={onClose} />
+      <Intestazione titolo={t('report.selected_matchup')} smogon={smogon} />
 
       {/* Il difensore: i suoi punti salute stanno sulla SUA scheda (scelta di
           Simone), solo se non sono pieni. */}
@@ -709,24 +760,21 @@ export function CumulativePanel({ entries, onClose }) {
       )}
 
       {/* Le mosse di ciascun attaccante, numerate come ① ② nella matrice */}
-      {[entry1, entry2].map((entry, idx) => {
-        const moves = idx === 0 ? moves1 : moves2
-        const sel = idx === 0 ? sel1 : sel2
-        const setSel = idx === 0 ? setSel1 : setSel2
-        const deflt = idx === 0 ? default1 : default2
+      {lati.map(({ entry, moves, active }, idx) => {
         const atkTypes = pokemonData[entry.atk.key]?.type || []
         return (
-          <div key={idx} className="grid gap-2">
-            <div className="flex flex-wrap items-center gap-2 text-[12px] text-gray-300">
-              <span aria-hidden="true" className="inline-grid size-4 place-items-center rounded-full bg-gray-100 text-xs font-semibold text-gray-900">{idx + 1}</span>
-              <img src={spriteUrl(entry.atk.key)} alt="" className="size-8 object-contain"
+          <div key={chiaveVoce(entry)} className="grid gap-2">
+            <div className="flex items-center gap-2 text-[12px] text-gray-300">
+              <span aria-hidden="true" className="inline-grid size-4 shrink-0 place-items-center rounded-full bg-gray-100 text-xs font-semibold text-gray-900">{idx + 1}</span>
+              <img src={spriteUrl(entry.atk.key)} alt="" className="size-8 shrink-0 object-contain"
                 onError={e => { const fb = fallbackSpriteUrl(entry.atk.key); if (fb && e.target.src !== fb) e.target.src = fb; else e.target.style.display = 'none' }} />
-              <span>{t('report.attacker_n', { n: idx + 1 })} · <span className="font-medium text-gray-100 capitalize">{entry.atk.key.replace(/-/g, ' ')}</span></span>
-              <span className="flex gap-1">{atkTypes.map(ti => <TypeBadge key={ti} typeIdx={ti} />)}</span>
+              <span className="min-w-0 truncate font-medium text-gray-100 capitalize">{nomeScheda(entry.atk.key)}</span>
+              {/* Sempre sulla stessa riga: prima si troncano i tipi, e solo dopo il nome. */}
+              <div className="min-w-28 flex-1"><Tipi tipi={atkTypes} allinea="justify-start" /></div>
             </div>
             <div className="grid grid-cols-2 gap-2">
               {moves.map(({ move: mv, result: res }) => (
-                <MossaCard key={mv} move={mv} result={res} attiva={mv === (sel || deflt?.move)} onClick={() => setSel(mv)} />
+                <MossaCard key={mv} move={mv} result={res} attiva={mv === active?.move} onClick={() => scegli(chiaveVoce(entry), mv)} />
               ))}
             </div>
           </div>
@@ -736,30 +784,17 @@ export function CumulativePanel({ entries, onClose }) {
       {/* Le 16 somme: 16 passi uniformi da minSum a maxSum; i segmenti KO sono
           quelli in fondo, quanti ne dice `koOf16`. */}
       {cumulative && (() => {
-        const { minSum, maxSum, psIniziali, koOf16 } = cumulative
+        const { minSum, maxSum, soglia, koOf16 } = cumulative
         const step = (maxSum - minSum) / 15
         const sums = Array.from({ length: 16 }, (_, i) => Math.round(minSum + i * step))
         const segColors = Array.from({ length: 16 }, (_, i) => i >= 16 - koOf16)
         return (
           <div>
-            <h3 className="mb-2 text-sm/[1.4] font-medium text-gray-100">{t('report.combined_damage')}</h3>
-            <Valori valori={sums} soglia={psIniziali} ko={segColors} min={minSum} max={maxSum} />
+            <h3 className="mb-2 border-b border-line pb-1 text-sm/[1.4] font-semibold text-gray-100">{t('report.combined_damage')}</h3>
+            <Valori valori={sums} soglia={soglia} ko={segColors} min={minSum} max={maxSum} />
           </div>
         )
       })()}
-
-      {/* Stringhe Smogon */}
-      <div className="space-y-2 border-t border-line pt-3">
-        {[entry1, entry2].map((entry, idx) => {
-          const activeSel = idx === 0 ? active1 : active2
-          if (!activeSel) return null
-          return (
-            <div key={idx} className="text-xs font-mono text-gray-400 leading-relaxed">
-              {buildSmogonString(entry.atk, def, activeSel.move, activeSel.result)}
-            </div>
-          )
-        })}
-      </div>
     </div>
   )
 }
@@ -776,8 +811,8 @@ function useVociVive(selection) {
 }
 
 // Il contenuto del dettaglio, senza card: la card (o il pannello, o la vista
-// piena) la mette l'ospite, PannelloDettaglio. `onClose` solo dal pannello laterale.
-export default function ReportPanel({ selection, onClose }) {
+// piena) la mette l'ospite, PannelloDettaglio.
+export default function ReportPanel({ selection, onDirezione }) {
   const { t } = useTranslation()
   const isDouble = Array.isArray(selection) && selection.length === 2
   const vive = useVociVive(selection)
@@ -788,8 +823,8 @@ export default function ReportPanel({ selection, onClose }) {
   return (
     <section aria-label={t("report.damage_report_aria")}>
       {isDouble
-        ? <CumulativePanel entries={liveSelection} onClose={onClose} />
-        : <SinglePanel entry={entry1} onClose={onClose} />
+        ? <CumulativePanel entries={liveSelection} />
+        : <SinglePanel entry={entry1} onDirezione={(dir) => onDirezione?.(entry1, dir)} />
       }
     </section>
   )

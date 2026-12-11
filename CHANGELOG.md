@@ -16,6 +16,37 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
 
+### Descrizioni delle abilità
+- Scritte le 105 descrizioni che mancavano, in italiano e in inglese
+
+### Campo e meteo automatici
+- Aprendo una cella, Erbogenesi, Elettrogenesi, Nebbiogenesi, Psicogenesi e Motore Adronico accendono il terreno; Ritmo d’Oricalco il sole
+
+### Aura Guard
+- Contro Mega Lucario Z le mosse a contatto ora fanno metà danno
+
+### Tipo delle mosse nell’editor
+- Con Idrovoce e Normalità la riga della mossa mostra il tipo usato nel calcolo; Palla Clima con Pellefolletto resta Normale. I danni non cambiano
+- Con Megasole Palla Clima è mostrata Fuoco 100 anche senza meteo
+
+### Logo, barra in alto e squadre
+- Logo nuovo («il sei») in barra, icona della scheda e anteprima dei link, che ora dice anche «6v6»
+- Il pulsante GitHub non è più in barra; lingua e regolamento hanno una freccia e si capisce cosa sono
+- Condizioni di campo su una riga con separatori; si spengono ripremendole, senza il pulsante «Nessuno»
+- «Modificatori di squadra» si richiude (chiuso in partenza) e le due voci si chiamano «Attacca» e «Difende»
+- Sopra ogni team: «Libreria», «Importa», «Esporta», «Salva», «Svuota». «Svuota» è rosso, spento se il team è vuoto, e chiede conferma
+- Libreria team e Set personali ridisegnati: eliminare e sovrascrivere chiedono conferma, e un avviso dice cosa è successo
+- Cliccando lo sprite si passa dalla forma base alla Mega e viceversa, se c'è la Megapietra o il Pokémon è già Mega
+
+### Tabella danni e dettaglio
+- «Solo KO» mostra solo i KO garantiti; nelle celle non ci sono più le scritte «KO» e «KO?»
+- Nel danno cumulativo ① è chi colpisce per primo; si può copiare il risultato, e la Baccacedro è contata
+- In testa al dettaglio le linguette «T1 attacca» / «T2 attacca», senza «Chiudi»
+
+### Correzioni
+- Importando una squadra esportata dall'app l'abilità non viene più sostituita
+- Chiuso un import, il riquadro del testo si richiude
+
 ### Dettaglio del matchup come nel disegno
 - La colonna a fianco della matrice è larga 420 px (si stringe sotto i 1241 px), con tipi, card delle mosse e righe più ordinati
 - Nel matchup singolo non ci sono più la barra dei KO con minimo, soglia e massimo, né la riga riassuntiva a frecce

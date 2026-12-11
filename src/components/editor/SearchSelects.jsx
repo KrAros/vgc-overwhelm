@@ -8,7 +8,7 @@ import { cercaSpecie, ordinaPerRoster } from '../../utils/nomiPokemon'
 import movesData   from '../../data/moves.json'
 import itemsData   from '../../data/items.json'
 import { TYPE_NAMES, TYPE_COLORS } from '../../data/typeChart.js'
-import { ABILITA_ATE, tipoPallaClima } from '../../lib/rules.js'
+import { tipoDaAbilita, tipoPallaClima } from '../../lib/rules.js'
 import { potenzaMostrata } from '../../lib/potenzaMostrata.js'
 import { mossaNonCalcolata, abilitaNonCalcolata, strumentoNonCalcolato } from '../../lib/gap.js'
 import BadgeNonCalcolata, { SegnalinoNonCalcolata } from './BadgeNonCalcolata.jsx'
@@ -104,7 +104,7 @@ export function PokemonSearch({ value, onChange }) {
     <div className="relative flex items-center">
       <svg className="pointer-events-none absolute left-3 text-brace" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2" /></svg>
       <input
-        className="h-9 w-full rounded-lg bg-gray-800 text-xs text-gray-100 pl-10 pr-9 outline-none capitalize hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-gray-100"
+        className="h-9 w-full rounded-lg bg-gray-800 text-xs text-gray-100 pl-10 pr-9 outline-none capitalize hover:bg-gray-700 border border-transparent focus:border-brace"
         aria-label={t("ui.search_pokemon")}
         placeholder={t("ui.search_pokemon")}
         value={focused ? query : (value || '')}
@@ -165,16 +165,11 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
   // dentro il componente. Ora la fa `normalizzaMeteo`, che è la stessa
   // funzione da cui passa il motore, e che gestisce anche il maiuscolo.
   const isWeatherBall = value === 'weather ball'
-  const wbTypeIdx = tipoPallaClima(value, weather)
-  // Abilità «-ate»: la tabella sta in `data/typeChart.js` dalla sessione Q.
-  // Qui c'era una copia scritta con gli indici numerici, mentre il motore usava
-  // le costanti TYPES.*: due rappresentazioni diverse della stessa cosa, che
-  // concordavano senza che niente lo garantisse.
-  const abilityKey = (ability || '').toLowerCase().replace(/ /g, '-')
+  const wbTypeIdx = tipoPallaClima(value, weather, ability)
   const baseType = isWeatherBall && wbTypeIdx !== null ? wbTypeIdx : moveDetails?.type
-  const isNormalMove = baseType === 0 // 0 = Normal
-  const ateType = isNormalMove && ABILITA_ATE[abilityKey] !== undefined ? ABILITA_ATE[abilityKey] : null
-  const displayType = ateType !== null ? ateType : baseType
+  // La stessa funzione del motore: Liquid Voice, Normalize e «-ate».
+  const conAbilita = (m, tipo) => tipoDaAbilita(normalizeAbilityKey(ability || ''), m, tipo, movesData[m]?.sound === true).tipo
+  const displayType = conAbilita(value, baseType)
 
   // ─── LA POTENZA NON SI DECIDE QUI ────────────────────────────────────────
   //
@@ -202,6 +197,7 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
   const anteprima = (m) => {
     const d = movesData[m]
     if (!d) return null
+    const tipo = conAbilita(m, tipoPallaClima(m, weather, ability) ?? d.type)
     const fx = i18n.exists(`moves_fx.${m}`) ? t(`moves_fx.${m}`) : null
     const celle = [
       [t('editor.power'), d.power > 0 ? d.power : '—'],
@@ -211,7 +207,7 @@ export function MoveSearch({ value, onChange, placeholder, ability, slot = null,
     return (
       <div className="rounded-[10px] border border-gray-700 bg-gray-900 p-3">
         <div className="mb-2 flex items-center gap-2">
-          <BadgeTipo nome={nomeTipo(d.type)} colore={TYPE_COLORS[TYPE_NAMES[d.type]] || 'bg-gray-600 text-white'} />
+          <BadgeTipo nome={nomeTipo(tipo)} colore={TYPE_COLORS[TYPE_NAMES[tipo]] || 'bg-gray-600 text-white'} />
           <TestoAdattato testo={etichetta(m)} />
           <span className={`inline-flex shrink-0 items-center gap-1 rounded-md border px-2 text-xs font-medium [&>svg]:size-3.5 ${COLORE_CATEGORIA[d.category] ?? COLORE_CATEGORIA[2]}`}>
             <IconaCategoria categoria={d.category} />{t(`editor.cat_${d.category}`)}

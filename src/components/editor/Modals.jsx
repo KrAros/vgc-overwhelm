@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { parseShowdownPaste } from '../../utils/showdownIO.js'
 import { useState } from 'react'
 import useCalcStore from '../../store/useCalcStore'
+import { bottoneAnnulla, bottonePrincipale } from './barraAzioni.js'
 
 // ─── ImportModal (inline nello slot) ─────────────────────────────────────────
 /**
@@ -69,24 +70,18 @@ export function ImportModal({ team, index, onClose, alwaysOpen = false }) {
         value={text}
         onChange={e => setText(e.target.value)}
       />
-      <div className="flex gap-2 mt-1.5 items-center flex-wrap">
-        <button
-          onClick={handleImport}
-          className="text-xs px-3 py-1 rounded-lg bg-brace hover:bg-amber-400 text-gray-950 transition-colors"
-        >
-          ✔ {t('ui.import')}
-        </button>
+      {warnings.map((w, i) => (
+        <p key={i} className="mt-1.5 text-xs text-yellow-400">⚠ {w}</p>
+      ))}
+      <div className="mt-2 flex justify-end gap-2">
         {!alwaysOpen && (
-          <button
-            onClick={onClose}
-            className="chip min-h-7"
-          >
-            Annulla
+          <button type="button" onClick={onClose} className={bottoneAnnulla}>
+            {t('ui.cancel')}
           </button>
         )}
-        {warnings.map((w, i) => (
-          <span key={i} className="text-xs text-yellow-400">⚠ {w}</span>
-        ))}
+        <button type="button" onClick={handleImport} className={bottonePrincipale}>
+          {t('ui.import')}
+        </button>
       </div>
     </div>
   )
@@ -130,7 +125,8 @@ export function DuplicateModal({ team, sourceIndex, onClose }) {
   return (
     <div className="my-3 mx-1 p-3 bg-gray-900 rounded border border-gray-700">
       <p className="text-xs text-gray-400 mb-2">{t('editor.all_slots_full')}</p>
-      <div className="flex gap-1 flex-wrap">
+      {/* A tutta larghezza: 5 colonne, 3 sul telefono. */}
+      <div className="grid grid-cols-5 max-[721px]:grid-cols-3 gap-1">
         {teamData.map((slot, i) => {
           if (i === sourceIndex) return null
           const name = slot?.key ? slot.key.split('-')[0] : `P${i+1}`
@@ -139,23 +135,25 @@ export function DuplicateModal({ team, sourceIndex, onClose }) {
             <button
               key={i}
               onClick={() => duplicateTo(i)}
-              className="flex flex-col items-center gap-0.5 w-16 py-2 rounded bg-gray-700 hover:bg-gray-600 border border-gray-600 transition-colors"
+              className="flex min-w-0 flex-col items-center gap-0.5 py-2 rounded bg-gray-700 hover:bg-gray-600 border border-gray-600 transition-colors"
             >
               {sprite && (
                 <img src={sprite} alt={name} className="w-8 h-8 object-contain"
                   onError={e => { const fb = fallbackSpriteUrl(slot.key); if (fb && e.target.src !== fb) e.target.src = fb; else e.target.style.display = 'none' }} />
               )}
-              <span className="text-xs text-gray-300 capitalize">{name}</span>
+              <span className="max-w-full truncate text-xs text-gray-300 capitalize">{name}</span>
             </button>
           )
         })}
       </div>
-      <button
-        onClick={onClose}
-        className="mt-2 text-xs text-gray-400 hover:text-gray-300"
-      >
-        {t('ui.cancel')}
-      </button>
+      <div className="mt-3 flex justify-end">
+        <button
+          onClick={onClose}
+          className="h-9 max-[721px]:h-11 w-28 max-[721px]:w-full rounded-lg border border-line text-xs text-gray-400 hover:bg-gray-700 hover:text-gray-100"
+        >
+          {t('ui.cancel')}
+        </button>
+      </div>
     </div>
   )
 }

@@ -3,6 +3,7 @@
 
 import { TYPES } from '../data/typeChart.js'
 import { pokeRound } from './modifiers.js'
+import { ABILITY_EFFECTS, normalizeAbilityKey } from '../data/abilityEffects.js'
 
 /**
  * src/lib/rules.js
@@ -117,8 +118,10 @@ export const TIPO_PALLA_CLIMA = Object.freeze({
  * «Palla Clima senza meteo» da «Palla Clima con meteo» anche per la potenza
  * (50 contro 100), e quel `null` è parte del risultato che espone.
  */
-export function tipoPallaClima(nomeMossa, meteo) {
+export function tipoPallaClima(nomeMossa, meteo, abilita) {
   if (nomeMossa !== 'weather ball') return null
+  // Megasole la porta a Fuoco qualunque sia il meteo (`damage_MASTER.js:729`).
+  if (ABILITY_EFFECTS[normalizeAbilityKey(abilita)]?.megaSol) return TYPES.FIRE
   const canonico = normalizzaMeteo(meteo)
   return canonico ? TIPO_PALLA_CLIMA[canonico] ?? null : null
 }
@@ -133,6 +136,21 @@ export const ABILITA_ATE = Object.freeze({
   // qualunque tipo invece del solo Normale — la tabella non saprebbe dirlo.
   'galvanize':   TYPES.ELECTRIC,
 })
+
+/**
+ * Il tipo della mossa dopo l'abilità di chi la usa. La usano il motore e la
+ * riga della mossa nell'editor: una regola sola, così non divergono.
+ * `ate` dice se spetta anche il ×1,2 (Liquid Voice no).
+ */
+export function tipoDaAbilita(abilita, mossa, tipo, sonora) {
+  const invariato = { tipo, ate: false }
+  if (MOSSE_CON_TIPO_PROPRIO.has(mossa)) return invariato
+  const effetto = ABILITY_EFFECTS[abilita]
+  if (effetto?.liquidVoice && sonora) return { tipo: TYPES.WATER, ate: false }
+  if (effetto?.normalize) return { tipo: TYPES.NORMAL, ate: true }
+  if (tipo === TYPES.NORMAL && ABILITA_ATE[abilita] !== undefined) return { tipo: ABILITA_ATE[abilita], ate: true }
+  return invariato
+}
 
 /**
  * ─── IL TIPO DEL POKEMON RISCRITTO DAL CAMPO ────────────────────────────────

@@ -15,6 +15,7 @@ import pokemonData   from '../data/pokemon.json'
 import movesData     from '../data/moves.json'
 import itemsData     from '../data/items.json'
 import abilitiesData from '../data/abilities.json'
+import { normalizeAbilityKey } from '../data/abilityEffects.js'
 import { NATURES }   from '../data/natures.js'
 import { EV_PER_SP, MAX_SP_PER_STAT, MAX_SP_TOTAL } from '../lib/rules.js'
 import { abilitaPerSpecie } from '../lib/abilitaSpecie.js'
@@ -264,9 +265,10 @@ function findItemKey(name) {
   return itemsData[slug] ? slug : null
 }
 
+// `abilities.json` usa lo spazio, lo store il trattino: si confronta normalizzando entrambi.
 function findAbilityKey(name) {
-  const slug = name.trim().toLowerCase()
-  return abilitiesData[slug] ? slug : null
+  const slug = normalizeAbilityKey(name.trim())
+  return Object.keys(abilitiesData).find(k => normalizeAbilityKey(k) === slug) ?? null
 }
 
 // ─── Parser ───────────────────────────────────────────────────────────────────
@@ -472,7 +474,7 @@ function slotToShowdown(slot) {
   const line1 = itemDisplay ? `${displayName} @ ${itemDisplay}` : displayName
 
   const abilityDisplay = slot.ability
-    ? (abilitiesData[slot.ability]?.name || slot.ability.replace(/\b\w/g, c => c.toUpperCase()))
+    ? (abilitiesData[findAbilityKey(slot.ability)]?.name || slot.ability.replace(/\b\w/g, c => c.toUpperCase()))
     : 'None'
 
   /**

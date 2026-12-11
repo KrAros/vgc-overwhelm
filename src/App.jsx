@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 KrAros
 
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
+import { useRef, lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import useCalcStore from './store/useCalcStore'
 import TopBar from './components/TopBar'
@@ -10,6 +10,7 @@ import TeamEditor from './components/TeamEditor'
 import ErrorBoundary from './components/ErrorBoundary'
 import Header from './components/Header'
 import Footer from './components/Footer'
+import Avviso from './components/Avviso'
 import ControlBar from './components/ControlBar'
 import AzioniCondivise from './components/AzioniCondivise'
 import RegSelect from './components/RegSelect'
@@ -52,6 +53,8 @@ function App() {
   }, [])
   // Un ?share= illeggibile prima falliva in silenzio: due team vuoti e nessuna
   // spiegazione. Ora lo store lo segnala e qui lo diciamo.
+  // Squadre vuote: il riquadro del dettaglio è alto quanto quello della matrice.
+  const vuota = useCalcStore(s => !s.team1.some(p => p?.key) && !s.team2.some(p => p?.key))
   const shareError      = useCalcStore(s => s.shareError)
   const clearShareError = useCalcStore(s => s.clearShareError)
   const setTeam1Focus = useCalcStore(s => s.setTeam1Focus)
@@ -78,10 +81,14 @@ function App() {
     // Niente scrollIntoView: il dettaglio non sta più sopra la matrice e non la sposta.
   }, [setTeam1Focus, setTeam2Focus])
 
+  // Le schede «T1/T2 attacca» del dettaglio fanno lo stesso clic che si farebbe sulla matrice.
+  const selezionaCella = useRef(null)
+  const cambiaDirezione = useCallback((voce, dir) => selezionaCella.current?.(voce.ri, voce.ci, dir), [])
+
   const dettaglio = reportSelection && (
     <ErrorBoundary>
       <Suspense fallback={null}>
-        <PannelloDettaglio selection={reportSelection} modo={modo} apriPieno={apriPieno} onVistaPienaUsata={vistaPienaUsata} onClose={chiudiDettaglio} />
+        <PannelloDettaglio selection={reportSelection} modo={modo} apriPieno={apriPieno} onVistaPienaUsata={vistaPienaUsata} onClose={chiudiDettaglio} onDirezione={cambiaDirezione} />
       </Suspense>
     </ErrorBoundary>
   )
@@ -126,14 +133,14 @@ function App() {
               Largo 420 come nel mockup; sotto i 1241 px si stringe, o la matrice perde i nomi delle mosse. */}
           <div className={modo === 'colonna' ? 'grid grid-cols-[minmax(0,1fr)_clamp(360px,calc(100vw-821px),420px)] gap-4 items-start' : undefined}>
             <ErrorBoundary>
-              <DamageTable onCellSelect={handleCellSelect} chiusure={chiusure} />
+              <DamageTable onCellSelect={handleCellSelect} chiusure={chiusure} selezionaRef={selezionaCella} />
             </ErrorBoundary>
             {modo === 'colonna' && (
-              <aside aria-label={t('ui.detail_title')} className="mb-4 min-w-0">
+              <aside aria-label={t('ui.detail_title')} className={`mb-4 min-w-0 ${vuota ? 'self-stretch' : ''}`}>
                 {dettaglio || (
-                  <div className="rounded-xl border border-line bg-gray-900 p-4">
+                  <div className={`rounded-xl border border-line bg-gray-900 p-4 ${vuota ? 'h-full' : ''}`}>
                     <h2 className="text-sm font-medium text-gray-100">{t('report.selected_matchup')}</h2>
-                    <p className="py-6 text-center text-sm leading-normal text-gray-400">{t('ui.detail_empty')}</p>
+                    <p className="py-6 text-center text-xs leading-normal text-gray-400">{t('ui.detail_empty')}</p>
                   </div>
                 )}
               </aside>
@@ -179,6 +186,7 @@ function App() {
 
       {/* ── Footer ── */}
       <Footer />
+      <Avviso />
 
       {/* Dettaglio laterale o su telefono: fuori dal flusso (fixed), qui in fondo */}
       {modo !== 'colonna' && dettaglio}

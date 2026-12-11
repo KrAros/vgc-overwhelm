@@ -51,12 +51,22 @@ function LangToggle() {
       <button
         type="button"
         onClick={() => setOpen(v => !v)}
-        // 44×44 sul telefono: «EN» da solo faceva un bersaglio largo 40 px.
-        className="ctl min-h-8 justify-center max-[721px]:min-h-11 max-[721px]:min-w-11"
-        aria-label={`${t('aria.switch_language')} (${current.code.toUpperCase()})`}
+        // 44 px di altezza sul telefono: bersaglio da dito.
+        className="ctl min-h-8 justify-center gap-1.5 cursor-pointer max-[721px]:min-h-11"
+        aria-expanded={open}
+        aria-label={`${t('aria.switch_language')}: ${current.label} (${current.code.toUpperCase()})`}
       >
-        {/* Solo la sigla, come nel mockup: niente bandiera (decisione di Simone, S4). */}
-        {current.code.toUpperCase()}
+        {/* Mappamondo + nome + freccia: dice che è la lingua e quale. Niente bandiera
+            (decisione di Simone, S4). Sotto i 1181 px resta la sigla, per il posto. */}
+        <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5 fill-none stroke-current">
+          <circle cx="8" cy="8" r="6.5" />
+          <path d="M1.5 8h13M8 1.5c-4 4-4 9 0 13 4-4 4-9 0-13z" />
+        </svg>
+        <span className="min-[1181px]:hidden">{current.code.toUpperCase()}</span>
+        <span className="max-[1181px]:hidden">{current.label}</span>
+        <svg aria-hidden="true" viewBox="0 0 10 6" className="w-2.5 fill-none stroke-current text-gray-400">
+          <path d="M1 1l4 4 4-4" strokeWidth="1.5" />
+        </svg>
       </button>
       {open && (
         <div className="absolute right-0 top-full mt-1 bg-gray-800 border border-line2 rounded-lg shadow-lg z-50 min-w-27.5 py-1">
@@ -78,15 +88,19 @@ function LangToggle() {
 }
 
 export default function Header() {
-  const { t } = useTranslation()
   return (
     // 52 px, trasparente, linea sottile sotto: come l'intestazione del mockup A-v2
-    <header className="h-13 px-4 flex items-center gap-3 shrink-0 border-b border-line">
+    // Sotto i 721 px spazi più stretti: a 360 il logo non ci stava.
+    <header className="h-13 px-4 flex items-center gap-3 max-[721px]:gap-2 shrink-0 border-b border-line">
 
-      {/* ── SINISTRA: pallino ambra + nome (decisione di Simone: non la fiamma) ── */}
+      {/* ── SINISTRA: logo «il sei» (stesso disegno di public/favicon.svg) + nome ── */}
       <div className="flex items-center gap-3 min-w-0">
         <span className="flex items-center gap-2 text-sm font-medium whitespace-nowrap">
-          <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-brace" />
+          <svg aria-hidden="true" viewBox="0 0 32 32" className="size-5 shrink-0 text-brace fill-none stroke-current">
+            <circle cx="16" cy="19" r="10" strokeWidth="3.6" />
+            <path d="M6 19C6 11 12 4 21 3" strokeWidth="3.6" strokeLinecap="round" />
+            <circle cx="16" cy="19" r="4.2" className="fill-current stroke-none" />
+          </svg>
           The Sixth Ember
         </span>
         <span className="text-gray-400 text-xs hidden lg:inline whitespace-nowrap">
@@ -99,16 +113,15 @@ export default function Header() {
           sotto i 414 px e la reg fra 414 e ~716 (misurato). Dal rework S3 sta
           nel flusso subito dopo il logo, come nel mockup A-v2: non può
           sovrapporsi a niente per costruzione, ed è visibile a ogni larghezza.
-          Sotto i 721 px le fanno posto reg e GitHub, che si nascondono come
-          nel mockup (la reg scende sopra gli editor, in App; GitHub resta nel footer).
+          Sotto i 721 px le fa posto la reg, che scende sopra gli editor (in App).
           È un'etichetta, non un controllo: grigia come la `.pill` del mockup. */}
       <nav className="flex items-center shrink-0 min-[721px]:ml-2">
-        <span className="inline-flex items-center min-h-8 max-[721px]:min-h-11 text-xs px-3 rounded-lg bg-gray-800 border border-line2 whitespace-nowrap">
+        <span className="inline-flex items-center min-h-8 max-[721px]:min-h-11 text-xs px-3 max-[721px]:px-2.5 rounded-lg bg-gray-800 border border-line2 whitespace-nowrap">
           Damage Calc
         </span>
       </nav>
 
-      {/* ── DESTRA: Libreria, Condividi, reg, lingua, GitHub ── */}
+      {/* ── DESTRA: Libreria, Condividi, reg, lingua ── */}
       {/* Spazi di 12 px come il mockup solo da 1181 px: fra 721 e 1180, in italiano,
           con 12 px e la reg a 128 px il nome urtava la pillola (misurato a 721: 28 px mancanti). */}
       <div className="flex items-center gap-2 min-[1181px]:gap-3 shrink-0 ml-auto">
@@ -122,15 +135,6 @@ export default function Header() {
             senza limite schiacciava il logo fino a 807 px (misurato in S4, it). */}
         <RegSelect className="min-h-8 max-[721px]:hidden max-w-28 min-[840px]:max-w-none" />
         <LangToggle />
-        <a
-          href="https://github.com/KrAros/vgc-overwhelm"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="ctl min-h-8 max-[721px]:hidden"
-          aria-label={t("aria.github_repo")}
-        >
-          GitHub
-        </a>
       </div>
 
     </header>

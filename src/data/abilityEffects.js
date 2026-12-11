@@ -1068,6 +1068,8 @@ export const ABILITY_EFFECTS = {
   'clear-body': { intimidateAnnulla: true },
   'filter': { filter: true, showInSmogon: true },
   'fluffy': { fluffy: true, showInSmogon: true },
+  // Solo Champions (Mega Lucario Z): metà danno da contatto. Il riferimento non la conosce.
+  'aura-guard': { auraGuard: true, showInSmogon: true },
   'ice-scales': { iceScales: true, showInSmogon: true },
   'prism-armor': { filter: true, showInSmogon: true },
   'fur-coat': { furCoat: true, showInSmogon: true },

@@ -1,15 +1,19 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 KrAros
 
-import { useState, lazy, Suspense } from 'react'
+import { lazy, Suspense, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import useCalcStore from '../../store/useCalcStore'
 import { parseShowdownPaste, teamToShowdown, findMoveKey } from '../../utils/showdownIO'
 import pokemonData from '../../data/pokemon.json'
 import { PRESETS_BY_SLUG } from '../../data/metaPresets'
+import { salvaSquadra } from '../../lib/libreriaTeam.js'
+import IconaAzione from './IconaAzione.jsx'
+import ConfermaModale from '../ConfermaModale.jsx'
+import { ICONE, AZIONE_CON_TESTO, bottoneAnnulla, bottonePrincipale } from './barraAzioni.js'
 
-// Si scarica solo al clic, per tenere il bundle d'ingresso sotto la soglia (sessione E).
-const ConfermaSvuota = lazy(() => import('../ConfermaSvuota.jsx'))
+// Stessa finestra dell'intestazione della pagina, caricata solo al clic.
+const TeamLibraryModal = lazy(() => import('../TeamLibraryModal.jsx'))
 
 function normalizePokeName(raw) {
   return raw.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')
@@ -45,8 +49,8 @@ function buildEmptySlot(key) {
 }
 
 /**
- * Intestazione dell'editor di un team: titolo, Importa / Esporta / Cancella e
- * il pannello d'import. Prima stavano nella barra dei modificatori, con il
+ * Intestazione dell'editor di un team: titolo, Importa / Esporta / Salva team /
+ * Svuota, con i pannelli d'import e di salvataggio. Prima stavano nella barra dei modificatori, con il
  * pannello sotto la barra (S3). Ogni azione agisce solo su `team`.
  */
 export default function AzioniTeam({ team }) {
@@ -61,20 +65,45 @@ export default function AzioniTeam({ team }) {
   const [aperto, setAperto]         = useState(false)
   const [pasteText, setPasteText]   = useState('')
   const [warnings, setWarnings]     = useState([])
-  const [feedback, setFeedback]     = useState('')
   const [daSvuotare, setDaSvuotare] = useState(false)
   // Tab dentro il pannello import: 'showdown' | 'names'
   const [importTab, setImportTab]   = useState('showdown')
   const [namesText, setNamesText]   = useState('')
   const [namesResults, setNamesResults] = useState([])
+  // Salvataggio nella Libreria team: null = chiuso, altrimenti il nome in scrittura.
+  const [nomeSalva, setNomeSalva]   = useState(null)
+  const [erroreSalva, setErroreSalva] = useState('')
+  const bottoneSalva = useRef(null)
+  const [libreria, setLibreria]     = useState(false)
 
-  const flash = (msg) => { setFeedback(msg); setTimeout(() => setFeedback(''), 2500) }
+  const mostraAvviso = useCalcStore(s => s.mostraAvviso)
 
   function apri(si) {
     setAperto(si)
     setWarnings([])
     setNamesResults([])
     setImportTab('showdown')
+    if (si) setNomeSalva(null)
+  }
+
+  function apriSalva() {
+    setNomeSalva(nomeSalva === null ? '' : null)
+    setErroreSalva('')
+    setAperto(false)
+    setDaSvuotare(false)
+  }
+
+  function chiudiSalva() {
+    setNomeSalva(null)
+    bottoneSalva.current?.focus()
+  }
+
+  function handleSalva(e) {
+    e.preventDefault()
+    const { errore } = salvaSquadra(squadra, nomeSalva)
+    if (errore) { setErroreSalva(t(errore)); return }
+    chiudiSalva()
+    mostraAvviso(t('ui.team_saved', { n }))
   }
 
   // La matrice vuota chiede di aprire Importa di un team: si apre (senza richiudere)
@@ -92,8 +121,8 @@ export default function AzioniTeam({ team }) {
     if (pokemon.length === 0) return
     const slots = Array(6).fill(null).map((_, i) => pokemon[i] || null)
     setTeam(team, slots)
-    flash(t('ui.team_imported', { count: pokemon.length, n }))
-    if (w.length === 0) setAperto(false)
+    mostraAvviso(t('ui.team_imported', { count: pokemon.length, n }))
+    setAperto(false)
   }
 
   // ── Import da nomi ───────────────────────────────────────────────────────
@@ -141,50 +170,114 @@ export default function AzioniTeam({ team }) {
   function handleExport() {
     const paste = teamToShowdown(squadra)
     if (!paste) return
-    navigator.clipboard.writeText(paste).then(() => flash(t('ui.team_copied', { n })))
+    navigator.clipboard.writeText(paste).then(() => mostraAvviso(t('ui.team_copied', { n })))
   }
 
   const quanti = squadra.filter(s => s?.key).length
+  const salvaAperto = nomeSalva !== null && quanti > 0
 
   function handleReset() {
     setTeam(team, Array(6).fill(null))
-    flash(t('ui.team_cleared', { n }))
-  }
-
-  // Svuotare è distruttivo e non si annulla: se la squadra ha Pokémon si chiede
-  // conferma nominando squadra e quanti se ne perdono; vuota, si svuota e basta.
-  function richiediSvuota() {
-    if (quanti === 0) handleReset()
-    else setDaSvuotare(true)
+    mostraAvviso(t('ui.team_cleared', { n }))
   }
 
   // `chip` condiviso (index.css): 28 px col puntatore, 44 px sul telefono (bersaglio di tocco).
-  // Importa aperto prende lo stato attivo da aria-expanded.
+  // Le azioni in testa invece sono come la barra dello slot: senza bordo, icona e testo.
+  // Margine stretto ai lati: sono cinque e devono stare accanto al titolo a 1280 px.
+  const azione = `${AZIONE_CON_TESTO} px-2! text-[13.3333px] hover:bg-gray-700 hover:text-gray-100`
   const chip = 'chip min-h-7 max-[721px]:min-h-11'
-  const chipPiccolo = 'text-xs px-3 py-1 max-[721px]:min-h-11 rounded-lg'
+  // Bottoni dei pannelli (salva e import): stessa misura, cambia solo il colore.
 
   return (
     <>
       {/* Riga `.edh` del mockup: niente fascia né bordo, il margine lo dà la card dell'editor. */}
-      <div className="flex flex-wrap items-center gap-1 max-[721px]:gap-2">
+      <div className="@container flex flex-wrap items-center gap-1 max-[721px]:gap-2">
         <h3 className="text-sm font-medium text-gray-100">{t('ui.editor_title', { n })}</h3>
-        {feedback && <span className="text-xs text-green-400">{feedback}</span>}
         {/* Sul telefono i tre pulsanti vanno a capo insieme, non uno solo. */}
         <span className="flex-1 max-[721px]:basis-full" />
+        {/* Ambra come «Set personali» dello slot: apre una finestra. */}
+        <button type="button" aria-label={t('ui.team_library')} onClick={() => setLibreria(true)} className={`${azione} text-amber-300`}>
+          <IconaAzione d={ICONE.libreria} />
+          {t('ui.library')}
+        </button>
         <button type="button" aria-label={`${t('ui.import')} ${nome}`} aria-expanded={aperto}
           onClick={() => apri(!aperto)}
-          className={chip}>
+          className={`${azione} ${aperto ? 'bg-brace/15 text-brace' : 'text-gray-400'}`}>
+          <IconaAzione d={ICONE.importa} />
           {t('ui.import')}
         </button>
-        <button type="button" aria-label={`${t('ui.export')} ${nome}`} onClick={handleExport} className={chip}>
+        <button type="button" aria-label={`${t('ui.export')} ${nome}`} onClick={handleExport} className={`${azione} text-gray-400`}>
+          <IconaAzione d={ICONE.esporta} />
           {t('ui.export')}
         </button>
-        {/* Grigio come gli altri, come nel mockup: il rosso resta alla conferma, dove l'azione avviene. */}
-        <button type="button" aria-label={`${t('ui.clear')} ${nome}`} onClick={richiediSvuota}
-          className={chip}>
+        <button type="button" ref={bottoneSalva} aria-label={t(`ui.team_library_save_t${n}`)} aria-expanded={salvaAperto}
+          onClick={apriSalva} disabled={quanti === 0}
+          className={`${azione} disabled:cursor-not-allowed disabled:text-gray-600 disabled:hover:bg-transparent ${salvaAperto ? 'bg-brace/15 text-brace' : 'text-gray-400'}`}>
+          <IconaAzione d={ICONE.salva} />
+          {t('ui.save')}
+        </button>
+        {/* Separatore e Svuota insieme: andando a capo non restano divisi. */}
+        <span className="flex items-center">
+        <span className="mx-2 h-[22px] w-px bg-gray-700 @max-[35rem]:hidden" aria-hidden="true" />
+        {/* Come «Elimina» dello slot: rosso, spento se non c'è niente da togliere. */}
+        <button type="button" aria-label={t('ui.clear_named', { n })} onClick={() => { setNomeSalva(null); setDaSvuotare(true) }}
+          disabled={quanti === 0}
+          className={`${azione.replace('hover:bg-gray-700 hover:text-gray-100', '')} text-red-400 hover:bg-red-950/50 hover:text-red-300 disabled:cursor-not-allowed disabled:text-gray-600 disabled:hover:bg-transparent`}>
+          <IconaAzione d={ICONE.cestino} />
           {t('ui.clear')}
         </button>
+        </span>
       </div>
+
+      {/* Intestazione con ✕ come il pannello d'import; i due bottoni hanno la stessa misura. */}
+      {libreria && (
+        <Suspense fallback={null}>
+          <TeamLibraryModal team={team} onClose={() => setLibreria(false)} setTeam={setTeam} />
+        </Suspense>
+      )}
+
+      {salvaAperto && (
+        <form onSubmit={handleSalva} onKeyDown={(e) => { if (e.key === 'Escape') chiudiSalva() }}
+          className="rounded-lg border border-line p-3">
+          <div className="mb-2 flex items-center justify-between">
+            <span className="text-xs font-medium text-gray-100">{t(`ui.team_library_save_t${n}`)}</span>
+            <button type="button" aria-label={t('ui.close')} onClick={chiudiSalva}
+              className="text-xs text-gray-400 hover:text-gray-300 px-2 max-[721px]:min-h-11 max-[721px]:min-w-11">✕</button>
+          </div>
+          <label htmlFor={`salva-${team}`} className="mb-1 block text-xs text-gray-400">{t('ui.team_name')}</label>
+          <input id={`salva-${team}`} autoFocus maxLength={40} placeholder={t('ui.team_library_name')}
+            value={nomeSalva} onChange={e => { setNomeSalva(e.target.value); setErroreSalva('') }}
+            className="h-9 max-[721px]:h-11 w-full bg-gray-800 text-gray-200 text-xs rounded-lg px-3 border border-gray-600 focus:border-brace placeholder-gray-400" />
+          {erroreSalva && <p role="alert" className="mt-1 text-xs text-red-400">{erroreSalva}</p>}
+          <div className="mt-3 flex justify-end gap-2">
+            <button type="button" onClick={chiudiSalva} className={bottoneAnnulla}>
+              {t('ui.cancel')}
+            </button>
+            <button type="submit" className={bottonePrincipale}>
+              {t('ui.save')}
+            </button>
+          </div>
+        </form>
+      )}
+
+      {daSvuotare && quanti > 0 && (
+        <ConfermaModale
+          titolo={t('ui.clear_confirm_title', { n })}
+          testo={t('ui.clear_confirm_body', { count: quanti })}
+          azione={t('ui.clear_confirm_action', { n })}
+          onAnnulla={() => setDaSvuotare(false)}
+          onConferma={() => { setDaSvuotare(false); handleReset() }}
+        />
+      )}
+
+      {/* Gli avvisi dell'import restano in vista anche a pannello chiuso. */}
+      {warnings.length > 0 && (
+        <div role="status" className="flex flex-wrap gap-x-3 gap-y-1">
+          {warnings.map((w, i) => (
+            <span key={i} className="text-xs text-yellow-400">⚠ {w}</span>
+          ))}
+        </div>
+      )}
 
       {/* ── Pannello import, dentro l'editor del team che riempie ── */}
       {aperto && (
@@ -224,18 +317,15 @@ export default function AzioniTeam({ team }) {
                 value={pasteText}
                 onChange={e => setPasteText(e.target.value)}
               />
-              <div className="flex gap-2 mt-2 items-center flex-wrap">
-                <button type="button" onClick={handleImport}
-                  className={`${chipPiccolo} bg-brace hover:bg-amber-400 text-gray-950`}>
-                  ✔ {t('ui.import')}
-                </button>
+              <div className="mt-3 flex justify-end gap-2">
                 <button type="button" onClick={() => setAperto(false)}
-                  className={chip}>
+                  className={bottoneAnnulla}>
                   {t('ui.cancel')}
                 </button>
-                {warnings.map((w, i) => (
-                  <span key={i} className="text-xs text-yellow-400">⚠ {w}</span>
-                ))}
+                <button type="button" onClick={handleImport}
+                  className={bottonePrincipale}>
+                  {t('ui.import')}
+                </button>
               </div>
             </>
           )}
@@ -252,14 +342,14 @@ export default function AzioniTeam({ team }) {
                 value={namesText}
                 onChange={e => { setNamesText(e.target.value); setNamesResults([]) }}
               />
-              <div className="flex gap-2 mt-2 items-center flex-wrap">
-                <button type="button" onClick={handleImportNames}
-                  className={`${chipPiccolo} bg-brace hover:bg-amber-400 text-gray-950`}>
-                  {t('ui.import_names_do')}
-                </button>
+              <div className="mt-3 flex justify-end gap-2">
                 <button type="button" onClick={() => setAperto(false)}
-                  className={chip}>
+                  className={bottoneAnnulla}>
                   {t('ui.cancel')}
+                </button>
+                <button type="button" onClick={handleImportNames}
+                  className={bottonePrincipale}>
+                  {t('ui.import_names_do')}
                 </button>
               </div>
 
@@ -291,16 +381,6 @@ export default function AzioniTeam({ team }) {
         </div>
       )}
 
-      {daSvuotare && (
-        <Suspense fallback={null}>
-          <ConfermaSvuota
-            num={n}
-            quanti={quanti}
-            onAnnulla={() => setDaSvuotare(false)}
-            onConferma={() => { handleReset(); setDaSvuotare(false) }}
-          />
-        </Suspense>
-      )}
     </>
   )
 }

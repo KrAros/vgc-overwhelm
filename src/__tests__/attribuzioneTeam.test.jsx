@@ -80,17 +80,17 @@ describe('l’attribuzione delle azioni di squadra', () => {
     // perdesse il suffisso, il suo nome tornerebbe uguale a quello del gemello
     // dell'altra squadra e a quello dei bottoni del singolo Pokémon.
     const conSquadra = bottoni(html).filter(b => b.aria && / Team [12]$/.test(b.aria))
-    expect(conSquadra.length, 'tre azioni per due squadre').toBe(6)
-    expect(new Set(conSquadra.map(b => b.aria)).size, 'tutte distinte').toBe(6)
+    expect(conSquadra.length, 'quattro azioni per due squadre').toBe(8)
+    expect(new Set(conSquadra.map(b => b.aria)).size, 'tutte distinte').toBe(8)
   })
 
   it('nessuna coppia di azioni di squadra si chiama allo stesso modo', () => {
     // IL CONTROLLO CHE SI MUOVE: senza, il caso sopra passerebbe anche se i
-    // sei nomi fossero tutti «Importa Team 1».
+    // otto nomi fossero tutti «Importa Team 1».
     const conSquadra = bottoni(html).filter(b => b.aria && / Team [12]$/.test(b.aria))
     const t1 = conSquadra.filter(b => b.aria.endsWith('Team 1')).length
     const t2 = conSquadra.filter(b => b.aria.endsWith('Team 2')).length
-    expect([t1, t2]).toEqual([3, 3])
+    expect([t1, t2]).toEqual([4, 4])
   })
 
   it('il controllo: la pagina è stata davvero renderizzata', () => {

@@ -177,26 +177,17 @@ describe('la probabilità è esatta, non approssimata', () => {
 })
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 4. Nella cella: tre stati che si leggono anche in bianco e nero
+// 4. Nella cella: il verdetto non è solo un colore per chi non vede
 // ═══════════════════════════════════════════════════════════════════════════
 
 /**
- * ─── PERCHE' UN TEST SUL SORGENTE ──────────────────────────────────────────
- *
- * Perché ciò che si sorveglia È una proprietà del sorgente: che i tre stati
- * non siano distinti dal SOLO colore. La matrice è densa e il progetto ha dei
- * test di accessibilità; tre sfumature di rosso non le passerebbero, e non le
- * supererebbe nemmeno chi il rosso dall'ambra non lo distingue.
- *
- * È lo stesso schema di `riquadroAbilita.test.js` e del segnalino sulla mossa.
+ * La scritta «KO» / «KO?» è stata tolta su richiesta di Simone: a vista i due
+ * stati si distinguono dal colore. Qui si sorveglia che il verdetto resti nel
+ * nome accessibile (il `title` lo copre `soloKo.test.jsx`).
  */
-describe('la cella distingue i tre stati con una forma, non con un colore', () => {
+describe('la cella dice il verdetto anche senza colore', () => {
   const sorgente = readFileSync(
     new URL('../components/DamageTable.jsx', import.meta.url), 'utf8')
-
-  it('«KO» e «KO?» sono due testi diversi', () => {
-    expect(sorgente).toContain("'KO' : 'KO?'")
-  })
 
   it('e il verdetto arriva al nome accessibile, non solo al colore', () => {
     // Un colore che uno screen reader non legge è un'informazione che non

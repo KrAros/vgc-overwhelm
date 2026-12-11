@@ -200,7 +200,7 @@ describe('PannelloDettaglio: il markup di ciascun modo', () => {
     expect(d).toContain('w-[min(440px,45vw)]')
     expect(d).toMatch(/class="[^"]*\bright-0\b/)
     expect(html('laterale', 4)).toMatch(/class="[^"]*\bleft-0\b/)
-    expect(d).toContain(`>${it_.ui.close}<`)
+    expect(d).not.toContain(`>${it_.ui.close}<`)
     expect(d).toContain('motion-safe:animate-')
   })
 

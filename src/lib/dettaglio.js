@@ -20,6 +20,12 @@ export const latoPannello = (ci, colonne = 6) => (ci < colonne / 2 ? 'destra' : 
 export const chiedeVistaPiena = (vistaPiena, larghezza) =>
   vistaPiena === true && modoDettaglio(larghezza) === 'schermo-intero'
 
+/** La voce già nostra torna a dire «vista piena» dopo che la matrice ha riscritto l'indirizzo. */
+export function rimarcaVistaPiena([first, second], win) {
+  const { pathname, search } = win.location
+  win.history.replaceState({ vistaPiena: true }, '', `${pathname}${search}#${codificaSelezione(first, second, true)}`)
+}
+
 /** La voce di cronologia aperta da `apriVistaPiena`. */
 export const vistaPienaInStato = (stato) => stato?.vistaPiena === true
 

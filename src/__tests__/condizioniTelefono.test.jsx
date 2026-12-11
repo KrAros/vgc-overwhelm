@@ -32,14 +32,13 @@ import { vociRiassunto, radioDopoTasto, foglioSulTelefono } from '../lib/condizi
 
 beforeAll(() => caricaLingua('it'))
 
-// Le tredici scelte di TopBar prima di S3, in italiano e nell'ordine del markup.
-// Telefono: «TR», «Nemici 2/1», due <select> con Nessuno + quattro; desktop: gli
-// stessi tredici come pulsanti. Il foglio deve offrirne esattamente tante.
+// Le undici scelte, nell'ordine del markup. Niente «Nessuno» (richiesta di Simone):
+// campo e meteo spenti = nessun bottone premuto, e ripremere quello attivo lo spegne.
 const OGGI = [
-  'Distortozona',                                         // opzioni
-  '2', '1',                                               // avversari in campo
-  'Nessuno', 'Erboso', 'Elettrico', 'Nebbioso', 'Psichico', // campo
-  'Nessuno', 'Sole', 'Pioggia', 'Sabbia', 'Neve',         // meteo
+  'Distortozona',                               // opzioni
+  '2', '1',                                     // avversari in campo
+  'Erboso', 'Elettrico', 'Nebbioso', 'Psichico', // campo
+  'Sole', 'Pioggia', 'Sabbia', 'Neve',          // meteo
 ]
 
 const bottoni = (h) => [...h.matchAll(/<button([^>]*)>(.*?)<\/button>/gs)].map(m => {
@@ -128,7 +127,7 @@ describe('TopBar: su ≤720 px una riga, da 721 px i chip', () => {
     expect(html).not.toContain('<select')
   })
 
-  it('i chip desktop restano: le stesse tredici scelte, con aria-pressed, solo da 721 px', () => {
+  it('i chip desktop restano: le stesse undici scelte, con aria-pressed, solo da 721 px', () => {
     const desktop = tutti.filter(b => b !== riga)
     expect(desktop.map(b => b.testo)).toEqual(OGGI)
     expect(desktop.every(b => b.pressed === 'true' || b.pressed === 'false')).toBe(true)
@@ -151,31 +150,32 @@ describe('il foglio aperto', () => {
     expect(bottoni(foglio()).map(b => b.testo)).toEqual([...OGGI, 'Applica'])
   })
 
-  it('i quattro gruppi hanno l’etichetta; le scelte esclusive sono radiogroup', () => {
+  it('i quattro gruppi hanno l’etichetta; solo gli avversari sono un radiogroup', () => {
     const h = foglio()
     for (const g of ['Opzioni', 'Avversari in campo', 'Campo', 'Meteo']) expect(h).toContain(`>${g}</`)
-    expect(h.match(/role="radiogroup"/g)).toHaveLength(3)
+    expect(h.match(/role="radiogroup"/g)).toHaveLength(1)
     const b = bottoni(h)
-    expect(b[0].pressed, 'Distortozona è un interruttore').toBe('false')
-    expect(b.slice(1, 13).every(x => x.role === 'radio')).toBe(true)
+    expect(b.slice(1, 3).every(x => x.role === 'radio')).toBe(true)
+    // gli altri sono interruttori: si possono anche spegnere
+    expect([b[0], ...b.slice(3, 11)].every(x => x.pressed === 'false')).toBe(true)
   })
 
   it('ogni chip e «Applica» sono alti 44 px', () => {
     const b = bottoni(foglio())
-    expect(b, 'senza bottoni «every» sarebbe vero a vuoto').toHaveLength(14)
+    expect(b, 'senza bottoni «every» sarebbe vero a vuoto').toHaveLength(12)
     expect(b.filter(x => !x.classe.includes('min-h-11')).map(x => x.testo)).toEqual([])
   })
 
-  it('a stato iniziale: attivi 2, Nessuno, Nessuno; solo loro nel giro del Tab', () => {
-    const b = bottoni(foglio()).slice(1, 13)
-    expect(b.filter(x => x.checked === 'true').map(x => x.testo)).toEqual(['2', 'Nessuno', 'Nessuno'])
-    expect(b.filter(x => x.tabindex === '0').map(x => x.testo)).toEqual(['2', 'Nessuno', 'Nessuno'])
+  it('a stato iniziale è attivo solo il 2', () => {
+    const b = bottoni(foglio())
+    expect(b.filter(x => x.checked === 'true' || x.pressed === 'true').map(x => x.testo)).toEqual(['2'])
+    expect(b.filter(x => x.tabindex === '0').map(x => x.testo)).toEqual(['2'])
   })
 
   it('mostra attivi i valori che riceve', () => {
     const b = bottoni(foglio({ trickRoom: true, doubleTarget: false, terrain: 'misty', weather: 'rain' }))
-    expect(b[0].pressed).toBe('true')
-    expect(b.slice(1, 13).filter(x => x.checked === 'true').map(x => x.testo)).toEqual(['1', 'Nebbioso', 'Pioggia'])
+    expect(b.filter(x => x.checked === 'true' || x.pressed === 'true').map(x => x.testo))
+      .toEqual(['Distortozona', '1', 'Nebbioso', 'Pioggia'])
   })
 })
 

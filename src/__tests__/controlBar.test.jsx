@@ -20,9 +20,10 @@
  * che richiede un DOM — vedi `modals.test.jsx` per il perché non c'è jsdom.
  */
 
-import { describe, it, expect, beforeAll } from 'vitest'
+import { describe, it, expect, beforeAll, afterEach } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { caricaLingua } from '../i18n.js'
+import useCalcStore from '../store/useCalcStore'
 import ControlBar from '../components/ControlBar.jsx'
 import ModificatoriTeam from '../components/ModificatoriTeam.jsx'
 
@@ -96,12 +97,10 @@ describe('nomi accessibili', () => {
 })
 
 describe('modificatori di squadra', () => {
-  it('la sezione ha titolo e sottotitolo', () => {
+  it('la sezione prende il nome dal titolo', () => {
     const h = html()
-    expect(h).toMatch(/<h2 id="([^"]+)"[^>]*>Modificatori di squadra<\/h2>/)
-    const id = h.match(/<h2 id="([^"]+)"/)[1]
+    const id = h.match(/<span id="([^"]+)"[^>]*>Modificatori di squadra<\/span>/)[1]
     expect(h).toContain(`aria-labelledby="${id}"`)
-    expect(h).toContain('Effetti attivi sul campo, come Riflesso o Altruismo. Cambiano i calcoli nella tabella.')
   })
 
   it('nessuno è attivo a stato iniziale', () => {
@@ -121,7 +120,7 @@ describe('modificatori di squadra', () => {
 
   it('i quattro gruppi per lato, nell\'ordine Attacca / Difende / Velocità / Alleato', () => {
     const t1 = gruppo(html(), 'Team 1')
-    const pos = ['Se attacca', 'Se difende', 'Velocità', '>Alleato<'].map(e => t1.indexOf(e))
+    const pos = ['>Attacca<', '>Difende<', 'Velocità', '>Alleato<'].map(e => t1.indexOf(e))
     expect(pos.every(p => p > -1), pos.join()).toBe(true)
     expect([...pos].sort((a, b) => a - b)).toEqual(pos)
   })
@@ -165,5 +164,38 @@ describe('modificatori di squadra', () => {
 
   it('c\'è la riga della descrizione, annunciata, con l\'invito a passarci sopra', () => {
     expect(riquadro(spenti())).toMatch(/<p[^>]*aria-live="polite"[^>]*>[^<]*modificatore[^<]*<\/p>/)
+  })
+})
+
+describe('sezione richiudibile', () => {
+  const iniziale = useCalcStore.getInitialState()
+  const copia = { ...iniziale }
+  afterEach(() => Object.assign(iniziale, copia))
+
+  const intestazione = (h) => h.match(/<h2[^>]*><button([^>]*)>(.*?)<\/button><\/h2>/s)
+  const testo = (h) => intestazione(h)[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+  const corpo = (h) => h.match(new RegExp(`<div id="${intestazione(h)[1].match(/aria-controls="([^"]+)"/)[1]}"([^>]*)>`))[1]
+
+  it('chiusa di partenza: intestazione-pulsante, riquadri nascosti', () => {
+    const h = html()
+    expect(intestazione(h)[1]).toContain('type="button"')
+    expect(intestazione(h)[1]).toContain('aria-expanded="false"')
+    expect(corpo(h)).toContain('hidden=""')
+    expect(testo(h)).toBe('Modificatori di squadra Team 1: nessuno Team 2: nessuno')
+  })
+
+  it('aperta: aria-expanded vero e riquadri in vista', () => {
+    const h = renderToStaticMarkup(<ControlBar apertaIniziale />)
+    expect(intestazione(h)[1]).toContain('aria-expanded="true"')
+    expect(corpo(h)).not.toContain('hidden=""')
+  })
+
+  it('il riepilogo elenca gli attivi per squadra, in ambra e senza pallino', () => {
+    iniziale.helpingHand = { t1: true, t2: false }
+    iniziale.reflect = { t1: true, t2: false }
+    const h = html()
+    expect(testo(h)).toBe('Modificatori di squadra Team 1 Altruismo · Riflesso Team 2: nessuno')
+    expect(intestazione(h)[2].match(/text-brace/g)).toHaveLength(1)
+    expect(intestazione(h)[2]).not.toContain('rounded-full')
   })
 })
