@@ -34,7 +34,7 @@ const Fulmine = () => (
 // Sul telefono (< 721 px) il «per primo» è un triangolino nell'angolo.
 const TRIANGOLO = 'border-t-8 border-l-8 border-t-amber-400 border-l-transparent min-[721px]:hidden'
 
-function immuneLabel(result) {
+function immuneLabel(result, t) {
   if (!result?.immune) return null
   if (result.reason === 'ability') {
     return { text: `Immune (${result.abilityName})`, cls: 'text-purple-400' }
@@ -59,7 +59,7 @@ function immuneLabel(result) {
     const nome = result.weatherName === 'heavy rain' ? 'Heavy Rain' : 'Harsh Sunshine'
     return { text: `Fails (${nome})`, cls: 'text-sky-400' }
   }
-  return { text: 'Immune (tipo)', cls: 'text-gray-400' }
+  return { text: t('ui.immune_type'), cls: 'text-gray-400' }
 }
 
 // ── DamageCell ────────────────────────────────────────────────────────────────
@@ -182,7 +182,7 @@ const DamageCell = memo(function DamageCell({ cella, attacker, defender, onSelec
   const isSecond = dirSeconda !== null
 
   const renderHalf = (d, immune, prefix, dir, dim = false, goesFirst = false, pokeName = '', ko = { stato: 'no', probabilita: 0 }, nascosta = false) => {
-    const label = immune ? immuneLabel(immune.result) : null
+    const label = immune ? immuneLabel(immune.result, t) : null
 
     // Selezione come nel mockup: contorno bianco sulla metà, pieno la prima e
     // tratteggiato la seconda; la tinta del danno resta sotto.

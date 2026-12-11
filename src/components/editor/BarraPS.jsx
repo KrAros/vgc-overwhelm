@@ -63,7 +63,7 @@
  * copia da tenere allineata a mano, che è il difetto che questo progetto
  * paga già altrove.
  *
- * Su telefono la riga è `flex-col` e i due si impilano: lì `h-full` non ha
+ * Sotto 721 px la barra va a capo su una riga sua (a 360 px il cursore era 1 px); la riga `flex-col` di prima non esiste più. Prima: su telefono i due si impilano: lì `h-full` non ha
  * un'altezza definita da cui prendere e vale `auto`, cioè il comportamento di
  * prima. Il `min-h-[1.5rem]` è il pavimento per quel caso.
  */
@@ -80,22 +80,22 @@ export default function BarraPS({ ps, psMax, onChange }) {
   const colore = colorePS(valore, psMax)
 
   return (
-    <div className="flex items-center gap-1.5 w-full h-full min-h-[1.5rem]">
-      <span className="text-xs text-gray-400 shrink-0 font-medium">{t('ui.siglaPuntiSalute')}</span>
+    <div className="flex items-center gap-1.5 w-full h-full min-h-[1.5rem] max-[720px]:flex-wrap max-[720px]:gap-y-0">
+      <span className="text-xs text-gray-400 shrink-0 font-medium max-[720px]:leading-9">{t('ui.siglaPuntiSalute')}</span>
       <input
         type="number" min="1" max={psMax} value={valore}
         aria-label={t('aria.ps_value')}
         onChange={e => onChange(Math.min(psMax, Math.max(1, parseInt(e.target.value) || 1)))}
-        className="w-12 h-full shrink-0 bg-transparent hover:bg-gray-700 focus-visible:bg-gray-700 text-gray-100 text-sm font-medium rounded-md px-1 border border-transparent outline-none focus:border-brace text-right [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+        className="w-12 h-full max-[720px]:h-9 shrink-0 bg-transparent hover:bg-gray-700 focus-visible:bg-gray-700 text-gray-100 text-sm font-medium rounded-md px-1 border border-transparent outline-none focus:border-brace text-right [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
       />
-      <span className="text-sm text-gray-400 shrink-0 -ml-1">/ {psMax}</span>
+      <span className="text-sm text-gray-400 shrink-0 -ml-1 max-[720px]:leading-9">/ {psMax}</span>
 
       {/* Il fondo e' `bg-gray-700`, lo stesso della casella e della tendina.
           Al primo giro era `bg-gray-900`: guardato nell'app, la parte VUOTA
           della barra spariva nel fondo del pannello, e la barra sembrava
           finire dove finiva il verde — cioe' non si vedeva piu' quanto
           mancasse al massimo, che e' meta' dell'informazione. */}
-      <div className="relative flex-1 min-w-0 h-full">
+      <div className="relative flex-1 min-w-0 h-full max-[720px]:order-last max-[720px]:basis-full max-[720px]:h-8">
         <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-2 rounded-full bg-gray-700 overflow-hidden">
           <div
             className="h-full transition-[width] duration-100"
@@ -135,7 +135,7 @@ export default function BarraPS({ ps, psMax, onChange }) {
           restano uguali sia con «7%» sia con «100%». Allineato a destra, un
           numero corto lasciava un buco dopo la barra e nessuno prima della
           tendina. */}
-      <span className="text-xs font-medium w-9 text-center shrink-0" style={{ color: colore }}>
+      <span className="text-xs font-medium w-9 text-center shrink-0 max-[720px]:leading-9" style={{ color: colore }}>
         {pct}%
       </span>
     </div>
