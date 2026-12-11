@@ -122,8 +122,9 @@ function App() {
           {/* TopBar */}
           <TopBar />
 
-          {/* DamageTable, e da 1181 px il dettaglio in colonna accanto (stato vuoto senza selezione) */}
-          <div className={modo === 'colonna' ? 'grid grid-cols-[minmax(0,1fr)_clamp(360px,26vw,420px)] gap-4 items-start' : undefined}>
+          {/* DamageTable, e da 1181 px il dettaglio in colonna accanto (stato vuoto senza selezione).
+              Largo 420 come nel mockup; sotto i 1241 px si stringe, o la matrice perde i nomi delle mosse. */}
+          <div className={modo === 'colonna' ? 'grid grid-cols-[minmax(0,1fr)_clamp(360px,calc(100vw-821px),420px)] gap-4 items-start' : undefined}>
             <ErrorBoundary>
               <DamageTable onCellSelect={handleCellSelect} chiusure={chiusure} />
             </ErrorBoundary>

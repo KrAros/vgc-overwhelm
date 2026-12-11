@@ -9,7 +9,7 @@ della stessa lista invecchiano in modo diverso, e nessun test le rilegge.
 Una sessione = un compito = un branch. Si apre con `/apri-sessione`, si chiude
 con `/chiudi-sessione`.
 
-Ultimo aggiornamento: 10/12/2026, alla chiusura di OO (**ultima sessione chiusa: OO, 10/12/2026**).
+Ultimo aggiornamento: 11/12/2026, alla chiusura di PP (**ultima sessione chiusa: PP, 11/12/2026**).
 
 ## Prossima sessione
 
@@ -64,6 +64,7 @@ Simone dice di farla subito, prima il piano.
 ## Fatte
 La cronaca vera è `docs/piano-risanamento.md` (archivio, una sezione `### <sigla>`
 per sessione). Qui non si duplica: serve solo l'ultima, per orientarsi.
-- Ultima chiusa: **OO**, 10/12/2026 — rifinitura grafica (piano, sezione OO; resta il vuoto sotto la matrice col danno sommato).
+- Ultima chiusa: **PP**, 11/12/2026 — sidebar del dettaglio uguale al mockup; resti nel piano, sezione PP.
+- Prima: **OO**, 10/12/2026 — rifinitura grafica (piano, sezione OO; resta il vuoto sotto la matrice col danno sommato).
 - Prima: **NN**, 10/12/2026 — due bug dall'ispezione di S4 (piano, sezione NN).
 - Prima: **S1+S2+S3 del rework** (sigla MM), 10/12/2026 — matrice senza scorrimento, indirizzo `#c=`, dettaglio a tre modi, modificatori per lato, azioni al posto giusto, condizioni su telefono (piano, sezione MM).

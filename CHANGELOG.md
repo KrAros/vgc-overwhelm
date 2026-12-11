@@ -16,6 +16,11 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
 
+### Dettaglio del matchup come nel disegno
+- La colonna a fianco della matrice è larga 420 px (si stringe sotto i 1241 px), con tipi, card delle mosse e righe più ordinati
+- Nel matchup singolo non ci sono più la barra dei KO con minimo, soglia e massimo, né la riga riassuntiva a frecce
+- Nei pannelli stretti il numero grande non finisce più sopra il riquadro del KO
+
 ### Rifinitura dell'impaginazione
 - I sei Pokémon dell'editor riempiono la riga (tre per riga sul telefono)
 - Modificatori di squadra sempre aperti, un riquadro per squadra con i pulsanti in colonne
