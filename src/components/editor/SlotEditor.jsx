@@ -20,7 +20,7 @@ import IconaAzione from './IconaAzione.jsx'
 import { cambioForma } from '../../lib/formaMega.js'
 import ConfermaModale from '../ConfermaModale.jsx'
 import { ICONE, AZIONE_CON_TESTO } from './barraAzioni.js'
-import StatRow, { COL_NOME, COL_BASE, COL_NAT, COL_SP, COL_TOT, COL_BOOST, COL_MOD } from './StatRow.jsx'
+import StatRow, { COL_NOME, COL_BASE, COL_NAT, COL_SP, COL_TOT, COL_BOOST, COL_MOD, GRIGLIA_TELEFONO } from './StatRow.jsx'
 import StatusSelect from './StatusSelect.jsx'
 import BarraPS from './BarraPS.jsx'
 import { nomeCompleto } from '../../utils/nomiPokemon.js'
@@ -284,9 +284,10 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
         </Suspense>
       )}
 
-      <div className="flex gap-3 mb-3">
+      {/* Sul telefono ricerca e set prendono tutta la larghezza (mockup): sprite e tipi vanno sotto. */}
+      <div className="flex gap-3 mb-3 max-[721px]:grid max-[721px]:grid-cols-[auto_minmax(0,1fr)] max-[721px]:gap-y-1.5">
         {data && (
-          <div className="flex shrink-0 flex-col items-center gap-2">
+          <div className="flex shrink-0 flex-col items-center gap-2 max-[721px]:col-start-1 max-[721px]:row-start-2 max-[721px]:row-span-3">
             {/* Con una Mega possibile lo sprite fa da interruttore: il simbolo sta in
                 basso a destra, come lo strumento nella tabella danni; da Mega il cerchio è arcobaleno. */}
             {cambioForma(pokemon) ? (
@@ -316,7 +317,7 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
             })}
           </div>
         )}
-        <div className="flex-1 min-w-0 flex flex-col gap-1.5">
+        <div className="flex-1 min-w-0 flex flex-col gap-1.5 max-[721px]:contents">
           {/* `flex-wrap` solo sotto `sm`: la tendina del set va a capo, i badge
               dei tipi restano accanto alla ricerca. `order-last` serve a questo
               — senza, sarebbero i badge a finire sulla terza riga.
@@ -324,17 +325,17 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
               A 360 px questa riga stringeva il set a 3-23 px di testo, cioè
               «Set v» delle foto. La ricerca prende un terzo e i badge dei tipi
               non si comprimono: quello che restava era tutto per la tendina. */}
-          <div className="flex flex-col gap-2 min-[700px]:max-[1023px]:flex-row min-[1280px]:flex-row">
+          <div className="flex flex-col gap-2 max-[721px]:col-span-2 max-[721px]:row-start-1 min-[721px]:max-[1023px]:flex-row min-[1280px]:flex-row">
             {/* Su telefono metà riga invece di un terzo: a 360 px un terzo vale
                 78 px e «flutter-mane» ne chiede 98 — è il «Charizard·» delle
                 foto. Lo spazio c'è perché in P-2/5 la tendina del set è andata
                 a capo, lasciando la prima riga alla ricerca e ai badge. */}
-            <div className="min-w-0 min-[700px]:max-[1023px]:flex-[1.2] min-[1280px]:flex-[1.2]">
+            <div className="min-w-0 min-[721px]:max-[1023px]:flex-[1.2] min-[1280px]:flex-[1.2]">
               <PokemonSearch value={pokemon?.key} onChange={handlePokemonChange} />
             </div>
             {pokemon?.key && (
               <>
-                <div className="min-w-0 min-[700px]:max-[1023px]:flex-1 min-[1280px]:flex-1">
+                <div className="min-w-0 min-[721px]:max-[1023px]:flex-1 min-[1280px]:flex-1">
                   <PresetSelect team={team} index={index} currentSlug={pokemon?.key} currentSlot={pokemon} externalRev={customRev} />
                 </div>
               </>
@@ -409,24 +410,24 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
       {data && (
         <>
           <div className="border-t border-gray-700/50 pt-2">
-            <div className="flex items-center gap-1 sm:gap-2.5 min-h-6 text-xs [&>*]:shrink-0 text-gray-400">
+            <div className={`flex items-center gap-1 min-[721px]:gap-2.5 min-h-6 text-xs [&>*]:shrink-0 text-gray-400 max-[721px]:text-center ${GRIGLIA_TELEFONO}`}>
               <span className={COL_NOME}>{t("report.stat")}</span>
-              <span className={`${COL_BASE} text-right`}>{t("report.base")}</span>
+              <span className={`max-[721px]:hidden ${COL_BASE} text-right`}>{t("report.base")}</span>
               {/* Gli SP USATI, non i rimasti: «57/66» si legge al naturale.
                   Giallo quando non sono 66 (anche la micro-barra sotto, in
                   proporzione agli SP spesi), con il triangolo; verde a 66. */}
               <span className="flex flex-1 min-w-0 flex-col items-center gap-0.5">
                 <span className={`font-medium tabular-nums whitespace-nowrap ${total === MAX_SP_TOTAL ? 'text-green-400' : 'text-amber-300'}`}>
-                  {total !== MAX_SP_TOTAL && <span aria-hidden="true" className="max-sm:hidden">⚠ </span>}
-                  <span className="max-sm:hidden">SP </span>{total}/{MAX_SP_TOTAL}
+                  {total !== MAX_SP_TOTAL && <span aria-hidden="true" className="max-[721px]:hidden">⚠ </span>}
+                  <span className="max-[721px]:hidden">SP </span>{total}/{MAX_SP_TOTAL}
                 </span>
-                <span className="h-1 w-full max-w-[120px]" style={{ background: `linear-gradient(to right,${total === MAX_SP_TOTAL ? '#4ade80' : '#fcd34d'} ${total / MAX_SP_TOTAL * 100}%,var(--color-gray-700) 0)` }} />
+                <span className="max-[721px]:hidden h-1 w-full max-w-[120px]" style={{ background: `linear-gradient(to right,${total === MAX_SP_TOTAL ? '#4ade80' : '#fcd34d'} ${total / MAX_SP_TOTAL * 100}%,var(--color-gray-700) 0)` }} />
               </span>
-              <span className={COL_NAT} />
-              <span className={COL_SP} />
-              <span className={`${COL_TOT} text-right`}>{t("report.tot")}</span>
+              <span className={`max-[721px]:hidden ${COL_NAT}`} />
+              <span className={`max-[721px]:w-auto ${COL_SP}`}><span className="min-[721px]:hidden">SP</span></span>
+              <span className={`${COL_TOT} text-right max-[721px]:text-center`}>{t("report.tot")}</span>
               <span className={`${COL_BOOST} text-center`}>{t("report.boost")}</span>
-              <span className={`${COL_MOD} text-center`}>{t("report.mod")}</span>
+              <span className={`max-[721px]:hidden ${COL_MOD} text-center`}>{t("report.mod")}</span>
             </div>
             {STAT_NAMES.map((_, i) => (
               <StatRow

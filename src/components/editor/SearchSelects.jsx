@@ -102,9 +102,9 @@ export function PokemonSearch({ value, onChange }) {
 
   return (
     <div className="relative flex items-center">
-      <svg className="pointer-events-none absolute left-3 text-brace" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2" /></svg>
+      <svg className="pointer-events-none absolute left-3 text-brace max-[721px]:hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2" /></svg>
       <input
-        className="h-9 w-full rounded-lg bg-gray-800 text-xs text-gray-100 pl-10 pr-9 outline-none capitalize hover:bg-gray-700 border border-transparent focus:border-brace"
+        className="h-9 max-[721px]:h-11 w-full min-w-0 rounded-lg bg-gray-800 text-xs max-[721px]:text-base text-gray-100 pl-10 max-[721px]:pl-3 pr-9 max-[721px]:pr-3 outline-none capitalize hover:bg-gray-700 border border-transparent focus:border-brace"
         aria-label={t("ui.search_pokemon")}
         placeholder={t("ui.search_pokemon")}
         value={focused ? query : (value || '')}
@@ -119,12 +119,13 @@ export function PokemonSearch({ value, onChange }) {
           type="button"
           aria-label={t('aria.clear_pokemon')}
           onMouseDown={handleClear}
+          // Sul telefono esce dal campo: riquadro suo da 44×44 (mockup).
           /* 24×24 è il minimo di WCAG 2.5.8: il bersaglio misurava 10×16 e
              stava a distanza ZERO dal campo di testo, quindi col pollice si
              centrava l'uno per l'altro. Il glifo resta della stessa dimensione
              — cresce solo l'area toccabile. `top-1/2 -translate-y-1/2` allinea
              questa copia all'altra (riga ~237), che già lo faceva. */
-          className="absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 flex items-center justify-center text-gray-400 hover:text-white text-xs font-medium focus:outline-none"
+          className="absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 flex items-center justify-center text-gray-400 hover:text-white text-xs font-medium focus:outline-none max-[721px]:static max-[721px]:translate-y-0 max-[721px]:ml-2 max-[721px]:size-11 max-[721px]:shrink-0 max-[721px]:rounded-lg max-[721px]:border max-[721px]:border-line max-[721px]:bg-gray-800 max-[721px]:text-xl"
         >
           ✕
         </button>

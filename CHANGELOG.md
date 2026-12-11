@@ -16,6 +16,11 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
 
+### Telefono
+- Matrice: solo le immagini dei Pokémon, numeri più grandi, nessun testo tagliato; il triangolino segna chi attacca per primo
+- Da 100% in su il numero in matrice è senza decimali, arrotondato in giù
+- Editor: cursori, SP, boost e «×» più grandi; il valore modificato sta sotto il totale; ricerca e set a tutta larghezza
+
 ### Importa e piccole rifiniture
 - Esc chiude il pannello Importa della squadra e riporta il fuoco sul suo pulsante
 - Pulsanti di squadra e slot un po' più piccoli (12 px), totali delle statistiche a 16 px
