@@ -349,7 +349,8 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
                una spaziatura in piu' rendeva questa riga piu' staccata di
                tutte le altre. Lo spazio dalla riga di abilita'/natura/strumento
                e' adesso lo stesso che c'e' fra quella e la ricerca sopra. */
-            <div data-ancora className="flex items-center gap-2 w-full h-9">
+            /* Telefono: altezza libera e controlli in alto, perche' la barra PS va a capo (BarraPS.jsx). */
+            <div data-ancora className="flex items-center gap-2 w-full min-[721px]:h-9 max-[720px]:items-start">
               {/* Prima i punti salute, poi lo stato: e' la scelta di Simone, e
                   regge da se' — la barra e' il controllo che si guarda per
                   primo quando si legge «quanto e' messo male», e lo stato e'

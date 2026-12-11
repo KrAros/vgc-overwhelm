@@ -1,5 +1,6 @@
 {
   "ui": {
+    "immune_type": "Immune (type)",
     "skip_to_content": "Skip to main content",
     "options": "Options",
     "field": "Field",
