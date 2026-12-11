@@ -503,7 +503,7 @@ export function MoveCard({ atk, def, move, result, field = {}, computedMoves, ac
       {/* Mossa, numero grande (mai a capo) e riquadro del verdetto. Il titolo le separa da sprite e tipi. */}
       {/* Le tre righe a sinistra fanno 64 px, come il riquadro: 16 + 32 + 16. */}
       {/* pt-3 stacca da sprite e tipi; riga sotto al titolo come in «Analisi del turno». */}
-      <div className="-mb-2 pt-[13px]">
+      <div className="-mb-2 pt-3">
         <h3 className="border-b border-line pb-1 text-sm/[1.4] font-semibold text-gray-100">{t('report.selected_move')}</h3>
       </div>
       <div className="flex items-center justify-between gap-3">

@@ -444,7 +444,7 @@ export default function DamageTable({ onCellSelect, chiusure = 0, selezionaRef }
   // Le due frasi seguono il segno: «+» col puntatore, tratteggio su telefono.
   const suggerimento = inAttesa && (
     <span className="text-gray-300">
-      <span className="max-[721px]:hidden"><b className="text-gray-100">+</b> {t('ui.cumulative_hint')}</span>
+      <span className="max-[721px]:hidden"><b className="font-semibold text-gray-100">+</b> {t('ui.cumulative_hint')}</span>
       <span className="min-[721px]:hidden">{t('ui.cumulative_hint_touch')}</span>
     </span>
   )

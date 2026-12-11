@@ -74,6 +74,7 @@ export default function AzioniTeam({ team }) {
   const [nomeSalva, setNomeSalva]   = useState(null)
   const [erroreSalva, setErroreSalva] = useState('')
   const bottoneSalva = useRef(null)
+  const bottoneImporta = useRef(null)
   const [libreria, setLibreria]     = useState(false)
 
   const mostraAvviso = useCalcStore(s => s.mostraAvviso)
@@ -91,6 +92,11 @@ export default function AzioniTeam({ team }) {
     setErroreSalva('')
     setAperto(false)
     setDaSvuotare(false)
+  }
+
+  function chiudiImport() {
+    setAperto(false)
+    bottoneImporta.current?.focus()
   }
 
   function chiudiSalva() {
@@ -184,7 +190,7 @@ export default function AzioniTeam({ team }) {
   // `chip` condiviso (index.css): 28 px col puntatore, 44 px sul telefono (bersaglio di tocco).
   // Le azioni in testa invece sono come la barra dello slot: senza bordo, icona e testo.
   // Margine stretto ai lati: sono cinque e devono stare accanto al titolo a 1280 px.
-  const azione = `${AZIONE_CON_TESTO} px-2! text-[13.3333px] hover:bg-gray-700 hover:text-gray-100`
+  const azione = `${AZIONE_CON_TESTO} px-2! hover:bg-gray-700 hover:text-gray-100`
   const chip = 'chip min-h-7 max-[721px]:min-h-11'
   // Bottoni dei pannelli (salva e import): stessa misura, cambia solo il colore.
 
@@ -200,7 +206,7 @@ export default function AzioniTeam({ team }) {
           <IconaAzione d={ICONE.libreria} />
           {t('ui.library')}
         </button>
-        <button type="button" aria-label={`${t('ui.import')} ${nome}`} aria-expanded={aperto}
+        <button type="button" ref={bottoneImporta} aria-label={`${t('ui.import')} ${nome}`} aria-expanded={aperto}
           onClick={() => apri(!aperto)}
           className={`${azione} ${aperto ? 'bg-brace/15 text-brace' : 'text-gray-400'}`}>
           <IconaAzione d={ICONE.importa} />
@@ -281,12 +287,12 @@ export default function AzioniTeam({ team }) {
 
       {/* ── Pannello import, dentro l'editor del team che riempie ── */}
       {aperto && (
-        <div className="rounded-lg border border-line p-3">
+        <div onKeyDown={(e) => { if (e.key === 'Escape') chiudiImport() }} className="rounded-lg border border-line p-3">
           <div className="flex justify-between items-center mb-2">
             <span className="text-xs text-gray-400">
               {t('ui.import_panel_title', { n })}
             </span>
-            <button type="button" aria-label={t('ui.close')} onClick={() => setAperto(false)}
+            <button type="button" aria-label={t('ui.close')} onClick={chiudiImport}
               className="text-xs text-gray-400 hover:text-gray-300 px-2 max-[721px]:min-h-11 max-[721px]:min-w-11">✕</button>
           </div>
 
@@ -318,7 +324,7 @@ export default function AzioniTeam({ team }) {
                 onChange={e => setPasteText(e.target.value)}
               />
               <div className="mt-3 flex justify-end gap-2">
-                <button type="button" onClick={() => setAperto(false)}
+                <button type="button" onClick={chiudiImport}
                   className={bottoneAnnulla}>
                   {t('ui.cancel')}
                 </button>
@@ -343,7 +349,7 @@ export default function AzioniTeam({ team }) {
                 onChange={e => { setNamesText(e.target.value); setNamesResults([]) }}
               />
               <div className="mt-3 flex justify-end gap-2">
-                <button type="button" onClick={() => setAperto(false)}
+                <button type="button" onClick={chiudiImport}
                   className={bottoneAnnulla}>
                   {t('ui.cancel')}
                 </button>
@@ -358,8 +364,8 @@ export default function AzioniTeam({ team }) {
                 <div className="mt-3 space-y-1">
                   {namesResults.map((r, i) => {
                     const icon =
-                      r.status === 'preset'   ? '✅' :
-                      r.status === 'stat'     ? '⚠️' : '❌'
+                      r.status === 'preset'   ? '✓' :
+                      r.status === 'stat'     ? '!' : '✕'
                     const desc =
                       r.status === 'preset'   ? `${r.label} — ${t('ui.import_names_result_preset')}${r.total > 1 ? ` (1 ${t('ui.import_names_of')} ${r.total})` : ''}` :
                       r.status === 'stat'     ? `${r.label} — ${t('ui.import_names_result_stat')}` :

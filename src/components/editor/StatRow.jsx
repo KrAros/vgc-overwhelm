@@ -107,7 +107,7 @@ export default function StatRow({
           className={`senza-anello w-[28px] bg-transparent p-0 text-center text-base sm:text-sm font-medium outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${sp > 0 ? 'text-cyan-50' : 'text-gray-400'}`}
         />
       </label>
-      <span className={`${COL_TOT} text-right text-[17px] font-medium ${statColor}`}>{finalStat}</span>
+      <span className={`${COL_TOT} text-right text-base font-medium ${statColor}`}>{finalStat}</span>
       {statIdx ? (
         <>
           <select

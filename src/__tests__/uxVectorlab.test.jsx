@@ -56,6 +56,24 @@ describe('regole dell\'audit sui sorgenti dei componenti', () => {
     expect(con).toEqual([])
   })
 
+  it('nessun grassetto 700: <b> e <strong> dichiarano il peso', () => {
+    const con = COMPONENTI.filter(p => (readFileSync(p, 'utf8').match(/<(b|strong)\b[^>]*>/g) ?? [])
+      .some(tag => !/font-(medium|semibold|normal)/.test(tag)))
+    expect(con).toEqual([])
+  })
+
+  it('misure sulla scala: niente 17, 13 o 9 px, e le azioni con testo dichiarano il corpo', () => {
+    const con = COMPONENTI.filter(p => /text-\[(17|13\.3333)px\]|p[ty]-\[(9|13)px\]/.test(readFileSync(p, 'utf8')))
+    expect(con).toEqual([])
+    const barra = readFileSync(new URL('../components/editor/barraAzioni.js', import.meta.url), 'utf8')
+    expect(barra).toMatch(/AZIONE_CON_TESTO = '[^']*text-xs/)
+  })
+
+  it('nessuna emoji come icona', () => {
+    const con = COMPONENTI.filter(p => /✅|⚠️|❌/.test(readFileSync(p, 'utf8')))
+    expect(con).toEqual([])
+  })
+
   it('il CSS rispetta prefers-reduced-motion', () => {
     const css = readFileSync(new URL('../index.css', import.meta.url), 'utf8')
     expect(css).toContain('prefers-reduced-motion: reduce')
