@@ -101,7 +101,9 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
   const ps           = psCorrenti(pokemon, psMax)
   const abilityFlags     = pokemon?.abilityFlags || {}
   const lastRespectsKOs  = pokemon?.lastRespectsKOs ?? 0
-  const hasLastRespects  = pokemon?.moves?.some(m => m === 'last respects')
+  // La sotto-riga sta sotto la PRIMA mossa che la richiede: una sola per tipo.
+  const moveSlot         = pokemon?.moves || []
+  const idxLastRespects  = moveSlot.indexOf('last respects')
 
   // ─── COLPI MULTIPLI ────────────────────────────────────────────────────────
   //
@@ -120,6 +122,7 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
     .map(m => (m && !movesData[m]?.potenzaCrescente) ? movesData[m]?.colpi : null)
     .filter(Boolean)
   const haColpiMultipli = intervalliColpi.length > 0
+  const idxColpi = (pokemon?.moves || []).findIndex(m => m && !movesData[m]?.potenzaCrescente && movesData[m]?.colpi)
   const colpiMin = haColpiMultipli ? Math.min(...intervalliColpi.map(c => c[0])) : 1
   const colpiMax = haColpiMultipli ? Math.max(...intervalliColpi.map(c => c[1])) : 1
   // Abilità Multipla inchioda al massimo: il selettore lo mostra invece di
@@ -470,8 +473,8 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
               nascondere l'informazione si paga in verticale. */}
           <div data-ancora className="grid grid-cols-1 min-[700px]:max-[1023px]:grid-cols-2 min-[1280px]:grid-cols-2 gap-2 mt-3 border-t border-gray-700/50 pt-3">
             {[0,1,2,3].map(mi => (
+              <div key={mi} data-cella-mossa className="flex flex-col gap-1">
               <MoveSearch
-                key={mi}
                 value={pokemon?.moves[mi]}
                 placeholder={`${t('editor.move_slot')} ${mi+1}`}
                 onChange={m => handleMoveChange(mi, m)}
@@ -485,62 +488,43 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
                 terreno={terrain}
                 avversarioConIntimidate={opponentHasIntimidateActive}
               />
+              {mi === idxLastRespects && <SottoRiga tipo="last-respects" etichetta={t('editor.allies_fallen')}
+                numeri={[0,1,2,3].map(n => <PastigliaN key={n} n={n} attiva={lastRespectsKOs === n} onClick={() => setLastRespectsKOs(team, index, n)} />)}>
+                <span className={lastRespectsKOs > 0 ? 'text-purple-300' : 'text-gray-400'}>{50 + lastRespectsKOs * 50} BP</span>
+              </SottoRiga>}
+              {mi === idxColpi && <SottoRiga tipo="colpi" etichetta={t('editor.colpi') + ':'}
+                numeri={Array.from({ length: colpiMax - colpiMin + 1 }, (_, i) => colpiMin + i).map(n => (
+                  <PastigliaN key={n} n={n} attiva={colpiScelti === n} disabled={abilitaMultipla} onClick={() => setColpiScelti(team, index, n)} />
+                ))}>
+                {abilitaMultipla && <span className="text-purple-300">{t('editor.colpi_skill_link')}</span>}
+              </SottoRiga>}
+              </div>
             ))}
           </div>
 
-          {/* Last Respects: contatore alleati KO */}
-          {hasLastRespects && (
-            <div className="flex items-center gap-2 mt-1.5 px-1 py-1 bg-purple-950/30 border border-purple-800/30 rounded text-xs">
-              <span className="text-gray-400 shrink-0">{t("editor.last_respects_allies")}</span>
-              {/* Scelta su viola-600 (qui e nei colpi): il bianco sul 500 stava a 4,1:1. */}
-              <div className="flex gap-1">
-                {[0,1,2,3].map(n => (
-                  <button
-                    key={n}
-                    type="button"
-                    onClick={() => setLastRespectsKOs(team, index, n)}
-                    className={`w-5 h-5 rounded text-xs font-medium transition-colors ${
-                      lastRespectsKOs === n ? 'bg-purple-600 text-white' : 'bg-gray-700 text-gray-300 hover:bg-gray-600 hover:text-gray-100'
-                    }`}
-                  >
-                    {n}
-                  </button>
-                ))}
-              </div>
-              <span className={lastRespectsKOs > 0 ? 'text-purple-300' : 'text-gray-400'}>
-                {50 + lastRespectsKOs * 50} BP
-              </span>
-            </div>
-          )}
-
-          {/* Colpi multipli: stessa forma del contatore di Ultimo Rispetto,
-              perché è la stessa cosa — uno stato del turno che dichiara chi
-              usa l'app, legato alla MOSSA e non all'abilità. */}
-          {haColpiMultipli && (
-            <div className="flex items-center gap-2 mt-1.5 px-1 py-1 bg-purple-950/30 border border-purple-800/30 rounded text-xs">
-              <span className="text-gray-400 shrink-0">{t('editor.colpi')}</span>
-              <div className="flex gap-1 flex-wrap">
-                {Array.from({ length: colpiMax - colpiMin + 1 }, (_, i) => colpiMin + i).map(n => (
-                  <button
-                    key={n}
-                    type="button"
-                    disabled={abilitaMultipla}
-                    onClick={() => setColpiScelti(team, index, n)}
-                    className={`w-5 h-5 rounded text-xs font-medium transition-colors ${
-                      colpiScelti === n ? 'bg-purple-600 text-white' : 'bg-gray-700 text-gray-300 hover:bg-gray-600 hover:text-gray-100'
-                    } ${abilitaMultipla ? 'opacity-60 cursor-not-allowed' : ''}`}
-                  >
-                    {n}
-                  </button>
-                ))}
-              </div>
-              {abilitaMultipla && (
-                <span className="text-purple-300">{t('editor.colpi_skill_link')}</span>
-              )}
-            </div>
-          )}
         </>
       )}
     </div>
+  )
+}
+// Riga sotto la mossa: rientrata, filo viola a sinistra (mockup VV). Contiene il
+// contatore dello stato del turno legato a quella mossa.
+function SottoRiga({ tipo, etichetta, numeri, children }) {
+  return (
+    <div data-sotto-riga={tipo} className="ml-3.5 flex flex-wrap items-center gap-2 rounded-r-md border-l-2 border-purple-700 bg-purple-950/30 px-2 py-1 text-xs">
+      <span className="shrink-0 text-gray-400">{etichetta}</span>
+      <div className="flex flex-wrap gap-1">{numeri}</div>
+      {children}
+    </div>
+  )
+}
+
+// Scelta su viola-600 (il bianco sul 500 stava a 4,1:1). 24 px come nel mockup.
+function PastigliaN({ n, attiva, disabled = false, onClick }) {
+  return (
+    <button type="button" disabled={disabled} onClick={onClick}
+      className={`size-6 rounded text-xs font-medium transition-colors ${attiva ? 'bg-purple-600 text-white' : 'bg-gray-700 text-gray-300 hover:bg-gray-600 hover:text-gray-100'} ${disabled ? 'opacity-60 cursor-not-allowed' : ''}`}>
+      {n}
+    </button>
   )
 }
