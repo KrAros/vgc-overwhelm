@@ -16,6 +16,9 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
 
+### Editor
+- Il contatore di «Omaggio ai KO» e i «Colpi» delle mosse multi-colpo stanno ora sotto la loro mossa, non in fondo alle quattro mosse; i numeri da scegliere sono 24 px
+
 ### Telefono
 - Matrice: solo le immagini dei Pokémon, numeri più grandi, nessun testo tagliato; il triangolino segna chi attacca per primo
 - Da 100% in su il numero in matrice è senza decimali, arrotondato in giù

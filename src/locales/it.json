@@ -189,6 +189,7 @@
     "all_slots_full": "Tutti gli slot sono occupati. Scegli dove sovrascrivere:",
     "colpi": "Colpi",
     "colpi_skill_link": "Abilità Multipla: sempre il massimo",
+    "allies_fallen": "Alleati caduti:",
     "last_respects_allies": "$t(moves.last respects) — Alleati caduti:",
     "allies_ko": "Alleati KO:",
     "no_boost": "nessun boost",

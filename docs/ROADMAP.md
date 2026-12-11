@@ -17,7 +17,7 @@ Ultimo aggiornamento: 11/12/2026, alla chiusura di SS (**ultima sessione chiusa:
 
 **Rework matrice e dettaglio: fatto (S1, S2, S3).** Restano i minor in `docs/piano-risanamento.md`, sezione MM (parte S3), e le decisioni di Simone sotto. Non rigenerati `lighthouse:gen`, `og:gen` e `layout:gen` (vedi decisioni).
 
-**Pannello slot, restano:** sotto-riga di Ultimo Rispetto/Pietrataglio sotto la mossa; precisione ed effetto delle mosse (serve una fonte, `moves.json` non li ha); un test SSR dei popup con clic; identificare il nodo di `color-contrast` nel registro Lighthouse.
+**Pannello slot, resta:** precisione ed effetto delle mosse (serve una fonte, `moves.json` non li ha). Il resto è in VV (piano).
 
 **I quattro flussi rimasti di L** (piano, sezione L e «KK»): lampo di inglese
 all'avvio, font Inter, telefono, passo «cancella il set». Sigla nuova (OO?):
