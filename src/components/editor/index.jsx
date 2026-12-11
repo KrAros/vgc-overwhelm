@@ -4,6 +4,7 @@
 import { useState, useEffect } from 'react'
 import useCalcStore from '../../store/useCalcStore'
 import { spriteUrl, fallbackSpriteUrl } from '../../utils/sprite'
+import { formatPokeName, nomeCompleto } from '../../utils/nomiPokemon'
 import PokemonPanel from './SlotEditor.jsx'
 import AzioniTeam from './AzioniTeam.jsx'
 
@@ -48,6 +49,7 @@ export default function TeamEditor({ team }) {
             <button
               key={i}
               onClick={() => setActiveTab(i)}
+              title={p?.key ? nomeCompleto(p.key) : undefined}
               className={`min-h-11 min-w-0 flex flex-col items-center gap-0.5 rounded-lg border px-1 py-2 text-xs ${
                 activeTab === i ? 'bg-gray-800 border-line2 text-gray-100' : 'border-line text-gray-300 hover:bg-gray-800/60'
               }`}
@@ -67,8 +69,8 @@ export default function TeamEditor({ team }) {
                   {i+1}
                 </div>
               )}
-              <span className="capitalize max-w-full truncate text-xs">
-                {p?.key ? p.key.split('-')[0] : `P${i+1}`}
+              <span className="max-w-full truncate text-xs">
+                {p?.key ? formatPokeName(p.key) : `P${i+1}`}
               </span>
             </button>
           )
