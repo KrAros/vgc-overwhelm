@@ -22,6 +22,7 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 - Editor: cursori, SP, boost e «×» più grandi; il valore modificato sta sotto il totale; ricerca e set a tutta larghezza
 
 ### Importa e piccole rifiniture
+- Schede squadra dell'editor: il nome intero («Flutter Mane», «Chi-Yu», «Charizard M·Y») al posto del pezzo prima del trattino; il nome completo compare anche al passaggio del mouse
 - Esc chiude il pannello Importa della squadra e riporta il fuoco sul suo pulsante
 - Pulsanti di squadra e slot un po' più piccoli (12 px), totali delle statistiche a 16 px
 - Nel risultato di «Solo nomi» i segni ✓ ! ✕ al posto delle emoji
