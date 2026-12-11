@@ -9,11 +9,11 @@ della stessa lista invecchiano in modo diverso, e nessun test le rilegge.
 Una sessione = un compito = un branch. Si apre con `/apri-sessione`, si chiude
 con `/chiudi-sessione`.
 
-Ultimo aggiornamento: 11/12/2026, alla chiusura di RR (**ultima sessione chiusa: RR, 11/12/2026**).
+Ultimo aggiornamento: 11/12/2026, alla chiusura di SS (**ultima sessione chiusa: SS, 11/12/2026**).
 
 ## Prossima sessione
 
-**Resti dell'audit grafico (RR):** testo a 12 px, bersagli piccoli e nomi tagliati su telefono (serve un mockup). Piano, sezione RR. `layout:gen` ora attiva tutte e 6 le misure (registro rigenerato l’11/12).
+**Resti della vista telefono (SS):** barra PS strettissima a 360, «Immune (tipo)» non tradotto, nomi corti nelle schede squadra. Piano, sezione SS.
 
 **Rework matrice e dettaglio: fatto (S1, S2, S3).** Restano i minor in `docs/piano-risanamento.md`, sezione MM (parte S3), e le decisioni di Simone sotto. Non rigenerati `lighthouse:gen`, `og:gen` e `layout:gen` (vedi decisioni).
 
@@ -68,7 +68,7 @@ Simone dice di farla subito, prima il piano.
 ## Fatte
 La cronaca vera è `docs/piano-risanamento.md` (archivio, una sezione `### <sigla>`
 per sessione). Qui non si duplica: serve solo l'ultima, per orientarsi.
-- Ultima chiusa: **RR**, 11/12/2026 — audit grafico (vectorlab e unslop), Esc sul pannello Importa e rifiniture; resti nel piano, sezione RR.
+- Ultima chiusa: **SS**, 11/12/2026 — vista telefono dal mockup approvato; resti nel piano, sezione SS.
 - Prima: **PP**, 11/12/2026 — sidebar del dettaglio uguale al mockup; resti nel piano, sezione PP.
 - Prima: **OO**, 10/12/2026 — rifinitura grafica (piano, sezione OO; resta il vuoto sotto la matrice col danno sommato).
 - Prima: **NN**, 10/12/2026 — due bug dall'ispezione di S4 (piano, sezione NN).
