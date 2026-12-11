@@ -1,9 +1,9 @@
 {
   "condizioni": {
-    "misurato": "2026-12-04",
-    "commit": "8ad9a94",
+    "misurato": "2026-12-11",
+    "commit": "0caaa6b",
     "larghezza": 360,
-    "chrome": "Google Chrome for Testing 153.0.8010.12",
+    "chrome": "Google Chrome 159.0.8154.58",
     "puppeteer": "25.8.0",
     "nota": "Registro, non rete: dipende da un browser vero. Si rilegge con l'occhio."
   },
@@ -23,8 +23,15 @@
         "nodi": []
       },
       "sbordanti": {
-        "quanti": 0,
-        "nodi": []
+        "quanti": 1,
+        "nodi": [
+          {
+            "nodo": "div.flex items-center gap-3 min-w-0",
+            "scroll": 138,
+            "visibile": 136,
+            "testo": "The Sixth Ember"
+          }
+        ]
       },
       "scorrimento_pagina_px": 0,
       "tendine_strette": {
@@ -33,11 +40,11 @@
       },
       "wcag_258": {
         "quanti": 0,
-        "sottodimensionati": 3,
+        "sottodimensionati": 2,
         "nodi": []
       },
       "piccoli_fuori_scope": {
-        "quanti": 45,
+        "quanti": 6,
         "nodi": [
           {
             "nodo": "a.sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left",
@@ -45,36 +52,36 @@
             "h": 1
           },
           {
-            "nodo": "select.w-18 min-[480px]:w-auto text-[11px] font-bold px-2 py-1 roun",
-            "w": 72,
-            "h": 26
-          },
-          {
-            "nodo": "button.flex items-center gap-1 text-[11px] font-bold px-2 py-1 roun",
-            "w": 60,
-            "h": 27
-          },
-          {
-            "nodo": "a.text-gray-400 hover:text-white transition-colors",
-            "w": 16,
-            "h": 16
-          },
-          {
-            "nodo": "button.text-xs px-3 py-2.5 rounded border transition-colors border-",
-            "w": 41,
-            "h": 38
-          },
-          {
-            "nodo": "button.text-xs px-3 py-2.5 transition-colors bg-yellow-500 text-gra",
-            "w": 83,
+            "nodo": "button.h-9 rounded-lg border border-brace/50 bg-brace/15 px-4 text-",
+            "w": 116,
             "h": 36
+          },
+          {
+            "nodo": "button.h-9 rounded-lg border border-gray-600 bg-gray-700 px-4 text-",
+            "w": 116,
+            "h": 36
+          },
+          {
+            "nodo": "input.h-9 w-full rounded-lg bg-gray-800 text-xs text-gray-100 pl-1",
+            "w": 310,
+            "h": 36
+          },
+          {
+            "nodo": "input.h-9 w-full rounded-lg bg-gray-800 text-xs text-gray-100 pl-1",
+            "w": 310,
+            "h": 36
+          },
+          {
+            "nodo": "a.inline-flex items-center gap-1 align-bottom hover:text-gray-",
+            "w": 57,
+            "h": 20
           }
         ]
       },
       "esclusioni": {
-        "contenitori_scorrevoli": 1,
+        "contenitori_scorrevoli": 0,
         "nascosti_1px": 1,
-        "sbordano_ma_visibili": 0
+        "sbordano_ma_visibili": 1
       },
       "viewport": {
         "innerWidth": 360,
@@ -84,11 +91,8 @@
       "pannello_rapporto": false,
       "coleottero_a_schermo": false,
       "striscia_last_respects": false,
-      "tipi_a_schermo": [
-        "Electric",
-        "Psychic"
-      ],
-      "nodi_totali": 522
+      "tipi_a_schermo": [],
+      "nodi_totali": 436
     },
     {
       "scenario": "squadra",
@@ -101,12 +105,170 @@
       },
       "lingua_applicata": "sì",
       "tagliati": {
-        "quanti": 0,
-        "nodi": []
+        "quanti": 12,
+        "nodi": [
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 62,
+            "visibile": 37,
+            "ellissi": true,
+            "testo": "Gholdengo"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 41,
+            "visibile": 37,
+            "ellissi": true,
+            "testo": "Chi-Yu"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 57,
+            "visibile": 37,
+            "ellissi": true,
+            "testo": "Kingambit"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 57,
+            "visibile": 37,
+            "ellissi": true,
+            "testo": "Volcarona"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 50,
+            "visibile": 37,
+            "ellissi": true,
+            "testo": "Ogerpon"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 41,
+            "visibile": 37,
+            "ellissi": true,
+            "testo": "Urshifu"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 59,
+            "visibile": 48,
+            "ellissi": true,
+            "testo": "Garchomp"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 57,
+            "visibile": 48,
+            "ellissi": true,
+            "testo": "Incineroar"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 55,
+            "visibile": 48,
+            "ellissi": true,
+            "testo": "Rillaboom"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 67,
+            "visibile": 48,
+            "ellissi": true,
+            "testo": "Amoonguss"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 55,
+            "visibile": 48,
+            "ellissi": true,
+            "testo": "Dragonite"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 71,
+            "visibile": 48,
+            "ellissi": true,
+            "testo": "Flutter Mane"
+          }
+        ]
       },
       "sbordanti": {
-        "quanti": 0,
-        "nodi": []
+        "quanti": 24,
+        "nodi": [
+          {
+            "nodo": "div.flex items-center gap-3 min-w-0",
+            "scroll": 138,
+            "visibile": 136,
+            "testo": "The Sixth Ember"
+          },
+          {
+            "nodo": "div.",
+            "scroll": 312,
+            "visibile": 310,
+            "testo": "Delete DRAGON GROUND ✕ Blank Set HP / 18"
+          },
+          {
+            "nodo": "div.flex gap-3 mb-3",
+            "scroll": 312,
+            "visibile": 310,
+            "testo": "DRAGON GROUND ✕ Blank Set HP / 187 100% "
+          },
+          {
+            "nodo": "div.flex-1 min-w-0 flex flex-col gap-1.5",
+            "scroll": 212,
+            "visibile": 210,
+            "testo": "✕ Blank Set HP / 187 100% Sand Veil Adam"
+          },
+          {
+            "nodo": "div.flex flex-col gap-2 min-[700px]:max-[1023px]:flex-row min-[1",
+            "scroll": 212,
+            "visibile": 210,
+            "testo": "✕ Blank Set"
+          },
+          {
+            "nodo": "div.min-w-0 min-[700px]:max-[1023px]:flex-[1.2] min-[1280px]:fle",
+            "scroll": 212,
+            "visibile": 210,
+            "testo": "✕"
+          },
+          {
+            "nodo": "div.relative flex items-center",
+            "scroll": 212,
+            "visibile": 210,
+            "testo": "✕"
+          },
+          {
+            "nodo": "button.absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 flex items",
+            "scroll": 34,
+            "visibile": 24,
+            "testo": "✕"
+          },
+          {
+            "nodo": "span.w-[26px] sm:w-[30px] text-right",
+            "scroll": 28,
+            "visibile": 26,
+            "testo": "Base"
+          },
+          {
+            "nodo": "span.flex flex-1 min-w-0 flex-col items-center gap-0.5",
+            "scroll": 34,
+            "visibile": 32,
+            "testo": "24/66"
+          },
+          {
+            "nodo": "div.flex gap-1",
+            "scroll": 104,
+            "visibile": 92,
+            "testo": "0 1 2 3"
+          },
+          {
+            "nodo": "button.w-5 h-5 rounded text-xs font-medium transition-colors bg-pur",
+            "scroll": 32,
+            "visibile": 20,
+            "testo": "0"
+          }
+        ]
       },
       "scorrimento_pagina_px": 0,
       "tendine_strette": {
@@ -115,11 +277,11 @@
       },
       "wcag_258": {
         "quanti": 0,
-        "sottodimensionati": 21,
+        "sottodimensionati": 20,
         "nodi": []
       },
       "piccoli_fuori_scope": {
-        "quanti": 134,
+        "quanti": 138,
         "nodi": [
           {
             "nodo": "a.sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left",
@@ -127,36 +289,36 @@
             "h": 1
           },
           {
-            "nodo": "select.w-18 min-[480px]:w-auto text-[11px] font-bold px-2 py-1 roun",
-            "w": 72,
-            "h": 26
+            "nodo": "div.p-1 text-center cursor-pointer hover:bg-gray-700/40 transiti",
+            "w": 45,
+            "h": 30
           },
           {
-            "nodo": "button.flex items-center gap-1 text-[11px] font-bold px-2 py-1 roun",
-            "w": 60,
-            "h": 27
+            "nodo": "div.p-1 text-center cursor-pointer hover:bg-gray-700/40 transiti",
+            "w": 45,
+            "h": 30
           },
           {
-            "nodo": "a.text-gray-400 hover:text-white transition-colors",
-            "w": 16,
-            "h": 16
+            "nodo": "div.p-1 text-center cursor-pointer hover:bg-gray-700/40 transiti",
+            "w": 45,
+            "h": 30
           },
           {
-            "nodo": "button.text-xs px-3 py-2.5 rounded border transition-colors border-",
-            "w": 41,
-            "h": 38
+            "nodo": "div.p-1 text-center cursor-pointer hover:bg-gray-700/40 transiti",
+            "w": 45,
+            "h": 30
           },
           {
-            "nodo": "button.text-xs px-3 py-2.5 transition-colors bg-yellow-500 text-gra",
-            "w": 83,
-            "h": 36
+            "nodo": "div.p-1 text-center cursor-pointer hover:bg-gray-700/40 transiti",
+            "w": 45,
+            "h": 30
           }
         ]
       },
       "esclusioni": {
-        "contenitori_scorrevoli": 1,
+        "contenitori_scorrevoli": 0,
         "nascosti_1px": 9,
-        "sbordano_ma_visibili": 0
+        "sbordano_ma_visibili": 24
       },
       "viewport": {
         "innerWidth": 360,
@@ -167,24 +329,24 @@
       "coleottero_a_schermo": false,
       "striscia_last_respects": true,
       "tipi_a_schermo": [
-        "Electric",
-        "Psychic",
-        "Dark",
-        "Rock",
-        "Bug",
         "DRAGON",
         "GROUND",
         "FIRE",
+        "Rock",
         "ROCK",
         "GHOST",
         "STEEL",
-        "DARK"
+        "Dark",
+        "DARK",
+        "Bug",
+        "BUG",
+        "ELECTRIC"
       ],
-      "nodi_totali": 1496
+      "nodi_totali": 1805
     },
     {
       "scenario": "rapporto",
-      "descrizione": "squadre caricate e una cella cliccata — il ReportPanel esiste",
+      "descrizione": "squadre caricate, cella e fascia toccate — il ReportPanel a schermo intero",
       "lingua": "en",
       "larghezza": 360,
       "controllo": {
@@ -193,12 +355,170 @@
       },
       "lingua_applicata": "sì",
       "tagliati": {
-        "quanti": 0,
-        "nodi": []
+        "quanti": 12,
+        "nodi": [
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 62,
+            "visibile": 37,
+            "ellissi": true,
+            "testo": "Gholdengo"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 41,
+            "visibile": 37,
+            "ellissi": true,
+            "testo": "Chi-Yu"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 57,
+            "visibile": 37,
+            "ellissi": true,
+            "testo": "Kingambit"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 57,
+            "visibile": 37,
+            "ellissi": true,
+            "testo": "Volcarona"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 50,
+            "visibile": 37,
+            "ellissi": true,
+            "testo": "Ogerpon"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 41,
+            "visibile": 37,
+            "ellissi": true,
+            "testo": "Urshifu"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 59,
+            "visibile": 48,
+            "ellissi": true,
+            "testo": "Garchomp"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 57,
+            "visibile": 48,
+            "ellissi": true,
+            "testo": "Incineroar"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 55,
+            "visibile": 48,
+            "ellissi": true,
+            "testo": "Rillaboom"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 67,
+            "visibile": 48,
+            "ellissi": true,
+            "testo": "Amoonguss"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 55,
+            "visibile": 48,
+            "ellissi": true,
+            "testo": "Dragonite"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 71,
+            "visibile": 48,
+            "ellissi": true,
+            "testo": "Flutter Mane"
+          }
+        ]
       },
       "sbordanti": {
-        "quanti": 0,
-        "nodi": []
+        "quanti": 24,
+        "nodi": [
+          {
+            "nodo": "div.flex items-center gap-3 min-w-0",
+            "scroll": 138,
+            "visibile": 136,
+            "testo": "The Sixth Ember"
+          },
+          {
+            "nodo": "div.",
+            "scroll": 312,
+            "visibile": 310,
+            "testo": "Delete DRAGON GROUND ✕ Blank Set HP / 18"
+          },
+          {
+            "nodo": "div.flex gap-3 mb-3",
+            "scroll": 312,
+            "visibile": 310,
+            "testo": "DRAGON GROUND ✕ Blank Set HP / 187 100% "
+          },
+          {
+            "nodo": "div.flex-1 min-w-0 flex flex-col gap-1.5",
+            "scroll": 212,
+            "visibile": 210,
+            "testo": "✕ Blank Set HP / 187 100% Sand Veil Adam"
+          },
+          {
+            "nodo": "div.flex flex-col gap-2 min-[700px]:max-[1023px]:flex-row min-[1",
+            "scroll": 212,
+            "visibile": 210,
+            "testo": "✕ Blank Set"
+          },
+          {
+            "nodo": "div.min-w-0 min-[700px]:max-[1023px]:flex-[1.2] min-[1280px]:fle",
+            "scroll": 212,
+            "visibile": 210,
+            "testo": "✕"
+          },
+          {
+            "nodo": "div.relative flex items-center",
+            "scroll": 212,
+            "visibile": 210,
+            "testo": "✕"
+          },
+          {
+            "nodo": "button.absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 flex items",
+            "scroll": 34,
+            "visibile": 24,
+            "testo": "✕"
+          },
+          {
+            "nodo": "span.w-[26px] sm:w-[30px] text-right",
+            "scroll": 28,
+            "visibile": 26,
+            "testo": "Base"
+          },
+          {
+            "nodo": "span.flex flex-1 min-w-0 flex-col items-center gap-0.5",
+            "scroll": 34,
+            "visibile": 32,
+            "testo": "24/66"
+          },
+          {
+            "nodo": "div.flex gap-1",
+            "scroll": 104,
+            "visibile": 92,
+            "testo": "0 1 2 3"
+          },
+          {
+            "nodo": "button.w-5 h-5 rounded text-xs font-medium transition-colors bg-pur",
+            "scroll": 32,
+            "visibile": 20,
+            "testo": "0"
+          }
+        ]
       },
       "scorrimento_pagina_px": 0,
       "tendine_strette": {
@@ -206,12 +526,20 @@
         "nodi": []
       },
       "wcag_258": {
-        "quanti": 0,
-        "sottodimensionati": 21,
-        "nodi": []
+        "quanti": 1,
+        "sottodimensionati": 20,
+        "nodi": [
+          {
+            "nodo": "a.sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left",
+            "w": 1,
+            "h": 1,
+            "confligge": "button.min-h-11 px-3 text-sm text-gray-100",
+            "distanza": 9.4
+          }
+        ]
       },
       "piccoli_fuori_scope": {
-        "quanti": 136,
+        "quanti": 138,
         "nodi": [
           {
             "nodo": "a.sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left",
@@ -219,36 +547,36 @@
             "h": 1
           },
           {
-            "nodo": "select.w-18 min-[480px]:w-auto text-[11px] font-bold px-2 py-1 roun",
-            "w": 72,
-            "h": 26
+            "nodo": "div.p-1 text-center cursor-pointer hover:bg-gray-700/40 transiti",
+            "w": 45,
+            "h": 30
           },
           {
-            "nodo": "button.flex items-center gap-1 text-[11px] font-bold px-2 py-1 roun",
-            "w": 60,
-            "h": 27
+            "nodo": "div.p-1 text-center cursor-pointer hover:bg-gray-700/40 transiti",
+            "w": 45,
+            "h": 30
           },
           {
-            "nodo": "a.text-gray-400 hover:text-white transition-colors",
-            "w": 16,
-            "h": 16
+            "nodo": "div.p-1 text-center cursor-pointer hover:bg-gray-700/40 transiti",
+            "w": 45,
+            "h": 30
           },
           {
-            "nodo": "button.text-gray-400 hover:text-white text-[11px] px-2.5 py-1 round",
-            "w": 64,
-            "h": 27
+            "nodo": "div.p-1 text-center cursor-pointer hover:bg-gray-700/40 transiti",
+            "w": 45,
+            "h": 30
           },
           {
-            "nodo": "button.text-gray-400 hover:text-white text-[11px] px-2.5 py-1 round",
-            "w": 52,
-            "h": 27
+            "nodo": "div.p-1 text-center cursor-pointer hover:bg-gray-700/40 transiti",
+            "w": 45,
+            "h": 30
           }
         ]
       },
       "esclusioni": {
-        "contenitori_scorrevoli": 1,
-        "nascosti_1px": 9,
-        "sbordano_ma_visibili": 0
+        "contenitori_scorrevoli": 0,
+        "nascosti_1px": 13,
+        "sbordano_ma_visibili": 24
       },
       "viewport": {
         "innerWidth": 360,
@@ -261,18 +589,18 @@
       "tipi_a_schermo": [
         "DRAGON",
         "GROUND",
-        "STEEL",
-        "GHOST",
         "FIRE",
         "Rock",
         "ROCK",
-        "Electric",
-        "Psychic",
+        "GHOST",
+        "STEEL",
         "Dark",
+        "DARK",
         "Bug",
-        "DARK"
+        "BUG",
+        "ELECTRIC"
       ],
-      "nodi_totali": 1636
+      "nodi_totali": 1927
     },
     {
       "scenario": "vuoto",
@@ -299,11 +627,11 @@
       },
       "wcag_258": {
         "quanti": 0,
-        "sottodimensionati": 3,
+        "sottodimensionati": 2,
         "nodi": []
       },
       "piccoli_fuori_scope": {
-        "quanti": 45,
+        "quanti": 6,
         "nodi": [
           {
             "nodo": "a.sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left",
@@ -311,34 +639,34 @@
             "h": 1
           },
           {
-            "nodo": "select.w-18 min-[480px]:w-auto text-[11px] font-bold px-2 py-1 roun",
-            "w": 72,
-            "h": 26
-          },
-          {
-            "nodo": "button.flex items-center gap-1 text-[11px] font-bold px-2 py-1 roun",
-            "w": 56,
-            "h": 27
-          },
-          {
-            "nodo": "a.text-gray-400 hover:text-white transition-colors",
-            "w": 16,
-            "h": 16
-          },
-          {
-            "nodo": "button.text-xs px-3 py-2.5 rounded border transition-colors border-",
-            "w": 41,
-            "h": 38
-          },
-          {
-            "nodo": "button.text-xs px-3 py-2.5 transition-colors bg-yellow-500 text-gra",
-            "w": 74,
+            "nodo": "button.h-9 rounded-lg border border-brace/50 bg-brace/15 px-4 text-",
+            "w": 123,
             "h": 36
+          },
+          {
+            "nodo": "button.h-9 rounded-lg border border-gray-600 bg-gray-700 px-4 text-",
+            "w": 123,
+            "h": 36
+          },
+          {
+            "nodo": "input.h-9 w-full rounded-lg bg-gray-800 text-xs text-gray-100 pl-1",
+            "w": 310,
+            "h": 36
+          },
+          {
+            "nodo": "input.h-9 w-full rounded-lg bg-gray-800 text-xs text-gray-100 pl-1",
+            "w": 310,
+            "h": 36
+          },
+          {
+            "nodo": "a.inline-flex items-center gap-1 align-bottom hover:text-gray-",
+            "w": 57,
+            "h": 20
           }
         ]
       },
       "esclusioni": {
-        "contenitori_scorrevoli": 1,
+        "contenitori_scorrevoli": 0,
         "nascosti_1px": 1,
         "sbordano_ma_visibili": 0
       },
@@ -351,7 +679,7 @@
       "coleottero_a_schermo": false,
       "striscia_last_respects": false,
       "tipi_a_schermo": [],
-      "nodi_totali": 522
+      "nodi_totali": 436
     },
     {
       "scenario": "squadra",
@@ -364,12 +692,170 @@
       },
       "lingua_applicata": "sì",
       "tagliati": {
-        "quanti": 0,
-        "nodi": []
+        "quanti": 12,
+        "nodi": [
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 62,
+            "visibile": 37,
+            "ellissi": true,
+            "testo": "Gholdengo"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 41,
+            "visibile": 37,
+            "ellissi": true,
+            "testo": "Chi-Yu"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 57,
+            "visibile": 37,
+            "ellissi": true,
+            "testo": "Kingambit"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 57,
+            "visibile": 37,
+            "ellissi": true,
+            "testo": "Volcarona"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 50,
+            "visibile": 37,
+            "ellissi": true,
+            "testo": "Ogerpon"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 41,
+            "visibile": 37,
+            "ellissi": true,
+            "testo": "Urshifu"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 59,
+            "visibile": 48,
+            "ellissi": true,
+            "testo": "Garchomp"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 57,
+            "visibile": 48,
+            "ellissi": true,
+            "testo": "Incineroar"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 55,
+            "visibile": 48,
+            "ellissi": true,
+            "testo": "Rillaboom"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 67,
+            "visibile": 48,
+            "ellissi": true,
+            "testo": "Amoonguss"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 55,
+            "visibile": 48,
+            "ellissi": true,
+            "testo": "Dragonite"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 71,
+            "visibile": 48,
+            "ellissi": true,
+            "testo": "Flutter Mane"
+          }
+        ]
       },
       "sbordanti": {
-        "quanti": 0,
-        "nodi": []
+        "quanti": 23,
+        "nodi": [
+          {
+            "nodo": "div.",
+            "scroll": 312,
+            "visibile": 310,
+            "testo": "Elimina DRAGO TERRA ✕ Set vuoto PS / 187"
+          },
+          {
+            "nodo": "div.flex gap-3 mb-3",
+            "scroll": 312,
+            "visibile": 310,
+            "testo": "DRAGO TERRA ✕ Set vuoto PS / 187 100% Sa"
+          },
+          {
+            "nodo": "div.flex-1 min-w-0 flex flex-col gap-1.5",
+            "scroll": 212,
+            "visibile": 210,
+            "testo": "✕ Set vuoto PS / 187 100% Sabbiavelo Dec"
+          },
+          {
+            "nodo": "div.flex flex-col gap-2 min-[700px]:max-[1023px]:flex-row min-[1",
+            "scroll": 212,
+            "visibile": 210,
+            "testo": "✕ Set vuoto"
+          },
+          {
+            "nodo": "div.min-w-0 min-[700px]:max-[1023px]:flex-[1.2] min-[1280px]:fle",
+            "scroll": 212,
+            "visibile": 210,
+            "testo": "✕"
+          },
+          {
+            "nodo": "div.relative flex items-center",
+            "scroll": 212,
+            "visibile": 210,
+            "testo": "✕"
+          },
+          {
+            "nodo": "button.absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 flex items",
+            "scroll": 34,
+            "visibile": 24,
+            "testo": "✕"
+          },
+          {
+            "nodo": "span.w-[26px] sm:w-[30px] text-right",
+            "scroll": 28,
+            "visibile": 26,
+            "testo": "Base"
+          },
+          {
+            "nodo": "span.flex flex-1 min-w-0 flex-col items-center gap-0.5",
+            "scroll": 34,
+            "visibile": 32,
+            "testo": "24/66"
+          },
+          {
+            "nodo": "div.flex gap-1",
+            "scroll": 104,
+            "visibile": 92,
+            "testo": "0 1 2 3"
+          },
+          {
+            "nodo": "button.w-5 h-5 rounded text-xs font-medium transition-colors bg-pur",
+            "scroll": 32,
+            "visibile": 20,
+            "testo": "0"
+          },
+          {
+            "nodo": "button.w-5 h-5 rounded text-xs font-medium transition-colors bg-gra",
+            "scroll": 32,
+            "visibile": 20,
+            "testo": "1"
+          }
+        ]
       },
       "scorrimento_pagina_px": 0,
       "tendine_strette": {
@@ -378,11 +864,11 @@
       },
       "wcag_258": {
         "quanti": 0,
-        "sottodimensionati": 21,
+        "sottodimensionati": 20,
         "nodi": []
       },
       "piccoli_fuori_scope": {
-        "quanti": 143,
+        "quanti": 138,
         "nodi": [
           {
             "nodo": "a.sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left",
@@ -390,36 +876,36 @@
             "h": 1
           },
           {
-            "nodo": "select.w-18 min-[480px]:w-auto text-[11px] font-bold px-2 py-1 roun",
-            "w": 72,
-            "h": 26
+            "nodo": "div.p-1 text-center cursor-pointer hover:bg-gray-700/40 transiti",
+            "w": 45,
+            "h": 30
           },
           {
-            "nodo": "button.flex items-center gap-1 text-[11px] font-bold px-2 py-1 roun",
-            "w": 56,
-            "h": 27
+            "nodo": "div.p-1 text-center cursor-pointer hover:bg-gray-700/40 transiti",
+            "w": 45,
+            "h": 30
           },
           {
-            "nodo": "a.text-gray-400 hover:text-white transition-colors",
-            "w": 16,
-            "h": 16
+            "nodo": "div.p-1 text-center cursor-pointer hover:bg-gray-700/40 transiti",
+            "w": 45,
+            "h": 30
           },
           {
-            "nodo": "button.text-xs px-3 py-2.5 rounded border transition-colors border-",
-            "w": 41,
-            "h": 38
+            "nodo": "div.p-1 text-center cursor-pointer hover:bg-gray-700/40 transiti",
+            "w": 45,
+            "h": 30
           },
           {
-            "nodo": "button.text-xs px-3 py-2.5 transition-colors bg-yellow-500 text-gra",
-            "w": 74,
-            "h": 36
+            "nodo": "div.p-1 text-center cursor-pointer hover:bg-gray-700/40 transiti",
+            "w": 45,
+            "h": 30
           }
         ]
       },
       "esclusioni": {
-        "contenitori_scorrevoli": 1,
+        "contenitori_scorrevoli": 0,
         "nascosti_1px": 9,
-        "sbordano_ma_visibili": 0
+        "sbordano_ma_visibili": 23
       },
       "viewport": {
         "innerWidth": 360,
@@ -440,11 +926,11 @@
         "COLEOTTERO",
         "ELETTRO"
       ],
-      "nodi_totali": 1496
+      "nodi_totali": 1805
     },
     {
       "scenario": "rapporto",
-      "descrizione": "squadre caricate e una cella cliccata — il ReportPanel esiste",
+      "descrizione": "squadre caricate, cella e fascia toccate — il ReportPanel a schermo intero",
       "lingua": "it",
       "larghezza": 360,
       "controllo": {
@@ -453,12 +939,170 @@
       },
       "lingua_applicata": "sì",
       "tagliati": {
-        "quanti": 0,
-        "nodi": []
+        "quanti": 12,
+        "nodi": [
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 62,
+            "visibile": 37,
+            "ellissi": true,
+            "testo": "Gholdengo"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 41,
+            "visibile": 37,
+            "ellissi": true,
+            "testo": "Chi-Yu"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 57,
+            "visibile": 37,
+            "ellissi": true,
+            "testo": "Kingambit"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 57,
+            "visibile": 37,
+            "ellissi": true,
+            "testo": "Volcarona"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 50,
+            "visibile": 37,
+            "ellissi": true,
+            "testo": "Ogerpon"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 41,
+            "visibile": 37,
+            "ellissi": true,
+            "testo": "Urshifu"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 59,
+            "visibile": 48,
+            "ellissi": true,
+            "testo": "Garchomp"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 57,
+            "visibile": 48,
+            "ellissi": true,
+            "testo": "Incineroar"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 55,
+            "visibile": 48,
+            "ellissi": true,
+            "testo": "Rillaboom"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 67,
+            "visibile": 48,
+            "ellissi": true,
+            "testo": "Amoonguss"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 55,
+            "visibile": 48,
+            "ellissi": true,
+            "testo": "Dragonite"
+          },
+          {
+            "nodo": "div.text-gray-300 text-xs mt-1 leading-tight truncate max-w-full",
+            "scroll": 71,
+            "visibile": 48,
+            "ellissi": true,
+            "testo": "Flutter Mane"
+          }
+        ]
       },
       "sbordanti": {
-        "quanti": 0,
-        "nodi": []
+        "quanti": 23,
+        "nodi": [
+          {
+            "nodo": "div.",
+            "scroll": 312,
+            "visibile": 310,
+            "testo": "Elimina DRAGO TERRA ✕ Set vuoto PS / 187"
+          },
+          {
+            "nodo": "div.flex gap-3 mb-3",
+            "scroll": 312,
+            "visibile": 310,
+            "testo": "DRAGO TERRA ✕ Set vuoto PS / 187 100% Sa"
+          },
+          {
+            "nodo": "div.flex-1 min-w-0 flex flex-col gap-1.5",
+            "scroll": 212,
+            "visibile": 210,
+            "testo": "✕ Set vuoto PS / 187 100% Sabbiavelo Dec"
+          },
+          {
+            "nodo": "div.flex flex-col gap-2 min-[700px]:max-[1023px]:flex-row min-[1",
+            "scroll": 212,
+            "visibile": 210,
+            "testo": "✕ Set vuoto"
+          },
+          {
+            "nodo": "div.min-w-0 min-[700px]:max-[1023px]:flex-[1.2] min-[1280px]:fle",
+            "scroll": 212,
+            "visibile": 210,
+            "testo": "✕"
+          },
+          {
+            "nodo": "div.relative flex items-center",
+            "scroll": 212,
+            "visibile": 210,
+            "testo": "✕"
+          },
+          {
+            "nodo": "button.absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 flex items",
+            "scroll": 34,
+            "visibile": 24,
+            "testo": "✕"
+          },
+          {
+            "nodo": "span.w-[26px] sm:w-[30px] text-right",
+            "scroll": 28,
+            "visibile": 26,
+            "testo": "Base"
+          },
+          {
+            "nodo": "span.flex flex-1 min-w-0 flex-col items-center gap-0.5",
+            "scroll": 34,
+            "visibile": 32,
+            "testo": "24/66"
+          },
+          {
+            "nodo": "div.flex gap-1",
+            "scroll": 104,
+            "visibile": 92,
+            "testo": "0 1 2 3"
+          },
+          {
+            "nodo": "button.w-5 h-5 rounded text-xs font-medium transition-colors bg-pur",
+            "scroll": 32,
+            "visibile": 20,
+            "testo": "0"
+          },
+          {
+            "nodo": "button.w-5 h-5 rounded text-xs font-medium transition-colors bg-gra",
+            "scroll": 32,
+            "visibile": 20,
+            "testo": "1"
+          }
+        ]
       },
       "scorrimento_pagina_px": 0,
       "tendine_strette": {
@@ -466,12 +1110,20 @@
         "nodi": []
       },
       "wcag_258": {
-        "quanti": 0,
-        "sottodimensionati": 21,
-        "nodi": []
+        "quanti": 1,
+        "sottodimensionati": 20,
+        "nodi": [
+          {
+            "nodo": "a.sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left",
+            "w": 1,
+            "h": 1,
+            "confligge": "button.min-h-11 px-3 text-sm text-gray-100",
+            "distanza": 9.4
+          }
+        ]
       },
       "piccoli_fuori_scope": {
-        "quanti": 145,
+        "quanti": 138,
         "nodi": [
           {
             "nodo": "a.sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left",
@@ -479,36 +1131,36 @@
             "h": 1
           },
           {
-            "nodo": "select.w-18 min-[480px]:w-auto text-[11px] font-bold px-2 py-1 roun",
-            "w": 72,
-            "h": 26
+            "nodo": "div.p-1 text-center cursor-pointer hover:bg-gray-700/40 transiti",
+            "w": 45,
+            "h": 30
           },
           {
-            "nodo": "button.flex items-center gap-1 text-[11px] font-bold px-2 py-1 roun",
-            "w": 56,
-            "h": 27
+            "nodo": "div.p-1 text-center cursor-pointer hover:bg-gray-700/40 transiti",
+            "w": 45,
+            "h": 30
           },
           {
-            "nodo": "a.text-gray-400 hover:text-white transition-colors",
-            "w": 16,
-            "h": 16
+            "nodo": "div.p-1 text-center cursor-pointer hover:bg-gray-700/40 transiti",
+            "w": 45,
+            "h": 30
           },
           {
-            "nodo": "button.text-gray-400 hover:text-white text-[11px] px-2.5 py-1 round",
-            "w": 67,
-            "h": 27
+            "nodo": "div.p-1 text-center cursor-pointer hover:bg-gray-700/40 transiti",
+            "w": 45,
+            "h": 30
           },
           {
-            "nodo": "button.text-gray-400 hover:text-white text-[11px] px-2.5 py-1 round",
-            "w": 55,
-            "h": 27
+            "nodo": "div.p-1 text-center cursor-pointer hover:bg-gray-700/40 transiti",
+            "w": 45,
+            "h": 30
           }
         ]
       },
       "esclusioni": {
-        "contenitori_scorrevoli": 1,
-        "nascosti_1px": 9,
-        "sbordano_ma_visibili": 0
+        "contenitori_scorrevoli": 0,
+        "nascosti_1px": 13,
+        "sbordano_ma_visibili": 23
       },
       "viewport": {
         "innerWidth": 360,
@@ -521,15 +1173,18 @@
       "tipi_a_schermo": [
         "DRAGO",
         "TERRA",
-        "ACCIAIO",
-        "SPETTRO",
         "FUOCO",
         "ROCCIA",
+        "SPETTRO",
+        "ACCIAIO",
         "BUIO",
         "COLEOTTERO",
-        "ELETTRO"
+        "ELETTRO",
+        "Fuoco",
+        "Terra",
+        "Roccia"
       ],
-      "nodi_totali": 1636
+      "nodi_totali": 1927
     }
   ]
 }

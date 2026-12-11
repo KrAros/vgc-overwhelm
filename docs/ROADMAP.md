@@ -13,7 +13,7 @@ Ultimo aggiornamento: 11/12/2026, alla chiusura di RR (**ultima sessione chiusa:
 
 ## Prossima sessione
 
-**Resti dell'audit grafico (RR):** testo a 12 px, bersagli piccoli e nomi tagliati su telefono (serve un mockup); `layout:gen` cieco su 2 misure su 6. Piano, sezione RR.
+**Resti dell'audit grafico (RR):** testo a 12 px, bersagli piccoli e nomi tagliati su telefono (serve un mockup). Piano, sezione RR. `layout:gen` ora attiva tutte e 6 le misure (registro rigenerato l’11/12).
 
 **Rework matrice e dettaglio: fatto (S1, S2, S3).** Restano i minor in `docs/piano-risanamento.md`, sezione MM (parte S3), e le decisioni di Simone sotto. Non rigenerati `lighthouse:gen`, `og:gen` e `layout:gen` (vedi decisioni).
 

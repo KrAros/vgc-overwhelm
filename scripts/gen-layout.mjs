@@ -155,11 +155,12 @@ const SCENARI = [
   },
   {
     nome: 'rapporto',
-    descrizione: 'squadre caricate e una cella cliccata — il ReportPanel esiste',
+    descrizione: 'squadre caricate, cella e fascia toccate — il ReportPanel a schermo intero',
     semina: true,
-    click: '[role="grid"] [role="button"]',
+    // Sotto i 721 px la cella apre solo la fascia in basso: il report si monta toccando quella.
+    click: ['[role="grid"] [role="button"]', 'button.fixed.bottom-0[aria-haspopup="dialog"]'],
     // In tutta l'app c'è UNA sola <section>, ed è la radice del ReportPanel
-    // (ReportPanel.jsx:1001). Controllo preciso, e verificabile: `pannello`
+    // (ReportPanel.jsx). Controllo preciso, e verificabile: `pannello`
     // qui sotto lo registra in OGNI scenario, così si vede che compare solo
     // qui invece di doverlo credere.
     controllo: { descrizione: 'il ReportPanel è montato (unica <section>)', prova: () => Boolean(document.querySelector('section')) },
@@ -418,8 +419,9 @@ await conAnteprima(async () => {
           .waitForFunction((l) => document.documentElement.lang === l, { timeout: 5000 }, lingua)
           .then(() => true, () => false)
 
-        if (sc.click) {
-          await pagina.click(sc.click).catch(() => {})
+        for (const bersaglio of sc.click ?? []) {
+          // La fascia arriva da un chunk lazy: si aspetta. Se manca, lo dice il controllo.
+          await pagina.waitForSelector(bersaglio, { timeout: 5000 }).then((e) => e.click()).catch(() => {})
           await new Promise((r) => setTimeout(r, 600))
         }
 
