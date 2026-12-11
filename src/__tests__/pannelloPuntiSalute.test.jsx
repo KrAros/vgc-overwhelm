@@ -115,12 +115,6 @@ describe('e il pannello lo scrive davvero', () => {
       onMoveSelect={() => {}} onClose={() => {}}
     />)
 
-  it('la soglia di KO è quella dei punti salute correnti', () => {
-    const meta = Math.floor(DIF_MAX / 2)
-    expect(rendi(meta)).toContain(`≥ ${meta} HP`)
-    expect(rendi(DIF_MAX)).toContain(`≥ ${DIF_MAX} HP`)
-  })
-
   it('il nodo di partenza dice da dove si parte, e solo se serve', () => {
     // A vita piena il nodo torna com'era: «221 HP», niente frazione.
     const pieno = rendi(DIF_MAX)
@@ -223,15 +217,15 @@ describe('e il pannello lo scrive davvero', () => {
       .not.toBe(`${dopoMin}–${dopoMax}`)
   })
 
-  it('e i segmenti che segnano il KO sono quelli che uccidono davvero', () => {
-    // La barra dei tiri colora di viola i roll che ammazzano. Contava quelli
+  it('e i tiri segnati come KO sono quelli che uccidono davvero', () => {
+    // La griglia dei tiri colora i roll che ammazzano. Contava quelli
     // sopra il MASSIMO: su un bersaglio a metà ne segnava uno invece di tre.
-    // Il conteggio è ristretto ai SEGMENTI, non a `bg-purple-500` in tutto il
+    // Il conteggio è ristretto alle CELLE dei tiri, non a `bg-purple-500` in tutto il
     // markup: la prima stesura contava anche il riquadro del tipo VELENO di
     // Amoonguss, che è viola pure lui. Sbagliava di uno esattamente, e da
     // «3 invece di 2» sembrava un difetto del codice invece che del test.
-    // Dal Task 6 di S4 i segmenti KO sono rossi (il colore del KO nel mockup), non viola.
-    const viola = (html) => (html.match(/h-1\.5 flex-1 rounded-sm bg-red-400/g) || []).length
+    // Dalla sessione PP il singolo non ha più la barra a segmenti: si contano le celle rosse.
+    const viola = (html) => (html.match(/bg-red-400\/10/g) || []).length
 
     const meta = Math.floor(DIF_MAX / 2)
     const rMeta = calcola(meta)
