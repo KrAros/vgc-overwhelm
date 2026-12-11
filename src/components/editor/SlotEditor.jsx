@@ -219,7 +219,7 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
           nello stesso ordine dell'intestazione del team. Conta la larghezza
           dell'editor, non della finestra.
           Duplica/Esporta/Elimina restano disabilitati se lo slot è vuoto. */}
-      <div role="toolbar" aria-label={t('editor.actions')} className="@container mb-1 flex items-center justify-end gap-1 text-[13.3333px]">
+      <div role="toolbar" aria-label={t('editor.actions')} className="@container mb-1 flex items-center justify-end gap-1 text-xs">
         {[
           // Set personali: visibile solo se c'è un Pokémon nello slot. Icona della finestra che apre.
           data && { k: 'set', nome: t('editor.manage_custom_sets'), breve: t('editor.manage_custom_sets'), onClick: () => setShowCustomModal(true), colore: 'text-amber-300', d: ICONE.appunti },

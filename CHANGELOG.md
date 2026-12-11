@@ -16,6 +16,11 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
 
+### Importa e piccole rifiniture
+- Esc chiude il pannello Importa della squadra e riporta il fuoco sul suo pulsante
+- Pulsanti di squadra e slot un po' più piccoli (12 px), totali delle statistiche a 16 px
+- Nel risultato di «Solo nomi» i segni ✓ ! ✕ al posto delle emoji
+
 ### Descrizioni delle abilità
 - Scritte le 105 descrizioni che mancavano, in italiano e in inglese
 

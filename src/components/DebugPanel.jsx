@@ -86,7 +86,7 @@ export default function DebugPanel() {
       </div>
 
       <div style={stile.risultato}>
-        <strong>{minMax}</strong>
+        <strong className="font-semibold">{minMax}</strong>
         <div style={stile.rolls}>{rolls}</div>
       </div>
     </div>

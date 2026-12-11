@@ -12,7 +12,7 @@ export const ICONE = {
 }
 
 // Bottone senza bordo con icona e testo; il colore lo aggiunge chi lo usa.
-export const AZIONE_CON_TESTO = 'flex h-11 items-center gap-2 rounded-lg px-3 transition focus-visible:outline-2 focus-visible:outline-gray-100'
+export const AZIONE_CON_TESTO = 'flex h-11 items-center gap-2 rounded-lg px-3 text-xs transition focus-visible:outline-2 focus-visible:outline-gray-100'
 
 // I bottoni in fondo ai pannelli (salva, importa): stessa misura ovunque.
 const bottoneForm = 'h-9 max-[721px]:h-11 w-28 max-[721px]:flex-1 rounded-lg border text-xs'
