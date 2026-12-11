@@ -11,9 +11,11 @@ import useTrappolaFocus from '../hooks/useTrappolaFocus.js'
  * `data-autofocus`, altrimenti sul primo focalizzabile (nella conferma
  * distruttiva è «Annulla»).
  *
+ * `inBasso`: sul telefono sta in fondo allo schermo, a portata di pollice.
+ *
  * Va montata solo quando è aperta: il focus si prende al montaggio.
  */
-export default function FinestraModale({ nome, onChiudi, larghezza = 'max-w-lg', children }) {
+export default function FinestraModale({ nome, onChiudi, larghezza = 'max-w-lg', inBasso = false, children }) {
   const rif = useRef(null)
   // Chiude solo se il clic è iniziato E finito sullo sfondo: selezionare testo in un campo e rilasciare fuori non deve chiudere.
   const daSfondo = useRef(false)
@@ -22,7 +24,7 @@ export default function FinestraModale({ nome, onChiudi, larghezza = 'max-w-lg',
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70"
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-black/70 ${inBasso ? 'max-[721px]:items-end max-[721px]:pb-3' : ''}`}
       onMouseDown={e => { daSfondo.current = e.target === e.currentTarget }}
       onClick={e => { if (daSfondo.current && e.target === e.currentTarget) onChiudi() }}
     >

@@ -9,7 +9,7 @@ della stessa lista invecchiano in modo diverso, e nessun test le rilegge.
 Una sessione = un compito = un branch. Si apre con `/apri-sessione`, si chiude
 con `/chiudi-sessione`.
 
-Ultimo aggiornamento: 11/12/2026, alla chiusura di PP (**ultima sessione chiusa: PP, 11/12/2026**).
+Ultimo aggiornamento: 11/12/2026, alla chiusura di QQ (**ultima sessione chiusa: QQ, 11/12/2026**).
 
 ## Prossima sessione
 
@@ -27,6 +27,9 @@ dei campi, Elmo Roccioso, Palloncino, mosse di Archaludon e Politoed). Le cinque
 Mega di KK non hanno ancora una Megapietra che le attivi.
 
 ## Decisioni aperte di Simone
+
+- Logo grande dell'anteprima generato con Gemini: condizioni d'uso non verificate (piano, sezione QQ)
+- «Solo KO» e Focalnastro/Robustezza a PS pieni (piano, sezione QQ)
 Non sono lavoro per Claude: sono scelte che sbloccano lavoro. Una decisione si
 scrive come domanda (cosa cambia se scegli in un modo o nell'altro).
 - **Icone Nintendo**: unico elemento che può fermare il lancio; da risolvere prima di registrare `sixthember.gg` (`SCORCIO = false` in `gen-og-image.mjs` produce l'anteprima senza). Dettaglio: CLAUDE.md «Dove siamo».
@@ -40,7 +43,6 @@ scrive come domanda (cosa cambia se scegli in un modo o nell'altro).
 Un rimando per voce; il dettaglio sta nel piano.
 - Resti dell'audit vectorlab (LL): `layout:gen` da rigenerare dopo il testo a 12 px; `TopBar`/`DebugPanel` senza anello di focus; aree 44 px sovrapposte sul tocco, mai provate su un telefono; italiano, «Solo nomi» e set personalizzati da ispezionare
 - `forme:gen` non idempotente (KK): `slowbro-mega` f01→f02, otto fonti cambiate, due note cancellate; la deriva non è indagata
-- Aura Guard senza badge (KK): il riferimento non la conosce; decidere se mostrare un avviso
 - Statistiche delle cinque Mega di M-C da ricontrollare contro il gioco (KK): fonte unica, pokemondb
 - Flussi utente a mano (nella tabella «Prima del lancio pubblico» era «la prima cosa in lista»)
 - Chat 7: PWA (dalla stessa tabella)
@@ -64,7 +66,8 @@ Simone dice di farla subito, prima il piano.
 ## Fatte
 La cronaca vera è `docs/piano-risanamento.md` (archivio, una sezione `### <sigla>`
 per sessione). Qui non si duplica: serve solo l'ultima, per orientarsi.
-- Ultima chiusa: **PP**, 11/12/2026 — sidebar del dettaglio uguale al mockup; resti nel piano, sezione PP.
+- Ultima chiusa: **QQ**, 11/12/2026 — ritocchi grafici di Simone, uno per sottosessione, il bug dell'abilità in import, descrizioni abilità, campo automatico e Aura Guard; resti nel piano, sezione QQ.
+- Prima: **PP**, 11/12/2026 — sidebar del dettaglio uguale al mockup; resti nel piano, sezione PP.
 - Prima: **OO**, 10/12/2026 — rifinitura grafica (piano, sezione OO; resta il vuoto sotto la matrice col danno sommato).
 - Prima: **NN**, 10/12/2026 — due bug dall'ispezione di S4 (piano, sezione NN).
 - Prima: **S1+S2+S3 del rework** (sigla MM), 10/12/2026 — matrice senza scorrimento, indirizzo `#c=`, dettaglio a tre modi, modificatori per lato, azioni al posto giusto, condizioni su telefono (piano, sezione MM).

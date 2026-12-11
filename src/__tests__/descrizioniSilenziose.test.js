@@ -162,6 +162,8 @@ const VERDETTI = {
     + 'puo\' copiare — e da nessun\'altra parte. Non siamo indietro: non c\'e\' '
     + 'un numero da recuperare, e il segnalino «non calcolata» direbbe il '
     + 'contrario. Verificato da `listeDiSoliNomi.test.js`.',
+  'mosse-di-stato':
+    'riguarda solo le mosse di stato, che non fanno danno: nessun numero cambia.',
   'silenziosa':
     'DIFETTO. L\'app descrive un effetto su un numero che mostra, non lo '
     + 'applica, e il segnalino non lo dichiara.',
@@ -200,6 +202,12 @@ const REGISTRO = {
   'illusion': { verdetto: 'nemmeno-il-riferimento' },
 
   // ── Variazioni di statistica fra turni ──────────────────────────────────
+  'chilling-neigh': { verdetto: 'stadi' },
+  'grim-neigh': { verdetto: 'stadi' },
+  'soul-heart': { verdetto: 'stadi' },
+  'thermal-exchange': { verdetto: 'stadi' },
+  'water-compaction': { verdetto: 'stadi' },
+  'mycelium-might': { verdetto: 'mosse-di-stato' },
   'anger-point': { verdetto: 'stadi' },
   'berserk':     { verdetto: 'stadi' },
   'justified':   { verdetto: 'stadi' },

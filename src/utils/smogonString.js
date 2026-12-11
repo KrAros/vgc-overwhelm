@@ -17,7 +17,7 @@
  */
 
 import movesData from '../data/moves.json'
-import { calcEOT, findBestNHKO } from '../lib/damage'
+import { calcEOT, findBestNHKO, findBestNHKOSitrus } from '../lib/damage'
 
 // ── Stringhe end-of-turn e Sitrus Berry (usate da ReportPanel) ───────────────
 import pokemonData from '../data/pokemon.json'
@@ -76,20 +76,10 @@ const DEF_ITEM_WHITELIST = new Set([
   'babiri berry', 'chilan berry', 'roseli berry', 'luminous moss',
 ])
 
-// ─── buildSmogonString ────────────────────────────────────────────────────────
-/**
- * Produce la stringa in formato Smogon per una singola mossa.
- *
- * @param {object} atk      - Slot attaccante dallo store
- * @param {object} def      - Slot difensore dallo store
- * @param {string} move     - Slug della mossa (es. 'earthquake', 'body-press')
- * @param {object} result   - Output di calculateDamage()
- * @param {object} [field]  - Condizioni di campo (weather, terrain, screens…)
- * @returns {string}
- */
-export function buildSmogonString(atk, def, move, result, field = {}) {
+// Chi attacca, chi difende e in che campo: la parte comune alle due righe di «Copia».
+function _parti(atk, def, move, result, field) {
   const moveData = movesData[move]
-  if (!moveData) return ''
+  if (!moveData) return null
 
   const isSpecial   = moveData.category === 1
   // Body Press usa la Def dell'attaccante come stat d'attacco
@@ -212,7 +202,31 @@ export function buildSmogonString(atk, def, move, result, field = {}) {
   if (field.auroraVeil)  screenParts.push('Aurora Veil')
   if (screenParts.length) fieldParts.push(`through ${screenParts.join(' and ')}`)
 
-  const fieldStr = fieldParts.length ? ` ${fieldParts.join(' ')}` : ''
+
+  return {
+    attacco: `${atkBoostStr}${atkSP}${natSymbol} ${statName}${atkAbilityStr}${atkItemStr} ${atkName}${hhStr} ${moveName}`,
+    hp: defHPsp,
+    difesa: `${defBoostStr}${defSP} ${defStatName}`,
+    difensore: `${defItemStr} ${defName}`,
+    campo: fieldParts,
+  }
+}
+
+// ─── buildSmogonString ────────────────────────────────────────────────────────
+/**
+ * Produce la stringa in formato Smogon per una singola mossa.
+ *
+ * @param {object} atk      - Slot attaccante dallo store
+ * @param {object} def      - Slot difensore dallo store
+ * @param {string} move     - Slug della mossa (es. 'earthquake', 'body-press')
+ * @param {object} result   - Output di calculateDamage()
+ * @param {object} [field]  - Condizioni di campo (weather, terrain, screens…)
+ * @returns {string}
+ */
+export function buildSmogonString(atk, def, move, result, field = {}) {
+  const parti = _parti(atk, def, move, result, field)
+  if (!parti) return ''
+  const fieldStr = parti.campo.length ? ` ${parti.campo.join(' ')}` : ''
 
   // Range danni grezzi
   const dmgStr = `${result.minDmg}-${result.maxDmg} (${result.minPct} - ${result.maxPct}%)`
@@ -224,6 +238,8 @@ export function buildSmogonString(atk, def, move, result, field = {}) {
   const defPokeData2 = pokemonData[def.key]
   const defTypes2 = defPokeData2?.type || []
   const defHP2 = result.defHP
+  // Il KO si conta dai PS correnti, come il riquadro; il massimo resta per cure e percentuali.
+  const psIniziali2 = result.defPS ?? defHP2
   const rolls2 = result.rolls
   // I roll sono di UN colpo. Per una mossa multi-colpo la probabilità di KO va
   // calcolata sui colpi veri, altrimenti questa stringa direbbe un HKO diverso
@@ -241,7 +257,7 @@ export function buildSmogonString(atk, def, move, result, field = {}) {
   // minHits: 2 — la stringa parte dal 2HKO, come faceva il ciclo precedente.
   // L'eventuale chance di OHKO è già mostrata a parte nel ReportPanel.
   let eotSuffix = ''
-  if (result.minPct < 100) {
+  if (result.minDmg < psIniziali2) {
     // ─── LE ETICHETTE DEL FINE TURNO, IN INGLESE E A MANO ──────────────────
     //
     // Questa stringa imita il calculator di Smogon e va in inglese anche a
@@ -273,12 +289,17 @@ export function buildSmogonString(atk, def, move, result, field = {}) {
 
     // Se sabbia e Leftovers si annullano (eotNet === 0) il KO si calcola senza
     // EOT e la condizione non viene nominata: era già così prima.
-    const afterStr = eotNet !== 0 && condStr2 ? ` after ${condStr2}` : ''
+    const bacca = def.item === 'sitrus berry'
+    const cause = [eotNet !== 0 ? condStr2 : '', bacca ? 'Sitrus Berry recovery' : ''].filter(Boolean).join(' and ')
+    const afterStr = cause ? ` after ${cause}` : ''
 
     // `eotAlTurno` e non `eotNet`: il conteggio dei turni deve vedere l'iride
     // crescere. La riga sopra usa `eotNet` — il turno uno — perche' li' la
     // domanda e' un'altra: «le voci si annullano?».
-    const best = findBestNHKO(rolls2, defHP2, eotAlTurno, { minHits: 2, colpiPerTurno: colpi2, rollsFiglio: rollsFiglio2 })
+    const conta = { minHits: 2, colpiPerTurno: colpi2, rollsFiglio: rollsFiglio2 }
+    const best = bacca
+      ? findBestNHKOSitrus(rolls2, defHP2, { ...conta, psIniziali: psIniziali2, eotNet: eotAlTurno })
+      : findBestNHKO(rolls2, psIniziali2, eotAlTurno, conta)
     if (best) {
       eotSuffix = best.guaranteed
         ? ` -- guaranteed ${best.hits}HKO${afterStr}`
@@ -289,9 +310,28 @@ export function buildSmogonString(atk, def, move, result, field = {}) {
   }
 
   return (
-    `${atkBoostStr}${atkSP}${natSymbol} ${statName}${atkAbilityStr}${atkItemStr} ` +
-    `${atkName}${hhStr} ${moveName} vs. ` +
-    `${defHPsp} HP / ${defBoostStr}${defSP} ${defStatName}${defItemStr} ${defName}${fieldStr}${critStr}: ` +
+    `${parti.attacco} vs. ${parti.hp} HP / ${parti.difesa}${parti.difensore}${fieldStr}${critStr}: ` +
     `${dmgStr}${eotSuffix}`
+  )
+}
+
+/**
+ * La riga del cumulativo: «attaccante && attaccante vs. difensore: danno sommato».
+ *
+ * @param {{atk, move, result, field}[]} voci   nell'ordine in cui colpiscono
+ * @param {{minSum, maxSum, minPct, maxPct, prob, conBacca}} tot  gli stessi numeri del riquadro
+ */
+export function buildSmogonCumulativo(voci, def, { minSum, maxSum, minPct, maxPct, prob, conBacca }) {
+  const parti = voci.map((v) => _parti(v.atk, def, v.move, v.result, v.field)).filter(Boolean)
+  if (!parti.length) return ''
+  const unici = (xs) => [...new Set(xs)]
+  const campo = unici(parti.flatMap((p) => p.campo))
+  const crit = voci.some((v) => v.field?.crit) ? ' on a critical hit' : ''
+  const ko = prob >= 1 ? ' -- guaranteed OHKO' : prob > 0 ? ` -- ${Math.round(prob * 1000) / 10}% chance to OHKO` : ''
+  const bacca = ko && conBacca ? ' after Sitrus Berry recovery' : ''
+  return (
+    `${parti.map((p) => p.attacco).join(' && ')} vs. ${parti[0].hp} HP / ${unici(parti.map((p) => p.difesa)).join(' / ')}` +
+    `${parti[0].difensore}${campo.length ? ` ${campo.join(' ')}` : ''}${crit}: ` +
+    `${minSum}-${maxSum} (${minPct} - ${maxPct}%)${ko}${bacca}`
   )
 }

@@ -17,9 +17,9 @@ describe('boost nella riga statistica', () => {
     <StatRow statIdx={1} base={100} sp={0} level={50} nature={null} boostVal={boostVal}
       onSpChange={() => {}} onBoostChange={() => {}} slot={{}} />)
   it('a 0 la voce selezionata dice «—»', () => {
-    expect(riga(0)).toMatch(/<option value="0" selected="">—<\/option>/)
+    expect(riga(0)).toMatch(/<option[^>]*value="0" selected="">—<\/option>/)
   })
   it('fuori da 0 mostra il numero', () => {
-    expect(riga(2)).toMatch(/<option value="2" selected="">\+2<\/option>/)
+    expect(riga(2)).toMatch(/<option[^>]*value="2" selected="">\+2<\/option>/)
   })
 })

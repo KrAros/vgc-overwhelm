@@ -122,7 +122,7 @@ export function potenzaMostrata(mossa, slot, contesto = {}) {
 
   // ── Palla Clima: 100 quando il meteo le cambia il tipo ───────────────────
   if (mossa === 'weather ball') {
-    return tipoPallaClima(mossa, meteo) !== null ? 100 : dati.power
+    return tipoPallaClima(mossa, meteo, slot?.ability) !== null ? 100 : dati.power
   }
 
   // ── Facciatosta: raddoppia sullo stato di CHI TIRA ───────────────────────

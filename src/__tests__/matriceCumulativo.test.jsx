@@ -50,7 +50,7 @@ function rendi(hash) {
   const html = renderToString(React.createElement(DamageTable, {}))
   return {
     piu: (html.match(/aria-hidden="true" class="absolute[^"]*">\+<\/span>/g) || []).length,
-    numeri: [...html.matchAll(/class="ml-1 inline-block[^"]*">([12])<\/span>/g)].map(m => m[1]).join(''),
+    numeri: [...html.matchAll(/class="absolute top-1 right-1[^"]*">([12])<\/span>/g)].map(m => m[1]).join(''),
     suggerimento: [it_, en].some(l => html.includes(l.ui.cumulative_hint)),
     celle: (html.match(/role="button"/g) || []).length,
   }

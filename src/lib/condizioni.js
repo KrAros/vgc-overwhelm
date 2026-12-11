@@ -7,10 +7,30 @@
  * pura del foglio. Sta qui perché i test sono SSR, senza DOM.
  */
 
+import { normalizeAbilityKey } from '../data/abilityEffects.js'
+
 // Chip uniformi (S4): campo e meteo non hanno più un colore proprio, conta solo la chiave.
 export const FIELDS = ['grassy', 'electric', 'misty', 'psychic'].map(key => ({ key }))
 
 export const WEATHERS = ['sun', 'rain', 'sand', 'snow'].map(key => ({ key }))
+
+const METEO_DA_ABILITA = {
+  'drizzle': 'rain', 'primordial-sea': 'heavy rain', 'drought': 'sun', 'desolate-land': 'harsh sunshine',
+  'sand-stream': 'sand', 'snow-warning': 'snow', 'orichalcum-pulse': 'sun',
+}
+const CAMPO_DA_ABILITA = {
+  'grassy-surge': 'grassy', 'electric-surge': 'electric', 'misty-surge': 'misty', 'psychic-surge': 'psychic',
+  'hadron-engine': 'electric',
+}
+
+/** Meteo e terreno che le due abilità accendono entrando in campo; a pari titolo vince chi attacca. */
+export function campoAutomatico(atkAbility, defAbility) {
+  const [a, d] = [atkAbility, defAbility].map(normalizeAbilityKey)
+  return {
+    weather: METEO_DA_ABILITA[a] || METEO_DA_ABILITA[d] || null,
+    terrain: CAMPO_DA_ABILITA[a] || CAMPO_DA_ABILITA[d] || null,
+  }
+}
 
 /** Le voci della riga del telefono: si nomina solo ciò che è attivo (decisione di Simone), in
  *  quest'ordine: Distortozona, avversari, campo, meteo. Gli avversari ci sono sempre, anche a 2:

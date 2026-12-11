@@ -1,13 +1,13 @@
 {
   "meta": {
-    "generatedAt": "2026-09-11T18:26:53.057Z",
+    "generatedAt": "2026-12-11T14:52:55.654Z",
     "superficie": [
       "src/calcEngine.js",
       "src/lib",
       "src/utils"
     ],
-    "fileEsaminati": 23,
-    "abilitaNelMotore": 52,
+    "fileEsaminati": 35,
+    "abilitaNelMotore": 67,
     "strumentiNelMotore": 82,
     "classificate": 16,
     "badgeDaTogliere": 6,
@@ -22,7 +22,7 @@
       "nota": "tabella ABILITA_ATE in lib/rules.js, applicata dal motore — Normale→Folletto e ×1,2 sulla potenza, esattamente checkAbilityTypeChange di NCP",
       "prova": {
         "file": "src/lib/rules.js",
-        "riga": 127,
+        "riga": 130,
         "testo": "'pixilate':    TYPES.FAIRY,"
       }
     },
@@ -33,7 +33,7 @@
       "nota": "tabella ABILITA_ATE in lib/rules.js — Normale→Volante e ×1,2",
       "prova": {
         "file": "src/lib/rules.js",
-        "riga": 128,
+        "riga": 131,
         "testo": "'aerilate':    TYPES.FLYING,"
       }
     },
@@ -44,7 +44,7 @@
       "nota": "tabella ABILITA_ATE in lib/rules.js — Normale→Ghiaccio e ×1,2",
       "prova": {
         "file": "src/lib/rules.js",
-        "riga": 129,
+        "riga": 132,
         "testo": "'refrigerate': TYPES.ICE,"
       }
     },
@@ -55,7 +55,7 @@
       "nota": "tabella ABILITA_ATE in lib/rules.js — Normale→Drago e ×1,2",
       "prova": {
         "file": "src/lib/rules.js",
-        "riga": 130,
+        "riga": 133,
         "testo": "'dragonize':   TYPES.DRAGON,"
       }
     },
@@ -66,7 +66,7 @@
       "nota": "tabella ABILITA_ATE in lib/rules.js — Normale→Elettro e ×1,2, quinto ramo dello stesso switch di checkAbilityTypeChange (damage_MASTER.js:1081)",
       "prova": {
         "file": "src/lib/rules.js",
-        "riga": 134,
+        "riga": 137,
         "testo": "'galvanize':   TYPES.ELECTRIC,"
       }
     },
@@ -77,7 +77,7 @@
       "nota": "calcEngine:332 — toglie il contatto come checkContactOverride, e da lì passano Tough Claws e Fluffy: cambia il numero",
       "prova": {
         "file": "src/calcEngine.js",
-        "riga": 1460,
+        "riga": 1434,
         "testo": "atkAbilKey === 'long-reach' ||"
       }
     },
@@ -88,7 +88,7 @@
       "nota": "speedOrder:93 dimezza la Velocità. NCP la calcola via checkKlutz:451, che è l'annullamento dello strumento",
       "prova": {
         "file": "src/lib/rules.js",
-        "riga": 1767,
+        "riga": 1785,
         "testo": "if (s === 'iron ball' || s === 'big nugget') return 130"
       }
     },
@@ -99,7 +99,7 @@
       "nota": "speedOrder:93 dimezza la Velocità. NCP la calcola via checkKlutz:449",
       "prova": {
         "file": "src/lib/rules.js",
-        "riga": 637,
+        "riga": 655,
         "testo": "'macho brace',"
       }
     },
@@ -110,7 +110,7 @@
       "nota": "nominata in potenzaLancio per i 70 del Lancio. NCP la calcola per il TIPO di Techno Blast (checkMoveTypeChange, damage_MASTER.js:745), che non modelliamo — e vuole Genesect, che in M-B non c'è",
       "prova": {
         "file": "src/lib/rules.js",
-        "riga": 1774,
+        "riga": 1792,
         "testo": "'power bracer', 'power lens', 'power weight', 'burn drive', 'chill drive',"
       }
     },
@@ -121,7 +121,7 @@
       "nota": "come burn drive: 70 al Lancio da noi, il tipo di Techno Blast in NCP",
       "prova": {
         "file": "src/lib/rules.js",
-        "riga": 1774,
+        "riga": 1792,
         "testo": "'power bracer', 'power lens', 'power weight', 'burn drive', 'chill drive',"
       }
     },
@@ -132,7 +132,7 @@
       "nota": "come burn drive: 70 al Lancio da noi, il tipo di Techno Blast in NCP",
       "prova": {
         "file": "src/lib/rules.js",
-        "riga": 1775,
+        "riga": 1793,
         "testo": "'douse drive', 'shock drive'].includes(s)) return 70"
       }
     },
@@ -143,7 +143,7 @@
       "nota": "come burn drive: 70 al Lancio da noi, il tipo di Techno Blast in NCP",
       "prova": {
         "file": "src/lib/rules.js",
-        "riga": 1775,
+        "riga": 1793,
         "testo": "'douse drive', 'shock drive'].includes(s)) return 70"
       }
     },
@@ -154,7 +154,7 @@
       "nota": "nominata in potenzaLancio per i 90 del Lancio. NCP la calcola per il ×2 sull'Attacco di Marowak (calcAtMods punto i, damage_MASTER.js:1993), e Marowak in M-B non c'è",
       "prova": {
         "file": "src/lib/rules.js",
-        "riga": 1769,
+        "riga": 1787,
         "testo": "if (s.includes('plate') || ['deep sea tooth', 'deepseatooth', 'thick club', 'grip claw'].includes(s)) return 90"
       }
     },
@@ -165,7 +165,7 @@
       "nota": "nominata in potenzaLancio per i 90 del Lancio. NCP la calcola per il ×2 sull'Attacco Speciale di Clamperl (stesso `if` della Clava Ossea), e Clamperl in M-B non c'è",
       "prova": {
         "file": "src/lib/rules.js",
-        "riga": 1769,
+        "riga": 1787,
         "testo": "if (s.includes('plate') || ['deep sea tooth', 'deepseatooth', 'thick club', 'grip claw'].includes(s)) return 90"
       }
     },
@@ -176,7 +176,7 @@
       "nota": "nominata in potenzaLancio per i 30 del Lancio. NCP la calcola per il ×2 sulla Difesa Speciale di Clamperl (calcDefMods punto g, :2125)",
       "prova": {
         "file": "src/lib/rules.js",
-        "riga": 1783,
+        "riga": 1801,
         "testo": "'deep sea scale', 'deepseascale',"
       }
     },
@@ -187,7 +187,7 @@
       "nota": "rules.js la nomina per Acrobatics, che adesso facciamo (basePowerFunc:1400). Il badge resta per l'ALTRA cosa: il ×1,3 delle gemme sulle mosse del proprio tipo (calcBPMods punto l, :1715), che non facciamo — e che vale per tutte le diciotto gemme, non solo questa",
       "prova": {
         "file": "src/lib/rules.js",
-        "riga": 881,
+        "riga": 899,
         "testo": "export const STRUMENTI_CHE_NON_FERMANO_ACROBATICS = new Set(['flying gem'])"
       }
     }
@@ -198,7 +198,7 @@
         "chiave": "aerilate",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 128,
+          "riga": 131,
           "testo": "'aerilate':    TYPES.FLYING,"
         }
       },
@@ -206,15 +206,23 @@
         "chiave": "as one",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 570,
+          "riga": 588,
           "testo": "'as-one',"
+        }
+      },
+      {
+        "chiave": "battery",
+        "prova": {
+          "file": "src/lib/modificatori.js",
+          "riga": 24,
+          "testo": "{ id: 'alleato',  mods: ['friendGuard', 'battery', 'powerSpot', 'steelySpirit', 'flowerGift'] },"
         }
       },
       {
         "chiave": "battle bond",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1415,
+          "riga": 1433,
           "testo": "'battle-bond',"
         }
       },
@@ -222,7 +230,7 @@
         "chiave": "beads of ruin",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 576,
+          "riga": 594,
           "testo": "'beads-of-ruin',"
         }
       },
@@ -230,7 +238,7 @@
         "chiave": "blaze",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 731,
+          "riga": 749,
           "testo": "'overgrow', 'blaze', 'torrent', 'swarm', 'defeatist',"
         }
       },
@@ -238,7 +246,7 @@
         "chiave": "comatose",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1416,
+          "riga": 1434,
           "testo": "'comatose',"
         }
       },
@@ -246,7 +254,7 @@
         "chiave": "commander",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1417,
+          "riga": 1435,
           "testo": "'commander',"
         }
       },
@@ -254,15 +262,23 @@
         "chiave": "defeatist",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 731,
+          "riga": 749,
           "testo": "'overgrow', 'blaze', 'torrent', 'swarm', 'defeatist',"
+        }
+      },
+      {
+        "chiave": "desolate land",
+        "prova": {
+          "file": "src/lib/condizioni.js",
+          "riga": 18,
+          "testo": "'drizzle': 'rain', 'primordial-sea': 'heavy rain', 'drought': 'sun', 'desolate-land': 'harsh sunshine',"
         }
       },
       {
         "chiave": "disguise",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1418,
+          "riga": 1436,
           "testo": "'disguise',"
         }
       },
@@ -270,15 +286,47 @@
         "chiave": "dragonize",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 130,
+          "riga": 133,
           "testo": "'dragonize':   TYPES.DRAGON,"
+        }
+      },
+      {
+        "chiave": "drizzle",
+        "prova": {
+          "file": "src/lib/condizioni.js",
+          "riga": 18,
+          "testo": "'drizzle': 'rain', 'primordial-sea': 'heavy rain', 'drought': 'sun', 'desolate-land': 'harsh sunshine',"
+        }
+      },
+      {
+        "chiave": "drought",
+        "prova": {
+          "file": "src/lib/condizioni.js",
+          "riga": 18,
+          "testo": "'drizzle': 'rain', 'primordial-sea': 'heavy rain', 'drought': 'sun', 'desolate-land': 'harsh sunshine',"
+        }
+      },
+      {
+        "chiave": "eelevate",
+        "prova": {
+          "file": "src/lib/flagLevetta.js",
+          "riga": 14,
+          "testo": "if (key === 'eelevate') return 'eelevateKOActive'"
+        }
+      },
+      {
+        "chiave": "electric surge",
+        "prova": {
+          "file": "src/lib/condizioni.js",
+          "riga": 22,
+          "testo": "'grassy-surge': 'grassy', 'electric-surge': 'electric', 'misty-surge': 'misty', 'psychic-surge': 'psychic',"
         }
       },
       {
         "chiave": "flash fire",
         "prova": {
           "file": "src/calcEngine.js",
-          "riga": 882,
+          "riga": 856,
           "testo": "return { immune: true, reason: 'ability', abilityName: 'Flash Fire', rolls: [], minDmg: 0, maxDmg: 0, minPct: 0, maxPct:"
         }
       },
@@ -286,7 +334,7 @@
         "chiave": "flower gift",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1419,
+          "riga": 1437,
           "testo": "'flower-gift',"
         }
       },
@@ -294,7 +342,7 @@
         "chiave": "forecast",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1420,
+          "riga": 1438,
           "testo": "'forecast',"
         }
       },
@@ -302,7 +350,7 @@
         "chiave": "full metal body",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 568,
+          "riga": 586,
           "testo": "'full-metal-body',"
         }
       },
@@ -310,23 +358,39 @@
         "chiave": "galvanize",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 134,
+          "riga": 137,
           "testo": "'galvanize':   TYPES.ELECTRIC,"
+        }
+      },
+      {
+        "chiave": "grassy surge",
+        "prova": {
+          "file": "src/lib/condizioni.js",
+          "riga": 22,
+          "testo": "'grassy-surge': 'grassy', 'electric-surge': 'electric', 'misty-surge': 'misty', 'psychic-surge': 'psychic',"
         }
       },
       {
         "chiave": "gulp missile",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1421,
+          "riga": 1439,
           "testo": "'gulp-missile',"
+        }
+      },
+      {
+        "chiave": "hadron engine",
+        "prova": {
+          "file": "src/lib/condizioni.js",
+          "riga": 23,
+          "testo": "'hadron-engine': 'electric',"
         }
       },
       {
         "chiave": "ice face",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1422,
+          "riga": 1440,
           "testo": "'ice-face',"
         }
       },
@@ -334,7 +398,7 @@
         "chiave": "illusion",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1423,
+          "riga": 1441,
           "testo": "'illusion',"
         }
       },
@@ -342,15 +406,23 @@
         "chiave": "imposter",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1424,
+          "riga": 1442,
           "testo": "'imposter',"
+        }
+      },
+      {
+        "chiave": "intimidate",
+        "prova": {
+          "file": "src/lib/flagLevetta.js",
+          "riga": 15,
+          "testo": "if (key === 'intimidate') return 'intimidateActive'"
         }
       },
       {
         "chiave": "long reach",
         "prova": {
           "file": "src/calcEngine.js",
-          "riga": 1460,
+          "riga": 1434,
           "testo": "atkAbilKey === 'long-reach' ||"
         }
       },
@@ -363,11 +435,27 @@
         }
       },
       {
+        "chiave": "misty surge",
+        "prova": {
+          "file": "src/lib/condizioni.js",
+          "riga": 22,
+          "testo": "'grassy-surge': 'grassy', 'electric-surge': 'electric', 'misty-surge': 'misty', 'psychic-surge': 'psychic',"
+        }
+      },
+      {
         "chiave": "multitype",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1425,
+          "riga": 1443,
           "testo": "'multitype',"
+        }
+      },
+      {
+        "chiave": "orichalcum pulse",
+        "prova": {
+          "file": "src/lib/condizioni.js",
+          "riga": 19,
+          "testo": "'sand-stream': 'sand', 'snow-warning': 'snow', 'orichalcum-pulse': 'sun',"
         }
       },
       {
@@ -382,7 +470,7 @@
         "chiave": "overgrow",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 731,
+          "riga": 749,
           "testo": "'overgrow', 'blaze', 'torrent', 'swarm', 'defeatist',"
         }
       },
@@ -390,7 +478,7 @@
         "chiave": "pixilate",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 127,
+          "riga": 130,
           "testo": "'pixilate':    TYPES.FAIRY,"
         }
       },
@@ -398,7 +486,7 @@
         "chiave": "power construct",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1448,
+          "riga": 1466,
           "testo": "'power-construct',"
         }
       },
@@ -406,15 +494,23 @@
         "chiave": "power of alchemy",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1426,
+          "riga": 1444,
           "testo": "'power-of-alchemy',"
+        }
+      },
+      {
+        "chiave": "primordial sea",
+        "prova": {
+          "file": "src/lib/condizioni.js",
+          "riga": 18,
+          "testo": "'drizzle': 'rain', 'primordial-sea': 'heavy rain', 'drought': 'sun', 'desolate-land': 'harsh sunshine',"
         }
       },
       {
         "chiave": "prism armor",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 569,
+          "riga": 587,
           "testo": "'prism-armor',"
         }
       },
@@ -422,15 +518,23 @@
         "chiave": "protosynthesis",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 571,
+          "riga": 589,
           "testo": "'protosynthesis',"
+        }
+      },
+      {
+        "chiave": "psychic surge",
+        "prova": {
+          "file": "src/lib/condizioni.js",
+          "riga": 22,
+          "testo": "'grassy-surge': 'grassy', 'electric-surge': 'electric', 'misty-surge': 'misty', 'psychic-surge': 'psychic',"
         }
       },
       {
         "chiave": "quark drive",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 572,
+          "riga": 590,
           "testo": "'quark-drive',"
         }
       },
@@ -446,7 +550,7 @@
         "chiave": "receiver",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1429,
+          "riga": 1447,
           "testo": "'receiver',"
         }
       },
@@ -454,7 +558,7 @@
         "chiave": "refrigerate",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 129,
+          "riga": 132,
           "testo": "'refrigerate': TYPES.ICE,"
         }
       },
@@ -462,7 +566,7 @@
         "chiave": "rks system",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1430,
+          "riga": 1448,
           "testo": "'rks-system',"
         }
       },
@@ -483,6 +587,14 @@
         }
       },
       {
+        "chiave": "sand stream",
+        "prova": {
+          "file": "src/lib/condizioni.js",
+          "riga": 19,
+          "testo": "'sand-stream': 'sand', 'snow-warning': 'snow', 'orichalcum-pulse': 'sun',"
+        }
+      },
+      {
         "chiave": "sand veil",
         "prova": {
           "file": "src/lib/damage.js",
@@ -494,7 +606,7 @@
         "chiave": "schooling",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1431,
+          "riga": 1449,
           "testo": "'schooling',"
         }
       },
@@ -502,7 +614,7 @@
         "chiave": "shadow shield",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 567,
+          "riga": 585,
           "testo": "'shadow-shield',"
         }
       },
@@ -510,15 +622,23 @@
         "chiave": "shields down",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1432,
+          "riga": 1450,
           "testo": "'shields-down',"
+        }
+      },
+      {
+        "chiave": "snow warning",
+        "prova": {
+          "file": "src/lib/condizioni.js",
+          "riga": 19,
+          "testo": "'sand-stream': 'sand', 'snow-warning': 'snow', 'orichalcum-pulse': 'sun',"
         }
       },
       {
         "chiave": "stance change",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1433,
+          "riga": 1451,
           "testo": "'stance-change',"
         }
       },
@@ -534,7 +654,7 @@
         "chiave": "swarm",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 731,
+          "riga": 749,
           "testo": "'overgrow', 'blaze', 'torrent', 'swarm', 'defeatist',"
         }
       },
@@ -542,7 +662,7 @@
         "chiave": "sword of ruin",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 575,
+          "riga": 593,
           "testo": "'sword-of-ruin',"
         }
       },
@@ -550,7 +670,7 @@
         "chiave": "tablets of ruin",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 573,
+          "riga": 591,
           "testo": "'tablets-of-ruin',"
         }
       },
@@ -558,7 +678,7 @@
         "chiave": "tera shift",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1453,
+          "riga": 1471,
           "testo": "'tera-shift',"
         }
       },
@@ -566,7 +686,7 @@
         "chiave": "torrent",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 731,
+          "riga": 749,
           "testo": "'overgrow', 'blaze', 'torrent', 'swarm', 'defeatist',"
         }
       },
@@ -574,7 +694,7 @@
         "chiave": "trace",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1434,
+          "riga": 1452,
           "testo": "'trace',"
         }
       },
@@ -582,7 +702,7 @@
         "chiave": "vessel of ruin",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 574,
+          "riga": 592,
           "testo": "'vessel-of-ruin',"
         }
       },
@@ -590,7 +710,7 @@
         "chiave": "wonder guard",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1435,
+          "riga": 1453,
           "testo": "'wonder-guard',"
         }
       },
@@ -598,7 +718,7 @@
         "chiave": "zen mode",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1436,
+          "riga": 1454,
           "testo": "'zen-mode',"
         }
       },
@@ -606,7 +726,7 @@
         "chiave": "zero to hero",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1437,
+          "riga": 1455,
           "testo": "'zero-to-hero',"
         }
       }
@@ -616,7 +736,7 @@
         "chiave": "metronome",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1788,
+          "riga": 1806,
           "testo": "'luminous moss', 'metronome', 'protective pads', 'shell bell', 'throat spray',"
         }
       },
@@ -624,7 +744,7 @@
         "chiave": "eviolite",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1771,
+          "riga": 1789,
           "testo": "if (s === 'eviolite' || ['assault vest', 'weakness policy', 'blunder policy',"
         }
       },
@@ -632,7 +752,7 @@
         "chiave": "life orb",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1784,
+          "riga": 1802,
           "testo": "'flame orb', \"king's rock\", 'life orb', 'light ball', 'magnet', 'metal coat',"
         }
       },
@@ -640,7 +760,7 @@
         "chiave": "absorb bulb",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1786,
+          "riga": 1804,
           "testo": "'spell tag', 'toxic orb', 'twisted spoon', 'twistedspoon', 'absorb bulb', 'adrenaline orb',"
         }
       },
@@ -648,7 +768,7 @@
         "chiave": "flame orb",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1784,
+          "riga": 1802,
           "testo": "'flame orb', \"king's rock\", 'life orb', 'light ball', 'magnet', 'metal coat',"
         }
       },
@@ -656,7 +776,7 @@
         "chiave": "king's rock",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1784,
+          "riga": 1802,
           "testo": "'flame orb', \"king's rock\", 'life orb', 'light ball', 'magnet', 'metal coat',"
         }
       },
@@ -664,7 +784,7 @@
         "chiave": "razor fang",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1785,
+          "riga": 1803,
           "testo": "'miracle seed', 'mystic water', 'never-melt ice', 'nevermeltice', 'razor fang', 'soul dew',"
         }
       },
@@ -672,7 +792,7 @@
         "chiave": "shock drive",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1775,
+          "riga": 1793,
           "testo": "'douse drive', 'shock drive'].includes(s)) return 70"
         }
       },
@@ -680,7 +800,7 @@
         "chiave": "burn drive",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1774,
+          "riga": 1792,
           "testo": "'power bracer', 'power lens', 'power weight', 'burn drive', 'chill drive',"
         }
       },
@@ -688,7 +808,7 @@
         "chiave": "chill drive",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1774,
+          "riga": 1792,
           "testo": "'power bracer', 'power lens', 'power weight', 'burn drive', 'chill drive',"
         }
       },
@@ -696,7 +816,7 @@
         "chiave": "douse drive",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1775,
+          "riga": 1793,
           "testo": "'douse drive', 'shock drive'].includes(s)) return 70"
         }
       },
@@ -704,7 +824,7 @@
         "chiave": "rocky helmet",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1776,
+          "riga": 1794,
           "testo": "if (['adamant orb', 'lustrous orb', 'macho brace', 'leek', 'rocky helmet',"
         }
       },
@@ -712,7 +832,7 @@
         "chiave": "deepseatooth",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1769,
+          "riga": 1787,
           "testo": "if (s.includes('plate') || ['deep sea tooth', 'deepseatooth', 'thick club', 'grip claw'].includes(s)) return 90"
         }
       },
@@ -720,7 +840,7 @@
         "chiave": "deepseascale",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1783,
+          "riga": 1801,
           "testo": "'deep sea scale', 'deepseascale',"
         }
       },
@@ -728,7 +848,7 @@
         "chiave": "thick club",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1769,
+          "riga": 1787,
           "testo": "if (s.includes('plate') || ['deep sea tooth', 'deepseatooth', 'thick club', 'grip claw'].includes(s)) return 90"
         }
       },
@@ -736,7 +856,7 @@
         "chiave": "light ball",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1784,
+          "riga": 1802,
           "testo": "'flame orb', \"king's rock\", 'life orb', 'light ball', 'magnet', 'metal coat',"
         }
       },
@@ -744,7 +864,7 @@
         "chiave": "quick claw",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1772,
+          "riga": 1790,
           "testo": "'heavy-duty boots', 'quick claw', 'razor claw', 'safety goggles'].includes(s)) return 80"
         }
       },
@@ -752,7 +872,7 @@
         "chiave": "icy rock",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1781,
+          "riga": 1799,
           "testo": "if (['eviolite', 'icy rock', 'lucky punch'].includes(s)) return 40"
         }
       },
@@ -768,7 +888,7 @@
         "chiave": "shell bell",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1788,
+          "riga": 1806,
           "testo": "'luminous moss', 'metronome', 'protective pads', 'shell bell', 'throat spray',"
         }
       },
@@ -776,7 +896,7 @@
         "chiave": "adamant orb",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1647,
+          "riga": 1665,
           "testo": "{ strumento: 'adamant orb',     specie: ['dialga'],            tipi: [TYPES.STEEL, TYPES.DRAGON] },"
         }
       },
@@ -792,7 +912,7 @@
         "chiave": "binding band",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1787,
+          "riga": 1805,
           "testo": "'berry juice', 'binding band', 'eject button', 'float stone', 'light clay',"
         }
       },
@@ -800,7 +920,7 @@
         "chiave": "grip claw",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1769,
+          "riga": 1787,
           "testo": "if (s.includes('plate') || ['deep sea tooth', 'deepseatooth', 'thick club', 'grip claw'].includes(s)) return 90"
         }
       },
@@ -808,7 +928,7 @@
         "chiave": "toxic orb",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1786,
+          "riga": 1804,
           "testo": "'spell tag', 'toxic orb', 'twisted spoon', 'twistedspoon', 'absorb bulb', 'adrenaline orb',"
         }
       },
@@ -816,7 +936,7 @@
         "chiave": "damp rock",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1777,
+          "riga": 1795,
           "testo": "'utility umbrella', 'terrain extender', 'damp rock', 'heat rock'].includes(s)) return 60"
         }
       },
@@ -824,7 +944,7 @@
         "chiave": "lucky punch",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1781,
+          "riga": 1799,
           "testo": "if (['eviolite', 'icy rock', 'lucky punch'].includes(s)) return 40"
         }
       },
@@ -832,7 +952,7 @@
         "chiave": "razor claw",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1772,
+          "riga": 1790,
           "testo": "'heavy-duty boots', 'quick claw', 'razor claw', 'safety goggles'].includes(s)) return 80"
         }
       },
@@ -840,7 +960,7 @@
         "chiave": "blackglasses",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1782,
+          "riga": 1800,
           "testo": "if (['black belt', 'black sludge', 'black glasses', 'blackglasses', 'charcoal',"
         }
       },
@@ -848,7 +968,7 @@
         "chiave": "dragon fang",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1773,
+          "riga": 1791,
           "testo": "if (['poison barb', 'dragon fang', 'power anklet', 'power band', 'power belt',"
         }
       },
@@ -856,7 +976,7 @@
         "chiave": "magnet",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1784,
+          "riga": 1802,
           "testo": "'flame orb', \"king's rock\", 'life orb', 'light ball', 'magnet', 'metal coat',"
         }
       },
@@ -864,7 +984,7 @@
         "chiave": "black belt",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1782,
+          "riga": 1800,
           "testo": "if (['black belt', 'black sludge', 'black glasses', 'blackglasses', 'charcoal',"
         }
       },
@@ -872,7 +992,7 @@
         "chiave": "charcoal",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1782,
+          "riga": 1800,
           "testo": "if (['black belt', 'black sludge', 'black glasses', 'blackglasses', 'charcoal',"
         }
       },
@@ -880,7 +1000,7 @@
         "chiave": "sharp beak",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1778,
+          "riga": 1796,
           "testo": "if (s.includes('memory') || ['sharp beak', 'eject pack'].includes(s)) return 50"
         }
       },
@@ -888,7 +1008,7 @@
         "chiave": "spell tag",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1786,
+          "riga": 1804,
           "testo": "'spell tag', 'toxic orb', 'twisted spoon', 'twistedspoon', 'absorb bulb', 'adrenaline orb',"
         }
       },
@@ -896,7 +1016,7 @@
         "chiave": "miracle seed",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1785,
+          "riga": 1803,
           "testo": "'miracle seed', 'mystic water', 'never-melt ice', 'nevermeltice', 'razor fang', 'soul dew',"
         }
       },
@@ -904,7 +1024,7 @@
         "chiave": "nevermeltice",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1785,
+          "riga": 1803,
           "testo": "'miracle seed', 'mystic water', 'never-melt ice', 'nevermeltice', 'razor fang', 'soul dew',"
         }
       },
@@ -912,7 +1032,7 @@
         "chiave": "lustrous orb",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1648,
+          "riga": 1666,
           "testo": "{ strumento: 'lustrous orb',    specie: ['palkia'],            tipi: [TYPES.WATER, TYPES.DRAGON] },"
         }
       },
@@ -920,7 +1040,7 @@
         "chiave": "poison barb",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1773,
+          "riga": 1791,
           "testo": "if (['poison barb', 'dragon fang', 'power anklet', 'power band', 'power belt',"
         }
       },
@@ -928,7 +1048,7 @@
         "chiave": "twistedspoon",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1786,
+          "riga": 1804,
           "testo": "'spell tag', 'toxic orb', 'twisted spoon', 'twistedspoon', 'absorb bulb', 'adrenaline orb',"
         }
       },
@@ -936,7 +1056,7 @@
         "chiave": "hard stone",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1768,
+          "riga": 1786,
           "testo": "if (s === 'hard stone' || s === 'room service') return 100"
         }
       },
@@ -944,7 +1064,7 @@
         "chiave": "metal coat",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1784,
+          "riga": 1802,
           "testo": "'flame orb', \"king's rock\", 'life orb', 'light ball', 'magnet', 'metal coat',"
         }
       },
@@ -952,7 +1072,7 @@
         "chiave": "mystic water",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1785,
+          "riga": 1803,
           "testo": "'miracle seed', 'mystic water', 'never-melt ice', 'nevermeltice', 'razor fang', 'soul dew',"
         }
       },
@@ -960,7 +1080,7 @@
         "chiave": "soul dew",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1654,
+          "riga": 1672,
           "testo": "{ strumento: 'soul dew',        specie: ['latias', 'latios'],  tipi: [TYPES.DRAGON, TYPES.PSYCHIC] },"
         }
       },
@@ -968,7 +1088,7 @@
         "chiave": "griseous orb",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1653,
+          "riga": 1671,
           "testo": "{ strumento: 'griseous orb',    specie: ['giratina'],          tipi: [TYPES.GHOST, TYPES.DRAGON] },"
         }
       },
@@ -976,7 +1096,7 @@
         "chiave": "flying gem",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 881,
+          "riga": 899,
           "testo": "export const STRUMENTI_CHE_NON_FERMANO_ACROBATICS = new Set(['flying gem'])"
         }
       },
@@ -984,7 +1104,7 @@
         "chiave": "black sludge",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1782,
+          "riga": 1800,
           "testo": "if (['black belt', 'black sludge', 'black glasses', 'blackglasses', 'charcoal',"
         }
       },
@@ -1136,7 +1256,7 @@
         "chiave": "iron ball",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1767,
+          "riga": 1785,
           "testo": "if (s === 'iron ball' || s === 'big nugget') return 130"
         }
       },
@@ -1144,7 +1264,7 @@
         "chiave": "macho brace",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 637,
+          "riga": 655,
           "testo": "'macho brace',"
         }
       },
@@ -1152,7 +1272,7 @@
         "chiave": "light clay",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1787,
+          "riga": 1805,
           "testo": "'berry juice', 'binding band', 'eject button', 'float stone', 'light clay',"
         }
       },
@@ -1160,7 +1280,7 @@
         "chiave": "berry juice",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1787,
+          "riga": 1805,
           "testo": "'berry juice', 'binding band', 'eject button', 'float stone', 'light clay',"
         }
       },
@@ -1176,7 +1296,7 @@
         "chiave": "heat rock",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1777,
+          "riga": 1795,
           "testo": "'utility umbrella', 'terrain extender', 'damp rock', 'heat rock'].includes(s)) return 60"
         }
       },
@@ -1184,7 +1304,7 @@
         "chiave": "float stone",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1787,
+          "riga": 1805,
           "testo": "'berry juice', 'binding band', 'eject button', 'float stone', 'light clay',"
         }
       },
@@ -1192,7 +1312,7 @@
         "chiave": "eject button",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1787,
+          "riga": 1805,
           "testo": "'berry juice', 'binding band', 'eject button', 'float stone', 'light clay',"
         }
       },
@@ -1200,7 +1320,7 @@
         "chiave": "assault vest",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1771,
+          "riga": 1789,
           "testo": "if (s === 'eviolite' || ['assault vest', 'weakness policy', 'blunder policy',"
         }
       },
@@ -1208,7 +1328,7 @@
         "chiave": "weakness policy",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1771,
+          "riga": 1789,
           "testo": "if (s === 'eviolite' || ['assault vest', 'weakness policy', 'blunder policy',"
         }
       },
@@ -1216,7 +1336,7 @@
         "chiave": "luminous moss",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1788,
+          "riga": 1806,
           "testo": "'luminous moss', 'metronome', 'protective pads', 'shell bell', 'throat spray',"
         }
       },
@@ -1232,7 +1352,7 @@
         "chiave": "red orb",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1831,
+          "riga": 1849,
           "testo": "if (['red orb', 'blue orb', 'rusted sword', 'rusted shield'].includes(s)) return true"
         }
       },
@@ -1240,7 +1360,7 @@
         "chiave": "blue orb",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1831,
+          "riga": 1849,
           "testo": "if (['red orb', 'blue orb', 'rusted sword', 'rusted shield'].includes(s)) return true"
         }
       },
@@ -1248,7 +1368,7 @@
         "chiave": "adrenaline orb",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1786,
+          "riga": 1804,
           "testo": "'spell tag', 'toxic orb', 'twisted spoon', 'twistedspoon', 'absorb bulb', 'adrenaline orb',"
         }
       },
@@ -1256,7 +1376,7 @@
         "chiave": "booster energy",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1789,
+          "riga": 1807,
           "testo": "'covert cloak', 'loaded dice', 'ability shield', 'booster energy',"
         }
       },
@@ -1264,7 +1384,7 @@
         "chiave": "clear amulet",
         "prova": {
           "file": "src/lib/rules.js",
-          "riga": 1790,
+          "riga": 1808,
           "testo": "'clear amulet', 'punching glove', 'big nugget'].includes(s)) return 30"
         }
       }

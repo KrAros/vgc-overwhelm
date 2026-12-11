@@ -8,7 +8,7 @@ import { FIELDS, WEATHERS, radioDopoTasto } from '../lib/condizioni'
 
 /**
  * Il foglio delle condizioni sul telefono (S3, Task 7, mockup «Soluzione 1»):
- * sale dal basso sopra un velo, con le stesse tredici scelte dei chip desktop.
+ * sale dal basso sopra un velo, con le stesse undici scelte dei chip desktop.
  * Ogni scelta vale subito (stessi setter dello store di TopBar); «Applica»,
  * Esc e il velo chiudono soltanto. Niente voce di cronologia: Indietro non lo chiude.
  *
@@ -23,18 +23,13 @@ export default function FoglioCondizioni({ valori, azioni, onChiudi }) {
   const sulTasto = useTrappolaFocus(rif, onChiudi)
   const { trickRoom, doubleTarget, terrain, weather } = valori
 
-  // Scelte esclusive: il valore già attivo non si ritocca (setTerrain/setWeather
-  // spengono se ricevono il valore corrente, toggleDoubleTarget inverte).
-  const esclusive = [
-    { id: 'avversari', etichetta: t('ui.enemies_on_field'), attivo: doubleTarget,
-      scelte: [[true, '2'], [false, '1']],
-      scegli: (v) => { if (doubleTarget !== v) azioni.toggleDoubleTarget() } },
-    { id: 'campo', etichetta: t('ui.field'), attivo: terrain,
-      scelte: [[null, t('ui.none')], ...FIELDS.map(f => [f.key, t('ui.' + f.key)])],
-      scegli: (v) => { if (terrain !== v) azioni.setTerrain(v) } },
-    { id: 'meteo', etichetta: t('ui.weather'), attivo: weather,
-      scelte: [[null, t('ui.none')], ...WEATHERS.map(w => [w.key, t('ui.' + w.key)])],
-      scegli: (v) => { if (weather !== v) azioni.setWeather(v) } },
+  // Avversari: uno dei due è sempre attivo (toggleDoubleTarget inverte, il già attivo non si tocca).
+  const avversari = [true, false]
+  const scegliAvversari = (v) => { if (doubleTarget !== v) azioni.toggleDoubleTarget() }
+  // Campo e meteo: interruttori. I setter spengono se ricevono il valore corrente.
+  const interruttori = [
+    { id: 'campo', etichetta: t('ui.field'), attivo: terrain, scelte: FIELDS, scegli: azioni.setTerrain },
+    { id: 'meteo', etichetta: t('ui.weather'), attivo: weather, scelte: WEATHERS, scegli: azioni.setWeather },
   ]
 
   return (
@@ -54,27 +49,35 @@ export default function FoglioCondizioni({ valori, azioni, onChiudi }) {
           </div>
         </div>
 
-        {esclusive.map(g => (
-          <div key={g.id}>
+        <div>
+          <div id={`${id}-avversari`} className="mb-2 text-xs text-gray-400">{t('ui.enemies_on_field')}</div>
+          {/* Radiogroup: un solo chip nel giro del Tab, le frecce scelgono (pattern ARIA). */}
+          <div role="radiogroup" aria-labelledby={`${id}-avversari`} className="flex flex-wrap gap-2"
+            onKeyDown={e => {
+              const i = radioDopoTasto(e.key, avversari.indexOf(doubleTarget), avversari.length)
+              if (i === null) return
+              e.preventDefault()
+              scegliAvversari(avversari[i])
+              e.currentTarget.querySelectorAll('[role="radio"]')[i].focus()
+            }}>
+            {avversari.map(v => (
+              <button key={String(v)} type="button" role="radio" aria-checked={doubleTarget === v}
+                tabIndex={doubleTarget === v ? 0 : -1} onClick={() => scegliAvversari(v)} className={chip}>
+                {v ? '2' : '1'}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {interruttori.map(g => (
+          <div key={g.id} role="group" aria-labelledby={`${id}-${g.id}`}>
             <div id={`${id}-${g.id}`} className="mb-2 text-xs text-gray-400">{g.etichetta}</div>
-            {/* Radiogroup: un solo chip nel giro del Tab, le frecce scelgono (pattern ARIA). */}
-            <div role="radiogroup" aria-labelledby={`${id}-${g.id}`} className="flex flex-wrap gap-2"
-              onKeyDown={e => {
-                const i = radioDopoTasto(e.key, g.scelte.findIndex(([v]) => v === g.attivo), g.scelte.length)
-                if (i === null) return
-                e.preventDefault()
-                g.scegli(g.scelte[i][0])
-                e.currentTarget.querySelectorAll('[role="radio"]')[i].focus()
-              }}>
-              {g.scelte.map(([v, nome]) => {
-                const acceso = g.attivo === v
-                return (
-                  <button key={String(v)} type="button" role="radio" aria-checked={acceso} tabIndex={acceso ? 0 : -1}
-                    onClick={() => g.scegli(v)} className={chip}>
-                    {nome}
-                  </button>
-                )
-              })}
+            <div className="flex flex-wrap gap-2">
+              {g.scelte.map(({ key }) => (
+                <button key={key} type="button" aria-pressed={g.attivo === key} onClick={() => g.scegli(key)} className={chip}>
+                  {t('ui.' + key)}
+                </button>
+              ))}
             </div>
           </div>
         ))}
@@ -88,5 +91,5 @@ export default function FoglioCondizioni({ valori, azioni, onChiudi }) {
   )
 }
 
-// `chip` condiviso (index.css): l'attivo (aria-pressed / aria-checked) ha il pallino ambra. 44 px, 14 di lato come `.sheet .chip`.
+// `chip` condiviso (index.css): l'attivo (aria-pressed / aria-checked) è tinto d'ambra. 44 px, 14 di lato come `.sheet .chip`.
 const chip = 'chip min-h-11 px-3.5'

@@ -29,27 +29,24 @@ export default function ModificatoriTeam({ lato, nome, valori, onToggle }) {
       <button key={k} type="button" data-mod={k} aria-pressed={acceso}
         onClick={() => { onToggle(k); setDescritto(k) }}
         onMouseEnter={() => setDescritto(k)} onFocus={() => setDescritto(k)}
-        /* `chip` condiviso. Qui senza pallino, come `.chip[aria-pressed=true]` del mockup:
-           l'attivo lo dicono sfondo e bordo, e il riepilogo della squadra lo scrive per nome.
-           Sul telefono 44 px e 14 px di lato, come `.tools .chip` del mockup. */
-        className="chip min-h-7 min-w-0 justify-center px-1! text-center whitespace-normal! wrap-break-word before:hidden! max-[721px]:min-h-11">
+        /* `chip` condiviso: l'attivo è tinto d'ambra. Sul telefono 44 px e 14 px di lato, come `.tools .chip` del mockup. */
+        className="chip min-h-7 min-w-0 justify-center px-1! text-center whitespace-normal! wrap-break-word max-[721px]:min-h-11">
         {nomeDi(k)}
       </button>
     )
   }
 
   return (
-    <div role="group" aria-label={nome} className="min-w-0 rounded-lg border border-line p-3 grid gap-2 content-start">
+    <div role="group" aria-label={nome} className="min-w-0 rounded-lg border border-line p-3 grid gap-3 content-start">
       <header className="flex flex-wrap items-baseline justify-between gap-x-2">
         <h3 className="text-sm font-medium text-gray-100">{nome}</h3>
         <span className="min-w-0 text-xs text-gray-400">{attivi.length ? attivi.map(nomeDi).join(' · ') : t('modificatori.nessuno')}</span>
       </header>
       {GRUPPI_MODIFICATORI.map(g => (
-        <div key={g.id} role="group" aria-labelledby={`${id}-${g.id}`}
-          className="grid grid-cols-[80px_minmax(0,1fr)] max-[721px]:grid-cols-1 items-center gap-x-2 gap-y-1">
-          <span id={`${id}-${g.id}`} className="text-xs text-gray-400">{t(`modificatori.gruppo.${g.id}`)}</span>
+        <div key={g.id} role="group" aria-labelledby={`${id}-${g.id}`} className="grid gap-2">
+          <span id={`${id}-${g.id}`} className="border-b border-line pb-1.5 text-xs text-gray-400">{t(`modificatori.gruppo.${g.id}`)}</span>
           {/* Cinque colonne sempre (nessun pulsante orfano): se stringe va a capo il nome, nel pulsante */}
-          <div className="grid grid-cols-5 max-[721px]:grid-cols-2 gap-1">
+          <div className="grid grid-cols-5 max-[721px]:grid-cols-2 gap-1.5">
             {g.mods.map(chip)}
           </div>
         </div>

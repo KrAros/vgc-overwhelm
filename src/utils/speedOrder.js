@@ -286,6 +286,17 @@ function latoPerPreparazione(p) {
   }
 }
 
+/** La Velocità di `p` in campo contro `avversario`, preparazione compresa. */
+export function velocitaContro(p, avversario, weather, tailwind = false, terrain = null) {
+  const prep = preparaCoppia({
+    attaccante: latoPerPreparazione(p),
+    difensore:  latoPerPreparazione(avversario),
+    meteo: weather, terreno: terrain,
+  })
+  const stadio = prep.attaccante.boosts.sp
+  return calcEffectiveSpe((p?.speBoost || 0) === stadio ? p : { ...p, speBoost: stadio }, weather, tailwind, terrain)
+}
+
 export function whoGoesFirst(t1, t2, bestMoveT1, bestMoveT2, weather, trickRoom, tailwindT1 = false, tailwindT2 = false, terrain = null) {
   const p1 = movesData[bestMoveT1?.move]?.priority ?? 0
   const p2 = movesData[bestMoveT2?.move]?.priority ?? 0

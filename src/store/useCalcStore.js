@@ -16,6 +16,7 @@
 
 import { create } from 'zustand'
 import { slotConAbilitaValida, abilitaPerSpecie } from '../lib/abilitaSpecie.js'
+import { cambioForma } from '../lib/formaMega.js'
 import { DEFAULT_ABILITY_FLAGS, normalizeAbilityKey } from '../data/abilityEffects.js'
 import { NATURE_MODIFIERS } from '../data/natures.js'
 import { MAX_SP_PER_STAT, STATI, ABILITA_A_VITA_BASSA } from '../lib/rules.js'
@@ -530,6 +531,8 @@ function updateSlot(state, team, index, patch) {
 }
 
 // ─── Store ────────────────────────────────────────────────────────────────────
+let timerAvviso
+
 const useCalcStore = create((set) => ({
   level: 50,
   showKoOnly: false,
@@ -551,8 +554,19 @@ const useCalcStore = create((set) => ({
   // Focus editor: cliccando uno sprite in DamageTable si apre il suo tab nel TeamEditor
   editorFocus: null,   // { team: 'team1'|'team2', index: 0-5, ts: number } — usato dal click sprite
   team1Focus: null,    // { index, ts } — focus diretto per team1
+  // Mosse scelte nel cumulativo (`ri.ci.dir` → mossa): decidono l'ordine, che serve anche alla matrice.
+  mosseCumulativo: {},
+  scegliMossaCumulativo: (chiave, mossa) => set((s) => ({ mosseCumulativo: { ...s.mosseCumulativo, [chiave]: mossa } })),
   team2Focus: null,    // { index, ts } — focus diretto per team2
   // Richiesta di aprire il pannello Importa dalla matrice vuota: { mode: 'import1'|'import2', ts }
+  // Avviso a comparsa («Team 1 copiato!»): uno solo per tutta l'app, il nuovo sostituisce il vecchio.
+  avviso: '',
+  mostraAvviso: (avviso) => {
+    clearTimeout(timerAvviso)
+    set({ avviso })
+    timerAvviso = setTimeout(() => set({ avviso: '' }), 2500)
+  },
+
   richiestaImport: null,
   chiediImport: (mode) => set({ richiestaImport: { mode, ts: Date.now() } }),
   setEditorFocus: (team, index) => set({ editorFocus: { team, index, ts: Date.now() } }),
@@ -564,6 +578,7 @@ const useCalcStore = create((set) => ({
   setSlotAttivo: (team, i) => set((s) => ({ slotAttivo: { ...s.slotAttivo, [team]: i } })),
   setWeather: (w) => set((s) => ({ weather: s.weather === w ? null : w })),
   setWeatherDirect: (w) => set(() => ({ weather: w })),
+  setTerrainDirect: (t) => set(() => ({ terrain: t })),
   setTerrain: (t) => set((s) => ({ terrain: s.terrain === t ? null : t })),
   toggleModifier: (mod, side) =>
     set((s) => ({ [mod]: { ...s[mod], [side]: !s[mod][side] } })),
@@ -580,6 +595,13 @@ const useCalcStore = create((set) => ({
       const t2 = team === 'team2' ? t : s.team2
       saveToLocalStorage(t1, t2)
       return next
+    }),
+
+  // Base ↔ Mega: il resto dello slot (mosse, SP, natura, boost) resta.
+  cambiaForma: (team, index) =>
+    set((s) => {
+      const cambio = cambioForma(s[team][index])
+      return cambio ? updateSlot(s, team, index, { ...cambio, abilityFlags: { ...DEFAULT_ABILITY_FLAGS } }) : {}
     }),
 
   setMove: (team, pokeIndex, moveIndex, move) =>

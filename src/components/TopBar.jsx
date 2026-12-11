@@ -11,11 +11,11 @@ import ErrorBoundary from './ErrorBoundary'
 // Lazy come i modali: caricato subito costava 1,29 kB gzip sul primo carico, lazy 0,28 (misurato in S3).
 const FoglioCondizioni = lazy(() => import('./FoglioCondizioni'))
 
-// Chip uniformi come nel mockup A-v2 (`chip` in index.css): niente colore per campo o meteo,
-// l'attivo ha sfondo raise e pallino ambra.
+// Chip uniformi (`chip` in index.css): niente colore per campo o meteo, l'attivo è tinto d'ambra.
+// Campo e meteo non hanno «Nessuno»: ripremere quello attivo lo spegne (setter dello store).
 function Btn({ label, active, onClick }) {
   return (
-    <button type="button" onClick={onClick} aria-pressed={active} className="chip min-h-7">
+    <button type="button" onClick={onClick} aria-pressed={active} className="chip min-h-8 min-[1181px]:px-3.5">
       {label}
     </button>
   )
@@ -75,7 +75,7 @@ export default function TopBar() {
   const valori = { trickRoom, doubleTarget, terrain, weather }
 
   return (
-    <div role="group" aria-label={t("aria.battle_conditions")} className="bg-gray-900 rounded-xl border border-line px-4 py-3 mb-4 max-[721px]:p-0">
+    <div role="group" aria-label={t("aria.battle_conditions")} className="bg-gray-900 rounded-xl border border-line px-4 py-4 min-[1181px]:px-5 mb-4 max-[721px]:p-0">
 
       {/* ── DESKTOP (da 721 px): layout orizzontale originale ── */}
       {/* Le sfumature sono `aria-hidden`: non aggiungono informazione a chi non
@@ -91,25 +91,19 @@ export default function TopBar() {
           className="pointer-events-none absolute inset-y-0 right-0 w-8 z-30
                      bg-gradient-to-l from-gray-900 to-transparent" />
       )}
-      {/* ─── VA A CAPO INVECE DI SCORRERE ──────────────────────────────────
-          Le sfumature qui sopra dichiarano lo scorrimento, ma dichiararlo non
-          basta per dei CONTROLLI: la matrice è una griglia di dati e scorrerla
-          è normale, mentre un bottone che non si vede è un bottone che non
-          esiste. Misurato prima: «Sole» stava 323 px fuori a 640 e 129 a 834.
-
-          Una riga sola da 1110 px circa: le scelte di ogni gruppo sono unite
-          (`.seg`) e i gruppi si distribuiscono sulla larghezza. Sotto va a
-          capo con `flex-wrap`. Le sfumature restano come rete: se un giorno il contenuto crescesse
-          ancora, tornerebbero ad accendersi da sole. */}
-      <div ref={striscia} className="flex flex-wrap justify-between gap-x-4 gap-y-2 items-center overflow-x-auto">
+      {/* Sempre una riga (richiesta di Simone): niente a capo. Dove non ci sta
+          scorre, e le sfumature qui sopra lo dicono. */}
+      <div ref={striscia} className="flex justify-between gap-x-3 items-center overflow-x-auto whitespace-nowrap">
 
         {/* Opzioni. Anche Distortozona è una mossa: l'etichetta viene da
             `moves`, la fonte unica dei nomi (la copia in `ui.trick_room` era
             rimasta «Trick Room» anche in italiano). */}
-        <div className="flex flex-wrap items-center gap-1">
+        <div className="flex shrink-0 items-center gap-1">
           <span className="mr-1 text-xs text-gray-400">{t("ui.options")}</span>
           <Btn label={t("moves.trick room")} active={trickRoom} onClick={toggleTrickRoom} />
         </div>
+
+        <span aria-hidden="true" className="w-px shrink-0 self-stretch bg-line" />
 
         {/* ─── Avversari in campo (fino a S3 «Nemici») ─────────────────────
             Era un interruttore chiamato «2× Target», acceso o spento. Il
@@ -123,7 +117,7 @@ export default function TopBar() {
             in silenzio i link condivisi già in giro (sessione C). `true` = 2
             nemici = penalità d'area ×0.75, verificato in calcEngine:519. */}
         {/* Due chip da 28 px come il mockup (prima un segmento giallo da 24). */}
-        <div className="flex flex-wrap items-center gap-1">
+        <div className="flex shrink-0 items-center gap-1">
           <span className="mr-1 text-xs text-gray-400">{t("ui.enemies_on_field")}</span>
           <div className="seg" role="group" aria-label={t("ui.enemies_on_field")}>
             {[true, false].map(due => (
@@ -133,22 +127,24 @@ export default function TopBar() {
           </div>
         </div>
 
+        <span aria-hidden="true" className="w-px shrink-0 self-stretch bg-line" />
+
         {/* Campo */}
-        <div className="flex flex-wrap items-center gap-1">
+        <div className="flex shrink-0 items-center gap-1">
           <span className="mr-1 text-xs text-gray-400">{t("ui.field")}</span>
           <div className="seg" role="group" aria-label={t("ui.field")}>
-            <Btn label={t("ui.none")} active={!terrain} onClick={() => setTerrain(null)} />
             {FIELDS.map(f => (
               <Btn key={f.key} label={t("ui." + f.key)} active={terrain === f.key} onClick={() => setTerrain(f.key)} />
             ))}
           </div>
         </div>
 
+        <span aria-hidden="true" className="w-px shrink-0 self-stretch bg-line" />
+
         {/* Meteo */}
-        <div className="flex flex-wrap items-center gap-1">
+        <div className="flex shrink-0 items-center gap-1">
           <span className="mr-1 text-xs text-gray-400">{t("ui.weather")}</span>
           <div className="seg" role="group" aria-label={t("ui.weather")}>
-            <Btn label={t("ui.none")} active={!weather} onClick={() => setWeather(null)} />
             {WEATHERS.map(w => (
               <Btn key={w.key} label={t("ui." + w.key)} active={weather === w.key} onClick={() => setWeather(w.key)} />
             ))}
@@ -159,7 +155,7 @@ export default function TopBar() {
       </div>
 
       {/* ── TELEFONO (fino a 720 px): una riga che riassume, un foglio che sceglie ──
-          Le stesse tredici scelte del desktop (condizioniTelefono.test.jsx), che
+          Le stesse undici scelte del desktop (condizioniTelefono.test.jsx), che
           prima erano due righe di bottoni e due <select>: la riga dice cosa è
           attivo e la matrice parte subito sotto. Il foglio si monta solo aperto. */}
       <button ref={riga} type="button" aria-haspopup="dialog" aria-expanded={foglioAperto}

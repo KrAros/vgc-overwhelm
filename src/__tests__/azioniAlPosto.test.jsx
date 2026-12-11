@@ -5,7 +5,7 @@
  * src/__tests__/azioniAlPosto.test.jsx — S3, Task 6: ogni azione dove agisce.
  *
  *   · «Solo KO» sta nella legenda della matrice (che filtra), non nella barra;
- *   · Libreria e Condividi stanno nell'intestazione (desktop) e sopra gli
+ *   · Libreria sta nell'editor di ogni team; Condividi sta nell'intestazione (desktop) e sopra gli
  *     editor (telefono), una coppia per larghezza;
  *   · Importa / Esporta / Cancella stanno nell'intestazione dell'editor di
  *     OGNI team, col nome del team nel nome accessibile;
@@ -32,7 +32,6 @@ import ControlBar from '../components/ControlBar.jsx'
 import DamageTable from '../components/DamageTable.jsx'
 import Header from '../components/Header.jsx'
 import TeamEditor from '../components/TeamEditor.jsx'
-import ConfermaSvuota from '../components/ConfermaSvuota.jsx'
 import App from '../App.jsx'
 
 beforeAll(() => caricaLingua('it'))
@@ -67,13 +66,13 @@ describe('Solo KO nella legenda della matrice', () => {
   })
 })
 
-describe('Libreria e Condividi', () => {
+describe('Condividi (la Libreria sta negli editor)', () => {
   it('nell\'intestazione, nascosti sotto i 721 px', () => {
     const h = renderToStaticMarkup(<Header />)
     const i = h.indexOf('max-[721px]:hidden')
     expect(i).toBeGreaterThan(-1)
     const nomi = bottoni(h.slice(i)).map(nome)
-    expect(nomi).toContain('Libreria team')
+    expect(nomi).not.toContain('Libreria team')
     expect(nomi).toContain('Condividi')
   })
 
@@ -83,11 +82,11 @@ describe('Libreria e Condividi', () => {
     expect(nav[1]).not.toMatch(/\babsolute\b|\bhidden\b/)
   })
 
-  it('sotto i 721 px l\'intestazione nasconde reg e GitHub (come il mockup), la reg scende sopra gli editor', () => {
+  it('sotto i 721 px l\'intestazione nasconde la reg, che scende sopra gli editor', () => {
     const h = renderToStaticMarkup(<Header />)
     const classeDi = (re) => h.match(re)?.[1] ?? ''
     expect(classeDi(/<select[^>]*aria-label="Set dalla reg"[^>]*class="([^"]*)"/)).toContain('max-[721px]:hidden')
-    expect(classeDi(/<a[^>]*class="([^"]*)"[^>]*aria-label="Repository GitHub"/)).toContain('max-[721px]:hidden')
+    expect(h).not.toContain('github.com') // il link resta solo nel footer
     const app = renderToStaticMarkup(<App />)
     const fetta = app.slice(app.indexOf('Modificatori di squadra'), app.indexOf('id="team-editor-team1"'))
     expect(fetta).toContain('aria-label="Set dalla reg"')
@@ -100,24 +99,26 @@ describe('Libreria e Condividi', () => {
     const fetta = h.slice(mod, ed)
     expect(fetta).toContain('min-[721px]:hidden')
     const nomi = bottoni(fetta).map(nome)
-    expect(nomi).toContain('Libreria team')
+    expect(nomi).not.toContain('Libreria team')
     expect(nomi).toContain('Condividi')
   })
 })
 
-describe('Importa, Esporta, Cancella nell\'editor di ogni team', () => {
+describe('Importa, Esporta, Svuota nell\'editor di ogni team', () => {
   for (const [team, n, altro] of [['team1', 1, 2], ['team2', 2, 1]]) {
     it(`Team ${n}: titolo e tre azioni col proprio nome, nessuna dell'altro team`, () => {
       const h = renderToStaticMarkup(<TeamEditor team={team} />)
       expect(h).toMatch(new RegExp(`<h3[^>]*>Editor Team ${n}</h3>`))
       const b = bottoni(h)
-      for (const [azione, visibile] of [['Importa', 'Importa'], ['Esporta', 'Esporta'], ['Cancella', 'Cancella']]) {
+      for (const [azione, visibile] of [['Importa', 'Importa'], ['Esporta', 'Esporta'], ['Svuota', 'Svuota']]) {
         const trovati = b.filter(x => x.ariaLabel === `${azione} Team ${n}`)
         expect(trovati, `${azione} Team ${n}`).toHaveLength(1)
         // il nome accessibile contiene il testo visibile (controllo vocale)
         expect(trovati[0].testo).toBe(visibile)
       }
       expect(b.filter(x => x.ariaLabel?.endsWith(`Team ${altro}`))).toEqual([])
+      // squadra vuota: «Svuota team» è spento, come «Elimina» su uno slot vuoto
+      expect(h).toMatch(new RegExp(`<button[^>]*aria-label="Svuota Team ${n}"[^>]*disabled=""`))
       // l'import parte chiuso
       expect(h).not.toContain('<textarea')
     })
@@ -125,7 +126,7 @@ describe('Importa, Esporta, Cancella nell\'editor di ogni team', () => {
 
   it('in pagina le sei azioni hanno nomi tutti diversi', () => {
     const nomi = bottoni(renderToStaticMarkup(<App />)).map(b => b.ariaLabel)
-      .filter(n => /^(Importa|Esporta|Cancella) Team [12]$/.test(n ?? ''))
+      .filter(n => /^(Importa|Esporta|Svuota) Team [12]$/.test(n ?? ''))
     expect(nomi).toHaveLength(6)
     expect(new Set(nomi).size).toBe(6)
   })
@@ -140,15 +141,6 @@ describe('Importa, Esporta, Cancella nell\'editor di ogni team', () => {
   })
 })
 
-describe('Cancella chiede conferma', () => {
-  it('la conferma nomina il team e quanti Pokémon si perdono', () => {
-    const h = renderToStaticMarkup(<ConfermaSvuota num={2} quanti={4} onAnnulla={() => {}} onConferma={() => {}} />)
-    expect(h).toContain('Svuotare il Team 2?')
-    expect(h).toContain('Perdi 4 Pokémon')
-    expect(h).toContain('Svuota Team 2')
-  })
-})
-
 describe('i modali restano caricati al clic', () => {
   const sorgenti = (dir) => readdirSync(dir).flatMap(f => {
     const p = join(dir, f)
@@ -156,7 +148,7 @@ describe('i modali restano caricati al clic', () => {
   })
   const tutti = sorgenti(new URL('..', import.meta.url).pathname).filter(([p]) => !p.includes('__tests__'))
 
-  for (const modale of ['ConfermaSvuota', 'TeamLibraryModal']) {
+  for (const modale of ['TeamLibraryModal']) {
     it(`${modale}: solo import() dinamici, nessun import statico`, () => {
       const dinamici = tutti.filter(([, s]) => new RegExp(`lazy\\(\\(\\) => import\\('[./]+(components/)?${modale}\\.jsx'\\)\\)`).test(s))
       const statici = tutti.filter(([, s]) => new RegExp(`^import .* from '[^']*${modale}(\\.jsx)?'`, 'm').test(s))

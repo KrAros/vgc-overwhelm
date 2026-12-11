@@ -16,6 +16,10 @@ import { MAX_SP_TOTAL, MAX_SP_PER_STAT } from '../../lib/rules.js'
 
 
 import PresetSelect from './PresetSelect.jsx'
+import IconaAzione from './IconaAzione.jsx'
+import { cambioForma } from '../../lib/formaMega.js'
+import ConfermaModale from '../ConfermaModale.jsx'
+import { ICONE, AZIONE_CON_TESTO } from './barraAzioni.js'
 import StatRow, { COL_NOME, COL_BASE, COL_NAT, COL_SP, COL_TOT, COL_BOOST, COL_MOD } from './StatRow.jsx'
 import StatusSelect from './StatusSelect.jsx'
 import BarraPS from './BarraPS.jsx'
@@ -34,6 +38,8 @@ const CustomSetModal = lazy(() => import('./CustomSetModal.jsx').then(m => ({ de
 const DuplicateModal = lazy(() => import('./Modals.jsx').then(m => ({ default: m.DuplicateModal })))
 
 // ─── PokemonPanel ─────────────────────────────────────────────────────────────
+
+const SIMBOLO_MEGA = 'M12.3 1.7C10.4 3.7 1.9 5.3 2 10.7C2.2 15.4 7.6 16 11.1 16.7C13.3 17.3 13.3 20.4 11.7 22.3C13.6 20.3 22.1 18.7 22 13.3C21.8 8.6 16.4 8 12.9 7.3C10.7 6.7 10.7 3.6 12.3 1.7ZM6 10.7L16.1 8.5M7.9 15.5L18 13.3'
 
 export default function PokemonPanel({ team, index, tailwindActive = false }) {
   const { t } = useTranslation()
@@ -59,6 +65,7 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
   const pokemon        = useCalcStore(s => s[team][index])
   const level          = useCalcStore(s => s.level)
   const setPokemon     = useCalcStore(s => s.setPokemon)
+  const cambiaForma    = useCalcStore(s => s.cambiaForma)
   const setNature      = useCalcStore(s => s.setNature)
   const setStatus      = useCalcStore(s => s.setStatus)
   const setPS          = useCalcStore(s => s.setPS)
@@ -76,7 +83,7 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
 
   const [showImport,     setShowImport]     = useState(false)
   const [showDuplicate,  setShowDuplicate]  = useState(false)
-  const [exportCopied,   setExportCopied]   = useState(false)
+  const mostraAvviso = useCalcStore(s => s.mostraAvviso)
   const [showCustomModal, setShowCustomModal] = useState(false)
   const [confermaElimina, setConfermaElimina] = useState(false)
   const [customRev,      setCustomRev]      = useState(0)
@@ -177,10 +184,7 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
   const handleExport = () => {
     const paste = teamToShowdown([pokemon])
     if (!paste) return
-    navigator.clipboard.writeText(paste).then(() => {
-      setExportCopied(true)
-      setTimeout(() => setExportCopied(false), 2000)
-    })
+    navigator.clipboard.writeText(paste).then(() => mostraAvviso(t('editor.pokemon_copied', { name: nomeCompleto(pokemon.key) })))
   }
 
   // ── Importa: toggle textarea inline
@@ -195,19 +199,33 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
     setShowImport(false)
   }
 
+  const sprite = data && (
+    <img
+      src={spriteUrl(pokemon.key)}
+      alt={pokemon.key}
+      className="w-16 h-16 object-contain"
+      onError={e => {
+        const fb = fallbackSpriteUrl(pokemon.key)
+        if (fb && e.target.src !== fb) { e.target.src = fb } else { e.target.style.display = 'none' }
+      }}
+    />
+  )
+
   return (
     // Il margine lo dà la card dell'editor (p-4, come `.ed` del mockup).
     <div>
-      {/* Barra azioni: solo icone da 44x44 (area di tocco), come nel mockup; il
-          nome sta in aria-label e nel bollo che compare al passaggio e al focus.
+      {/* Barra azioni: icona e nome quando c'è posto (PC), solo icone 44x44 sul
+          telefono, col nome nel bollo al passaggio e al focus. Importa ed Esporta
+          nello stesso ordine dell'intestazione del team. Conta la larghezza
+          dell'editor, non della finestra.
           Duplica/Esporta/Elimina restano disabilitati se lo slot è vuoto. */}
-      <div role="toolbar" aria-label={t('editor.actions')} className="mb-1 flex items-center justify-end gap-1 text-[13.3333px]">
+      <div role="toolbar" aria-label={t('editor.actions')} className="@container mb-1 flex items-center justify-end gap-1 text-[13.3333px]">
         {[
-          // Set personali: visibile solo se c'è un Pokémon nello slot
-          data && { k: 'set', nome: t('editor.manage_custom_sets'), onClick: () => setShowCustomModal(true), colore: 'text-amber-300', d: 'M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4' },
-          { k: 'dup', nome: t('editor.duplicate_pokemon'), onClick: handleDuplicate, vuoto: !data, colore: showDuplicate ? 'bg-brace/15 text-brace' : 'text-gray-400', d: 'M9 9h9a2 2 0 012 2v7a2 2 0 01-2 2h-7a2 2 0 01-2-2V9zM5 15V6a2 2 0 012-2h9' },
-          { k: 'exp', nome: exportCopied ? t('ui.copied') : t('editor.export_showdown'), onClick: handleExport, vuoto: !data, colore: exportCopied ? 'bg-green-800 text-green-200' : 'text-gray-400', d: exportCopied ? 'M5 13l4 4L19 7' : 'M12 3v12m0-12l-4 4m4-4l4 4M5 15v3a3 3 0 003 3h8a3 3 0 003-3v-3' },
-          { k: 'imp', nome: t('editor.import_showdown'), onClick: handleImport, colore: showImport ? 'bg-brace/15 text-brace' : 'text-gray-400', d: 'M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4' },
+          // Set personali: visibile solo se c'è un Pokémon nello slot. Icona della finestra che apre.
+          data && { k: 'set', nome: t('editor.manage_custom_sets'), breve: t('editor.manage_custom_sets'), onClick: () => setShowCustomModal(true), colore: 'text-amber-300', d: ICONE.appunti },
+          { k: 'dup', nome: t('editor.duplicate_pokemon'), breve: t('editor.duplicate'), onClick: handleDuplicate, vuoto: !data, colore: showDuplicate ? 'bg-brace/15 text-brace' : 'text-gray-400', d: 'M9 9h9a2 2 0 012 2v7a2 2 0 01-2 2h-7a2 2 0 01-2-2V9zM5 15V6a2 2 0 012-2h9' },
+          { k: 'imp', nome: t('editor.import_showdown'), breve: t('ui.import'), onClick: handleImport, colore: showImport ? 'bg-brace/15 text-brace' : 'text-gray-400', d: ICONE.importa },
+          { k: 'exp', nome: t('editor.export_showdown'), breve: t('ui.export'), onClick: handleExport, vuoto: !data, colore: 'text-gray-400', d: ICONE.esporta },
         ].filter(Boolean).map(b => (
           // Il tooltip sta FUORI dal bottone: dentro, il suo testo allargava lo
           // scrollWidth del bottone e la misura di layout lo contava come sbordo.
@@ -217,11 +235,12 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
               aria-label={b.nome}
               onClick={b.vuoto ? undefined : b.onClick}
               disabled={b.vuoto}
-              className={`peer grid size-11 place-items-center rounded-lg transition hover:bg-gray-700 hover:text-gray-100 focus-visible:outline-2 focus-visible:outline-gray-100 disabled:cursor-not-allowed disabled:text-gray-600 disabled:hover:bg-transparent ${b.colore}`}
+              className={`peer flex h-11 min-w-11 items-center justify-center gap-2 rounded-lg transition @min-[35rem]:px-3 hover:bg-gray-700 hover:text-gray-100 focus-visible:outline-2 focus-visible:outline-gray-100 disabled:cursor-not-allowed disabled:text-gray-600 disabled:hover:bg-transparent ${b.colore}`}
             >
-              <svg className="size-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={b.d} /></svg>
+              <IconaAzione d={b.d} />
+              <span className="hidden @min-[35rem]:inline">{b.breve}</span>
             </button>
-            <span role="tooltip" className="pointer-events-none absolute bottom-[calc(100%+4px)] left-1/2 z-40 -translate-x-1/2 whitespace-nowrap rounded-md border border-gray-600 bg-gray-950 px-2 py-1 text-xs text-gray-100 hidden group-hover:block peer-focus-visible:block">{b.nome}</span>
+            <span role="tooltip" className="pointer-events-none absolute bottom-[calc(100%+4px)] left-1/2 z-40 -translate-x-1/2 whitespace-nowrap rounded-md border border-gray-600 bg-gray-950 px-2 py-1 text-xs text-gray-100 hidden group-hover:block peer-focus-visible:block @min-[35rem]:hidden!">{b.nome}</span>
           </span>
         ))}
         <span className="mx-2 h-[22px] w-px bg-gray-700" aria-hidden="true" />
@@ -230,39 +249,21 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
           aria-label={t('editor.delete_pokemon')}
           onClick={data ? () => setConfermaElimina(true) : undefined}
           disabled={!data}
-          className="flex h-11 items-center gap-2 rounded-lg px-3 text-red-400 transition hover:bg-red-950/50 hover:text-red-300 focus-visible:outline-2 focus-visible:outline-gray-100 disabled:cursor-not-allowed disabled:text-gray-600 disabled:hover:bg-transparent"
+          className={`${AZIONE_CON_TESTO} text-red-400 hover:bg-red-950/50 hover:text-red-300 disabled:cursor-not-allowed disabled:text-gray-600 disabled:hover:bg-transparent`}
         >
-          <svg className="size-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-4v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+          <IconaAzione d={ICONE.cestino} />
           <span>{t('ui.delete')}</span>
         </button>
       </div>
 
-      {/* Eliminare è distruttivo: la conferma nomina il Pokémon e il verbo, e il
-          focus parte su Annulla. Esc annulla. */}
       {confermaElimina && data && (
-        <div
-          role="group"
-          aria-label={t('editor.delete_pokemon')}
-          onKeyDown={(e) => { if (e.key === 'Escape') setConfermaElimina(false) }}
-          className="mb-2.5 flex flex-wrap items-center justify-end gap-2 rounded-lg border border-red-900/40 bg-red-950/30 px-3 py-2 text-xs text-red-200"
-        >
-          <span className="mr-auto">{t('editor.delete_ask', { name: nomeCompleto(pokemon.key) })}</span>
-          <button
-            type="button"
-            autoFocus
-            onClick={() => setConfermaElimina(false)}
-            className="h-9 rounded-lg bg-gray-700 px-4 text-gray-100 hover:bg-gray-600 focus-visible:outline-2 focus-visible:outline-gray-100"
-          >
-            {t('ui.cancel')}
-          </button>
-          <button
-            type="button"
-            onClick={() => { setConfermaElimina(false); setPokemon(team, index, ''); setAbility(team, index, '') }}
-            className="h-9 rounded-lg bg-red-700 px-4 font-medium text-white hover:bg-red-600 focus-visible:outline-2 focus-visible:outline-white"
-          >
-            {t('editor.delete_named', { name: nomeCompleto(pokemon.key) })}
-          </button>
-        </div>
+        <ConfermaModale
+          titolo={t('editor.delete_ask', { name: nomeCompleto(pokemon.key) })}
+          testo={t('editor.delete_body')}
+          azione={t('editor.delete_named', { name: nomeCompleto(pokemon.key) })}
+          onAnnulla={() => setConfermaElimina(false)}
+          onConferma={() => { setConfermaElimina(false); setPokemon(team, index, ''); setAbility(team, index, '') }}
+        />
       )}
 
       {/* Pannelli inline: Importa / Duplica */}
@@ -286,15 +287,25 @@ export default function PokemonPanel({ team, index, tailwindActive = false }) {
       <div className="flex gap-3 mb-3">
         {data && (
           <div className="flex shrink-0 flex-col items-center gap-2">
-            <img
-              src={spriteUrl(pokemon.key)}
-              alt={pokemon.key}
-              className="w-16 h-16 object-contain"
-              onError={e => {
-                const fb = fallbackSpriteUrl(pokemon.key)
-                if (fb && e.target.src !== fb) { e.target.src = fb } else { e.target.style.display = 'none' }
-              }}
-            />
+            {/* Con una Mega possibile lo sprite fa da interruttore: il simbolo sta in
+                basso a destra, come lo strumento nella tabella danni; da Mega il cerchio è arcobaleno. */}
+            {cambioForma(pokemon) ? (
+              <button
+                type="button"
+                aria-label={t('editor.mega_form')}
+                title={t('editor.mega_form')}
+                aria-pressed={pokemon.key.includes('-mega')}
+                onClick={() => cambiaForma(team, index)}
+                className="group/mega relative size-16 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-100"
+              >
+                {sprite}
+                <span aria-hidden="true" className="absolute bottom-0 right-0 size-5.5 rounded-full bg-gray-600 p-0.5 transition group-hover/mega:brightness-150 group-aria-pressed/mega:bg-[conic-gradient(#f87171,#facc15,#4ade80,#38bdf8,#a78bfa,#f472b6,#f87171)]">
+                  <span className="flex size-full items-center justify-center rounded-full bg-gray-900 text-gray-500 group-aria-pressed/mega:text-brace">
+                    <span className="flex scale-90"><IconaAzione d={SIMBOLO_MEGA} /></span>
+                  </span>
+                </span>
+              </button>
+            ) : sprite}
             {/* Badge tutti della stessa misura (88 px: «COLEOTTERO» è il nome
                 più lungo), sotto lo sprite e non accanto alla ricerca. */}
             {data?.type?.map(typeId => {

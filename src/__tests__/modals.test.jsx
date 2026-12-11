@@ -159,7 +159,7 @@ describe('ImportModal', () => {
     const html = renderImport()
     expect(html).toContain('<textarea')
     expect(html).toContain(it_.ui.import_paste_single)
-    expect(html).toContain(`✔ ${it_.ui.import}`)
+    expect(html).toMatch(new RegExp(`>${it_.ui.import}</button>`))
   })
 
   it('in forma inline offre Annulla e prende il focus', () => {
