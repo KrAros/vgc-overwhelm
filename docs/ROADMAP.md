@@ -9,11 +9,11 @@ della stessa lista invecchiano in modo diverso, e nessun test le rilegge.
 Una sessione = un compito = un branch. Si apre con `/apri-sessione`, si chiude
 con `/chiudi-sessione`.
 
-Ultimo aggiornamento: 11/12/2026, alla chiusura di SS (**ultima sessione chiusa: UU, 11/12/2026**).
+Ultimo aggiornamento: 11/12/2026, alla chiusura di XX (**ultima sessione chiusa: XX, 11/12/2026**).
 
 ## Prossima sessione
 
-**Resti della vista telefono:** bottoni 0-3 di Ultimo Rispetto piccoli; a cumulativo il bollino ①② va a capo a 360; «Fails (...)» non tradotto. Piano, sezioni SS e UU.
+**Resti della vista telefono: fatti (XX).** Resta «Fallisce (Mangia|sogni)» spezzato a metà parola nella cella da 47 px a 360 (piano, sezione XX).
 
 **Rework matrice e dettaglio: fatto (S1, S2, S3).** Restano i minor in `docs/piano-risanamento.md`, sezione MM (parte S3), e le decisioni di Simone sotto. Non rigenerati `lighthouse:gen`, `og:gen` e `layout:gen` (vedi decisioni).
 
@@ -65,7 +65,8 @@ Simone dice di farla subito, prima il piano.
 ## Fatte
 La cronaca vera è `docs/piano-risanamento.md` (archivio, una sezione `### <sigla>`
 per sessione). Qui non si duplica: serve solo l'ultima, per orientarsi.
-- Ultima chiusa: **UU**, 11/12/2026 — nomi veri nelle schede squadra (piano, sezione UU).
+- Ultima chiusa: **XX**, 11/12/2026 — resti della vista telefono: pastiglie, bollino ①②, «Fails» (piano, sezione XX).
+- Prima: **UU**, 11/12/2026 — nomi veri nelle schede squadra (piano, sezione UU).
 - Prima: **SS**, 11/12/2026 — vista telefono dal mockup approvato; resti nel piano, sezione SS.
 - Prima: **PP**, 11/12/2026 — sidebar del dettaglio uguale al mockup; resti nel piano, sezione PP.
 - Prima: **OO**, 10/12/2026 — rifinitura grafica (piano, sezione OO; resta il vuoto sotto la matrice col danno sommato).
