@@ -23,6 +23,7 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 - Matrice: solo le immagini dei Pokémon, numeri più grandi, nessun testo tagliato; il triangolino segna chi attacca per primo
 - Da 100% in su il numero in matrice è senza decimali, arrotondato in giù
 - Editor: cursori, SP, boost e «×» più grandi; il valore modificato sta sotto il totale; ricerca e set a tutta larghezza
+- Matrice a cumulativo: il bollino ①② sta in alto a sinistra e non va più a capo; le pastiglie di «Omaggio ai KO» e dei colpi sono più grandi e non si rubano i tocchi; «Fails (mossa)» si legge in italiano («Fallisce (Mangiasogni)»)
 
 ### Importa e piccole rifiniture
 - Schede squadra dell'editor: il nome intero («Flutter Mane», «Chi-Yu», «Charizard M·Y») al posto del pezzo prima del trattino; il nome completo compare anche al passaggio del mouse

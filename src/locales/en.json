@@ -1,5 +1,6 @@
 {
   "ui": {
+    "fails_move": "Fails ({{mossa}})",
     "immune_type": "Immune (type)",
     "skip_to_content": "Skip to main content",
     "options": "Options",

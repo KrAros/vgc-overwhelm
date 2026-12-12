@@ -53,6 +53,7 @@ function rendi(hash) {
     numeri: [...html.matchAll(/class="absolute top-1 right-1[^"]*">([12])<\/span>/g)].map(m => m[1]).join(''),
     suggerimento: [it_, en].some(l => html.includes(l.ui.cumulative_hint)),
     celle: (html.match(/role="button"/g) || []).length,
+    html,
   }
 }
 
@@ -72,5 +73,17 @@ describe('matrice — segni del cumulativo', () => {
 
   it('a cumulativo attivo: ① e ②, il «+» e il suggerimento spariscono', () => {
     expect(rendi('#c=0.1.t1&c2=2.1.t1')).toMatchObject({ piu: 0, numeri: '12', suggerimento: false })
+  })
+
+  // Telefono (XX): a 360 px la metà è larga 47 px e il bollino accanto al numero andava a capo.
+  // Ora sta nell'angolo in alto a sinistra e, a cumulativo attivo, i numeri di TUTTE le metà
+  // scendono di 3 px insieme (restano allineati). La misura vera è in `prova:telefono`.
+  it('telefono: bollino nell\'angolo, numeri più bassi solo a cumulativo attivo', () => {
+    const attivo = rendi('#c=0.1.t1&c2=2.1.t1').html
+    const spento = rendi('').html
+    expect(attivo).not.toContain('max-[721px]:static')
+    expect(attivo.match(/class="absolute top-1 right-1[^"]*max-\[721px\]:left-0\.5/g)).toHaveLength(2)
+    expect(attivo.match(/max-\[721px\]:pt-\[3px\]/g)).toHaveLength(60)
+    expect(spento).not.toContain('max-[721px]:pt-[3px]')
   })
 })

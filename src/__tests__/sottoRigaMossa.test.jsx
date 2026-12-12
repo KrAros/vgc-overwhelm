@@ -36,4 +36,19 @@ describe('sotto-riga sotto la mossa', () => {
   it('senza mosse che la richiedano non compare niente', () => {
     expect(righe(celle(['protect', null, null, null]).h)).toEqual([])
   })
+
+  // Sul tocco (XX): l'area da 44×44 del bottone si sovrapponeva alle vicine (passo 28 px) e alla mossa sotto.
+  // Ora 32×32 con gap 2 e area 34×40, dentro la riga da 40 px. La misura vera (elementFromPoint) è in Chrome.
+  it('tocco: pastiglie 32 px e area di tocco che non esce dal passo né dalla riga', () => {
+    for (const mosse of [['last respects', null, null, null], ['rock blast', null, null, null]]) {
+      const h = celle(mosse).h
+      const pastiglie = [...h.matchAll(/<button[^>]*class="([^"]*)"[^>]*>(\d+)<\/button>/g)].filter(m => m[1].includes('size-6'))
+      expect(pastiglie.length).toBeGreaterThanOrEqual(4)
+      for (const [, cls] of pastiglie) {
+        expect(cls).toContain('pointer-coarse:size-8')
+        expect(cls).toContain('pointer-coarse:after:w-[34px]')
+        expect(cls).toContain('pointer-coarse:after:h-10')
+      }
+    }
+  })
 })

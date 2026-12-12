@@ -513,17 +513,18 @@ function SottoRiga({ tipo, etichetta, numeri, children }) {
   return (
     <div data-sotto-riga={tipo} className="ml-3.5 flex flex-wrap items-center gap-2 rounded-r-md border-l-2 border-purple-700 bg-purple-950/30 px-2 py-1 text-xs">
       <span className="shrink-0 text-gray-400">{etichetta}</span>
-      <div className="flex flex-wrap gap-1">{numeri}</div>
+      <div className="flex flex-wrap gap-1 pointer-coarse:gap-x-0.5 pointer-coarse:gap-y-2">{numeri}</div>
       {children}
     </div>
   )
 }
 
-// Scelta su viola-600 (il bianco sul 500 stava a 4,1:1). 24 px come nel mockup.
+// Scelta su viola-600 (il bianco sul 500 stava a 4,1:1). 24 px come nel mockup; sul tocco 32 px, con
+// l'area da 34×40 (passo e riga) perché quella da 44×44 di index.css invadeva le vicine e la mossa sotto.
 function PastigliaN({ n, attiva, disabled = false, onClick }) {
   return (
     <button type="button" disabled={disabled} onClick={onClick}
-      className={`size-6 rounded text-xs font-medium transition-colors ${attiva ? 'bg-purple-600 text-white' : 'bg-gray-700 text-gray-300 hover:bg-gray-600 hover:text-gray-100'} ${disabled ? 'opacity-60 cursor-not-allowed' : ''}`}>
+      className={`size-6 pointer-coarse:size-8 pointer-coarse:after:w-[34px] pointer-coarse:after:h-10 rounded text-xs font-medium transition-colors ${attiva ? 'bg-purple-600 text-white' : 'bg-gray-700 text-gray-300 hover:bg-gray-600 hover:text-gray-100'} ${disabled ? 'opacity-60 cursor-not-allowed' : ''}`}>
       {n}
     </button>
   )

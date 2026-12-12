@@ -1,5 +1,6 @@
 {
   "ui": {
+    "fails_move": "Fallisce ({{mossa}})",
     "immune_type": "Immune (tipo)",
     "skip_to_content": "Vai al contenuto principale",
     "options": "Opzioni",
