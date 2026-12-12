@@ -9,7 +9,7 @@ della stessa lista invecchiano in modo diverso, e nessun test le rilegge.
 Una sessione = un compito = un branch. Si apre con `/apri-sessione`, si chiude
 con `/chiudi-sessione`.
 
-Ultimo aggiornamento: 11/12/2026, alla chiusura di XX (**ultima sessione chiusa: XX, 11/12/2026**).
+Ultimo aggiornamento: 12/12/2026, alla chiusura di AAA (**ultima sessione chiusa: AAA, 12/12/2026**).
 
 ## Prossima sessione
 
@@ -41,12 +41,10 @@ scrive come domanda (cosa cambia se scegli in un modo o nell'altro).
 ## Candidate (dal piano, sezione «Aperto — tutto post-lancio»)
 Un rimando per voce; il dettaglio sta nel piano.
 - Resti dell'audit vectorlab (LL): `layout:gen` da rigenerare dopo il testo a 12 px; `TopBar`/`DebugPanel` senza anello di focus; aree 44 px sovrapposte sul tocco, mai provate su un telefono; italiano, «Solo nomi» e set personalizzati da ispezionare
-- `forme:gen` non idempotente (KK): `slowbro-mega` f01→f02, otto fonti cambiate, due note cancellate; la deriva non è indagata
 - Statistiche delle cinque Mega di M-C da ricontrollare contro il gioco (KK): fonte unica, pokemondb
 - Flussi utente a mano (nella tabella «Prima del lancio pubblico» era «la prima cosa in lista»)
 - Chat 7: PWA (dalla stessa tabella)
 - Tre test sensibili al carico della macchina (S): misurare quanto oscillano prima di scegliere una soglia
-- `ncp:gen` non idempotente (K): 11 casi `B12-*`; la strada va contata prima
 - Intestazione SPDX di `scripts/ncp/prelude.js` (K)
 - Stadi della preparazione che non arrivano alla Velocità mostrata (F-3): oggi zero casi di caratterizzazione sul percorso
 - Long Reach per nome nel motore (doppia fonte): zero casi di copertura
@@ -65,7 +63,8 @@ Simone dice di farla subito, prima il piano.
 ## Fatte
 La cronaca vera è `docs/piano-risanamento.md` (archivio, una sezione `### <sigla>`
 per sessione). Qui non si duplica: serve solo l'ultima, per orientarsi.
-- Ultima chiusa: **XX**, 11/12/2026 — resti della vista telefono: pastiglie, bollino ①②, «Fails» (piano, sezione XX).
+- Ultima chiusa: **AAA**, 12/12/2026 — generatori `ncp:gen` e `forme:gen` idempotenti (piano, sezione AAA).
+- Prima: **XX**, 11/12/2026 — resti della vista telefono: pastiglie, bollino ①②, «Fails» (piano, sezione XX).
 - Prima: **UU**, 11/12/2026 — nomi veri nelle schede squadra (piano, sezione UU).
 - Prima: **SS**, 11/12/2026 — vista telefono dal mockup approvato; resti nel piano, sezione SS.
 - Prima: **PP**, 11/12/2026 — sidebar del dettaglio uguale al mockup; resti nel piano, sezione PP.

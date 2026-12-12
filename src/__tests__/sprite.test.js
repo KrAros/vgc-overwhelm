@@ -169,8 +169,10 @@ describe('sprite — le forme non condividono più l\'icona della base', () => {
     //              pokemon-zone, +5 contato sulla tabella. Le icone sono state
     //              guardate a occhio sul foglio di contatto: la Z sta a f02,
     //              la Mega normale gia' presente a f01.
+    //   38 in AAA  HOME ora ha le cinque forme di Galar e il Fiore Eterno:
+    //              le sei passano a `home`, stessi indici, riguardate a occhio.
     const daZone = Object.entries(formeSprite.fonte).filter(([, f]) => f === 'zone')
-    expect(daZone.length, 'forme recuperate dal ripiego').toBe(44)
+    expect(daZone.length, 'forme recuperate dal ripiego').toBe(38)
     for (const k of ['absol-mega-z', 'garchomp-mega-z', 'lucario-mega-z']) {
       expect(formeSprite.forme[k], `${k} e' la seconda forma Mega`).toBe('f02')
       expect(formeSprite.fonte[k]).toBe('zone')
@@ -270,10 +272,10 @@ describe('sprite — le forme non condividono più l\'icona della base', () => {
  * rigenerazione non le riperde né le riscambia.
  */
 describe('Floette — le tre forme, tre icone diverse', () => {
-  it('il Fiore Eterno è l’indice 05 di pokemon-zone', () => {
+  it('il Fiore Eterno è l’indice 05, che ora ha anche HOME', () => {
     const u = spriteUrl('floette-eternal')
-    expect(u).toContain('pokemon-zone')
-    expect(u).toContain('_0670_05_')
+    expect(u).toContain('pokemon-home')
+    expect(u).toContain('icon0670_f05_')
   })
 
   it('la Mega è l’indice 06, non il 05 come diceva Y', () => {

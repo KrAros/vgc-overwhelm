@@ -83,6 +83,10 @@ export const ORDINE_CORRETTO = {
   // Galar, stunfisk e stunfisk di Galar — cadono giuste sulla posizione e non
   // hanno bisogno di una riga qui.
   'slowbro-galar':   'f02',
+
+  // E per lo stesso motivo la Mega resta a f01, anche se la posizione dice
+  // f02. Guardate su HOME: f01 e' la Mega, f02 e' Slowbro di Galar.
+  'slowbro-mega':    'f01',
 }
 
 

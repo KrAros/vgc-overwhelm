@@ -60,6 +60,15 @@ describe('le correzioni a occhio e la tabella dicono la stessa cosa', () => {
     expect(scollate, 'una rigenerazione sposterebbe queste voci').toEqual([])
   })
 
+  it('ogni voce della tabella è quella che il generatore produrrebbe', () => {
+    // Il verso che mancava: `slowbro-mega` stava a f01 in tabella senza essere
+    // fissata, e una rigenerazione la portava a f02 — Slowbro di Galar.
+    const scollate = Object.entries(formeSprite.forme)
+      .filter(([k, forma]) => (ORDINE_CORRETTO[k] ?? posizionale(k) ?? forma) !== forma)
+      .map(([k, forma]) => `${k}: tabella ${forma}, rigenerata ${ORDINE_CORRETTO[k] ?? posizionale(k)}`)
+    expect(scollate, 'voci che una rigenerazione sposterebbe').toEqual([])
+  })
+
   it('ogni voce fissata esiste davvero nel listino', () => {
     // Un fissaggio su una chiave che non c'e' piu' non protegge niente e non
     // fallisce mai: e' commento travestito da codice.

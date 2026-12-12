@@ -50,6 +50,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ORDINE_CORRETTO } from './ordine-forme.mjs'
+import { scriviStabile } from './scrivi-stabile.mjs'
 
 const RADICE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const SCRIVI = !process.argv.includes('--report')
@@ -94,14 +95,16 @@ const urlDi = (num, forma) => `${BASE}icon${num}_${forma}_s0.png`
 const ZONE = 'https://assets.pokemon-zone.com/champions-assets/uicontents/scriptableobject/mdicon02/mdiconpersonal02/standard02/'
 const urlZone = (num, forma) => `${ZONE}ui_PokeIcon_02_${num}_${forma.slice(1)}_0.webp`
 
-/** Esiste? Una sola richiesta HEAD, senza scaricare l'immagine. */
+/**
+ * Esiste? Una sola richiesta HEAD, senza scaricare l'immagine. Solo 403 e 404
+ * vogliono dire «no»: un errore di rete o un 5xx ferma il generatore, invece
+ * di entrare in tabella come icona assente.
+ */
 async function esiste(url) {
-  try {
-    const r = await fetch(url, { method: 'HEAD' })
-    return r.status === 200
-  } catch {
-    return false
-  }
+  const r = await fetch(url, { method: 'HEAD' })
+  if (r.status === 200) return true
+  if (r.status === 403 || r.status === 404) return false
+  throw new Error(`risposta ${r.status} da ${url}: niente è stato scritto, riprovare`)
 }
 
 /** Esegue `lavori` con al più `n` richieste in volo insieme. */
@@ -196,7 +199,7 @@ if (mancanti.length) {
 if (SCRIVI) {
   const dove = path.join(RADICE, 'src/data/formeSprite.json')
   const ordinata = Object.fromEntries(Object.keys(tabella).sort().map(k => [k, tabella[k]]))
-  fs.writeFileSync(dove, JSON.stringify({
+  scriviStabile(dove, JSON.stringify({
     meta: {
       generatedAt: new Date().toISOString(),
       fonti: { home: BASE, zone: ZONE },
