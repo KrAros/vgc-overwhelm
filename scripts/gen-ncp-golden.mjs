@@ -35,13 +35,14 @@
  * pomeriggio a cercare nella formula un errore che sta in `pokemon.json`.
  */
 
-import { writeFileSync, mkdirSync } from 'node:fs'
+import { mkdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { CASI } from './snapshot-cases.mjs'
 import { caricaMotore } from './gen-snapshot.mjs'
 import { creaHarness } from './ncp/harness.mjs'
+import { scriviStabile } from './scrivi-stabile.mjs'
 
 const RADICE = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const DESTINAZIONE = resolve(RADICE, 'src/__tests__/fixtures/ncp-golden.json')
@@ -263,7 +264,7 @@ async function main() {
     return
   }
   mkdirSync(dirname(DESTINAZIONE), { recursive: true })
-  writeFileSync(DESTINAZIONE, serializza(risultato.dati))
+  scriviStabile(DESTINAZIONE, serializza(risultato.dati))
   console.log(`Fixture scritta in ${DESTINAZIONE}`)
 }
 

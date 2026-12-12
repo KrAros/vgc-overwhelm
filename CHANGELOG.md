@@ -16,6 +16,9 @@ contro il riferimento, ma l'interfaccia può ancora cambiare forma.
 
 ## Non ancora rilasciato
 
+### Icone
+- Slowbro di Galar, Slowking e Stunfisk (anche di Galar) e Floette Fiore Eterno ora usano le icone di Pokémon HOME
+
 ### Editor
 - Il contatore di «Omaggio ai KO» e i «Colpi» delle mosse multi-colpo stanno ora sotto la loro mossa, non in fondo alle quattro mosse; i numeri da scegliere sono 24 px
 
